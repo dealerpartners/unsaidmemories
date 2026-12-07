@@ -48,6 +48,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/guides", destination: "/guides/index.html" },
+      // The Pressbed studio is a static bundle in public/studio; without this
+      // the App Router answers /studio with its own 404.
+      { source: "/studio", destination: "/studio/index.html" },
       // The owner's finished standalone pages (uploaded HTML, 2026-11-01),
       // served at clean URLs like the city guides.
       { source: "/memory-box", destination: "/memory-box.html" },
