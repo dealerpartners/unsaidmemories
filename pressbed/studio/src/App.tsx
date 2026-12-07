@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { animate } from 'animejs';
 import { DesignStage, designSize, DESIGN_W } from '@pressbed/canvas';
 import type { DesignNode, DesignStageHandle, DesignView } from '@pressbed/canvas';
-import Spin3D from './Spin3D';
 import CATALOG from './catalog2.json';
 import TREE from './tree.json';
 
@@ -555,14 +554,6 @@ export default function App() {
               )}
             </div>}
 
-            {(view.flatWrap || product.category === 'drinkware') && <div className="sect">
-              <div className="sect-title">Turn it</div>
-              <button className="ghost wide" onClick={turn3d} disabled={busy === 'spin'}>
-                {busy === 'spin' ? 'Building…' : 'Open 3D body'}
-              </button>
-              {spin && <Spin3D src={spin} />}
-              {!spin && <div className="hint">Drinkware spins as a solid of revolution with your live artwork as the texture.</div>}
-            </div>}
 
             <div className="sect">
               <div className="sect-title">Export</div>
