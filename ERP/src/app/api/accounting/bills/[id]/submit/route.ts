@@ -8,8 +8,10 @@ import {
  * POST /api/accounting/bills/[id]/submit — post a DRAFT Purchase Invoice
  * to the general ledger: Dr Expense (per line) / Cr 2050 Accounts Payable.
  * Tax on the bill is treated as part of cost and lands on the largest
- * expense line, so debits equal the bill total. Idempotent: a submitted
- * bill returns its existing journal entry instead of double-posting.
+ * expense line, so debits equal the bill total. The bill becomes "open"
+ * — the ledger status for a posted, unpaid bill (the acct_bill_status_chk
+ * constraint has no "posted" value). Idempotent: a submitted bill
+ * returns its existing journal entry instead of double-posting.
  */
 export async function POST(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
@@ -81,8 +83,8 @@ export async function POST(_req: NextRequest, ctx: { params: Promise<{ id: strin
 
   const { error: uErr } = await sb
     .from("acct_ap_bills")
-    .update({ status: "posted", posted_journal_id: journalId })
+    .update({ status: "open", posted_journal_id: journalId })
     .eq("id", id);
   if (uErr) return acctErr("INTERNAL", uErr.message, 500);
-  return Response.json({ data: { id, status: "posted", postedJournalId: journalId } });
+  return Response.json({ data: { id, status: "open", postedJournalId: journalId } });
 }

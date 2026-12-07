@@ -7,8 +7,10 @@ import {
 /**
  * POST /api/accounting/invoices/[id]/submit — post a DRAFT Sales Invoice
  * to the general ledger: Dr 1100 Accounts Receivable / Cr Revenue (per
- * line revenue account). Idempotent: a submitted invoice returns its
- * existing journal entry instead of double-posting.
+ * line revenue account). The invoice becomes "open" — that is the ledger
+ * status for a posted, unpaid invoice (the acct_inv_status_chk
+ * constraint has no "posted" value). Idempotent: a submitted invoice
+ * returns its existing journal entry instead of double-posting.
  */
 export async function POST(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
@@ -94,8 +96,8 @@ export async function POST(_req: NextRequest, ctx: { params: Promise<{ id: strin
 
   const { error: uErr } = await sb
     .from("acct_ar_invoices")
-    .update({ status: "posted", posted_journal_id: journalId })
+    .update({ status: "open", posted_journal_id: journalId })
     .eq("id", id);
   if (uErr) return acctErr("INTERNAL", uErr.message, 500);
-  return Response.json({ data: { id, status: "posted", postedJournalId: journalId } });
+  return Response.json({ data: { id, status: "open", postedJournalId: journalId } });
 }

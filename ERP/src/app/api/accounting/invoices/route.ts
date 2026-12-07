@@ -59,7 +59,13 @@ export async function GET(req: NextRequest) {
     })),
     meta: {
       total: rows.length,
-      totalOpen: round2(rows.reduce((s, r) => s + Math.max(0, openBalance(r as never)), 0)),
+      // Only posted, unpaid invoices are receivables: drafts have not
+      // been issued and void/cancelled ones are not owed.
+      totalOpen: round2(
+        rows
+          .filter((r) => r.status !== "draft" && r.status !== "void" && r.status !== "cancelled")
+          .reduce((s, r) => s + Math.max(0, openBalance(r as never)), 0),
+      ),
     },
   });
 }

@@ -74,7 +74,13 @@ export async function GET(req: NextRequest) {
     }),
     meta: {
       total: rows.length,
-      totalOpen: round2(rows.reduce((s, r) => s + Math.max(0, openBalance({ ...r, deposit_paid: 0 } as never)), 0)),
+      // Only posted, unpaid bills are payables: drafts/approvals have
+      // not been issued and void bills are not owed.
+      totalOpen: round2(
+        rows
+          .filter((r) => !["draft", "pending_approval", "approved", "void"].includes(String(r.status)))
+          .reduce((s, r) => s + Math.max(0, openBalance({ ...r, deposit_paid: 0 } as never)), 0),
+      ),
     },
   });
 }

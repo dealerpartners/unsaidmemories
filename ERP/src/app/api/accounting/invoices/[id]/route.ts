@@ -42,3 +42,33 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
     },
   });
 }
+
+/**
+ * DELETE /api/accounting/invoices/[id] — delete a DRAFT Sales Invoice
+ * (and its lines). Nothing has posted for a draft, so nothing needs
+ * reversing. Posted invoices are never deleted — void them instead.
+ */
+export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
+  const sb = supabaseAdmin();
+  const { data: invoice, error } = await sb
+    .from("acct_ar_invoices")
+    .select("id, invoice_number, status")
+    .eq("tenant_id", DEFAULT_TENANT_ID)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) return acctErr("INTERNAL", error.message, 500);
+  if (!invoice) return acctErr("NOT_FOUND", `No invoice ${id}`, 404);
+  if ((invoice as Record<string, unknown>).status !== "draft") {
+    return acctErr(
+      "VALIDATION",
+      `Only a draft invoice can be deleted (is ${(invoice as Record<string, unknown>).status}) — void it instead`,
+      409,
+    );
+  }
+  const { error: lErr } = await sb.from("acct_ar_invoice_lines").delete().eq("invoice_id", id);
+  if (lErr) return acctErr("INTERNAL", lErr.message, 500);
+  const { error: dErr } = await sb.from("acct_ar_invoices").delete().eq("id", id);
+  if (dErr) return acctErr("INTERNAL", dErr.message, 500);
+  return Response.json({ data: { id, deleted: true } });
+}
