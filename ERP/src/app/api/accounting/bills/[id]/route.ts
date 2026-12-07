@@ -58,3 +58,29 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
     },
   });
 }
+
+/** DELETE /api/accounting/bills/[id] — delete a DRAFT Purchase Invoice (and its lines). Posted bills are never deleted — void them instead. */
+export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
+  const sb = supabaseAdmin();
+  const { data: bill, error } = await sb
+    .from("acct_ap_bills")
+    .select("id, bill_number, status")
+    .eq("tenant_id", DEFAULT_TENANT_ID)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) return acctErr("INTERNAL", error.message, 500);
+  if (!bill) return acctErr("NOT_FOUND", `No bill ${id}`, 404);
+  if ((bill as Record<string, unknown>).status !== "draft") {
+    return acctErr(
+      "VALIDATION",
+      `Only a draft bill can be deleted (is ${(bill as Record<string, unknown>).status})`,
+      409,
+    );
+  }
+  const { error: lErr } = await sb.from("acct_ap_bill_lines").delete().eq("bill_id", id);
+  if (lErr) return acctErr("INTERNAL", lErr.message, 500);
+  const { error: dErr } = await sb.from("acct_ap_bills").delete().eq("id", id);
+  if (dErr) return acctErr("INTERNAL", dErr.message, 500);
+  return Response.json({ data: { id, deleted: true } });
+}

@@ -216,6 +216,193 @@ export function listAccounts(type?: string) {
   );
 }
 
+// ── Purchase Invoices (bills) ───────────────────────────────────────────────
+
+export interface ApiBillRow {
+  id: string;
+  vendorId: string;
+  vendorName: string;
+  vendorNumber: string | null;
+  number: string;
+  billDate: string;
+  dueDate: string;
+  memo: string | null;
+  source: string;
+  category: string;
+  subtotal: number;
+  taxTotal: number;
+  total: number;
+  amountPaid: number;
+  balanceDue: number;
+  status: string;
+  externalId: string | null;
+  postedJournalId: string | null;
+  createdAt: string;
+}
+
+export interface ApiBillLine {
+  id: string;
+  line_no: number;
+  description: string;
+  quantity: number;
+  unit_cost: number;
+  line_subtotal: number;
+  tax_amount: number;
+  expense_account_id: string | null;
+  expenseAccountCode: string | null;
+  expenseAccountName: string | null;
+  purchase_order_ref: string | null;
+  item_ref: string | null;
+}
+
+export interface ApiBillPayment {
+  id: string;
+  payment_number: string;
+  payment_date: string;
+  amount: number;
+  payment_method: string;
+  status: string;
+  reference: string | null;
+}
+
+/** GET /api/accounting/bills/[id] returns the raw row (snake_case) plus lines. */
+export interface ApiBillDetail {
+  id: string;
+  vendor_id: string;
+  vendorName: string;
+  bill_number: string;
+  bill_date: string;
+  due_date: string;
+  subtotal: number;
+  tax_total: number;
+  total: number;
+  amount_paid: number;
+  amount_credited: number;
+  status: string;
+  posted_journal_id: string | null;
+  created_at: string;
+  lines: ApiBillLine[];
+  payments: ApiBillPayment[];
+}
+
+export interface ApiVendor {
+  id: string;
+  vendor_number: string;
+  legal_name: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  payment_terms_days: number | null;
+  openBalance: number;
+}
+
+/** Purchase Invoices (Frappe DocType) — list, due-date order. */
+export function listBills(params?: { vendor_id?: string; status?: string }) {
+  const q = new URLSearchParams();
+  if (params?.vendor_id) q.set("vendor_id", params.vendor_id);
+  if (params?.status) q.set("status", params.status);
+  const suffix = q.toString() ? `?${q}` : "";
+  return apiFetch<{ data: ApiBillRow[]; meta: { total: number; totalOpen: number } }>(
+    `/api/accounting/bills${suffix}`,
+  );
+}
+
+export function getBill(id: string) {
+  return get<ApiBillDetail>(`/api/accounting/bills/${encodeURIComponent(id)}`);
+}
+
+export interface CreateBillLineInput {
+  description: string;
+  quantity: number;
+  unit_cost: number;
+  expense_account_code?: string;
+}
+
+export function createBill(body: {
+  vendor_id: string;
+  number?: string;
+  bill_date?: string;
+  due_date?: string;
+  memo?: string;
+  tax_total?: number;
+  items: CreateBillLineInput[];
+}) {
+  return apiFetch<{ data: Record<string, unknown> }>("/api/accounting/bills", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+/** Post a draft bill to the GL (Dr Expense / Cr 2050 A/P). Idempotent. */
+export function submitBill(id: string) {
+  return post<{ id: string; status: string; postedJournalId: string; alreadyPosted?: boolean }>(
+    `/api/accounting/bills/${encodeURIComponent(id)}/submit`,
+  );
+}
+
+/** Pay a posted bill (Payment Entry: Dr 2050 A/P / Cr Bank). Amount is capped at the open balance server-side. */
+export function payBill(
+  id: string,
+  body: { amount: number; payment_method?: string; payment_date?: string; cash_account_code?: string; reference?: string },
+) {
+  return post<{
+    paymentId: string;
+    paymentNumber: string;
+    journalId: string;
+    amount: number;
+    amountPaid: number;
+    balanceDue: number;
+    status: string;
+  }>(`/api/accounting/bills/${encodeURIComponent(id)}/pay`, body);
+}
+
+/** Delete a draft bill (and its lines). Posted bills are never deleted. */
+export async function deleteBill(id: string) {
+  const res = await fetch(`/api/accounting/bills/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  });
+  const body = (await res.json().catch(() => null)) as { data?: unknown; error?: ApiError } | null;
+  if (!res.ok) throw new Error(body?.error?.message || `Delete failed (${res.status})`);
+  return body?.data;
+}
+
+/** Supplier picker list (acct_vendors) with each open A/P balance. */
+export function listVendors(q?: string) {
+  const suffix = q ? `?q=${encodeURIComponent(q)}` : "";
+  return apiFetch<{ data: ApiVendor[]; meta: { total: number } }>(
+    `/api/accounting/vendors${suffix}`,
+  );
+}
+
+/**
+ * Bills screen tabs: drafts land in 'For review' (review → approve →
+ * pay funnel); posted, unpaid bills are payable, so they land in
+ * 'Unpaid'. Void/cancelled bills fit no tab and are excluded by the
+ * screen. Overdue is derived from the due date where shown.
+ */
+export function billTabStatus(row: ApiBillRow): "For review" | "Unpaid" | "Paid" {
+  const s = row.status;
+  if (s === "draft" || s === "pending_approval") return "For review";
+  if (s === "paid") return "Paid";
+  return "Unpaid";
+}
+
+/** Precise ledger status for the detail view. */
+export function billStatusLabel(status: string): string {
+  switch (status) {
+    case "draft": return "Draft";
+    case "pending_approval": return "Pending approval";
+    case "approved": return "Approved";
+    case "open": return "Open";
+    case "partially_paid": return "Partially paid";
+    case "paid": return "Paid";
+    case "overdue": return "Overdue";
+    case "void": return "Void";
+    case "cancelled": return "Cancelled";
+    default: return status;
+  }
+}
+
 // ── Status buckets ───────────────────────────────────────────────────────────
 /**
  * TableShell tabs match on the row's status field, so the screen buckets

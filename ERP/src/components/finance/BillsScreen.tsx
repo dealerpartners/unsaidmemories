@@ -1,13 +1,17 @@
 'use client';
 
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import styles from './BillsScreen.module.css';
-import { usePlatformStore, type Document, type DocumentStatus } from '@/lib/platformStore';
-import DocumentEngine from '../DocumentEngine';
+import {
+  listBills, getBill, createBill, submitBill, payBill, deleteBill, listVendors,
+  billTabStatus, billStatusLabel, money,
+  type ApiBillRow, type ApiBillDetail, type ApiVendor,
+} from '@/lib/accountingClient';
 
 export interface BillItem {
   id: string;
   vendor: string;
+  vendorId: string;
   source: 'Auto-scanned' | 'Email forwarded' | 'Manual' | 'Upload';
   billNo: string;
   billDate: string;
@@ -17,72 +21,62 @@ export interface BillItem {
   memo: string;
   dueDate: string;
   amount: number;
+  balanceDue: number;
   attachmentsCount: number;
   status: 'For review' | 'Unpaid' | 'Paid';
+  apiStatus: string;
 }
 
-/* ═══ Store → screen adapters ═══
-   The screen keeps its approved layout and local row shape; every row is now
-   derived from the shared platform store (§1.1 single source of truth). */
+/* ═══ Ledger → screen adapters ═══
+   Every row comes from the live accounting APIs (Purchase Invoice
+   DocType) via @/lib/accountingClient — no platform-store seed data.
+   Totals are computed server-side and the status follows the money
+   (draft → open → partially_paid / paid). The ledger does not track
+   attachments, so bills show none; the memo column reads the bill's
+   memo and the source badge reads its capture source (both live
+   columns on acct_ap_bills). */
 
-/* The store uses ISO dates; the approved screen shows MM/DD/YYYY */
+/* The ledger uses ISO dates; the approved screen shows MM/DD/YYYY */
 const toDisplayDate = (iso: string): string => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((iso || '').trim());
   return m ? `${m[2]}/${m[3]}/${m[1]}` : iso || '—';
 };
 
-/* The create form shows MM/DD/YYYY; the store stores ISO */
+/* The create form shows MM/DD/YYYY; the ledger stores ISO */
 const toIsoDate = (display: string): string => {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((display || '').trim());
   return m ? `${m[3]}-${m[1]}-${m[2]}` : display;
 };
 
-/* Source badges derive from tags (set on create) and the activity log */
-const SOURCE_FROM_TAG: Record<string, BillItem['source']> = {
-  'source:upload': 'Upload',
-  'source:email': 'Email forwarded',
-  'source:scan': 'Auto-scanned',
+/* MM/DD/YYYY → ISO, for the date-range filter */
+const displayToIso = (display: string): string => toIsoDate(display);
+
+/* Ledger row → the screen's local row type */
+const SOURCE_BADGE: Record<string, BillItem['source']> = {
+  manual: 'Manual',
+  upload: 'Upload',
+  email: 'Email forwarded',
+  scan: 'Auto-scanned',
 };
 
-/* Store DocumentStatus → the screen's three tabs: For review / Unpaid / Paid.
-   Drafts land in 'For review' (upload → review → approve → paid funnel);
-   Approved/Overdue/etc. are payable, so they land in 'Unpaid'. */
-const toTabStatus = (s: DocumentStatus): BillItem['status'] =>
-  s === 'ForReview' || s === 'Draft'
-    ? 'For review'
-    : s === 'Paid' || s === 'Deposited'
-    ? 'Paid'
-    : 'Unpaid';
-
-/* Next bill number per the platform numbering scheme */
-const nextBillNumber = () =>
-  `BILL-${usePlatformStore.getState().documents.filter((d) => d.type === 'Bill').length + 2001}`;
-
-/* Store Document → the screen's local row type */
-function toBillItem(doc: Document, vendorName: string): BillItem {
-  const taggedSource = doc.tags.map((t) => SOURCE_FROM_TAG[t]).find(Boolean);
-  const activityText = doc.activity.map((a) => a.text).join(' ').toLowerCase();
-  const source: BillItem['source'] =
-    taggedSource ??
-    (activityText.includes('email')
-      ? 'Email forwarded'
-      : activityText.includes('upload') || activityText.includes('scan')
-      ? 'Auto-scanned'
-      : 'Manual');
+function toBillItem(r: ApiBillRow): BillItem {
   return {
-    id: doc.id,
-    vendor: vendorName || '—',
-    source,
-    billNo: doc.number,
-    billDate: toDisplayDate(doc.date),
-    category: doc.lines[0]?.description || 'Uncategorized',
-    className: doc.lines[0]?.account || undefined,
+    id: r.id,
+    vendor: r.vendorName || '—',
+    vendorId: r.vendorId,
+    source: SOURCE_BADGE[(r.source || 'manual').toLowerCase()] ?? 'Manual',
+    billNo: r.number,
+    billDate: toDisplayDate(r.billDate),
+    category: r.category || 'Uncategorized',
+    className: undefined,
     location: undefined,
-    memo: doc.memo,
-    dueDate: toDisplayDate(doc.dueDate),
-    amount: doc.total,
-    attachmentsCount: doc.attachments.length,
-    status: toTabStatus(doc.status),
+    memo: r.memo || '',
+    dueDate: toDisplayDate(r.dueDate),
+    amount: r.total,
+    balanceDue: r.balanceDue,
+    attachmentsCount: 0,
+    status: billTabStatus(r),
+    apiStatus: r.status,
   };
 }
 
@@ -133,23 +127,44 @@ export default function BillsScreen({
   onOpenPeek,
   onToast,
 }: BillsScreenProps) {
-  // Shared platform store — single source of truth (§1.1)
-  const store = usePlatformStore();
+  // Bills come from the ledger (Purchase Invoice DocType). Void and
+  // cancelled bills fit no tab and are excluded here.
+  const [bills, setBills] = useState<BillItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [totalOpen, setTotalOpen] = useState(0);
+  const [vendors, setVendors] = useState<ApiVendor[]>([]);
+  const [busy, setBusy] = useState(false);
 
-  // Row-level "open in engine": editing a bill opens the Document Engine
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const res = await listBills();
+      setBills(
+        res.data
+          .filter((r) => r.status !== 'void' && r.status !== 'cancelled')
+          .map(toBillItem),
+      );
+      setTotalOpen(res.meta.totalOpen);
+    } catch (e) {
+      setLoadError(e instanceof Error ? e.message : 'Failed to load bills');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    listVendors().then((r) => setVendors(r.data)).catch(() => {});
+  }, []);
+
+  // Row-level detail: the bill detail view reads the ledger (getBill),
+  // not the platform store — the Document Engine is store-bound.
+  const [detailId, setDetailId] = useState<string | null>(null);
 
   // Tabs: 'For review' | 'Unpaid' | 'Paid'
   const [activeTab, setActiveTab] = useState<'For review' | 'Unpaid' | 'Paid'>('For review');
-
-  // Bills collection — derived from store documents (no local mock array)
-  const bills: BillItem[] = useMemo(
-    () =>
-      store.documents
-        .filter((d) => d.type === 'Bill')
-        .map((doc) => toBillItem(doc, store.getParty(doc.partyId)?.name || '')),
-    [store]
-  );
 
   // Selected bill rows
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -190,21 +205,24 @@ export default function BillsScreen({
   // Row Action Menu
   const [activeRowMenuId, setActiveRowMenuId] = useState<string | null>(null);
 
-  // New Bill form state
-  const [newVendor, setNewVendor] = useState(
-    () =>
-      store.parties.find((p) => p.roles.includes('Vendor') || p.roles.includes('Supplier'))
-        ?.name || 'Printful'
-  );
-  const [newBillNo, setNewBillNo] = useState<string>(nextBillNumber);
-  const [newBillDate, setNewBillDate] = useState('11/04/2026');
-  const [newDueDate, setNewDueDate] = useState('12/04/2026');
+  // New Bill form state — the vendor must exist in the ledger (the API
+  // requires a vendor_id; there is no vendor-create endpoint yet), and
+  // the bill number is server-assigned when left blank.
+  const [newVendorId, setNewVendorId] = useState('');
+  const [newBillNo, setNewBillNo] = useState('');
+  const [newBillDate, setNewBillDate] = useState(() => {
+    const d = new Date();
+    return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}/${d.getFullYear()}`;
+  });
+  const [newDueDate, setNewDueDate] = useState(() => {
+    const d = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}/${d.getFullYear()}`;
+  });
   const [newCategory, setNewCategory] = useState('Printing');
-  const [newAmount, setNewAmount] = useState('250.00');
-  const [newMemo, setNewMemo] = useState('Sample shipment invoice');
-
-  // File upload input ref
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [newAmount, setNewAmount] = useState('');
+  const [newMemo, setNewMemo] = useState('');
+  const [savingBill, setSavingBill] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
 
   // Local Toast
   const [localToastMessage, setLocalToastMessage] = useState<string | null>(null);
@@ -264,6 +282,12 @@ export default function BillsScreen({
         // Category filter
         if (filterCategory !== 'All' && b.category !== filterCategory) return false;
 
+        // Date-range filter (bill date, ISO compare)
+        if (isDateFilterActive) {
+          const iso = displayToIso(b.billDate);
+          if (iso < displayToIso(dateFrom) || iso > displayToIso(dateTo)) return false;
+        }
+
         return true;
       })
       .sort((a, b) => {
@@ -276,7 +300,7 @@ export default function BillsScreen({
         if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
         return 0;
       });
-  }, [bills, activeTab, selectedVendor, filterStatus, filterCategory, sortBy, sortDirection]);
+  }, [bills, activeTab, selectedVendor, filterStatus, filterCategory, sortBy, sortDirection, isDateFilterActive, dateFrom, dateTo]);
 
   // Vendor/category filter options derive from the live bills
   const vendorOptions = useMemo(
@@ -287,39 +311,6 @@ export default function BillsScreen({
     () => Array.from(new Set(bills.map((b) => b.category))).sort(),
     [bills]
   );
-
-  // Find or create the Vendor party for a new bill
-  const findOrCreateVendorParty = (vendorName: string): string => {
-    const name = vendorName.trim() || 'Unknown Vendor';
-    const existing = store.parties.find(
-      (p) => p.name.toLowerCase() === name.toLowerCase()
-    );
-    if (existing) return existing.id;
-    return store.addParty({
-      name,
-      displayName: name,
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      roles: ['Vendor'],
-      balance: 0,
-      address: '',
-      city: '',
-      state: '',
-      zip: '',
-      country: '',
-      terms: 'Net 30',
-      creditLimit: 0,
-      taxId: '',
-      taxExempt: false,
-      track1099: false,
-      notes: '',
-      tags: [],
-      owner: 'Current user',
-      segmentIds: [],
-    });
-  };
 
   // Bulk selection handlers
   const handleSelectAll = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -366,132 +357,110 @@ export default function BillsScreen({
     showToast('Date filter reset');
   };
 
-  // Upload files handler
+  // Upload files handler — there is no scan/OCR ingestion endpoint yet,
+  // so uploading must not pretend to create a bill. The button says so
+  // and points at the manual create form instead of inventing an amount.
   const handleTriggerUpload = () => {
-    fileInputRef.current?.click();
+    showToast('Bill upload isn\u2019t connected yet — add the bill manually below');
+    setIsCreateModalOpen(true);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (files && files.length > 0) {
-      const file = files[0];
-      const amount = +(Math.random() * 500 + 45).toFixed(2);
-      const today = new Date().toISOString().slice(0, 10);
-      const due = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-        .toISOString()
-        .slice(0, 10);
-      // Find or create the vendor party, then write the bill to the store
-      const partyId = findOrCreateVendorParty(
-        file.name.split('.')[0].replace(/[-_]/g, ' ') || 'New Vendor'
-      );
-      store.addDocument({
-        type: 'Bill',
-        number: `UL-${Math.floor(1000 + Math.random() * 9000)}`,
-        partyId,
-        status: 'ForReview',
-        date: today,
-        dueDate: due,
-        lines: [
-          {
-            id: 'L1',
-            itemId: null,
-            description: 'Printing',
-            qty: 1,
-            rate: amount,
-            amount,
-            taxRate: 0,
-            account: '',
-            tags: [],
-          },
-        ],
-        subtotal: amount,
-        tax: 0,
-        shipping: 0,
-        total: amount,
-        amountPaid: 0,
-        balance: amount,
-        memo: `Scanned from ${file.name}`,
-        notes: '',
-        tags: ['source:upload'],
-        attachments: [file.name],
-        orderId: null,
-        poId: null,
-        channelId: null,
-        createdBy: 'Current user',
+  // Create Bill Modal submit — creates a DRAFT Purchase Invoice in the
+  // ledger (POST /api/accounting/bills). Nothing posts to the GL until
+  // the bill is approved (submitted).
+  const handleSaveNewBill = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCreateError(null);
+    const amount = parseFloat(newAmount) || 0;
+    if (!newVendorId) { setCreateError('Choose a vendor.'); return; }
+    if (!(amount > 0)) { setCreateError('Enter an amount greater than zero.'); return; }
+    if (!newCategory.trim()) { setCreateError('Enter a category (the bill line description).'); return; }
+    setSavingBill(true);
+    try {
+      const res = await createBill({
+        vendor_id: newVendorId,
+        number: newBillNo.trim() || undefined,
+        bill_date: toIsoDate(newBillDate),
+        due_date: toIsoDate(newDueDate),
+        memo: newMemo.trim() || undefined,
+        items: [{ description: newCategory.trim(), quantity: 1, unit_cost: amount }],
       });
+      const data = res.data as Record<string, unknown>;
+      setIsCreateModalOpen(false);
       setActiveTab('For review');
-      showToast(`Uploaded ${file.name} — Added to 'For review'`);
-      e.target.value = '';
+      showToast(`Bill ${String(data.bill_number || '')} created as a draft`);
+      setNewBillNo('');
+      setNewAmount('');
+      setNewMemo('');
+      setNewCategory('Printing');
+      await load();
+    } catch (err) {
+      setCreateError(err instanceof Error ? err.message : 'Create failed');
+    } finally {
+      setSavingBill(false);
     }
   };
 
-  // Create Bill Modal submit — writes to the shared store
-  const handleSaveNewBill = (e: React.FormEvent) => {
-    e.preventDefault();
-    const amount = parseFloat(newAmount) || 0;
-    const partyId = findOrCreateVendorParty(newVendor);
-    store.addDocument({
-      type: 'Bill',
-      number: newBillNo,
-      partyId,
-      status: 'ForReview',
-      date: toIsoDate(newBillDate),
-      dueDate: toIsoDate(newDueDate),
-      lines: [
-        {
-          id: 'L1',
-          itemId: null,
-          description: newCategory,
-          qty: 1,
-          rate: amount,
-          amount,
-          taxRate: 0,
-          account: '',
-          tags: [],
-        },
-      ],
-      subtotal: amount,
-      tax: 0,
-      shipping: 0,
-      total: amount,
-      amountPaid: 0,
-      balance: amount,
-      memo: newMemo,
-      notes: '',
-      tags: [],
-      attachments: [],
-      orderId: null,
-      poId: null,
-      channelId: null,
-      createdBy: 'Current user',
-    });
-    setIsCreateModalOpen(false);
-    setActiveTab('For review');
-    showToast(`Bill ${newBillNo} created successfully`);
-    // reset form
-    setNewBillNo(nextBillNumber());
+  // Review & Approve — submits the draft to the GL (Dr Expense / Cr A/P).
+  const handleApproveBill = async (id: string) => {
+    setBusy(true);
+    try {
+      const res = await submitBill(id);
+      showToast(`Bill approved and posted to the ledger${res.alreadyPosted ? ' (already posted)' : ''}`);
+      await load();
+    } catch (err) {
+      showToast(`Approve failed: ${err instanceof Error ? err.message : 'unknown error'}`);
+    } finally {
+      setBusy(false);
+      setActiveRowMenuId(null);
+    }
   };
 
-  // Review & Approve
-  const handleApproveBill = (id: string) => {
-    store.changeDocumentStatus(id, 'Unpaid');
-    setActiveRowMenuId(null);
-    showToast('Bill approved and moved to Unpaid');
+  // Mark as Paid — pays the full open balance (Dr A/P / Cr Bank).
+  const handleMarkAsPaid = async (id: string) => {
+    const bill = bills.find((b) => b.id === id);
+    if (!bill || !(bill.balanceDue > 0)) {
+      showToast('Nothing to pay — this bill has no open balance');
+      setActiveRowMenuId(null);
+      return;
+    }
+    setBusy(true);
+    try {
+      await payBill(id, { amount: bill.balanceDue });
+      showToast(`Bill ${bill.billNo} paid in full (${money(bill.balanceDue)})`);
+      await load();
+    } catch (err) {
+      showToast(`Payment failed: ${err instanceof Error ? err.message : 'unknown error'}`);
+    } finally {
+      setBusy(false);
+      setActiveRowMenuId(null);
+    }
   };
 
-  // Mark as Paid — records a full payment against the bill
-  const handleMarkAsPaid = (id: string) => {
-    const doc = store.getDocument(id);
-    if (doc) store.recordPayment(id, doc.total, 'Check', 'Checking');
-    setActiveRowMenuId(null);
-    showToast('Bill marked as Paid');
-  };
-
-  // Delete Bill
-  const handleDeleteBill = (id: string) => {
-    store.deleteDocument(id);
-    setActiveRowMenuId(null);
-    showToast('Bill deleted');
+  // Delete Bill — drafts only; posted bills are never deleted.
+  const handleDeleteBill = async (id: string) => {
+    const bill = bills.find((b) => b.id === id);
+    if (!bill) return;
+    if (bill.apiStatus !== 'draft') {
+      showToast('Only draft bills can be deleted');
+      setActiveRowMenuId(null);
+      return;
+    }
+    if (!window.confirm(`Delete draft ${bill.billNo} (${bill.vendor})? This cannot be undone.`)) {
+      setActiveRowMenuId(null);
+      return;
+    }
+    setBusy(true);
+    try {
+      await deleteBill(id);
+      showToast(`Bill ${bill.billNo} deleted`);
+      await load();
+    } catch (err) {
+      showToast(`Delete failed: ${err instanceof Error ? err.message : 'unknown error'}`);
+    } finally {
+      setBusy(false);
+      setActiveRowMenuId(null);
+    }
   };
 
   // Column toggle
@@ -503,28 +472,32 @@ export default function BillsScreen({
 
   const visibleColumns = columns.filter((c) => c.visible);
 
-  // ── Row-level "open in engine" — the Document Engine renders the bill ──
-  if (editingId) {
+  // ── Row-level detail — the ledger-backed bill view ──
+  if (detailId) {
     return (
-      <DocumentEngine
-        type="Bill"
-        documentId={editingId}
+      <BillDetail
+        billId={detailId}
         onToast={showToast}
-        onClose={() => setEditingId(null)}
+        onClose={() => setDetailId(null)}
+        onChanged={async () => { await load(); }}
       />
     );
   }
 
   return (
     <div className={styles.container}>
-      {/* Hidden file input */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept=".pdf,.png,.jpg,.jpeg,.csv"
-        style={{ display: 'none' }}
-        onChange={handleFileChange}
-      />
+      {loading && <p style={{ padding: '0 24px', fontSize: 13, color: '#5a6355' }}>Loading bills from the ledger…</p>}
+      {loadError && (
+        <div style={{ margin: '0 24px 12px', padding: 12, border: '1px solid #ba1a1a', borderRadius: 8, fontSize: 13 }}>
+          <strong>Couldn&apos;t load bills:</strong> {loadError}{' '}
+          <button type="button" className={styles.popoverResetBtn} style={{ marginLeft: 8 }} onClick={() => void load()}>Retry</button>
+        </div>
+      )}
+      {!loading && !loadError && totalOpen > 0 && (
+        <p style={{ padding: '0 24px', fontSize: 13, color: '#5a6355' }}>
+          {money(totalOpen)} open payables across {bills.length} bill{bills.length === 1 ? '' : 's'}.
+        </p>
+      )}
 
       {/* ═══════════ TOP HEADER ═══════════ */}
       <header className={styles.header}>
@@ -1103,14 +1076,14 @@ export default function BillsScreen({
                   <td colSpan={visibleColumns.length + 2} className={styles.emptyStateCell}>
                     <h3 className={styles.emptyStateTitle}>No bills found</h3>
                     <p className={styles.emptyStateDesc}>
-                      Select Upload files to create bills automatically.
+                      No bills in the ledger for this view. Add a bill to get started.
                     </p>
                     <button
                       type="button"
                       className={styles.uploadFilesBtn}
                       onClick={handleTriggerUpload}
                     >
-                      Upload files
+                      Add bill
                     </button>
                   </td>
                 </tr>
@@ -1164,7 +1137,7 @@ export default function BillsScreen({
                                         Memo: bill.memo,
                                       });
                                     } else {
-                                      setEditingId(bill.id);
+                                      setDetailId(bill.id);
                                     }
                                   }}
                                 >
@@ -1219,7 +1192,7 @@ export default function BillsScreen({
                                   whiteSpace: 'nowrap',
                                 }}
                               >
-                                {bill.memo}
+                                {bill.memo || '—'}
                               </td>
                             );
                           case 'dueDate':
@@ -1275,7 +1248,7 @@ export default function BillsScreen({
                               type="button"
                               className={styles.popoverApplyBtn}
                               style={{ height: 26, fontSize: 11, padding: '0 8px' }}
-                              onClick={() => handleApproveBill(bill.id)}
+                              onClick={() => void handleApproveBill(bill.id)}
                             >
                               Approve
                             </button>
@@ -1285,7 +1258,7 @@ export default function BillsScreen({
                               type="button"
                               className={styles.popoverApplyBtn}
                               style={{ height: 26, fontSize: 11, padding: '0 8px' }}
-                              onClick={() => handleMarkAsPaid(bill.id)}
+                              onClick={() => void handleMarkAsPaid(bill.id)}
                             >
                               Pay
                             </button>
@@ -1329,6 +1302,8 @@ export default function BillsScreen({
                                     Status: bill.status,
                                     Memo: bill.memo,
                                   });
+                                } else {
+                                  setDetailId(bill.id);
                                 }
                                 setActiveRowMenuId(null);
                               }}
@@ -1338,24 +1313,11 @@ export default function BillsScreen({
                               </span>
                               View bill details
                             </button>
-                            <button
-                              type="button"
-                              className={styles.rowMenuItem}
-                              onClick={() => {
-                                setEditingId(bill.id);
-                                setActiveRowMenuId(null);
-                              }}
-                            >
-                              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>
-                                edit
-                              </span>
-                              Edit bill
-                            </button>
                             {bill.status === 'For review' && (
                               <button
                                 type="button"
                                 className={styles.rowMenuItem}
-                                onClick={() => handleApproveBill(bill.id)}
+                                onClick={() => void handleApproveBill(bill.id)}
                               >
                                 <span className="material-symbols-outlined" style={{ fontSize: 16 }}>
                                   check_circle
@@ -1367,7 +1329,7 @@ export default function BillsScreen({
                               <button
                                 type="button"
                                 className={styles.rowMenuItem}
-                                onClick={() => handleMarkAsPaid(bill.id)}
+                                onClick={() => void handleMarkAsPaid(bill.id)}
                               >
                                 <span className="material-symbols-outlined" style={{ fontSize: 16 }}>
                                   paid
@@ -1378,21 +1340,8 @@ export default function BillsScreen({
                             <button
                               type="button"
                               className={styles.rowMenuItem}
-                              onClick={() => {
-                                showToast(`Downloading receipt for ${bill.billNo}...`);
-                                setActiveRowMenuId(null);
-                              }}
-                            >
-                              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>
-                                download
-                              </span>
-                              Download attachment
-                            </button>
-                            <button
-                              type="button"
-                              className={styles.rowMenuItem}
                               style={{ color: '#ba1a1a' }}
-                              onClick={() => handleDeleteBill(bill.id)}
+                              onClick={() => void handleDeleteBill(bill.id)}
                             >
                               <span className="material-symbols-outlined" style={{ fontSize: 16 }}>
                                 delete
@@ -1701,25 +1650,38 @@ export default function BillsScreen({
               </button>
             </div>
 
-            <form onSubmit={handleSaveNewBill}>
+            <form onSubmit={(e) => void handleSaveNewBill(e)}>
               <div className={styles.modalBody}>
+                {createError && (
+                  <p style={{ fontSize: 13, color: '#ba1a1a', margin: '0 0 12px' }}>{createError}</p>
+                )}
+                <p style={{ fontSize: 12, color: '#5a6355', margin: '0 0 12px' }}>
+                  Saved as a draft. Nothing posts to the ledger until you approve it.
+                </p>
                 <div className={styles.modalGrid}>
                   <div>
                     <label className={styles.modalLabel}>Vendor *</label>
-                    <input
-                      className={styles.fieldInput}
-                      value={newVendor}
-                      onChange={(e) => setNewVendor(e.target.value)}
+                    <select
+                      className={styles.fieldSelect}
+                      value={newVendorId}
+                      onChange={(e) => setNewVendorId(e.target.value)}
                       required
-                    />
+                    >
+                      <option value="">— Choose a vendor —</option>
+                      {vendors.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.name}{v.openBalance > 0 ? ` — owes ${money(v.openBalance)}` : ''}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div>
-                    <label className={styles.modalLabel}>Bill Number *</label>
+                    <label className={styles.modalLabel}>Bill Number</label>
                     <input
                       className={styles.fieldInput}
                       value={newBillNo}
                       onChange={(e) => setNewBillNo(e.target.value)}
-                      required
+                      placeholder="Auto (BILL-…)"
                     />
                   </div>
                   <div>
@@ -1758,6 +1720,7 @@ export default function BillsScreen({
                       className={styles.fieldInput}
                       type="number"
                       step="0.01"
+                      min="0"
                       value={newAmount}
                       onChange={(e) => setNewAmount(e.target.value)}
                       required
@@ -1783,8 +1746,8 @@ export default function BillsScreen({
                 >
                   Cancel
                 </button>
-                <button type="submit" className={styles.popoverApplyBtn}>
-                  Save bill
+                <button type="submit" className={styles.popoverApplyBtn} disabled={savingBill}>
+                  {savingBill ? 'Saving…' : 'Save bill'}
                 </button>
               </div>
             </form>
@@ -1958,5 +1921,206 @@ export default function BillsScreen({
         </div>
       )}
     </div>
+  );
+}
+
+/* ── Bill detail ────────────────────────────────────────────────────────────
+   Ledger-backed bill view (GET /api/accounting/bills/[id]): lines with
+   their expense accounts, payments applied, and the posted journal.
+   Submit posts Dr Expense / Cr 2050 A/P; Pay posts Dr A/P / Cr Bank. */
+
+const detailLabel: React.CSSProperties = { fontSize: 12, color: '#5a6355' };
+const detailInput: React.CSSProperties = {
+  width: '100%', height: 34, padding: '0 10px', border: '1px solid #dad9dd',
+  borderRadius: 6, fontSize: 13, background: '#fff',
+};
+const detailBtn: React.CSSProperties = {
+  height: 34, padding: '0 14px', borderRadius: 6, border: '1px solid #dad9dd',
+  background: '#fff', fontSize: 13, cursor: 'pointer',
+};
+const detailPrimaryBtn: React.CSSProperties = {
+  ...detailBtn, background: '#0a6400', borderColor: '#0a6400', color: '#fff', fontWeight: 600,
+};
+
+function BillDetail({
+  billId, onToast, onClose, onChanged,
+}: {
+  billId: string;
+  onToast: (m: string) => void;
+  onClose: () => void;
+  onChanged: () => void;
+}) {
+  const [detail, setDetail] = useState<ApiBillDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setDetail(await getBill(billId));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Failed to load bill');
+    } finally {
+      setLoading(false);
+    }
+  }, [billId]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const run = async (label: string, fn: () => Promise<void>) => {
+    setBusy(true);
+    try { await fn(); await load(); onChanged(); }
+    catch (e) { onToast(`${label} failed: ${e instanceof Error ? e.message : 'unknown error'}`); }
+    finally { setBusy(false); }
+  };
+
+  if (loading) return <main style={{ padding: '0 24px 48px' }}><p style={{ fontSize: 13 }}>Loading bill…</p></main>;
+  if (error || !detail) {
+    return (
+      <main style={{ padding: '0 24px 48px' }}>
+        <p style={{ fontSize: 13, color: '#ba1a1a' }}>{error || 'Bill not found.'}</p>
+        <button type="button" style={detailBtn} onClick={onClose}>Back to bills</button>
+      </main>
+    );
+  }
+
+  const balance = Math.round((Number(detail.total) - Number(detail.amount_paid) - Number(detail.amount_credited)) * 100) / 100;
+  const canSubmit = detail.status === 'draft';
+  const canPay = balance > 0 && ['open', 'approved', 'partially_paid'].includes(detail.status);
+  const canDelete = detail.status === 'draft';
+
+  return (
+    <main style={{ padding: '0 24px 48px' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, padding: '12px 0 16px', flexWrap: 'wrap' }}>
+        <div>
+          <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>
+            {detail.bill_number} — {detail.vendorName}
+          </h1>
+          <p style={{ fontSize: 13, color: '#5a6355', margin: '4px 0 0' }}>
+            {billStatusLabel(detail.status)}
+            {detail.posted_journal_id ? ` · Posted to the ledger (journal ${String(detail.posted_journal_id).slice(0, 8)})` : ' · Draft — nothing posted yet'}
+          </p>
+        </div>
+        <button type="button" style={detailBtn} onClick={onClose}>Back to bills</button>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16, maxWidth: 860, marginBottom: 24 }}>
+        <div>
+          <div style={detailLabel}>Bill date</div>
+          <div style={{ fontSize: 13 }}>{detail.bill_date}</div>
+        </div>
+        <div>
+          <div style={detailLabel}>Due date</div>
+          <div style={{ fontSize: 13 }}>{detail.due_date}</div>
+        </div>
+        <div>
+          <div style={detailLabel}>Total</div>
+          <div style={{ fontSize: 13, fontWeight: 600 }}>{money(Number(detail.total))}</div>
+        </div>
+        <div>
+          <div style={detailLabel}>Balance due</div>
+          <div style={{ fontSize: 13, fontWeight: 600 }}>{money(balance)}</div>
+        </div>
+      </div>
+
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 8px' }}>Lines</h2>
+      <table style={{ width: '100%', maxWidth: 860, borderCollapse: 'collapse', fontSize: 13, marginBottom: 24 }}>
+        <thead>
+          <tr style={{ textAlign: 'left', color: '#5a6355' }}>
+            <th style={{ padding: '6px 8px 6px 0' }}>Description</th>
+            <th style={{ width: 60 }}>Qty</th>
+            <th style={{ width: 110, textAlign: 'right' }}>Unit cost</th>
+            <th style={{ width: 220 }}>Expense account</th>
+            <th style={{ width: 110, textAlign: 'right' }}>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {detail.lines.map((l) => (
+            <tr key={l.id}>
+              <td style={{ padding: '6px 8px 6px 0' }}>{l.description}</td>
+              <td>{Number(l.quantity)}</td>
+              <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{money(Number(l.unit_cost))}</td>
+              <td>{l.expenseAccountCode ? `${l.expenseAccountCode} — ${l.expenseAccountName}` : '—'}</td>
+              <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{money(Number(l.line_subtotal))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div style={{ maxWidth: 860, display: 'flex', justifyContent: 'flex-end', gap: 24, fontSize: 13, marginBottom: 24 }}>
+        <span>Subtotal <strong>{money(Number(detail.subtotal))}</strong></span>
+        <span>Tax <strong>{money(Number(detail.tax_total))}</strong></span>
+        <span>Paid <strong>{money(Number(detail.amount_paid))}</strong></span>
+        <span>Balance <strong>{money(balance)}</strong></span>
+      </div>
+
+      {detail.payments.length > 0 && (
+        <>
+          <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 8px' }}>Payments</h2>
+          <table style={{ width: '100%', maxWidth: 860, borderCollapse: 'collapse', fontSize: 13, marginBottom: 24 }}>
+            <thead>
+              <tr style={{ textAlign: 'left', color: '#5a6355' }}>
+                <th style={{ padding: '6px 8px 6px 0' }}>Payment</th>
+                <th style={{ width: 120 }}>Date</th>
+                <th style={{ width: 120 }}>Method</th>
+                <th style={{ width: 110, textAlign: 'right' }}>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {detail.payments.map((p) => (
+                <tr key={p.id}>
+                  <td style={{ padding: '6px 8px 6px 0' }}>{p.payment_number}</td>
+                  <td>{p.payment_date}</td>
+                  <td>{p.payment_method}</td>
+                  <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{money(Number(p.amount))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        {canSubmit && (
+          <button
+            type="button" style={detailPrimaryBtn} disabled={busy}
+            onClick={() => void run('Approve', async () => {
+              const res = await submitBill(billId);
+              onToast(`Bill ${detail.bill_number} posted to the ledger${res.alreadyPosted ? ' (already posted)' : ''}`);
+            })}
+          >
+            {busy ? 'Working…' : 'Approve — post to ledger'}
+          </button>
+        )}
+        {canPay && (
+          <button
+            type="button" style={detailPrimaryBtn} disabled={busy}
+            onClick={() => void run('Pay', async () => {
+              await payBill(billId, { amount: balance });
+              onToast(`Bill ${detail.bill_number} paid in full (${money(balance)})`);
+            })}
+          >
+            {busy ? 'Working…' : `Pay in full (${money(balance)})`}
+          </button>
+        )}
+        {canDelete && (
+          <button
+            type="button" style={{ ...detailBtn, borderColor: '#ba1a1a', color: '#ba1a1a' }} disabled={busy}
+            onClick={() => {
+              if (!window.confirm(`Delete draft ${detail.bill_number}? This cannot be undone.`)) return;
+              void run('Delete', async () => {
+                await deleteBill(billId);
+                onToast(`Bill ${detail.bill_number} deleted`);
+                onClose();
+              });
+            }}
+          >
+            Delete draft
+          </button>
+        )}
+      </div>
+    </main>
   );
 }

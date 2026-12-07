@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 
   let query = sb
     .from("acct_ap_bills")
-    .select("id, vendor_id, bill_number, bill_date, due_date, subtotal, tax_total, total, amount_paid, amount_credited, status, external_id, posted_journal_id, created_at")
+    .select("id, vendor_id, bill_number, bill_date, due_date, subtotal, tax_total, total, amount_paid, amount_credited, status, external_id, posted_journal_id, created_at, memo, source")
     .eq("tenant_id", DEFAULT_TENANT_ID)
     .order("due_date", { ascending: true })
     .limit(200);
@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
   // bill row is a denormalized copy — trust the applications, not the row).
   const billIds = rows.map((r) => String(r.id));
   const paidByBill = new Map<string, number>();
+  const categoryByBill = new Map<string, string>();
   if (billIds.length) {
     const { data: apps } = await sb
       .from("acct_ap_payment_applications")
@@ -47,6 +48,17 @@ export async function GET(req: NextRequest) {
       .in("bill_id", billIds);
     for (const a of (apps || []) as Record<string, unknown>[]) {
       paidByBill.set(String(a.bill_id), round2((paidByBill.get(String(a.bill_id)) || 0) + Number(a.applied_amount || 0)));
+    }
+    // Category is the first line's description — the screen groups and
+    // filters bills by it, and the list endpoint is its only source.
+    const { data: lines } = await sb
+      .from("acct_ap_bill_lines")
+      .select("bill_id, line_no, description")
+      .in("bill_id", billIds)
+      .order("line_no", { ascending: true });
+    for (const l of (lines || []) as Record<string, unknown>[]) {
+      const key = String(l.bill_id);
+      if (!categoryByBill.has(key)) categoryByBill.set(key, String(l.description || "Uncategorized"));
     }
   }
 
@@ -61,6 +73,9 @@ export async function GET(req: NextRequest) {
         number: r.bill_number,
         billDate: r.bill_date,
         dueDate: r.due_date,
+        memo: (r as Record<string, unknown>).memo as string | null ?? null,
+        source: (r as Record<string, unknown>).source as string | null ?? "manual",
+        category: categoryByBill.get(String(r.id)) || "Uncategorized",
         subtotal: Number(r.subtotal || 0),
         taxTotal: Number(r.tax_total || 0),
         total: Number(r.total || 0),
@@ -93,8 +108,8 @@ export async function GET(req: NextRequest) {
  * for blanks/merch are cost of goods). Nothing is posted to the GL here —
  * submit (POST /[id]/submit) does the Dr Expense / Cr A/P entry.
  *
- * Body: { vendor_id, bill_date?, due_date?, number?, items: [{ description,
- *         quantity, unit_cost, expense_account_code? }] }
+ * Body: { vendor_id, bill_date?, due_date?, number?, memo?,
+ *         items: [{ description, quantity, unit_cost, expense_account_code? }] }
  */
 export async function POST(req: NextRequest) {
   const body = await readBody(req);
@@ -167,6 +182,9 @@ export async function POST(req: NextRequest) {
   const billDate = String(body.bill_date || todayISO());
   const dueDate = String(body.due_date || billDate);
   const number = String(body.number || "") || (await nextDocNumber(sb, "acct_ap_bills", "bill_number", "BILL"));
+  // memo is a live column on acct_ap_bills (see migration
+  // 20261207023000); the create form offers it and the list shows it.
+  const memo = String(body.memo || "").trim() || null;
 
   const { data: bill, error } = await sb
     .from("acct_ap_bills")
@@ -186,6 +204,7 @@ export async function POST(req: NextRequest) {
       amount_credited: 0,
       status: "draft",
       source_system: "erp",
+      memo,
     })
     .select("*")
     .single();
