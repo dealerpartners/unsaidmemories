@@ -9,12 +9,20 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy over SSH
+      - uses: actions/checkout@v4
+
+      - name: Install SSH key
         env:
-          LIGHTSAIL_HOST: ${{ secrets.LIGHTSAIL_HOST }}
           LIGHTSAIL_SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$LIGHTSAIL_SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh -o StrictHostKeyChecking=accept-new "ubuntu@${LIGHTSAIL_HOST}" 'bash /home/ubuntu/unsaid/deploy.sh'
+
+      - name: Deploy over SSH
+        env:
+          LIGHTSAIL_HOST: ${{ secrets.LIGHTSAIL_HOST }}
+        run: |
+          # remote-deploy.sh locates the checkout on the box rather than
+          # assuming /home/ubuntu/unsaid, which is what caused exit 127.
+          ssh -o StrictHostKeyChecking=accept-new "ubuntu@${LIGHTSAIL_HOST}" 'bash -s' < scripts/remote-deploy.sh
