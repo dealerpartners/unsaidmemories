@@ -7,7 +7,7 @@ import { createServerClient } from "@/lib/supabase";
 import { createAuthClient } from "@/lib/supabase/server";
 import { getStripeFromVault } from "@/lib/stripe-customer";
 import { getAuthorizeNetConfig, isAuthorizeNetConfigured, chargeWithNonce, chargeSavedCard } from "@/lib/authorize-net";
-import { processPaidOrder } from "@/lib/commerce/order-paid";
+import { processPaidOrder, markOrderPaid } from "@/lib/commerce/order-paid";
 import { resolveCartRouting, mixedSupplierCopy } from "@/lib/commerce/supplier-routing";
 import { resolveDesignSnapshot, resolveDesignDataSnapshot } from "@/lib/commerce/design-snapshot";
 import { quoteShipping, persistOrderEstimates, freeShippingPromo } from "@/lib/commerce/shipping";
@@ -286,7 +286,17 @@ export async function POST(req: NextRequest) {
         });
       }
     } catch (e: any) {
-      await sb.from("orders").update({ status: "payment_failed" }).eq("id", order.id);
+      // A decline marks the order payment_failed — and the write is
+      // checked: the status used to fail silently (the schema's
+      // orders_status_check did not list payment_failed), leaving
+      // the order in pending_payment after a decline.
+      const { error: failErr } = await sb
+        .from("orders")
+        .update({ status: "payment_failed" })
+        .eq("id", order.id);
+      if (failErr) {
+        console.error("[checkout] could not mark order payment_failed:", failErr.message);
+      }
       // The customer hears about a failed payment from us, not just
       // from an error toast — fire-and-forget, never blocks the 402.
       const buyerEmail = shipping_address.email ?? user?.email ?? "";
@@ -316,11 +326,42 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: e.message, order_id: order.id }, { status: 402 });
     }
 
-    // Approved — the same flow the webhooks run.
-    await processPaidOrder(sb, PLATFORM_TENANT_ID, order.id);
+    // Approved — the same flow the webhooks run. The charge already
+    // succeeded, so this MUST NOT fail the request: if the shared
+    // flow throws (a DB blip, a fulfillment lookup, …) the order
+    // would otherwise sit in pending_payment with the money already
+    // taken, the customer would see an error and retry into a second
+    // charge. Fall back to marking the order paid directly — the
+    // Authorize.net webhook redelivery heals the rest (twin / CRM /
+    // journal / drafts) through processPaidOrder's already-paid
+    // branch. The response still reports the charge honestly, with
+    // reconciliation_pending when the full flow did not complete.
+    let reconciliationPending = false;
+    try {
+      await processPaidOrder(sb, PLATFORM_TENANT_ID, order.id);
+    } catch (e) {
+      console.error("[checkout] paid-order flow failed after Authorize.net approval:", e);
+      reconciliationPending = true;
+      try {
+        await markOrderPaid(sb, order.id);
+      } catch (markError) {
+        // Even the direct mark failed — the webhook is the last
+        // backstop: it resolves the order by invoice number and
+        // runs the same flow.
+        console.error("[checkout] could not mark order paid after approval:", markError);
+      }
+    }
 
     // 8. Convert cart.
     await sb.from("carts").update({ status: "converted", updated_at: new Date().toISOString() }).eq("id", cart.id);
+
+    // The status the customer sees is the status the row actually
+    // holds — never "paid" on a row that still reads pending_payment.
+    const { data: paidOrder } = await sb
+      .from("orders")
+      .select("status")
+      .eq("id", order.id)
+      .maybeSingle();
 
     return NextResponse.json({
       order_id: order.id,
@@ -330,7 +371,8 @@ export async function POST(req: NextRequest) {
       subtotal,
       shipping_total: shippingTotal,
       total,
-      status: "paid",
+      status: paidOrder?.status ?? "paid",
+      reconciliation_pending: reconciliationPending,
       suppliers: routing.groups.map((g) => ({
         supplier_id: g.supplier_id,
         supplier_name: g.supplier_name,

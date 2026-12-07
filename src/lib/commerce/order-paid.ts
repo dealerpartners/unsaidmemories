@@ -44,6 +44,32 @@ async function linkTwinToCustomer(sb: any, tenantId: string, orderId: string, cr
     .then(undefined, () => undefined);
 }
 
+/**
+ * markOrderPaid — the one place an order's status becomes "paid".
+ * Supabase updates do NOT throw on a failed write (they return
+ * { error }), and a 0-row update returns no error at all, so a bare
+ * update can silently leave the order in pending_payment while the
+ * caller — and the customer — believe the charge landed. This
+ * helper checks the write AND re-reads the row: it resolves only
+ * when the order actually reads "paid", and throws otherwise so the
+ * caller can fall back instead of reporting a payment that never
+ * landed in the books.
+ */
+export async function markOrderPaid(sb: any, orderId: string): Promise<void> {
+  const { error } = await sb.from("orders").update({ status: "paid" }).eq("id", orderId);
+  if (error) throw new Error(`could not mark order ${orderId} paid: ${error.message}`);
+  const { data: reread } = await sb
+    .from("orders")
+    .select("status")
+    .eq("id", orderId)
+    .maybeSingle();
+  if (reread?.status !== "paid") {
+    throw new Error(
+      `order ${orderId} still reads "${reread?.status ?? "missing"}" after the paid update`,
+    );
+  }
+}
+
 export async function processPaidOrder(sb: any, tenantId: string, orderId: string): Promise<NextResponse> {
   const { data: order } = await sb
     .from("orders")
@@ -71,7 +97,7 @@ export async function processPaidOrder(sb: any, tenantId: string, orderId: strin
     .eq("order_id", orderId)
     .limit(1);
   if (existing?.length) {
-    await sb.from("orders").update({ status: "paid" }).eq("id", orderId);
+    await markOrderPaid(sb, orderId);
     const twin = await ensureErpTwin(sb, tenantId, order as any).catch(() => null);
     // Self-heal the people + books records too (idempotent helpers).
     const crmCustomer = await captureOrderCustomer(sb, tenantId, order as any).catch(() => null);
@@ -81,8 +107,12 @@ export async function processPaidOrder(sb: any, tenantId: string, orderId: strin
     return NextResponse.json({ received: true, already_handled: true, erp_twin: twin?.orderNumber ?? null, crm_customer: crmCustomer, journal_entry: journalEntry });
   }
 
-  // Mark paid.
-  await sb.from("orders").update({ status: "paid" }).eq("id", orderId);
+  // Mark paid — verified: a silent write failure here used to let
+  // fulfillment, CRM, and the receipt fire for an order that still
+  // read pending_payment. markOrderPaid throws unless the row reads
+  // "paid", so the caller (checkout or webhook) knows the payment
+  // did not land.
+  await markOrderPaid(sb, orderId);
 
   // Load items WITH their design carriage.
   const { data: items } = await sb
