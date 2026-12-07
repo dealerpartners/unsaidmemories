@@ -82,6 +82,7 @@ import BatchSlips from './orders/BatchSlips';
 import ShippingSettings from './orders/ShippingSettings';
 import InventoryView from './orders/InventoryView';
 import DesignCanvasScreen from './design/DesignCanvasScreen';
+import { StudioEmbed } from './design/StudioEmbed';
 import DesignPreviewScreen from './design/DesignPreviewScreen';
 import ErpProductPageScreen from './design/ErpProductPageScreen';
 import ErpProductCatalogScreen from './design/ErpProductCatalogScreen';
@@ -2825,9 +2826,11 @@ function TabScreenRenderer({
     }
   }
 
-  // ── Design Studio: New design canvas (spec: upload/canvas.html) ──
+  // ── Design Studio: New design canvas ──
+  // The Unsaid Studio (Perplexity build) is the studio now. Clicking the
+  // T-shirt in the Global Icon rail opens it here, inside the shell.
   if (screenId === 'new-design') {
-    return <DesignCanvasScreen onToast={onToast} onNavigate={onNavigate} />;
+    return <StudioEmbed />;
   }
 
   // ── Design Studio: dock tool screens (Upload, AI, Shapes, etc.) ──
