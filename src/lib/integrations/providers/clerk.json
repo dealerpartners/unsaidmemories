@@ -1,0 +1,463 @@
+{
+  "api_base_url": "https://api.clerk.com",
+  "category": "other",
+  "code": "clerk",
+  "docs_url": "https://nango.dev/docs/integrations/all/clerk",
+  "is_enabled": true,
+  "name": "Clerk",
+  "notes": {
+    "actionsCount": 42,
+    "apiBaseUrl": "https://api.clerk.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "canCreate": "Contact / company / deal; Email; Lookup / enrichment / verification; Record native to this service; Teammate / role",
+    "canDelete": "Contact / company / deal; Email; Lookup / enrichment / verification; Teammate / role",
+    "canRead": "Contact / company / deal; Email; Lookup / enrichment / verification; Record native to this service; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.clerk.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Clerk Secret Key (starts with sk_test_ or sk_live_)",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/jwks",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/clerk",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Assign a permission to a Clerk organization role.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "assign-organization-role-permission"
+      },
+      {
+        "dataType": "Email",
+        "description": "Create a Clerk email address.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "create-email-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a verified domain for a Clerk organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization-domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an invitation for a Clerk organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization-invitation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a membership in a Clerk organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization-membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a Clerk organization role.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization-role"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an organization in Clerk.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Create a Clerk phone number.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "create-phone-number"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user in Clerk.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Email",
+        "description": "Delete a Clerk email address.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-email-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a verified domain from a Clerk organization.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization-domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a membership from a Clerk organization.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization-membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a Clerk organization role.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization-role"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a Clerk organization.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Delete a Clerk phone number.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "delete-phone-number"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a Clerk user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Email",
+        "description": "Get a Clerk email address.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-email-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a Clerk organization invitation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-invitation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a Clerk organization role.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-role"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a Clerk organization by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get a Clerk phone number.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-phone-number"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a Clerk session.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-session"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a Clerk user by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List verified domains for a Clerk organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-domains"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List invitations for a Clerk organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-invitations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List memberships for a Clerk organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-memberships"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List Clerk organization roles.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-roles"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations from Clerk.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List Clerk sessions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-sessions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users from Clerk.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a permission from a Clerk organization role.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-organization-role-permission"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Revoke a Clerk organization invitation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "revoke-organization-invitation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Revoke a Clerk session.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "revoke-session"
+      },
+      {
+        "dataType": "Email",
+        "description": "Update a Clerk email address.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-email-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a verified domain for a Clerk organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization-domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update metadata for a Clerk organization membership.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization-membership-metadata"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a Clerk organization membership role.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization-membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a Clerk organization role.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization-role"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a Clerk organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Update a Clerk phone number.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "update-phone-number"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a Clerk user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verify ownership of a Clerk organization domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "verify-organization-domain"
+      }
+    ],
+    "keySource": "https://dashboard.clerk.com/",
+    "loginType": "API key",
+    "nango": "clerk",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/clerk",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Clerk, you need:",
+      "1. Secret Key - A key that grants Nango permission to interact with Clerk's APIs resources and services.",
+      "This guide will walk you through obtaining  Secret Key within Clerk.",
+      "Prerequisites:",
+      "- You must have an account with Clerk.",
+      "Instructions:",
+      "Step 1: Retrieve  Clerk Secret Key",
+      "1. Sign in to  Clerk Dashboard (https://dashboard.clerk.com/)",
+      "2. Select  application (or create one if you haven't already)",
+      "3. Navigate to Configure > Developers > API Keys",
+      "4. You'll see two types of keys:",
+      "- Publishable Key: Starts with pk_test_ or pk_live_ (for frontend use)",
+      "- Secret Key: Starts with sk_test_ or sk_live_ (for backend use - this is what you need)",
+      "5. Copy  Secret Key",
+      "Keep  Secret Key secure and never expose it in client-side code or public repositories. This key provides full access to  Clerk backend API.",
+      "If you're just testing the integration, use  development key (sk_test_...). For production, use  live key (sk_live_...).",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  Clerk Secret Key:",
+      "1. Open the form where you need to authenticate with Clerk.",
+      "2. Enter  Secret Key in its designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Clerk."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/clerk/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Secret Key",
+    "whatItDoes": "Clerk is a login and user management service for apps."
+  }
+}

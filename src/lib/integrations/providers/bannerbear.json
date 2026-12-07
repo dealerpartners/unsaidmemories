@@ -1,0 +1,183 @@
+{
+  "api_base_url": "https://api.bannerbear.com",
+  "category": "other",
+  "code": "bannerbear",
+  "docs_url": "https://nango.dev/docs/api-integrations/bannerbear",
+  "is_enabled": true,
+  "name": "Bannerbear",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "AI & Media",
+    "apDescription": "Automate image generation",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-bannerbear",
+    "apPiece": "bannerbear",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bannerbear",
+    "apVersion": "0.6.2",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Catalog & Design > Studio / My library",
+    "authFields": [
+      {
+        "help": "Your Bannerbear API key. Both key types work: - **V5 key** (starts with \\`bb_ak_v5_\\`): in Bannerbear open **Settings \u2192 API Keys** and create a key. - **V2 project key** (older accounts): open your project, then **Settings \u2192 API Key**. Master keys are not supported.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Image; Update Template; Create Screenshot; Create Collection; Create Animated GIF",
+    "canRead": "Get Image; List Images; List Templates; Get Template; Get Account",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.bannerbear.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Bannerbear V5 API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Image Completed",
+    "icon": "https://cdn.activepieces.com/pieces/bannerbear.png",
+    "integrationPoints": [
+      {
+        "dataType": "Image / video / audio",
+        "description": "Create image from Bannerbear template",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template*, Template version, Template modifications*, Transparent background, Render a PDF, Metadata, Wait for Completion",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Get an image and its status by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "List images, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Per Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Images"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List image templates, optionally filtered by name or tag.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains, Tag, Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Templates"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Get a template and its layer names.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Template ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Template"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Rename a template or change its tags.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID*, Name, Tags, Metadata (V2 keys only), Description (V5 keys only)",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Update Template"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Take a screenshot of a web page (V2 API keys only).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Page URL*, Width, Height, Mobile, Language, Wait for Completion",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Screenshot"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Render every template in a template set (V2 API keys only).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template Set*, Layer Modifications*, Metadata, Wait for Completion",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Collection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Render an animated GIF from frames (V2 API keys only).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID*, Frames*, Frames per Second, Loop, Metadata, Wait for Completion",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Animated GIF"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get plan and credit usage for this API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Triggers when an image finishes rendering.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "New Image Completed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/bannerbear/connect",
+    "listPulls": "Images; Templates",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Image; Template; Account",
+    "nango": "bannerbear",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Bannerbear API key. Both key types work: - **V5 key** (starts with `bb_ak_v5_`): in Bannerbear open **Settings \u2192 API Keys** and create a key. - **V2 project key** (older accounts): open your project, then **Settings \u2192 API Key**. Master keys are not supported."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/bannerbear",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Bannerbear automatically generates images and videos (social graphics, banners) from templates."
+  }
+}

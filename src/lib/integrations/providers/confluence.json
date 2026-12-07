@@ -1,0 +1,295 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "confluence",
+  "docs_url": "https://nango.dev/docs/api-integrations/confluence",
+  "is_enabled": true,
+  "name": "Confluence",
+  "notes": {
+    "actionsCount": "21",
+    "apCategory": "Documents & Files",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-confluence",
+    "apPiece": "confluence",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/confluence",
+    "apVersion": "0.4.2",
+    "appModules": "Files / My library; Mailboxes; Marketing & Social; Website / CMS; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Please refer to this guide to get your api credentials: https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account",
+        "label": "Account Email"
+      },
+      {
+        "help": "Account email for basic auth",
+        "label": "API token"
+      },
+      {
+        "help": "API token for basic auth",
+        "label": "Confluence Domain"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Page; Create Page from Template; Update Page; Move Page; Publish Draft; Add Comment to Page; Reply to Comment; Upload Attachment; Add Label to Page; Remove Label from Page",
+    "canDelete": "Delete Page",
+    "canRead": "Get Page Content; Get Page by URL; Find Page by Title; Search Content (CQL); List Comments; Download Attachment; List Attachments; Find User; List Spaces",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Page; Updated Page; New Comment on Page; New Attachment; New Blog Post",
+    "icon": "https://cdn.activepieces.com/pieces/confluence.png",
+    "integrationPoints": [
+      {
+        "dataType": "Website / CMS content",
+        "description": "Get page content and optionally all its descendants",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page ID*, Include Descendants ?, Dynamic Properties*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page Content"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Fetches a page by its Confluence web URL (extracts the page ID automatically).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page URL*, Body Format*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page by URL"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Finds a page by exact title, optionally scoped to a space.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Space, Title*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Find Page by Title"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search Confluence content with CQL (Confluence Query Language). Example: `type = \"page\" AND space = \"DOCS\" AND title ~ \"release\"`.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CQL*, Max Results*, Expand",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Content (CQL)"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a new page in a space with the given title and body.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Parent Page, Title*, Body Format*, Body, Status*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a new page from a template with the given title and variables.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Template*, Parent Folder, Title*, Status*, Template Variables",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Page from Template"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Updates the title, body, or status of an existing page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Page*, Title, Body Format*, Body, Status",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Update Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Trashes or permanently deletes a page.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Space*, Page*, Purge Permanently",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Moves a page to a new parent as a child, sibling, or to the top of the parent.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Page*, Position Relative to Target*, Target Page ID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Move Page"
+      },
+      {
+        "dataType": "Email",
+        "description": "Publishes a draft page (changes status from draft to current).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Draft Page ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Publish Draft"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a footer comment to a page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Page*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment to Page"
+      },
+      {
+        "dataType": "Email",
+        "description": "Replies to an existing footer comment on a page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parent Comment ID*, Reply*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Lists footer and/or inline comments on a page.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Space*, Page*, Comment Type*, Body Format*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Comments"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file as an attachment to a page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Page*, File*, Version Comment, Minor Edit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Attachment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Downloads an attachment file by its ID and returns it as a file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Attachment ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Attachment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists all attachments on a page.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Space*, Page*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Attachments"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Adds one or more labels to a page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Page*, Labels*, Prefix*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Add Label to Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Removes a label from a page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Page*, Label*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Remove Label from Page"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Looks up Confluence users by name, email, or keyword.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Keyword*, Limit",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all spaces the authenticated user can access.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Type, Status",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Spaces"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when a new page is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "New Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when an existing page is updated (version > 1).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Updated Page"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new footer comment is added to the selected page.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment on Page"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a new attachment is uploaded to the selected page.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Attachment"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when a new blog post is published in the selected space.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "New Blog Post"
+      }
+    ],
+    "keySource": "https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account",
+    "listPulls": "Page Content; Content (CQL); Comments; Attachments; User; Spaces",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Page by URL; Page by Title; Attachment",
+    "nango": "confluence",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Please refer to this guide to get your api credentials: https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account Account Email: Account email for basic auth API token: API token for basic auth Confluence Domain: Example value - https://your-domain.atlassian.net (without trailing slash)"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/confluence/how-to-register-your-own-confluence-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "5",
+    "userFields": "Account Email*, API token*, Confluence Domain*",
+    "whatItDoes": "Confluence is Atlassian's team wiki for documentation, knowledge bases, and project pages."
+  }
+}

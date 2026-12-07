@@ -1,0 +1,118 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "fellow",
+  "docs_url": "https://nango.dev/docs/api-integrations/fellow",
+  "is_enabled": true,
+  "name": "Fellow",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Communication",
+    "apDescription": "AI Meeting Assistant and Notetaker",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-fellow",
+    "apPiece": "fellow",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/fellow",
+    "apVersion": "0.2.3",
+    "appModules": "Calendar / Mailboxes (meeting notes)",
+    "authFields": [
+      {
+        "help": "You can obtain API key by navigating to **User Settings -> Developer Tools**.",
+        "label": "API Key"
+      },
+      {
+        "help": "You can obtain your workspace domain from URL.For example,subdomain for 'https://**test**.fellow.app/' is **test**.",
+        "label": "Subdomain"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Get AI Note",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.fellow.app/api",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Fellow workspace",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Workspace Subdomain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Fellow API Key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/me",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Recording",
+    "icon": "https://cdn.activepieces.com/pieces/fellow.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a note by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Note ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get AI Note"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Triggers when a new recording is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Recording"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/fellow/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "AI Note",
+    "nango": "fellow",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API Key: You can obtain API key by navigating to **User Settings -> Developer Tools**. Subdomain: You can obtain your workspace domain from URL.For example,subdomain for 'https://**test**.fellow.app/' is **test**."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/fellow",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key*, Subdomain*",
+    "whatItDoes": "Fellow is an AI meeting assistant for agendas, notes, and action items."
+  }
+}

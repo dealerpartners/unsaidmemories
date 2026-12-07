@@ -1,0 +1,83 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "pushbullet",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Pushbullet",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Cross-device notification service",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-pushbullet",
+    "apPiece": "pushbullet",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pushbullet",
+    "apVersion": "0.3.0",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send a Link; Send a Note",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Push",
+    "icon": "https://cdn.activepieces.com/pieces/pushbullet.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a clickable link notification to your devices, one device or an email address.",
+        "direction": "Your app -> service (writes)",
+        "fields": "URL to send*, Title, Body, Device, Email",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Send a Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a text notification to your devices, one device or an email address.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note Title*, Note Body*, Device, Email",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Send a Note"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new push (note, link or file) appears on your Pushbullet account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Push"
+      }
+    ],
+    "keySource": "https://www.pushbullet.com/#settings/account",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "1. Log in to your Pushbullet account. 2. Go to **https://www.pushbullet.com/#settings/account**. 3. Click **Create Access Token**, copy the token and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Token",
+    "whatItDoes": "Pushbullet sends notifications across devices."
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "api_base_url": "https://exist.io/",
+  "category": "other",
+  "code": "exist",
+  "docs_url": "https://nango.dev/docs/integrations/all/exist",
+  "is_enabled": true,
+  "name": "Exist",
+  "notes": {
+    "actionsCount": 17,
+    "apiBaseUrl": "https://exist.io/",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Design / mockup; Record native to this service; Report / metric",
+    "canRead": "Design / mockup; Lookup / enrichment / verification; Record native to this service; Report / metric; Teammate / role",
+    "capability": "Data",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://exist.io/oauth2/authorize",
+      "baseUrl": "https://exist.io/",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://exist.io/oauth2/access_token",
+      "verify": null
+    },
+    "eventsPolled": "attribute-values; attributes; averages; insights",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/exist.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Take ownership of one or more attributes so this connection can write values for them.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "acquire-attributes"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Create new custom attributes (or acquire-by-template in one call) and take ownership of them.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "create-attributes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the full paged value history for one specific attribute.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-attribute-values"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Look up the correlation (if any) between two specific attributes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-correlation"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "COMPOSITE: get a consolidated view of one metric - its recent values, this week's correlations involving it, and its recent weekly averages - in a single call.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-metric-snapshot"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the authenticated user's basic profile and unit preferences.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add to (rather than overwrite) an owned numeric attribute's value for a given date, creating the day's entry if needed.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "increment-attribute-values"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List the attribute templates Exist supports (the catalog of trackable metrics, not the user's own tracked attributes).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-attribute-templates"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the user's attributes together with their recent values (up to the last 31 days) in one call.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-attributes-with-values"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the user's attributes (metadata only, no values), including templated and custom attributes owned by any service or none.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-attributes"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List weekly average values per attribute, optionally filtered by date range, group, or attribute.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-averages"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List correlations Exist has generated in the last week, optionally filtered by attribute, strength, or confidence.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-correlations"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "List personalized insights Exist has generated for the user, optionally filtered by date range and priority.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-insights"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List only the attributes this connection's service currently owns (i.e. can write values for).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-owned-attributes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Give up ownership of one or more attributes, the closest thing to removing an attribute since the provider has no delete endpoint.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "release-attributes"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "COMPOSITE: record a value for a named metric today (or a given date), automatically creating or re-acquiring the underlying attribute first if needed - the common 'log this custom thing' use case without the caller having to manage attribute lifecycle state themselves.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "track-custom-metric"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Write (overwrite) values for one or more owned attributes on specific dates.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-attribute-values"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync the full value history for every currently-owned (active) Exist attribute.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "attribute-values"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync the user's attribute metadata (templated and custom, active and inactive), without values.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "attributes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync weekly average values per attribute.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "averages"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Sync the personalized insights Exist has generated for the user.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "insights"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "exist",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/exist",
+    "setupInstructions": [
+      "Exist connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Exist window opens. Sign in with the Exist account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/exist",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 4,
+    "whatItDoes": "Exist combines personal tracking data from many apps."
+  }
+}

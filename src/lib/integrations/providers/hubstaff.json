@@ -1,0 +1,279 @@
+{
+  "api_base_url": "https://api.hubstaff.com",
+  "category": "payroll",
+  "code": "hubstaff",
+  "docs_url": "https://nango.dev/docs/api-integrations/hubstaff",
+  "is_enabled": true,
+  "name": "Hubstaff",
+  "notes": {
+    "actionsCount": 21,
+    "apiBaseUrl": "https://api.hubstaff.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Employee / candidate / time; Task / project",
+    "canDelete": "Task / project",
+    "canRead": "Contact / company / deal; Record native to this service; Task / project; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://account.hubstaff.com/authorizations/new",
+      "baseUrl": "https://api.hubstaff.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://account.hubstaff.com/access_tokens",
+      "verify": null
+    },
+    "eventsPolled": "activities; clients; projects; tasks",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/hubstaff.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new client in an organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-client"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project in an organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task in a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Manually log tracked time for a user against a project",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-time-entry"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete (soft-delete) a task",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single client by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-client"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the profile of the user this connection authenticates as.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a single project by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a single task by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List tracked-time activity records for an organization within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-activities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List clients in an organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-clients"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List notes attached to tracked time, within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List members of an organization, with their role and membership status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations this account belongs to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List projects in an organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List screenshots captured during tracked time, within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-screenshots"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List tasks in a project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-tasks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams within an organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a client's details, or archive it by setting status.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-client"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project's name, or archive it by setting status.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a task's summary or other fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-task"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync tracked-time activity records (10-minute slots) across all organizations this connection can access.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "activities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync clients across all organizations.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "clients"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync projects across all organizations this connection can access.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync tasks across all projects",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "tasks"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "hubstaff",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/hubstaff",
+    "registerGuide": "https://nango.dev/docs/api-integrations/hubstaff/how-to-register--own-hubstaff-oauth-app",
+    "setupInstructions": [
+      "Hubstaff connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Hubstaff window opens. Sign in with the Hubstaff account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own Hubstaff OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/hubstaff/how-to-register--own-hubstaff-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/hubstaff",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 4,
+    "whatItDoes": "Hubstaff tracks employee time and activity."
+  }
+}

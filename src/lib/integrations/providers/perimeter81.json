@@ -1,0 +1,102 @@
+{
+  "api_base_url": "https://api.perimeter81.com/api/rest",
+  "category": "other",
+  "code": "perimeter81",
+  "docs_url": "https://nango.dev/docs/integrations/all/perimeter81",
+  "is_enabled": true,
+  "name": "Perimeter81",
+  "notes": {
+    "actionsCount": 2,
+    "apiBaseUrl": "https://api.perimeter81.com/api/rest",
+    "appModules": "Workspace > Teammates / Roles; System & Personal > Audit log",
+    "auth_mode": "TWO_STEP",
+    "canCreate": "Teammate / role",
+    "canDelete": "Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.perimeter81.com/api/rest",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Perimeter81 account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.${connectionConfig.domain}.com/api/v1/auth/authorize",
+      "verify": null
+    },
+    "eventsPolled": "users",
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/perimeter81.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches the list of users from Perimeter81",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a user in Perimeter81",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a user in Perimeter81",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      }
+    ],
+    "loginType": "Two-step token exchange",
+    "nango": "perimeter81",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/perimeter81",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Perimeter81, you need one key piece of information:",
+      "1. API Key -  Perimeter81 API Key",
+      "This guide will walk you through finding or creating those credentials within Perimeter81.",
+      "Prerequisites:",
+      "- You must set up an Enterprise account with Perimeter81.",
+      "Step 1: Finding  Perimeter81 Domain and Perimeter81 API Key",
+      "1. First, sign in to  Harmony SASE Admin Console with either the Admin or Manager role and navigate to Settings -> API Support",
+      "2. At the top right corner, click +Generate New Key",
+      "3. Enter the following details:",
+      "- Key Name - Write a logical name to help you identify the Key later.",
+      "- Expiration Date - Select a date for the Access Token to expire. Any API requests done after this date will be denied.",
+      "- Key Permissions - Choose which Actions will be possible using this specific API Key.",
+      "4. Once you have created  key, click the eye icon (\ud83d\udc41) to reveal the Key.",
+      "Note: Securely copy and store  API key.",
+      "Step 2: Connect  Perimeter81 Account",
+      "To authenticate using  API credentials, navigate to the Perimeter81 authentication form.",
+      "Enter  credentials as follows:",
+      "- Domain:  permiter81 domain (one of perimeter81.com for US and eu.sase.checkpoint.com for EU)",
+      "- API Key:  API key",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/perimeter81/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "API Key, Domain",
+    "whatItDoes": "Perimeter 81 (Check Point) provides business VPN and network security."
+  }
+}

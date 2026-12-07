@@ -1,0 +1,125 @@
+{
+  "api_base_url": null,
+  "category": "commerce_channel",
+  "code": "cartloom",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Cartloom",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Sell products beautifully",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-cartloom",
+    "apPiece": "cartloom",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cartloom",
+    "apVersion": "0.2.2",
+    "appModules": "Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Cartloom Authentication",
+        "label": "Cartloom Domain"
+      },
+      {
+        "help": "Your cartloom domain will be the subdomain part of your Cartloom URL. Example: https://<strong>mycompany</strong>.cartloom.com",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Discount",
+    "canRead": "Get Products; Get Order; Get Discount; Get All Discounts; Get Order by Date; Get Order by Email",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/cartloom.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Get a list of products from Cartloom",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Products"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get an order from Cartloom",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a discount in Cartloom",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Enabled*, Auto*, Unlimited*, Self Destruct*, Apply Once*, Type of Discount*, Amount*, Discount Target*, Start Date*, Stop Date*, Markdown, Discount Code, Target Products, Target Amount, Target Quantity, Allowance",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Discount"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get discount info from Cartloom",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Discount ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Discount"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of discounts from Cartloom",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get All Discounts"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get a list of orders from Cartloom within a date range",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date*, End Date",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order by Date"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get a list of orders for an email within a date range",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date*, End Date, Email*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order by Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://<strong",
+    "listPulls": "Products; Discounts; Order by Date; Order by Email",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Order; Discount",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Cartloom Authentication Cartloom Domain: Your cartloom domain will be the subdomain part of your Cartloom URL. Example: https://<strong>mycompany</strong>.cartloom.com API Key: The API key for your Cartloom account"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Cartloom Domain*, API Key*",
+    "whatItDoes": "Cartloom lets small sellers add a shopping cart to any existing website."
+  }
+}

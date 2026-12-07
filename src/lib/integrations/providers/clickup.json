@@ -1,0 +1,612 @@
+{
+  "api_base_url": "https://api.clickup.com",
+  "category": "other",
+  "code": "clickup",
+  "docs_url": "https://nango.dev/docs/api-integrations/clickup",
+  "is_enabled": true,
+  "name": "ClickUp",
+  "notes": {
+    "actionsCount": "31",
+    "apAuthorizeUrl": "https://app.clickup.com/api",
+    "apCategory": "Operations",
+    "apDescription": "All-in-one productivity platform",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-clickup",
+    "apPiece": "clickup",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/clickup",
+    "apTokenUrl": "https://api.clickup.com/api/v2/oauth/token",
+    "apVersion": "0.10.1",
+    "appModules": "Files / My library; Mailboxes / Messages; Tasks (pinned); Workspace > Staff; Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Task; Create Task From Template; Create Folderless List; Create Task Comment; Create Subtask; Create Channel; Create Channel in Space/Folder/List; Create Message; Create Message Reaction; Create Message Reply; Update Task; Update Message; Delete Message Reaction; Set Custom Field Value",
+    "canDelete": "Delete Message; Delete Task",
+    "canRead": "Get List; Get Task; Get Task by Name; Get Space; Get Spaces; Get Task Comments; Get Channel; Get Channels; Get Channel Messages; Get Message Reactions; Get Message Replies; List Workspace Tasks; List Time Entries; Get List Custom Fields",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.clickup.com/api",
+      "baseUrl": "https://api.clickup.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.clickup.com/api/v2/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Task Created; Task Updated; Task Deleted; Task Priority Updated; Task Status Updated; Task Assignee Updated; Task Due Date Updated; Task Tag Updated; Task Moved; Task Comment Posted; Task Comment Updated; Task Time Estimate Updated; Task Time Tracked Updated; List Created; List Updated; List Deleted; Folder Created; Folder Updated; Folder Deleted; Space Created; Space Updated; Space Deleted; Automation Created; Goal Created; Goal Updated; Goal Deleted; Key Result Created; Key Result Updated; Key Result Deleted; Task Tag Updated in Space",
+    "howToGetClient": "ClickUp > Settings > Apps > Create new app; set redirect URL(s).",
+    "icon": "https://cdn.activepieces.com/pieces/clickup.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create a task in a ClickUp list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Space*, List*, Task Name*, Status, Priority, Assignees, Description, Use Markdown, Due Date, Include Due Time, Start Date, Include Start Time, Time Estimate, Check Required Custom Fields, Markdown, Custom Fields*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a task in a list from a saved task template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Space*, List*, Template*, Task Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task From Template"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a list directly in a space, outside any folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Space*, List Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Folderless List"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a comment to a ClickUp task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Space*, List*, Task*, Text*, Assignee",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a subtask under an existing ClickUp task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Space*, List*, Parent Task*, Subtask Name*, Status, Priority, Assignees, Description, Use Markdown, Due Date, Include Due Time, Start Date, Include Start Time, Time Estimate, Check Required Custom Fields, Markdown, Custom Fields*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Subtask"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a chat channel in a workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Name*, Description, Topic, Visibility*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a chat channel attached to a space, folder or list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Description, Topic, Attach To*, Location ID*, Visibility*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Channel in Space/Folder/List"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Post a message in a ClickUp chat channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Channel*, Message*, Message Type*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "React to a chat message with an emoji.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Message ID*, Emoji*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message Reaction"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Reply to a chat message in its thread.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Message ID*, Message*, Message Type*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message Reply"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get one ClickUp list by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get List"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get one ClickUp task by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*, Include Subtasks",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find a task in a list by its exact name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Space*, List*, Task Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task by Name"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get one ClickUp space.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Space*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Space"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the spaces in a ClickUp workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Spaces"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get every comment on a ClickUp task.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task Comments"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get one ClickUp chat channel.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Channel*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List the chat channels in a workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Include Hidden Channels, Max Results",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Channels"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get the latest messages in a chat channel.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Channel*, Max Results, Content Format",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Channel Messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get the emoji reactions on a chat message.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Message Reactions"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get the replies in a chat message's thread.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Message Replies"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search tasks across a workspace by location, people and tags.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Markdown, Spaces, Folders, Lists, Assignees, Tags, Include Closed Tasks, Sort By, Page, Reverse Order",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Workspace Tasks"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List time tracked in a workspace, by date, place and person.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Markdown, Space, Folder, List, Task, Start Date, End Date, Assignees, Include Task Tags, Include Location Names",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Time Entries"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change the name, details, status, priority or people on a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Space*, List*, Task*, Markdown, Task Name, Description, Status, Priority, Add Assignees, Remove Assignees",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Change the text of a chat message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Message ID*, Message*, Content Format*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Update Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Delete a chat message. This can't be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workspace*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Remove an emoji reaction from a chat message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Message ID*, Emoji*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Message Reaction"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a task from ClickUp. This can't be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workspace*, Space*, List*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the custom fields available on a ClickUp list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Space*, List*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get List Custom Fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set the value of one custom field on a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Space*, List, Task*, Field*, Value*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Set Custom Field Value"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Deleted"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task priority is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Priority Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task status is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Status Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task assignee is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Assignee Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task due date is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Due Date Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task tag is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Tag Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task is moved.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Moved"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task comment is posted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Comment Posted"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task comment is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Comment Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task time estimate is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Time Estimate Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a task time tracked is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Time Tracked Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a new list is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "List Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a list is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "List Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a list is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "List Deleted"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggered when a new folder is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Folder Created"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggered when a folder is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Folder Updated"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggered when a folder is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Folder Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a new space is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Space Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a space is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Space Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a space is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Space Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a new automation is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Automation Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a new goal is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Goal Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a goal is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Goal Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a goal is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Goal Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a new key result is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Key Result Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a key result is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Key Result Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a key result is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Key Result Deleted"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a tag is added or removed or renamed on a task.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Tag Updated in Space"
+      }
+    ],
+    "listPulls": "Task by Name; Spaces; Task Comments; Channels; Channel Messages; Workspace Tasks; Time Entries; List Custom Fields",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "List; Task; Space; Channel; Message Reactions; Message Replies",
+    "nango": "clickup",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/clickup/callback",
+    "registerPortal": "https://app.clickup.com/settings/apps",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/clickup/how-to-register-your-own-clickup-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "30",
+    "whatItDoes": "ClickUp is an all-in-one productivity and project management app for tasks, docs, goals, and team workflows."
+  }
+}

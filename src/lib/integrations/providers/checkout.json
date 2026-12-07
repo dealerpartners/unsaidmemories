@@ -1,0 +1,133 @@
+{
+  "api_base_url": null,
+  "category": "payments",
+  "code": "checkout",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Checkout",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Finance",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-checkout",
+    "apPiece": "checkout",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/checkout",
+    "apVersion": "0.1.7",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your Checkout.com secret key. Use sandbox key (sk_sbox_...) for testing or production key (sk_...) for live transactions. You can find it in the Checkout.com dashboard under Developers > API keys.",
+        "label": "Secret Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Customer; Update Customer; Create Payment Link; Create Payment",
+    "canDelete": "Refund a Payment",
+    "canRead": "Get Payment Details; Get Payment Actions",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "eventsInstant": "Payment Events; Dispute Events",
+    "icon": "https://cdn.activepieces.com/pieces/checkout.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Store a customer's details in a customer object to reuse in future payments. You can link payment instruments and set a default instrument.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Name, Phone Country Code, Phone Number, Metadata, Default Instrument ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update existing customer or their metadata.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Email, Name, Phone Country Code, Phone Number, Metadata, Default Instrument ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a Payment Link to accept and process payment details.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Amount*, Currency*, Reference, Description, Billing Country*, Billing Address Line 1, Billing Address Line 2, Billing City, Billing State, Billing ZIP, Billing Phone Country Code, Billing Phone Number, Customer Email, Customer Name, Customer Phone Country Code, Customer Phone Number, Expires In (seconds), Display Name, Return URL, Locale, Allow Payment Methods, Disabled Payment Methods, Products, Shipping Country, Shipping Address Line 1, Shipping Address Line 2, Shipping City, Shipping State, Shipping ZIP, Payment Type, Processing Channel ID*, Capture Payment, Enable 3D Secure, 3DS Challenge Preference, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Process and manage payments from various sources including card payments and payouts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Currency*, Amount, Reference, Description, Payment Source Type*, Card Number, Expiry Month, Expiry Year, CVV, Cardholder Name, Customer ID, Token ID, Instrument ID, Billing Address Line 1, Billing Address Line 2, Billing City, Billing State, Billing ZIP, Billing Country, Billing Phone Country Code, Billing Phone Number, Account Holder First Name, Account Holder Last Name, Account Holder Middle Name, Customer Email, Customer Name, Customer Phone Country Code, Customer Phone Number, Shipping First Name, Shipping Last Name, Shipping Email, Shipping Address Line 1, Shipping Address Line 2, Shipping City, Shipping State, Shipping ZIP, Shipping Country, Payment Type, Capture Payment, Authorization Type, Enable 3D Secure, 3DS Challenge Preference, Allow 3DS Upgrade, Enable Risk Assessment, Customer IP Address, Processing Channel ID, Previous Payment ID, Success URL, Failure URL, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Issue a refund (full or partial) for a captured payment. Supports split refunds, line items, and bank account destinations.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Reference*, Payment ID*, Refund Amount, Refund Reference, Capture Action ID, Amount Allocations, Line Items, Destination Country, Account Number, Bank Code, IBAN, SWIFT BIC, Account Holder First Name, Account Holder Last Name, Account Holder Type, Company Name, Account Holder Email, Phone Country Code, Phone Number, Address Line 1, Address Line 2, City, State, ZIP Code, Country, Bank Name, Bank Branch, Bank Address Line 1, Bank Address Line 2, Bank City, Bank Country, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Refund a Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Check transaction amount and status before refunding.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Reference*, Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment Details"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Build full transaction lifecycles for audit logs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Reference*, Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment Actions"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Trigger order fulfillment when payment is approved.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Events"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Notify operations upon dispute opening or resolution.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Dispute Events"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Payment Details; Payment Actions",
+    "nango": "checkout-com",
+    "nangoAuthMode": "OAUTH2_CC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Checkout.com secret key. Use sandbox key (sk_sbox_...) for testing or production key (sk_...) for live transactions. You can find it in the Checkout.com dashboard under Developers > API keys."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/checkout-com",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Secret Key",
+    "whatItDoes": "Checkout.com is an enterprise payment processor for accepting online card payments globally."
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "api_base_url": "https://api.anthropic.com",
+  "category": "other",
+  "code": "anthropic",
+  "docs_url": "https://nango.dev/docs/integrations/all/anthropic",
+  "is_enabled": true,
+  "name": "Anthropic",
+  "notes": {
+    "actionsCount": 12,
+    "apiBaseUrl": "https://api.anthropic.com",
+    "appModules": "Any screen (works on input you give it)",
+    "auth_mode": "API_KEY",
+    "canCreate": "SMS / call / chat message",
+    "canDelete": "File / document; SMS / call / chat message",
+    "canRead": "File / document; Record native to this service; SMS / call / chat message",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.anthropic.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Anthropic account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "anthropic-version": "${connectionConfig.version}",
+        "content-type": "application/json",
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "v1/models",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "files; message-batches; models",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/anthropic",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Cancel an Anthropic Message Batch.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "cancel-message-batch"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Count tokens for an Anthropic message request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "count-message-tokens"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a message batch in Anthropic.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-message-batch"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create an Anthropic model message.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-message"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete or archive a file in Anthropic.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-file"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a single file from Anthropic.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-file"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a single message batch from Anthropic.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-message-batch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single model from Anthropic.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-model"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List files from Anthropic.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-files"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Stream or retrieve results for an Anthropic Message Batch",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-message-batch-results"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List message batches from Anthropic.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-message-batches"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List models from Anthropic.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-models"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync files from Anthropic.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "files"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync message batches from Anthropic.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "message-batches"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync models from Anthropic",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "models"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "anthropic",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/anthropic",
+    "setupInstructions": [
+      "To connect Anthropic, you need an API key from your Anthropic account.",
+      "1. Log in to Anthropic and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key, API Version.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/anthropic",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 2,
+    "triggersCount": 3,
+    "userFields": "API Key, API Version",
+    "whatItDoes": "Anthropic makes the Claude AI models used for writing, analysis and coding."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://api.recruitee.com/c/${connectionConfig.companyId}",
+  "category": "other",
+  "code": "recruitee",
+  "docs_url": "https://nango.dev/docs/integrations/all/recruitee",
+  "is_enabled": true,
+  "name": "Recruitee",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.recruitee.com/c/${connectionConfig.companyId}",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.recruitee.com/c/${connectionConfig.companyId}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Personal API Token for your Recruitee account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/departments",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/recruitee.svg",
+    "iconSource": "mixed",
+    "keySource": "https://app.recruitee.com/",
+    "loginType": "API key",
+    "nango": "recruitee",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/recruitee",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Recruitee, you need:",
+      "1. Personal API Token - A personal API token that grants Nango permission to interact with Recruitee's ATS API.",
+      "2. Company ID -  Recruitee company unique identifier.",
+      "3. Company Name -  Recruitee company name.",
+      "This guide will walk you through generating a personal API token within Recruitee.",
+      "Prerequisites:",
+      "- You must have a Recruitee account with appropriate permissions to generate Personal API Tokens.",
+      "Step 1: Finding  Company ID and Company Name",
+      "1. Log in to  Recruitee dashboard (https://app.recruitee.com/).",
+      "2. Navigate to Personal API tokens settings (https://app.recruitee.com//settings/api_tokens).",
+      "3. You can locate both of these from this page.",
+      "Step 2: Generating  Personal API Token",
+      "1. From the same Personal API tokens settings page (https://app.recruitee.com//settings/api_tokens), click + New token in the top-right corner.",
+      "2. Enter a label for  token (e.g. \"Nango Integration\").",
+      "3. Click Save to generate  Personal API Token.",
+      "The Personal API Token permissions are based on  user role in Recruitee.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Personal API Token, Company ID and Company Name:",
+      "1. Open the form where you need to authenticate with Recruitee.",
+      "2. Enter  Personal API Token, Company ID and Company Name in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Recruitee."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/recruitee/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Personal API Token, Company ID, Company Name",
+    "whatItDoes": "Recruitee is recruiting and applicant tracking software."
+  }
+}

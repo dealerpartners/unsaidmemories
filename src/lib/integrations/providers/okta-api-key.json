@@ -1,0 +1,83 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "okta-api-key",
+  "docs_url": "https://nango.dev/docs/api-integrations/okta-api-key",
+  "is_enabled": true,
+  "name": "Okta (API Token)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Okta",
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API token generated from your Okta org.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "SSWS ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v1/users/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/okta-api-key.svg",
+    "iconSource": "mixed",
+    "keySource": "https://login.okta.com/",
+    "loginType": "API key",
+    "nango": "okta-api-key",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/okta-api-key",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Okta using an API Token, you need:",
+      "1. API Token - A token used with Okta's SSWS authentication scheme to authorize requests.",
+      "2. Okta Domain - The full hostname of  Okta organization (e.g. dev-12345678.okta.com).",
+      "This guide will walk you through generating an API token in the Okta Admin Console.",
+      "Prerequisites:",
+      "- You must have an Okta account with admin access.",
+      "An API token inherits the privilege level of the admin account that creates it. Okta recommends creating a dedicated service account for tokens used by integrations, rather than using a personal admin account. Deactivating that admin user immediately deprovisions the token.",
+      "Instructions:",
+      "Step 1: Generating  API token",
+      "1. Log in to  Okta Admin Console (https://login.okta.com/).",
+      "2. In the left sidebar, navigate to Security > API.",
+      "3. Click the Tokens tab, then click Create token.",
+      "4. Enter a name for the token. Under network zones, leave Any IP selected, or restrict it to [Nango's public IP addresses](/guides/platform/securityip-allowlist) if you want to limit the token to calls coming from Nango. Click Create token.",
+      "5. Copy the token value immediately \u2014 Okta only shows it once.",
+      "Step 2: Finding  Okta Domain",
+      "Okta Domain is the full hostname of  Okta organization.",
+      "- In the Admin Console,  browser's address bar will show a URL like https://dev-12345678-admin.okta.com.",
+      "-  Okta Domain is the hostname without https:// and without -admin (e.g., dev-12345678.okta.com).",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  API Token and Okta Domain:",
+      "1. Open the form where you need to authenticate with Okta (API Token).",
+      "2. Enter  API Token.",
+      "3. Enter  Okta Domain as the full hostname (e.g., dev-12345678.okta.com).",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Okta (API Token)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/okta-api-key/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Token, Okta Domain",
+    "whatItDoes": "Okta is identity and single sign-on for companies."
+  }
+}

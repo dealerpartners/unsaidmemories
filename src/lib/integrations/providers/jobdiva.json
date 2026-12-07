@@ -1,0 +1,86 @@
+{
+  "api_base_url": "https://api.jobdiva.com",
+  "category": "payroll",
+  "code": "jobdiva",
+  "docs_url": "https://nango.dev/docs/integrations/all/jobdiva",
+  "is_enabled": true,
+  "name": "JobDiva",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.jobdiva.com",
+    "appModules": "Workspace > Staff; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.jobdiva.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your JobDiva Client ID",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your JobDiva API username",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your JobDiva API password",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.jobdiva.com/apiv2/authenticate?clientid=${credentials.clientId}&username=${credentials.username}&password=${credentials.password}",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/jobdiva.png",
+    "iconSource": "mixed",
+    "keySource": "https://login.jobdiva.com/",
+    "loginType": "Two-step token exchange",
+    "nango": "jobdiva",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/jobdiva",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with JobDiva, you will need:",
+      "1. Client ID - Provided by JobDiva, it is used in conjunction with  API user credentials to generate an access token for authenticating API requests.",
+      "2. Username - The username associated with  JobDiva API user.",
+      "3. Password - The password for  JobDiva API user.",
+      "This guide will walk you through obtaining  Client ID and generating  Username and Password within JobDiva.",
+      "Prerequisites:",
+      "- You must have a JobDiva account.",
+      "Instructions:",
+      "Step 1: Obtaining  Client ID",
+      "Contact [JobDiva support](mailto:support@jobdiva.com) to find  client ID.",
+      "Step 2: Creating an API User",
+      "1. Log in to  JobDiva account (https://login.jobdiva.com/).",
+      "2. Navigate to Settings > My Team > Add User.",
+      "3. Add a new user.",
+      "4. Select the Only allow access to JobDiva API Calls permission for the user.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Client ID, Username and Password:",
+      "1. Open the form where you need to authenticate with JobDiva.",
+      "2. Enter  credentials in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to JobDiva."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/jobdiva/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Username, Password",
+    "whatItDoes": "JobDiva is applicant tracking and staffing software."
+  }
+}

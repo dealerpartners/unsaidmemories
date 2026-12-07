@@ -1,0 +1,239 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "browserless",
+  "docs_url": "https://nango.dev/docs/api-integrations/browserless",
+  "is_enabled": true,
+  "name": "Browserless",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Data",
+    "apDescription": "Browserless is a headless browser automation tool that allows you to scrape websites, take screenshots, and more.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-browserless",
+    "apPiece": "browserless",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/browserless",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Website / CMS",
+    "authFields": [
+      {
+        "help": "To obtain your API credentials: 1. Sign up for a free Browserless account at https://www.browserless.io 2. Navigate to your dashboard 3. Find your API Key/Token in the account settings 4. Choose your preferred regional endpoint for optimal performance Regional Endpoints: \u2022 US West (SFO): https://production-sfo.browserless.io \u2022 Europe UK (London): https://production-lon.browserless.io \u2022 Europe (Amsterdam): https://production-ams.browserless.io For custom/dedicated instances, select \"Custom\" and enter your specific endpoint URL.",
+        "label": "API Token"
+      },
+      {
+        "help": "Your Browserless API token (found in your dashboard)",
+        "label": "Region"
+      },
+      {
+        "help": "Choose the regional endpoint closest to you for optimal performance",
+        "label": "Custom Base URL"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Run BQL Query; Run Puppeteer Function",
+    "canDelete": "Cancel Crawl",
+    "canRead": "Capture Screenshot; Generate PDF; Scrape URL; Get Website Performance; Get Page Content; Smart Scrape; Search the Web; Map Website URLs; Start Crawl; Get Crawl Results; List Crawls; Unblock Page",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The Browserless regional endpoint to send requests to.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Browserless API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/meta",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/browserless.png",
+    "integrationPoints": [
+      {
+        "dataType": "Web page / search data",
+        "description": "Take a screenshot of a web page",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Image Type, Quality, Full Page, Viewport Width, Viewport Height, Wait for Selector, Delay (ms), Omit Background, Clip X Position, Clip Y Position, Clip Width, Clip Height",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Capture Screenshot"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Convert a web page to PDF",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL, HTML Content, Paper Format, Landscape, Print Background, Top Margin, Right Margin, Bottom Margin, Left Margin, Header Template, Footer Template, Display Header/Footer, Scale, Wait for Selector, Wait for Selector Timeout, Wait for Selector Visible, Wait for Selector Hidden, Prefer CSS Page Size, Page Ranges, Custom Width, Custom Height, Omit Background, Tagged PDF, Generate Outline, Timeout (ms), Wait for Function, Wait for Function Polling, Wait for Function Timeout, User Agent, Wait Timeout (ms), Best Attempt",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate PDF"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Extract content from a web page",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Elements to Extract*, Wait for Selector, Wait for Selector Timeout, Wait for Selector Visible, Wait for Selector Hidden, Wait Timeout (ms), Wait for Event, Wait for Event Timeout, Debug Console, Debug Cookies, Debug Network, Best Attempt, User Agent, Cookies, Timeout (ms), Wait Until, Wait for Function, Viewport Width, Viewport Height",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Scrape URL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Execute Browser Query Language (BQL) GraphQL-based queries for advanced browser automation",
+        "direction": "Your app -> service (writes)",
+        "fields": "BQL Query*, Query Variables, Operation Name, Timeout (ms), Stealth Mode, Headless Mode, Human-like Behavior, Proxy Type, Proxy Country, Sticky Proxy, Block Ads, Block Consent Modals, Record Session, Slow Motion (ms), Ignore HTTPS Errors, User Agent, Viewport Width, Viewport Height, Cookies",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run BQL Query"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Analyze website performance metrics using Lighthouse",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Performance Categories, Device Type, Network Throttling, Only Category Scores, Locale, User Agent, Timeout (ms), Wait for Selector, Emulate Media Type, Performance Budgets, Stealth Mode, Block Ads, Include Full Report",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Website Performance"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Load a page in a real browser and return its fully rendered HTML, including content added by JavaScript.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Wait Until, Page Load Timeout (ms), Wait for Selector, Extra Wait (ms), Skip Resource Types, Best Attempt, Block Ads, Maximum Characters, Timeout (ms)",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page Content"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Get a page as markdown, text, HTML or links. Browserless tries a fast fetch first and falls back to a real browser, proxy or CAPTCHA solving when the site blocks it.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Formats, Only Main Content, Keep Only These Selectors, Remove These Selectors, Extra Wait (ms), Proxy, Maximum Characters, Timeout (ms)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Smart Scrape"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Search the web (pages, news or images) and optionally read each result page as markdown.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Sources, Results per Source, Time Range, Categories, Language, Country, Location, Read Result Pages As, Only Main Content, Proxy, Maximum Characters, Timeout (ms)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search the Web"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "List the URLs of a website from its sitemap and links, optionally ordered by relevance to a search term.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Search Term, Maximum URLs, Sitemap, Include Subdomains, Ignore Query Parameters, Proxy, Timeout (ms)",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Map Website URLs"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Start crawling a website in the background. Browserless follows links and scrapes every page it finds; use Get Crawl Results to read them.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Maximum Pages, Maximum Link Depth, Only Paths Matching, Skip Paths Matching, Follow Subdomains, Follow External Links, Sitemap, Page Formats, Only Main Content, Proxy",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Start Crawl"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Get the status of a crawl and one page of its scraped pages.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Crawl ID*, Skip",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Crawl Results"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "List your recent crawls with their status and progress.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Crawls"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Stop a running crawl. Pages already scraped stay available.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Crawl ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Cancel Crawl"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Open a page that blocks bots (Cloudflare, CAPTCHAs and similar) and return its HTML, cookies and a screenshot.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Return HTML, Return Cookies, Return Screenshot, Solve CAPTCHAs, Proxy, Proxy Country, Wait Until, Page Load Timeout (ms), Wait for Selector, Extra Wait (ms), Best Attempt, Maximum Characters, Timeout (ms)",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Unblock Page"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run your own Puppeteer code in a Browserless browser and return what it returns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Code*, Context, Timeout (ms)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run Puppeteer Function"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://www.browserless.io",
+    "listPulls": "the Web; Map Website URLs; Start Crawl; Crawl Results; Crawls",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Capture Screenshot; Generate PDF; Scrape URL; Website Performance; Page Content; Smart Scrape; Unblock Page",
+    "nango": "browserless",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your API credentials: 1. Sign up for a free Browserless account at https://www.browserless.io 2. Navigate to your dashboard 3. Find your API Key/Token in the account settings 4. Choose your preferred regional endpoint for optimal performance Regional Endpoints: \u2022 US West (SFO): https://production-sfo.browserless.io \u2022 Europe UK (London): https://production-lon.browserless.io \u2022 Europe (Amsterdam): https://production-ams.browserless.io For custom/dedicated instances, select \"Custom\" and enter your specific endpoint URL. API Token: Your Browserless API token (found in your dashboard) Region: Choose the regional endpoint closest to you for optimal performance Custom Base URL: Only for \"Custom Endpoint\": the address of your dedicated or self-hosted Browserless, for example https://chrome.browserless.io"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/browserless",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Token*, Region*, Custom Base URL",
+    "whatItDoes": "Browserless provides hosted headless browsers for screenshots, PDFs, and website automation."
+  }
+}

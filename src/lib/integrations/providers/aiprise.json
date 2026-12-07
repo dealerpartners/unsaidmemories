@@ -1,0 +1,211 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "aiprise",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Aiprise",
+  "notes": {
+    "actionsCount": "17",
+    "apCategory": "Technical & Automation",
+    "apDescription": "KYC, KYB, and fraud prevention platform \u2014 verify user identities, onboard businesses, run AML/sanctions checks, and detect fraud signals.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-aiprise",
+    "apPiece": "aiprise",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/aiprise",
+    "apVersion": "0.2.4",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Files / My library; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your AiPrise API key: 1. Log in to your [AiPrise dashboard](https://app.aiprise.com) 2. Go to **Settings > API Keys** 3. Copy your API key and paste it here",
+        "label": "API Key"
+      },
+      {
+        "help": "Your AiPrise API key",
+        "label": "API Key"
+      },
+      {
+        "help": "Select the AiPrise environment to use",
+        "label": "Environment"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Start Identity Verification for profile; Get Identity Verification Link; Start Business Verification; Run Business Document Check; Create Business Profile; Create User Profile",
+    "canDelete": "Override Identity Verification Decision",
+    "canRead": "Get Identity Verification Result; Get Person's Submitted Verification Data; Get Business Verification Result; Get Business's Submitted Verification Data; Get User Profile; Get Business Profile; Search Businesses; Get Person's Additional Info; Get Business Documents",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/aiprise.png",
+    "integrationPoints": [
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Kicks off a new identity check for a person. AiPrise will run the checks defined in your chosen template (e.g. ID document scan, liveness, address).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Verification Template*, User Profile ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Start Identity Verification for profile"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Generates a secure link you can send to a person so they can complete their identity verification on an AiPrise-hosted page \u2014 no extra development needed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Verification Template*, Redirect URL*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Identity Verification Link"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Fetches the current status and outcome of a person's identity check \u2014 whether it is still in progress, approved, or declined.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Verification Session ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Identity Verification Result"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Returns the information the person entered and the documents they uploaded during their identity check (e.g. name, date of birth, ID document details).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Verification Session ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person's Submitted Verification Data"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Manually changes the outcome of an identity check \u2014 useful when a human reviewer needs to approve or decline a case that AiPrise flagged for manual review.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Verification Session ID*, New Decision*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Override Identity Verification Decision"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Kicks off a company background check. AiPrise will run the checks defined in your template \u2014 which can include company registry lookup, ownership structure (UBO), sanctions screening, and adverse media.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Verification Template*, Business Profile ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Start Business Verification"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Fetches the current status and outcome of a company's background check \u2014 whether it is still running, approved, or declined.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Verification Session ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Business Verification Result"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Returns the company information provided during a business verification \u2014 such as company name, registration number, directors, and ownership details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Verification Session ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Business's Submitted Verification Data"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Runs a verification check on a document belonging to an existing business profile. AiPrise will process the uploaded file against the checks defined in the chosen template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Business Profile ID*, Verification Template*, File UUID*, Document Input Title, Client Reference ID, Client Reference Data",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Run Business Document Check"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new business profile in AiPrise. The returned profile can then be used to run document checks or other business verifications.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Business Name*, Alternate Name (DBA), Tax Identification Number, Website, Formation Date, Country Code, State Code, Business Entity ID, Addresses, Phone Numbers, Email Addresses, Additional Information, Client Reference ID, Callback URL, Events Callback URL, Tags",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Business Profile"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a new user profile in AiPrise. The returned profile can then be used for repeated verifications or ongoing monitoring for the same person.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Middle Name, Last Name, Second Last Name, Full Name, Date of Birth, Email Address, Phone Number, Street Address 1, Street Address 2, City, State/Province, ZIP/Postal Code, Country Code, Client Reference ID, Events Callback URL, Tags",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User Profile"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a user profile from AiPrise by its ID \u2014 including the person's stored details, tags, linked verification sessions, and metadata.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User Profile ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches a business profile from AiPrise by its ID \u2014 including the stored company details, addresses, tags, linked verification sessions, and metadata.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Business Profile ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Business Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches public business registries by name and country, returning a list of matching companies with their entity IDs, types, and addresses. Useful for looking up a business before creating a profile or running a verification.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Business Name*, Country Code*, State/Province Code",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Search Businesses"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches supplementary information collected from the person during a verification \u2014 anything beyond the primary identity fields, such as follow-up answers, extra documents, or custom form data.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Verification Session ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person's Additional Info"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists all documents attached to a business profile \u2014 including file UUIDs, names, S3 URLs, timestamps, document sources, and associated verification sessions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Business Profile ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Business Documents"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.aiprise.com",
+    "listPulls": "Businesses; Business Documents",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Identity Verification Result; Person's Submitted Verification Data; Business Verification Result; Business's Submitted Verification Data; User Profile; Business Profile; Person's Additional Info",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your AiPrise API key: 1. Log in to your [AiPrise dashboard](https://app.aiprise.com) 2. Go to **Settings > API Keys** 3. Copy your API key and paste it here API Key: Your AiPrise API key Environment: Select the AiPrise environment to use"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key*, Environment*",
+    "whatItDoes": "AiPrise is an identity-verification platform (KYC/KYB) that checks people's IDs and business registrations to prevent fraud during onboarding."
+  }
+}

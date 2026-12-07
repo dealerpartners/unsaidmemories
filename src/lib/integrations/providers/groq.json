@@ -1,0 +1,112 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "groq",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Groq",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "AI & Media",
+    "apDescription": "Use Groq's fast language models and audio processing capabilities.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-groq",
+    "apPiece": "groq",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/groq",
+    "apVersion": "0.6.1",
+    "appModules": "Any screen (works on input you give it); Calendar / Mailboxes (meeting notes)",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Open [console.groq.com/keys](https://console.groq.com/keys). 2. Click **Create API Key**, name it, and copy it.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Ask AI; Transcribe Audio; Translate Audio",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Groq API key (console.groq.com/keys).",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "hand-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/models",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/groq.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send a question or instruction to a Groq model and get a text reply.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Question*, Temperature, Maximum Tokens*, Top P, Frequency Penalty, Presence Penalty, Conversation Memory ID, Markdown, Roles",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask AI"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Turn speech in an audio file into text, in the language spoken.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audio File*, Model*, Language, Prompt, Temperature, Response Format",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Transcribe Audio"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Turn speech in any supported language into English text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audio File*, Model*, Prompt, Temperature, Response Format",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Translate Audio"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://console.groq.com/keys",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Ask AI; Transcribe Audio; Translate Audio",
+    "onKeysList": "Yes - Section C (AI keys)",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Open [console.groq.com/keys](https://console.groq.com/keys). 2. Click **Create API Key**, name it, and copy it."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Groq offers extremely fast AI model inference and audio transcription."
+  }
+}

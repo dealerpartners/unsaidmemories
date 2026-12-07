@@ -1,0 +1,779 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}/api",
+  "category": "other",
+  "code": "sentry-oauth",
+  "docs_url": "https://nango.dev/docs/integrations/all/sentry-oauth",
+  "is_enabled": true,
+  "name": "Sentry (Public Integrations)",
+  "notes": {
+    "actionsCount": 69,
+    "apiBaseUrl": "https://${connectionConfig.hostname}/api",
+    "appModules": "System & Personal > Notifications; Tasks (pinned)",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Calendar event / booking; Contact / company / deal; Record native to this service; Task / project; Teammate / role; Web page / search data",
+    "canDelete": "Contact / company / deal; Record native to this service; Task / project; Teammate / role",
+    "canRead": "Contact / company / deal; File / document; Record native to this service; Task / project; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://sentry.io/api/0/sentry-app-installations/${connectionConfig.installation.uuid}/authorizations/",
+      "verify": null
+    },
+    "eventsPolled": "alert-rules; events; issues; members; monitors; project-keys; projects; releases; teams",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/sentry-oauth.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Add an organization member to a team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-member-to-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assign an additional team to a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-team-to-project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete a set of issues by their IDs.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "bulk-delete-issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update the given field(s) on up to 1000 issues at once, selected by id or by the current search query.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "bulk-update-issues"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new alert rule.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "create-alert-rule"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new cron monitor for a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-monitor"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create an additional client key (DSN) for a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project-key"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project bound to a team",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Record a new deploy of a release to an environment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "create-release-deploy"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new release, optionally attaching commits",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "create-release"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new team in a Sentry organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an alert rule.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "delete-alert-rule"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete an issue.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a monitor.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "delete-monitor"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a project key (DSN).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project-key"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a project.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a release.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "delete-release"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a team",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single alert rule.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "get-alert-rule"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single event belonging to an issue, with full payload (message, exception, stacktrace, tags, user, contexts).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue-event"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get aggregate info for one tag key on an issue (unique/total value counts, top values).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue-tag"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve details of a single Sentry issue, including its stats, comment/user-report counts and latest event context.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single monitor's details.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "get-monitor"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get event counts for the organization grouped and time-bucketed by an arbitrary dimension (category, project, outcome, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-event-counts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single organization member.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-member"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get accepted, filtered, and dropped event counts per project for the organization over a time window.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-stats-summary"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details for the connected Sentry organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single project environment by name",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project-environment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single event's full payload by project and event ID",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project-event"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single project key (DSN).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project-key"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve details of a single Sentry project",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single release's details.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "get-release"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single team's details.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Invite a new member to a Sentry organization by email",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "invite-organization-member"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the organization's alert rules (Sentry's current public API models these as \"alerts\"/\"workflows\").",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-alert-rules"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the individual events that make up an issue (group).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-issue-events"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the distinct values seen for one tag key on an issue, with cursor pagination.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-issue-tag-values"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List check-in events recorded for a monitor.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "list-monitor-checkins"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List cron monitors for the organization, optionally filtered by project or environment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-monitors"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List environment names known to the organization",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-environments"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List issues across a Sentry organization, optionally filtered by projects, environments, time window, or search query.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-issues"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List members of the organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations accessible to the connected account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List a project's environments (including hidden ones only when requested).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-environments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List events ingested for a project, optionally windowed by time.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-events"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List issues bound to a single project, with optional search query, sorting, and cursor pagination.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List a project's client keys (DSNs).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-keys"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List releases associated with a single project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-releases"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the teams a project is assigned to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-teams"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List all projects in a Sentry organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List commits associated with a release.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "list-release-commits"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the deploys recorded for a release.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "list-release-deploys"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List source/asset files uploaded for a release.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-release-files"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List releases for the organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-releases"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the members of a team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-team-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List a team's projects",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-team-projects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all teams in a Sentry organization",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove an organization member from a team.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-member-from-team"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a member from the organization.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-organization-member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unassign a team from a project, revoking its access",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-team-from-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an alert rule's name, enabled state, config, or trigger/action wiring.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Notifications",
+        "name": "update-alert-rule"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update an issue's status, assignment, bookmark, or subscription state.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-issue"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update a monitor's name, slug, or schedule config.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-monitor"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a member's organization-level role and/or per-team roles.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization-member"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Hide or unhide a project environment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project-environment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project key's name, rate limit, or active state.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project-key"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project's settings (name, slug, platform, bookmarked flag, digest delays, and more). Only submitted fields are changed.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Update a release's ref/url/dateReleased or commit list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "update-release"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update the slug, name, or other settings of a team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-team"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync the organization's alert rules (workflows in Sentry's current public API)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "alert-rules"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync events ingested per project, using time-window pagination",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "events"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync issues (error groups) across all projects in the organization.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "issues"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync organization members.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync cron monitors for a Sentry organization, including schedule configuration and nested monitor environments.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "monitors"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync all client keys (DSNs) across every project in the Sentry organization",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "project-keys"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync all projects in a Sentry organization, including their teams and environments. Full refresh; projects deleted in Sentry are removed from the cache.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync releases for the organization.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "releases"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync all teams in the Sentry organization.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      }
+    ],
+    "keySource": "https://docs.sentry.io/organization/data-storage-location/#what-types-of-data-are-stored-where",
+    "loginType": "OAuth sign-in",
+    "nango": "sentry-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/sentry-oauth",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Sentry (Public Integrations), you will need:",
+      "1. Hostname - The Hostname to  SentrySentry (Public Integrations) account.",
+      "2. User ID - The unique identifier of the user who will accept and install the public integration on Sentry\u2019s integrations page.",
+      "This guide will walk you through finding  Hostname and User ID within Sentry.",
+      "Prerequisites:",
+      "- You must have a Sentry account.",
+      "Instructions:",
+      "Step 1: Finding  Hostname",
+      "SentrySentry (Public Integrations) APIs use different hostname based on  region:",
+      "- Default hostname: sentry.io",
+      "- US region: us.sentry.io",
+      "- EU region: eu.sentry.io",
+      "What Types of Data Are Stored Where (https://docs.sentry.io/organization/data-storage-location/what-types-of-data-are-stored-where)",
+      "Step 2: Finding  User ID",
+      "1. Login to  Sentry account (https://sentry.io/auth/login/).",
+      "2. Click on  profile in the top-right corner, then select User Settings.",
+      "3. Under Account Details, you\u2019ll find  User ID.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  credentials:",
+      "1. Open the form where you need to authenticate with Sentry (Public Integrations).",
+      "2. Enter  Hostname and User ID in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "Step 4: Install Sentry (Public Integrations)",
+      "1. Go to  Sentry dashboard.",
+      "2. Navigate to Settings > Integrations.",
+      "3. Find and select  integration from the list.",
+      "4. On the integration page, click Accept & Install in the top-right corner.",
+      "You are now connected to SentrySentry (Public Integrations)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/sentry-oauth/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 9,
+    "userFields": "Hostname, User ID",
+    "whatItDoes": "Sentry monitors app errors and performance."
+  }
+}

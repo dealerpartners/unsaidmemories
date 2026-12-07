@@ -1,0 +1,182 @@
+{
+  "api_base_url": "https://api.gem.com",
+  "category": "other",
+  "code": "gem",
+  "docs_url": "https://nango.dev/docs/integrations/all/gem",
+  "is_enabled": true,
+  "name": "Gem",
+  "notes": {
+    "actionsCount": 4,
+    "apiBaseUrl": "https://api.gem.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "canCreate": "Employee / candidate / time; File / document; Record native to this service",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.gem.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Shareable Access Key for your Integration",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Shareable Access Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}",
+        "x-application-secret": "${connectionConfig.appSecret}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v0/users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "applications; candidates; job-posts; job-stages; jobs; locations; users",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/gem.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of all applications from Gem ATS",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "applications"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get all candidates from Gem ATS",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "candidates"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a list of all job posts from Gem ATS",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "job-posts"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a list of all job stages from Gem ATS",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "job-stages"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a list of all jobs from Gem ATS",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "jobs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of all locations from Gem ATS",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "locations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a list of all users from Gem",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a new candidate in Gem",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-candidate"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a note for a candidate",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an application's source",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-application"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a resume for a candidate. Allowed formats are .pdf, .doc, or .docx. The file size must not exceed 2MB.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-resume"
+      }
+    ],
+    "keySource": "https://www.gem.com/login",
+    "loginType": "API key",
+    "nango": "gem",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/gem",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Gem, you need:",
+      "1. Shareable Access Key - A key that grants Nango permission to interact with Gem's APIs resources and services.",
+      "This guide will walk you through obtaining  Shareable Access Key within Gem.",
+      "Prerequisites:",
+      "- You must have an account with Gem.",
+      "- The API must be enabled for  account before you can generate API keys. To request access, reach out to  Gem point of contact (Customer Success Manager or Account Executive).",
+      "- You have already configured the appSecret in the connection configuration, which was provided externally by Gem when creating a [session](/reference/api/connect/sessions/createbody-integrations-config-defaults-key-connection-config)",
+      "Instructions:",
+      "Step 1: Finding  Shareable Access Key",
+      "1. Log in to  Gem (https://www.gem.com/login) account.",
+      "2. Select  profile at the bottom left then navigate to Admin Settings > Integrations.",
+      "3. Scroll to the bottom of the page to find Third party applications section.",
+      "4. Click Add Integration to add  integration and copy the Shareable Access Key.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  Shareable Access Key",
+      "1. Open the form where you need to authenticate with Gem.",
+      "2. Enter  Shareable Access Key in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Gem."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/gem/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 7,
+    "userFields": "Shareable Access Key",
+    "whatItDoes": "Gem is recruiting software for sourcing and tracking candidates."
+  }
+}

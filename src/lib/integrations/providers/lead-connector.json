@@ -1,0 +1,186 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "lead-connector",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Lead Connector",
+  "notes": {
+    "actionsCount": "11",
+    "apAuthorizeUrl": "https://marketplace.gohighlevel.com/oauth/chooselocation",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Lead Connector - Go High Level",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-lead-connector",
+    "apPiece": "lead-connector",
+    "apScopes": "campaigns.readonly contacts.write contacts.readonly locations.readonly locations/tags.readonly locations/tags.write opportunities.readonly opportunities.write users.readonly workflows.readonly forms.readonly",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/lead-connector",
+    "apTokenUrl": "https://services.leadconnectorhq.com/oauth/token",
+    "apVersion": "0.4.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Client Key, Client ID, Client Secret",
+    "canCreate": "Create Contact; Update Contact; Add Contact to Campaign; Add Contact to Workflow; Add Note to Contact; Create Opportunity; Update Opportunity; Create Task; Update Task",
+    "canRead": "Search Contacts",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Contact; Contact Created or Updated; New Form Submission; New Opportunity",
+    "howToGetClient": "Create a HighLevel developer account: Register an OAuth app: 1. Go to HighLevel Marketplace 2. Navigate to My Apps and click + Create App 3. Fill in all the required information. For Listing Type select Standard (non-white-label) 4. Click Create App to create your app 5. Complete all mandatory sections: Basic Info, App Profile Details, Support Details, and Pricing Details Configure OAuth settings: 1. In your app settings, navigate to Advanced Settings then Auth section 2. Configure the following: - Scopes: Select the required scopes for your integration (see HighLevel scopes documentation) - Redirect URI: Set this to your redirect URI 3. Generate Client Keys: - Navigate to Manage  Secrets - Click Add in the Client Key section - Enter a name for your key and click Add - A Client ID and Client Secret will be generated, save these credentials as you'll need them when configuring Nango 4. Click Save to complete your OAuth configuration Next: - App Type: The App Type determines the accessibility and visibility of your application. A public app is available for anyone to use and access, while a private app is restricted to a specific group or individuals and is not publicly listed in the marketplace. - Access Levels: When creating an app, there are 2 types of access: Location Level Access (also known as Sub-Account) and Agency Level Access (also known as Company). These access levels provide comprehensive control over location data at either the individual location or agency-wide l",
+    "icon": "https://cdn.activepieces.com/pieces/lead-connector.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Email, Phone, Company Name, Website, Street Address, City, State, Postal Code, Country, Time Zone, Tags, Source",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Markdown, First Name, Last Name, Email, Phone, Company Name, Website, Street Address, City, State, Postal Code, Country, Time Zone, Tags, Source",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add an existing contact to a campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Campaign*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add an existing contact to a workflow.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Workflow*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Workflow"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new note to a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Note*, Author*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Note to Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for contacts with a search query.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Stage*, Opportunity Name*, Contact*, Status*, Value, Assigned To",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Opportunity*, Markdown, Stage, Opportunity Name, Contact, Status, Value, Assigned To",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Title*, Description, Due Date*, Assigned To, Completed",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Task*, Markdown, Title, Description, Due Date, Assigned To, Completed",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Trigger when a new contact is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Trigger when a contact is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Created or Updated"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Trigger when a form is submitted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Form Submission"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Trigger when a new opportunity is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Opportunity"
+      }
+    ],
+    "listPulls": "Contacts",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "highlevel",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/highlevel/callback",
+    "registerPortal": "https://marketplace.gohighlevel.com/apps",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/highlevel/how-to-register-your-own-highlevel-api-oauth-app",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "whatItDoes": "LeadConnector is GoHighLevel's CRM and marketing platform used by agencies and local service businesses."
+  }
+}

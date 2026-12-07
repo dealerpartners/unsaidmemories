@@ -1,0 +1,149 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "metabase",
+  "docs_url": "https://nango.dev/docs/api-integrations/metabase",
+  "is_enabled": true,
+  "name": "Metabase",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Data",
+    "apDescription": "The simplest way to ask questions and learn from data",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-metabase",
+    "apPiece": "metabase",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/metabase",
+    "apVersion": "0.4.1",
+    "appModules": "Dashboard & Analytics / Reports",
+    "authFields": [
+      {
+        "help": "Generate one on your Metabase instance (settings -> authentication -> API keys)",
+        "label": "API key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Embed question",
+    "canRead": "Get question; Get Question PNG Preview; Get Dashboard Questions; Get the graph of the question",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname} || https://${connectionConfig.domain}.com",
+      "connectionFields": [
+        {
+          "description": "The Metabase hostname",
+          "name": "hostname",
+          "required": true,
+          "secret": false,
+          "title": "Hostname"
+        },
+        {
+          "description": "",
+          "name": "domain",
+          "required": true,
+          "secret": false,
+          "title": "domain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Metabase account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/database",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/metabase.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch the results of a Metabase question",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Metabase question ID*, Parameters (slug name -> value)",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get question"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get PNG preview rendering (low resolution) of a Metabase card/question.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Metabase question ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Question PNG Preview"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Execute all questions across all tabs in a Metabase dashboard and return their consolidated results in a single response",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Metabase Dashboard ID*, Parameters (slug name -> value)",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Dashboard Questions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Enable embedding for a Metabase question and configure parameters",
+        "direction": "Your app -> service (writes)",
+        "fields": "Metabase question ID*, Enable embedding*, Parameter settings",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Embed question"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the graph of a Metabase question and save it as a png",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Metabase question ID*, Parameters (slug name -> value), The name of the graph (without the extension), Wait Time (seconds)*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get the graph of the question"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/metabase/connect",
+    "listPulls": "Dashboard Questions",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "question; Question PNG Preview; the graph of the question",
+    "nango": "metabase",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Metabase authentication requires a baseUrl and a password. Metabase API base URL: API key: Generate one on your Metabase instance (settings -> authentication -> API keys) Embedding key: Needed if you want to generate a graph of a question (settings -> embedding -> static embedding)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/metabase",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Metabase API base URL*, API key*, Embedding key",
+    "whatItDoes": "Metabase is open-source business-intelligence software for dashboards and data questions."
+  }
+}

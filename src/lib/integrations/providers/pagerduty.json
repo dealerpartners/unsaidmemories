@@ -1,0 +1,150 @@
+{
+  "api_base_url": "https://api.pagerduty.com",
+  "category": "other",
+  "code": "pagerduty",
+  "docs_url": "https://nango.dev/docs/integrations/all/pagerduty",
+  "is_enabled": true,
+  "name": "PagerDuty",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Incident management workflows for PagerDuty REST API v2.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-pagerduty",
+    "apPiece": "pagerduty",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pagerduty",
+    "apVersion": "0.2.1",
+    "appModules": "Support",
+    "authFields": [
+      {
+        "help": "PagerDuty REST API token from Integrations > API Access Keys. Activepieces sends it as Authorization: Token token=<API_KEY>.",
+        "label": "PagerDuty API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Incident; Acknowledge Incident; Resolve Incident",
+    "canRead": "List Incidents; Get Incident",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.pagerduty.com/oauth/authorize",
+      "baseUrl": "https://api.pagerduty.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.pagerduty.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Incident; Incident Resolved; Incident Acknowledged",
+    "howToGetClient": "PagerDuty (admin) > Integrations > Developer Tools > App Registration > New App > enable OAuth 2.0 (Scoped OAuth); set redirect URLs and scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/pagerduty.png",
+    "integrationPoints": [
+      {
+        "dataType": "Support ticket",
+        "description": "Create a new PagerDuty incident using the REST API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Email*, Service*, Title*, Urgency*, Details, Incident Key, Assignee IDs, Priority ID, Conference Number, Conference URL",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Incident"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List PagerDuty incidents with optional filters and pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Statuses, Urgency, Since, Until, Limit, Offset",
+        "kind": "Action",
+        "module": "Support",
+        "name": "List Incidents"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Retrieve a PagerDuty incident by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Incident ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Incident"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Acknowledge an existing PagerDuty incident.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Incident ID*, From Email*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Acknowledge Incident"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Resolve an existing PagerDuty incident.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Incident ID*, From Email*, Resolution",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Resolve Incident"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to PagerDuty REST API v2. Authorization, Accept, and Content-Type headers are injected automatically. For write endpoints that require a From header, add it manually in the headers field.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when a new incident is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Incident"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when an incident is resolved.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Incident Resolved"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when an incident is acknowledged.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Incident Acknowledged"
+      }
+    ],
+    "listPulls": "Incidents",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Incident",
+    "nango": "pagerduty",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/pagerduty/callback",
+    "registerPortal": "https://docs.pagerduty.com/developer/private-apps",
+    "setupInstructions": [
+      "PagerDuty REST API token from Integrations > API Access Keys. Activepieces sends it as Authorization: Token token=<API_KEY>."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/pagerduty",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "PagerDuty API Key",
+    "whatItDoes": "PagerDuty handles on-call alerts and incident response for tech teams."
+  }
+}

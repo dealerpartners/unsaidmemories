@@ -1,0 +1,1420 @@
+{
+  "api_base_url": "https://app.pennylane.com",
+  "category": "tax",
+  "code": "pennylane",
+  "docs_url": "https://nango.dev/docs/integrations/all/pennylane",
+  "is_enabled": true,
+  "name": "Pennylane",
+  "notes": {
+    "actionsCount": 127,
+    "apiBaseUrl": "https://app.pennylane.com",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Bank / ledger transaction; Contact / company / deal; Email; Employee / candidate / time; Invoice / payment / subscription; Lookup / enrichment / verification; Product / inventory; Record native to this service",
+    "canDelete": "Email; Record native to this service",
+    "canRead": "Bank / ledger transaction; Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Product / inventory; Record native to this service; Teammate / role",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.pennylane.com/oauth/authorize",
+      "baseUrl": "https://app.pennylane.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.pennylane.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "bank-accounts; bank-establishments; billing-subscriptions; categories; category-groups; customer-invoice-templates; customer-invoices; customers; fiscal-years; gocardless-mandates; invoices; journals; ledger-accounts; ledger-entries; ledger-entry-lines; mandate-migration-candidates; pa-registrations; pro-account-mandates; products; purchase-requests; quotes; sepa-mandates; supplier-invoices; suppliers; transactions",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/pennylane.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Replace categories assigned to a customer invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "categorize-customer-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Replace the analytical categories assigned to a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "categorize-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Replace categories assigned to a supplier invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "categorize-supplier-invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace categories assigned to a supplier",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "categorize-supplier"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Replace categories assigned to a bank transaction.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "categorize-transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create an Analytical General Ledger export job.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-analytical-general-ledger-export"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a bank account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-bank-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a company customer",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-company-customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer invoice from an existing quote",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer-invoice-from-quote"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a draft or finalized customer invoice or credit note",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer-invoice"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a FEC export job.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-fec-export"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a General Ledger export job.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-general-ledger-export"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an individual customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-individual-customer"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create an accounting journal",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-journal"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a ledger account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-ledger-account"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a balanced ledger entry.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-ledger-entry"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a product in Pennylane",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a quote.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-quote"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a SEPA mandate.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "create-sepa-mandate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a supplier in Pennylane",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "create-supplier"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a bank transaction.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-transaction"
+      },
+      {
+        "dataType": "Email",
+        "description": "Delete a draft customer invoice or draft credit note.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-draft-customer-invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a SEPA mandate.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "delete-sepa-mandate"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve Analytical General Ledger export job metadata",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-analytical-general-ledger-export"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a bank account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-bank-account"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve an analytical category group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-category-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an analytical category.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-category"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a company customer by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company-customer"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the Pennylane company and user associated with the token.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user-profile"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer invoice or credit note.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve FEC export job metadata",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-fec-export"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve General Ledger export job metadata.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-general-ledger-export"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve an individual customer by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-individual-customer"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve an accounting journal.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-journal"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a ledger account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-ledger-account"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a ledger entry line.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-ledger-entry-line"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a ledger entry.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-ledger-entry"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a product.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a purchase request",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-purchase-request"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a quote.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-quote"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a SEPA mandate",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-sepa-mandate"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a supplier invoice",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-supplier-invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a supplier.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-supplier"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a bank transaction.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-transaction"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve the trial balance for a period.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-trial-balance"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Letter ledger entry lines together",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "letter-ledger-entry-lines"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Link a credit note to a customer invoice",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "link-credit-note-to-customer-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Replace categories assigned to a ledger entry line.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "link-ledger-entry-line-categories"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Link one purchase request to a supplier invoice",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "link-purchase-request-to-supplier-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List bank accounts",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-bank-accounts"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List bank establishments.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-bank-establishments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List billing subscriptions",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-billing-subscriptions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List analytical categories.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-categories"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List categories belonging to a category group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-category-group-categories"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List analytical category groups.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-category-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List categories assigned to a customer.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-categories"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer change events from the changelog API.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-changes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List contacts for a customer",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List appendices for a customer invoice",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-appendices"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List categories for a customer invoice",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-categories"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer invoice change events from the changelog API.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-changes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List custom header fields for a customer invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-custom-header-fields"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List invoice line sections for a customer invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-line-sections"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List invoice lines for a customer invoice",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-lines"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List transactions matched to a customer invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-matched-transactions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List payments for a customer invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-payments"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer invoice templates.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoice-templates"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer invoices and credit notes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-invoices"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List company and individual customers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List company fiscal years.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-fiscal-years"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List GoCardless mandates",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-gocardless-mandates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List accounting journals.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-journals"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List ledger accounts",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-accounts"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List ledger entries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-entries"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List categories assigned to a ledger entry line",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-entry-line-categories"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List ledger entry lines of a ledger entry.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-entry-lines-for-entry"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List ledger entry lines.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-entry-lines"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List ledger entry lines sharing the same lettering as a given line.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-lettered-ledger-entry-lines"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List PA registrations for the company.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-pa-registrations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List Pro Account payment mandates",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-pro-account-mandates"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List product change events from the changelog API.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-product-changes"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List products.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-products"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List purchase requests.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-purchase-requests"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List appendices for a quote.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-quote-appendices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List quote change events from the changelog API.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-quote-changes"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoice line sections for a quote",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-quote-invoice-line-sections"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoice lines for a quote",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-quote-invoice-lines"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List quotes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-quotes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List SEPA mandates.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-sepa-mandates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List categories assigned to a supplier.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-supplier-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List supplier change events from the changelog API.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-supplier-changes"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List categories for a supplier invoice",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-supplier-invoice-categories"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List supplier invoice change events from the changelog API.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-supplier-invoice-changes"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoice lines for a supplier invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-supplier-invoice-lines"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List transactions matched to a supplier invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-supplier-invoice-matched-transactions"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List payments for a supplier invoice",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-supplier-invoice-payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List supplier invoices.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-supplier-invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List suppliers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-suppliers"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List categories assigned to a bank transaction.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-transaction-categories"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List transaction change events from the changelog API.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-transaction-changes"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List invoices matched to a bank transaction",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-transaction-matched-invoices"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List bank transactions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-transactions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark a customer invoice as paid without automatic reconciliation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "mark-customer-invoice-paid"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Match one bank transaction to a customer invoice",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "match-transaction-to-customer-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Match one bank transaction to a supplier invoice",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "match-transaction-to-supplier-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Send a finalized or imported customer invoice by email.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "send-customer-invoice-by-email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send a GoCardless mandate email request",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "send-gocardless-mandate-email-request"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Send a quote by email",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "send-quote-by-email"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Unletter ledger entry lines.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "unletter-ledger-entry-lines"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Unmatch a bank transaction from a customer invoice",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "unmatch-transaction-from-customer-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Unmatch a bank transaction from a supplier invoice",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "unmatch-transaction-from-supplier-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a company customer",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-company-customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an imported customer invoice or credit note.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-imported-customer-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an individual customer",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-individual-customer"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Update a ledger account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "update-ledger-account"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Update a ledger entry.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "update-ledger-entry"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product in Pennylane",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update the status of a quote.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-quote-status"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a quote.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-quote"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a SEPA mandate.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "update-sepa-mandate"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a supplier invoice payment status.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-supplier-invoice-payment-status"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a supplier invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-supplier-invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a supplier in Pennylane",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "update-supplier"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Update a bank transaction",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "update-transaction"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Validate accounting for a supplier invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "validate-supplier-invoice-accounting"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync bank accounts.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "bank-accounts"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync bank establishments",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "bank-establishments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync billing subscriptions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "billing-subscriptions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync analytical categories",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "categories"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync analytical category groups",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "category-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customer invoice templates",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customer-invoice-templates"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Continuously sync customer invoices and credit notes.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customer-invoices"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of customers from pennylane",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync company fiscal years.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "fiscal-years"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync GoCardless mandates.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "gocardless-mandates"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fetches a list of customer invoices from pennylane",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync journals.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "journals"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync ledger accounts.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "ledger-accounts"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync ledger entries.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "ledger-entries"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync ledger entry lines",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "ledger-entry-lines"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync mandates eligible for Pro Account migration.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "mandate-migration-candidates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync PA registrations.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "pa-registrations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Pro Account payment mandates",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "pro-account-mandates"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fetches a list products from pennylane",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync purchase requests.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "purchase-requests"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Continuously sync quotes.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "quotes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync SEPA mandates.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "sepa-mandates"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Continuously sync supplier invoices.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "supplier-invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches a list of suppliers from pennylane",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "suppliers"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Continuously sync bank transactions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "transactions"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "pennylane",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/pennylane",
+    "setupInstructions": [
+      "Pennylane connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Pennylane window opens. Sign in with the Pennylane account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/pennylane",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 25,
+    "whatItDoes": "Pennylane is French accounting and financial management software."
+  }
+}

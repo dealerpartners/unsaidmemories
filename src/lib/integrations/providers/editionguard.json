@@ -1,0 +1,64 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "editionguard",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Editionguard",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Secure eBook DRM and fulfillment \u2014 protect and deliver EPUB, MOBI, and PDF files with Adobe DRM, Readium LCP, or Social DRM.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-editionguard",
+    "apPiece": "editionguard",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/editionguard",
+    "apVersion": "0.2.3",
+    "appModules": "Operations & Orders",
+    "authFields": [
+      {
+        "help": "Your EditionGuard API token. **How to get your API token:** 1. Log in to your [EditionGuard dashboard](https://app.editionguard.com) 2. Go to **Settings** (top-bar menu) 3. Find the **API** section and copy your **Rest API Token**",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send eBook Download Links",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/editionguard.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a transaction for an eBook and sends the download link(s) to your customer. Returns the download link you can deliver by email or any other channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "eBook*, Customer Email*, Order Number*, Quantity, Customer's Full Name (Social DRM), Customer's Email for Watermark (Social DRM), Customer's Phone for Watermark (Social DRM)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Send eBook Download Links"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.editionguard.com",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your EditionGuard API token. **How to get your API token:** 1. Log in to your [EditionGuard dashboard](https://app.editionguard.com) 2. Go to **Settings** (top-bar menu) 3. Find the **API** section and copy your **Rest API Token**"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "EditionGuard protects and delivers eBooks with copy protection (DRM)."
+  }
+}

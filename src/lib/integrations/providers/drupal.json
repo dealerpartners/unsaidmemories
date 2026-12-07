@@ -1,0 +1,185 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "drupal",
+  "docs_url": "https://nango.dev/docs/integrations/all/drupal",
+  "is_enabled": true,
+  "name": "Drupal",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Commerce & Web",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-drupal",
+    "apPiece": "drupal",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/drupal",
+    "apVersion": "1.1.12",
+    "appModules": "Mailboxes / Messages; Website / CMS",
+    "authFields": [
+      {
+        "help": "URL of your Drupal site without a trailing \"/\" character",
+        "label": "Website URL"
+      },
+      {
+        "help": null,
+        "label": "Username"
+      },
+      {
+        "help": null,
+        "label": "Password"
+      }
+    ],
+    "auth_mode": "TWO_STEP",
+    "canCreate": "Call Service; Create Entity; Update Entity",
+    "canDelete": "Delete Entity",
+    "canRead": "List Entities; Get Entity",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.baseUrl}",
+      "connectionFields": [
+        {
+          "description": "Your Drupal base url",
+          "name": "baseUrl",
+          "required": true,
+          "secret": false,
+          "title": "Base Url"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Client ID",
+          "name": "clientId",
+          "required": true,
+          "secret": true,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Client Secret",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        },
+        {
+          "description": "Your Drupal User Name",
+          "name": "userName",
+          "required": true,
+          "secret": false,
+          "title": "User Name"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.baseUrl}/rest_api/access_token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "Webhook",
+    "eventsPolled": "Polling by ID; Polling by timestamp",
+    "icon": "https://cdn.activepieces.com/pieces/drupal.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Call a service on the Drupal site",
+        "direction": "Your app -> service (writes)",
+        "fields": "Service*, Service configuration*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Call Service"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new entity in Drupal with smart field discovery and validation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Entity Fields",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List entities from Drupal using JSON:API",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity Type*, Published Status, Sort Options, Sort Direction, Limit*, Output Options",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "List Entities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single entity by UUID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity Type*, Entity UUID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing entity in Drupal with smart field discovery and validation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Entity UUID*, Entity Fields",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Update Entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an entity from Drupal",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Entity Type*, Entity UUID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete Entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "A trigger that polls the Drupal site by ID.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Polling by ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "A trigger that polls the Drupal site by timestamp.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Polling by timestamp"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "A webhook that the Drupal site can call to trigger a flow.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Webhook"
+      }
+    ],
+    "keySource": "https://www.example.com",
+    "listPulls": "Entities",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Entity",
+    "nango": "drupal",
+    "nangoAuthMode": "TWO_STEP",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Using Drupal's JSON:API** Your Drupal site comes with JSON:API built-in. Authentication to access relevant parts requires the HTTP Basic Authentication module, which is also part of your Drupal site. Just ensure both are enabled and configure user authentication: 1. Enable the JSON:API and the HTTP Basic Authentication modules 2. Create a user account and give it the permissions you want Activepieces to have 3. Use that account's credentials for authentication Provide the website URL in the format https://www.example.com. For extra functionality, you can use the [Drupal Orchestration](https://www.drupal.org/project/orchestration) module. Website URL: URL of your Drupal site without a trailing \"/\" character Username: Password:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/drupal",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "Website URL*, Username*, Password*",
+    "whatItDoes": "Drupal is an open-source content management system used to build large websites."
+  }
+}

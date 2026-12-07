@@ -1,0 +1,133 @@
+{
+  "api_base_url": null,
+  "category": "payments",
+  "code": "cashfree-payments",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Cashfree Payments",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Finance",
+    "apDescription": "Cashfree Payments integration for processing payments, refunds, and managing payment links and cashgrams.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-cashfree-payments",
+    "apPiece": "cashfree-payments",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cashfree-payments",
+    "apVersion": "0.1.8",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Connect your Cashfree account This connector requires Cashfree API credentials (Client ID and Client Secret). Important: each Cashfree product is a separate product and requires its own credentials. For example, the Payments API and the Payouts API each need their own Client ID / Client Secret pairs. Create two connections (recommended) - For clarity and security we recommend creating two separate Activepieces connections: 1. **Payments connection** \u2014 use the Payments API Client ID / Client Secret. Use this connection for payments-related actions (create order, payment links, refunds, etc.). 2. **Payouts connection** \u2014 use the Payouts API Client ID / Client Secret. Use this connection for Cashgram and other payouts-related actions. Which keys to use - Payments API: use the credentials generated for the Payments product. - Payouts API (required by Cashgram actions): use credentials generated from the Payouts dashboard. How to generate API keys: 1. Sign in to your Cashfree account and open the *Payouts* dashboard. 2. In the navigation panel select **Developers**. 3. Click **API Keys**. 4. Click **Generate API Keys** on the API Keys screen. 5. The **New API Keys** popup displays the Client ID and Client Secret. 6. Click **Download API Keys** to save the keys locally. Keep these secret \u2014 do not share them.",
+        "label": "Cashfree Client ID"
+      },
+      {
+        "help": "Your Cashfree Client ID",
+        "label": "Cashfree Client Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Order; Create Payment Link; Create Cashgram",
+    "canDelete": "Create Refund; Cancel Payment Link; Deactivate Cashgram",
+    "canRead": "Fetch Payment Link Details; Get Orders for Payment Link; Get All Refunds for Order",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/cashfree-payments.png",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Creates an order in Cashfree Payment Gateway",
+        "direction": "Your app -> service (writes)",
+        "fields": "Environment*, Order Amount*, Order Currency*, Customer ID*, Customer Phone*, Customer Email, Customer Name, Customer Bank Account Number, Customer Bank IFSC, Customer Bank Code, Order ID, Order Note, Order Expiry Time, Return URL, Notify URL, Payment Methods, Cart Name, Customer Note, Shipping Charge, Shipping - Full Name, Shipping - Country, Shipping - City, Shipping - State, Shipping - Pincode, Shipping - Address Line 1, Shipping - Address Line 2, Billing - Full Name, Billing - Country, Billing - City, Billing - State, Billing - Pincode, Billing - Address Line 1, Billing - Address Line 2, Terminal Type, Terminal ID, Terminal Phone Number, Terminal Name, Terminal Address, Terminal Note, Enable One Click Checkout, Enable Verify and Pay, Order Tags",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a payment link in Cashfree Payment Gateway",
+        "direction": "Your app -> service (writes)",
+        "fields": "Environment*, Link Amount*, Link Currency*, Link Purpose*, Customer Phone*, Customer Email, Customer Name, Customer Bank Account Number, Customer Bank IFSC, Customer Bank Code, Link ID, Enable Partial Payments, Minimum Partial Amount, Link Expiry Time, Send SMS Notification, Send Email Notification, Auto Reminders, Notify URL, Return URL, UPI Intent, Payment Methods, Link Notes, Order Splits",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Initiate a refund for a Cashfree order. Refunds can only be initiated within six months of the original transaction.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Environment*, Order ID*, Refund Amount*, Refund ID*, Refund Note, Refund Speed, Refund Splits, Custom Tags, Request ID, Idempotency Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a payment link in Cashfree Payment Gateway. Only links in ACTIVE status can be cancelled.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Environment*, Payment Link ID*, Request ID, Idempotency Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "View all details and status of a payment link in Cashfree Payment Gateway",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Environment*, Payment Link ID*, Request ID, Idempotency Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Fetch Payment Link Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a Cashgram for instant money transfers using Cashfree",
+        "direction": "Your app -> service (writes)",
+        "fields": "Environment*, Cashgram ID*, Amount*, Contact Name*, Phone Number*, Link Expiry Date*, Email, Remarks, Notify Customer",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Cashgram"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "View all order details for a payment link in Cashfree Payment Gateway",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Environment*, Payment Link ID*, Order Status Filter, Request ID, Idempotency Key",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Orders for Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fetch all refunds processed against an order in Cashfree Payment Gateway",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Environment*, Order ID*, Request ID, Idempotency Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get All Refunds for Order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deactivate a Cashgram to prevent further redemptions using Cashfree",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Environment*, Cashgram ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Deactivate Cashgram"
+      }
+    ],
+    "listPulls": "Payment Link Details; Orders for Payment Link; Refunds for Order",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your Cashfree account This connector requires Cashfree API credentials (Client ID and Client Secret). Important: each Cashfree product is a separate product and requires its own credentials. For example, the Payments API and the Payouts API each need their own Client ID / Client Secret pairs. Create two connections (recommended) - For clarity and security we recommend creating two separate Activepieces connections: 1. **Payments connection** \u2014 use the Payments API Client ID / Client Secret. Use this connection for payments-related actions (create order, payment links, refunds, etc.). 2. **Payouts connection** \u2014 use the Payouts API Client ID / Client Secret. Use this connection for Cashgram and other payouts-related actions. Which keys to use - Payments API: use the credentials generated for the Payments product. - Payouts API (required by Cashgram actions): use credentials generated from the Payouts dashboard. How to generate API keys: 1. Sign in to your Cashfree account and open the *Payouts* dashboard. 2. In the navigation panel select **Developers**. 3. Click **API Keys**. 4. Click **Generate API Keys** on the API Keys screen. 5. The **New API Keys** popup displays the C"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Cashfree Client ID, Cashfree Client Secret",
+    "whatItDoes": "Cashfree is an Indian payment gateway that lets businesses accept online payments, issue refunds, and send payouts in India."
+  }
+}

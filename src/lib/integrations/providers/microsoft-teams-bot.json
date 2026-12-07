@@ -1,0 +1,98 @@
+{
+  "api_base_url": "https://smba.trafficmanager.net/teams",
+  "category": "other",
+  "code": "microsoft-teams-bot",
+  "docs_url": "https://nango.dev/docs/api-integrations/microsoft-teams-bot",
+  "is_enabled": true,
+  "name": "Microsoft Teams Bot",
+  "notes": {
+    "actionsCount": "1",
+    "apCategory": "Communication",
+    "apDescription": "Send messages to Teams channels from the Activepieces Bot, once it has been installed into a team.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-microsoft-teams-bot",
+    "apPiece": "microsoft-teams-bot",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-teams-bot",
+    "apVersion": "0.1.1",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your Directory (tenant) ID. Must be the same tenant you use Microsoft Teams from. The bot is single-tenant and cannot post into another tenant.",
+        "label": "Bot App ID"
+      },
+      {
+        "help": null,
+        "label": "Bot App Secret"
+      },
+      {
+        "help": null,
+        "label": "Tenant ID"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Send Channel Message as Bot",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://login.microsoftonline.com/${connectionConfig.tenantId}/oauth2/v2.0/authorize",
+      "baseUrl": "https://smba.trafficmanager.net/teams",
+      "connectionFields": [
+        {
+          "description": "The unique identifier for your Microsoft Entra ID tenant.",
+          "name": "tenantId",
+          "required": true,
+          "secret": false,
+          "title": "Tenant ID"
+        },
+        {
+          "description": "",
+          "name": "botHostTenantId",
+          "required": true,
+          "secret": false,
+          "title": "botHostTenantId"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://login.microsoftonline.com/${connectionConfig.tenantId}/oauth2/v2.0/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-teams-bot.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a message to a channel from the Activepieces Bot. The bot must be installed in the team first.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team ID*, Channel ID*, Content Type*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Channel Message as Bot"
+      }
+    ],
+    "keySource": "https://portal.azure.com",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "microsoft-teams-bot",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft-teams-bot/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [
+      "Register a **single-tenant** Azure Bot in your own Microsoft tenant, then paste its credentials below. Microsoft deprecated multi-tenant bots, so the bot must live in the **same tenant** you use Microsoft Teams from. Sign in to the [Azure Portal](https://portal.azure.com) with an admin of that tenant. \ud83d\udcd6 **[Full step-by-step guide (bot setup + packaging the Teams app)](https://github.com/activepieces/activepieces/blob/main/packages/pieces/community/microsoft-teams-bot/teams-app/README.md)**: the steps below are the short version. **1. Create the Azure Bot** - Create an **Azure Bot** resource \u2192 **Pricing tier: Free (F0)** \u2192 **Type of App: Single Tenant** \u2192 **Create new Microsoft App ID**. This creates the App Registration. **2. Enable the Teams channel** - On the Bot resource \u2192 **Channels** \u2192 add **Microsoft Teams** and Apply. (Without this, installing the app fails.) **3. Set the messaging endpoint** On the Bot resource \u2192 **Configuration** \u2192 **Messaging endpoint**, paste: ```text {{frontendUrl}}/api/v1/app-events/microsoft-teams-bot ``` Azure requires a messaging endpoint. The app **must** be installed in the team for sending to work. **4. Create a secret** - App Registration \u2192 **Ce"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft-teams-bot",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Bot App ID*, Bot App Secret*, Tenant ID*",
+    "whatItDoes": "Sends messages into Teams channels from the Activepieces bot."
+  }
+}

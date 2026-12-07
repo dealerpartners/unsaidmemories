@@ -1,0 +1,113 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "manus",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Manus",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apDescription": "AI-powered automation and task execution platform",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-manus",
+    "apPiece": "manus",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/manus",
+    "apVersion": "0.2.2",
+    "appModules": "Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Your Manus API key from https://app.manus.ai/settings/api-keys",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Task; Update Task",
+    "canDelete": "Delete Task",
+    "canRead": "Get Task",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Task Created; Task Stopped",
+    "icon": "https://cdn.activepieces.com/pieces/manus.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task for Manus AI to execute",
+        "direction": "Your app -> service (writes)",
+        "fields": "Prompt*, Agent Profile*, Task Mode, Connectors, Hide in Task List, Create Shareable Link, Task ID, Locale, Attachments",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve detailed information about a specific task by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a task's metadata such as title, sharing settings, and visibility in the task list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Title, Enable Sharing, Visible in Task List",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete a task by its ID. This action cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is successfully created in Manus",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task reaches a stopping point - either completion or requiring user input",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Stopped"
+      }
+    ],
+    "keySource": "https://app.manus.ai/settings/api-keys",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Task",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Manus API key from https://app.manus.ai/settings/api-keys"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Manus is an autonomous AI agent that executes multi-step tasks on its own."
+  }
+}

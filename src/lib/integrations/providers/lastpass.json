@@ -1,0 +1,116 @@
+{
+  "api_base_url": "https://lastpass.com",
+  "category": "other",
+  "code": "lastpass",
+  "docs_url": "https://nango.dev/docs/integrations/all/lastpass",
+  "is_enabled": true,
+  "name": "LastPass",
+  "notes": {
+    "actionsCount": 2,
+    "apiBaseUrl": "https://lastpass.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "BASIC",
+    "canCreate": "Teammate / role",
+    "canDelete": "Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://lastpass.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your LastPass Account number",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "CID"
+        },
+        {
+          "description": "Your LastPass API key",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Provhash"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "users",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "https://cdn.simpleicons.org/lastpass",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of users from Lastpass.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a user in Lastpass.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a user in Lastpass.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      }
+    ],
+    "keySource": "https://admin.lastpass.com/",
+    "loginType": "Username and password / API token",
+    "nango": "lastpass",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/lastpass",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with LastPass, you will need:",
+      "1. CID - The CID (Company ID) is  LastPass account number, which uniquely identifies  company.",
+      "2. Provhash - The API secret, also known as the provisioning hash, is referred to as Provhash. It is used alongside the CID to authenticate  API requests.",
+      "This guide will walk you through finding or generating the CID and Provhash within LastPass.",
+      "Prerequisites:",
+      "- You must have a registered Enterpise account with LastPass.",
+      "Instructions:",
+      "Step 1: Finding  CID",
+      "1. Login to  LastPass (https://admin.lastpass.com/) admin console.",
+      "2. If prompted, complete steps for multifactor authentication (if it is enabled for  account).",
+      "3. Depending on  account type, you might be able to find the CID under the profile name dropdown, or on the header of the new Admin Console. You can also view the CID in the header of Advanced > Enterprise API if this page is available to  admin account.",
+      "Step 2: Generating  Provhash",
+      "1. Login to  LastPass (https://admin.lastpass.com/) admin console.",
+      "2. If prompted, complete steps for multifactor authentication (if it is enabled for  account).",
+      "3. Go to Advanced > Enterprise API.",
+      "4. Choose from the following options:",
+      "-   If you have not previously created  provisioning hash, select Create provisioning hash > OK, then  provisioning hash is shown at the top of the page.",
+      "-   If you previously created  provisioning hash but have since forgotten it, you can generate a new one.",
+      "-   Warning: If you have already created a provisioning hash, then generating a new one will invalidate the previous hash, and will require you to update all integrations with the newly generated hash.",
+      "-   To proceed with creating a new provisioning hash, select Reset  provisioning hash > OK, then  new provisioning hash is shown at the top of the page.",
+      "-   Remember: Be sure to update all integrations that were using the previous provisioning hash.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  CID and Provhash:",
+      "1. Open the form where you need to authenticate with LastPass.",
+      "2. Enter the CID, Provhash in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to LastPass."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/lastpass/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "CID, Provhash",
+    "whatItDoes": "LastPass is a password manager for teams."
+  }
+}

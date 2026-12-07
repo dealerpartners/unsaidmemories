@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://api.elorus.com",
+  "category": "tax",
+  "code": "elorus",
+  "docs_url": "https://nango.dev/docs/api-integrations/elorus",
+  "is_enabled": true,
+  "name": "Elorus",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.elorus.com",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "API_KEY",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.elorus.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key from your Elorus user profile",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Token ${apiKey}",
+        "x-elorus-organization": "${connectionConfig.organizationId}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1.2/unitofmeasurement/?page_size=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/elorus.png",
+    "iconSource": "mixed",
+    "keySource": "https://app.elorus.com/register/",
+    "loginType": "API key",
+    "nango": "elorus",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/elorus",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Elorus, you need:",
+      "1. API Key \u2014 the API key from  Elorus user profile.",
+      "2. Organization ID \u2014 the ID of the Elorus organization to connect.",
+      "This guide will show you how to get them.",
+      "Prerequisites",
+      "- An Elorus account. You can sign up for free (https://app.elorus.com/register/).",
+      "Step 1: Create an API key",
+      "1. Log in to Elorus (https://app.elorus.com/), click  name in the top right and choose User profile.",
+      "2. In the API settings section, click Create new key.",
+      "3. Copy the key from the API key field with the copy button next to it.",
+      "The key belongs to  Elorus user, so it can do anything  user can do in the organization.",
+      "Step 2: Find  organization ID",
+      "1. Switch to the organization you want to connect.",
+      "2. Go to Settings > Organization and copy the Organization ID value.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Elorus.",
+      "2. Enter  key in the API Key field and  organization ID in the Organization ID field.",
+      "3. Submit the form. Nango checks the key against  organization and rejects the connection if it is invalid.",
+      "You are now connected to Elorus."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/elorus/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Organization ID",
+    "whatItDoes": "Elorus is invoicing and time-tracking software."
+  }
+}

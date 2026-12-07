@@ -1,0 +1,239 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "plausible",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Plausible",
+  "notes": {
+    "actionsCount": "20",
+    "apCategory": "Data",
+    "apDescription": "Privacy-friendly website analytics",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-plausible",
+    "apPiece": "plausible",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/plausible",
+    "apVersion": "0.2.2",
+    "appModules": "Dashboard & Analytics / Reports; Website / CMS; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your Plausible Analytics account 2. Click your account name in the top-right menu and go to **Settings** 3. Go to **API Keys** in the left sidebar 4. Click **New API Key**, choose **Stats API** or **Sites API**, and save the key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Site; Update Site; Create Shared Link; Create Goal; Create Custom Property; Invite Guest",
+    "canDelete": "Delete Site; Delete Goal; Delete Custom Property; Remove Guest",
+    "canRead": "Get Realtime Visitors; Get Aggregate Stats; Get Traffic Breakdown; List Sites; Get Site; List Goals; List Custom Properties; List Guests; List Teams",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "eventsPolled": "Traffic Spike",
+    "icon": "https://cdn.activepieces.com/pieces/plausible.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the number of current visitors on your site",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Realtime Visitors"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get aggregated analytics metrics for a time period",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Period*, Metrics*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Aggregate Stats"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Break down traffic by page, source, country, or other dimensions",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Period*, Breakdown By*, Limit",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Traffic Breakdown"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of sites your Plausible account can access",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Sites"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Get details of a site including tracker script configuration",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Site"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Create a new site in your Plausible account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain*, Timezone, Team, Track 404 Pages, Hash-Based Routing, Outbound Links, File Downloads, Form Submissions",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Site"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Update an existing site in your Plausible account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, New Domain, Track 404 Pages, Hash-Based Routing, Outbound Links, File Downloads, Form Submissions",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Update Site"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Delete a site and all its data from your Plausible account. This action is permanent and may take up to 48 hours to complete.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete Site"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find or create a shared link for a site",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Link Name*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Shared Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of goals for a site",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Goals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find or create a goal for a site",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Goal Type*, Event Name, Page Path, Display Name",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Goal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a goal from a site",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*, Goal*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Delete Goal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of custom properties for a site",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Custom Properties"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a custom property for a site",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Property Name*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Custom Property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom property from a site",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*, Custom Property*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Delete Custom Property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of guests for a site",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Guests"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Invite a guest to access a site or find an existing invitation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Email*, Role*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Invite Guest"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a guest or invitation from a site",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*, Guest*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Remove Guest"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a list of teams your Plausible account can access",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Teams"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Triggers once when current visitors exceed a threshold, then resets when they drop below it",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Traffic Spike"
+      }
+    ],
+    "listPulls": "Traffic Breakdown; Sites; Goals; Custom Properties; Guests; Teams",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Realtime Visitors; Aggregate Stats; Site",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your Plausible Analytics account 2. Click your account name in the top-right menu and go to **Settings** 3. Go to **API Keys** in the left sidebar 4. Click **New API Key**, choose **Stats API** or **Sites API**, and save the key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Plausible is privacy-friendly website analytics."
+  }
+}

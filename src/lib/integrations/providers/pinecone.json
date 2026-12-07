@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "pinecone",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Pinecone",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "AI & Media",
+    "apDescription": "Manage vector databases, store embeddings, and perform similarity searches",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-pinecone",
+    "apPiece": "pinecone",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pinecone",
+    "apVersion": "0.2.1",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "Configure your Pinecone API key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Index; Upsert Vector; Update a Vector",
+    "canDelete": "Delete a Vector",
+    "canRead": "Get a Vector; Search Vectors; Search Index",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/pinecone.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new Pinecone index with custom settings.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Index Name*, Dimension*, Index Type*, Cloud Provider, Region, Environment, Pod Type, Replicas, Shards, Pods, Metric, Vector Type, Deletion Protection, Wait Until Ready, Suppress Conflicts, Tags, Source Collection",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Index"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Upsert vectors into a namespace. Overwrites existing vectors with the same ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Index Name*, Index Host, Namespace, Input Method*, Vector ID, Vector Values, Vectors",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Upsert Vector"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a vector in a namespace. Overwrites existing values and metadata.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Index Name*, Index Host, Vector ID*, Namespace, Vector Values, Sparse Indices, Sparse Values, Metadata",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Update a Vector"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Look up and return vectors by ID from a namespace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Index Name*, Index Host, Vector IDs*, Namespace",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get a Vector"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete vectors by ID from a namespace.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Index Name*, Index Host, Namespace, Delete Mode*, Vector ID, Vector IDs, Confirm Delete All, Metadata Filter",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete a Vector"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search a namespace using a query vector to find similar records.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Index Name*, Index Host, Top K*, Namespace, Query Method*, Query Vector, Query Vector ID, Sparse Indices, Sparse Values, Metadata Filter, Include Values, Include Metadata",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search Vectors"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search indexes by name or list all indexes in your project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Mode*, Index Name, Name Filter",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search Index"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Vectors; Index",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "a Vector",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Configure your Pinecone API key API Key: Enter your Pinecone API key. You can create a new API key in the Pinecone console for your target project."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key*",
+    "whatItDoes": "Pinecone is a vector database used to give AI apps searchable memory."
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "trust",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Trust",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Collect and manage video and text testimonials from your customers.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-trust",
+    "apPiece": "trust",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/trust",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Files / My library; Marketing & Social",
+    "authFields": [
+      {
+        "help": "Connect your Trust account using your Workspace ID and API key.",
+        "label": "Connection"
+      },
+      {
+        "help": "Your Trust workspace ID. Find it in your Trust dashboard URL: https://app.usetrust.io/workspace/{workspaceId}/...",
+        "label": "Workspace ID"
+      },
+      {
+        "help": "Go to your Trust dashboard > Settings > API to generate an API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Testimonial; Update Testimonial; Create Contact; Update Contact; Upload Image; Upload Video; Upload Small Video",
+    "canDelete": "Delete Testimonial; Delete Contact",
+    "canRead": "Find Testimonial; Find Contact",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Testimonial Created",
+    "icon": "https://cdn.activepieces.com/pieces/trust.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new testimonial in the system.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Email, Job Title, Subtitle, Company, Testimonial Text, Star Rating, Profile Image URL, Video URL, External Video HTML, Published, Gave Consent, Consent Date & Time",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Testimonial"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing testimonial in the system.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Testimonial ID*, First Name, Last Name, Email*, Job Title, Subtitle, Company, Testimonial Text, Star Rating, Profile Image URL, Video URL, External Video HTML, Published, Gave Consent, Consent Date & Time",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Testimonial"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a testimonial by ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Testimonial ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Testimonial"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a testimonial by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Testimonial ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Testimonial"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact in the system.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Email, Phone Number, Profile Image URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing contact in the system.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, First Name, Last Name, Email*, Phone Number, Profile Image URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deletes a contact by ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a contact by ID or email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact ID, Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads an image to the Trust media library.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Image File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Image"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a video to the Trust media library for use in testimonials.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Video File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Video"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a short video to the Trust media library.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Video File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Small Video"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new testimonial is created in your Trust workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Testimonial Created"
+      }
+    ],
+    "keySource": "https://app.usetrust.io/workspace/{workspaceId}/",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Testimonial; Contact",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your Trust account using your Workspace ID and API key. Workspace ID: Your Trust workspace ID. Find it in your Trust dashboard URL: https://app.usetrust.io/workspace/{workspaceId}/... API Key: Go to your Trust dashboard > Settings > API to generate an API key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Workspace ID*, API Key*",
+    "whatItDoes": "Trust collects video and text testimonials."
+  }
+}

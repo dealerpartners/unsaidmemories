@@ -1,0 +1,359 @@
+{
+  "api_base_url": "https://api.stripe.com",
+  "category": "payments",
+  "code": "stripe",
+  "docs_url": "https://nango.dev/docs/api-integrations/stripe",
+  "is_enabled": true,
+  "name": "Stripe Connect",
+  "notes": {
+    "actionsCount": "19",
+    "apCategory": "Finance",
+    "apDescription": "Online payment processing for internet businesses",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-stripe",
+    "apPiece": "stripe",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/stripe",
+    "apVersion": "0.9.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs",
+    "authFields": [
+      {
+        "help": "Paste a secret key (sk_live_ or sk_test_) or a restricted key (rk_). 1. In the Stripe Dashboard, open Developers > API keys. 2. Copy the Secret key, or create a restricted key. 3. A restricted key needs read access to Customers to connect, and access to everything your flows use. 4. Paste it here.",
+        "label": "Secret API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID (ca_...), Stripe secret key (sk_live_...)",
+    "canCreate": "Create Customer; Create Invoice; Update Customer; Create Payment; Create Product; Create Price; Create Subscription; Create Refund; Create Payment Link",
+    "canDelete": "Cancel Subscription; Deactivate Payment Link",
+    "canRead": "Find Customer by Email; Search Subscriptions; Retrieve Customer; Retrieve Invoice; Retrieve Payout; Retrieve Payment; Find Invoice",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://connect.stripe.com/oauth/authorize",
+      "baseUrl": "https://api.stripe.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://connect.stripe.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Payment; New Customer; Payment Failed; New Subscription; New Charge; New Invoice; Invoice Payment Failed; Canceled Subscription; New Refund; New Dispute; New Payment Link; Updated Subscription; Checkout Session Completed",
+    "howToGetClient": "Stripe Dashboard > Connect settings > OAuth: enable OAuth for Standard accounts, add redirect URI. Client ID is shown there; your Stripe secret key acts as the client secret.",
+    "icon": "https://cdn.activepieces.com/pieces/stripe.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer with contact details and an address.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Name*, Description, Phone, Address Line 1, Postal Code, City, State, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a draft invoice for a customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Currency*, Description",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find customers whose email matches exactly.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer by Email"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Find subscriptions by status, customer, price or creation date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Price IDs, Status, Customer ID, Created After, Created Before, Max Results, Fetch All Results, Include Customer Details",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Search Subscriptions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a customer's details by their ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Retrieve Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Change a customer's details. Empty fields keep their value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Markdown, Email, Name, Description, Phone, Address Line 1, Postal Code, City, State, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Start a payment for an amount, and optionally charge it now.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Amount*, Currency*, Customer, Payment Method ID, Charge Now, Return URL, Description, Receipt Email",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a product you can add prices to.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product Name*, Description, Active, Image URLs, Product URL, Metadata",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a one-time or recurring price for a product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, Amount*, Currency*, Billing Interval*, Interval Count",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Price"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Subscribe a customer to one or more prices.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Items*, Collection Method, Days Until Due, Trial Days, Default Payment Method ID, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a subscription now or at the end of its billing period.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Subscription*, Cancel at Period End",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get the full details of an invoice.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Retrieve Invoice"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Get a payout's amount, status and arrival date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payout*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Retrieve Payout"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Refund all or part of a successful payment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment*, Amount, Reason, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a shareable link where customers pay for set items.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Line Items*, After Payment, Redirect URL, Allow Promotion Codes, Billing Address, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Turn off a payment link so no one can pay with it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Payment Link*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Deactivate Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get the details of a successful payment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Retrieve Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Look up an invoice and its details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Invoice"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a payment succeeds. Returns the payment.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a customer is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when any charge fails, including renewals.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Failed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a subscription is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a charge succeeds. Returns the charge and receipt.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Charge"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when an invoice is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when paying an invoice fails, e.g. a renewal.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Invoice Payment Failed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a subscription ends.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Canceled Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a refund is created, full or partial.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a customer disputes a charge.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Dispute"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a payment link is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a subscription changes, e.g. status or plan.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Updated Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a customer completes a Checkout session.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Checkout Session Completed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/stripe-api-key/connect",
+    "listPulls": "Subscriptions",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Customer by Email; Customer; Invoice; Payout; Payment; Invoice",
+    "nango": "stripe",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/stripe/callback",
+    "registerPortal": "https://dashboard.stripe.com/settings/connect/onboarding-options/oauth",
+    "setupInstructions": [
+      "Paste a secret key (sk_live_ or sk_test_) or a restricted key (rk_). 1. In the Stripe Dashboard, open Developers > API keys. 2. Copy the Secret key, or create a restricted key. 3. A restricted key needs read access to Customers to connect, and access to everything your flows use. 4. Paste it here."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/stripe/how-to-register-your-own-stripe-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "13",
+    "userFields": "Secret API Key",
+    "whatItDoes": "Stripe is the leading online payment processor for accepting cards, subscriptions, and invoices."
+  }
+}

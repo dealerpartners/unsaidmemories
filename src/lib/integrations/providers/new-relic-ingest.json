@@ -1,0 +1,75 @@
+{
+  "api_base_url": "https://${connectionConfig.region}",
+  "category": "other",
+  "code": "new-relic-ingest",
+  "docs_url": "https://nango.dev/docs/api-integrations/new-relic-ingest",
+  "is_enabled": true,
+  "name": "New Relic Ingest",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your New Relic Ingest - License key",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "License Key"
+        }
+      ],
+      "headers": {
+        "api-key": "${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://newrelic.com/signup",
+    "loginType": "API key",
+    "nango": "new-relic-ingest",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/new-relic-ingest",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with New Relic Ingest, you need:",
+      "1. Data Center Region \u2014 the New Relic data center that hosts  account (US, EU or JP).",
+      "2. License Key \u2014 a New Relic key of the Ingest - License type.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- A New Relic account. If you don't have one, sign up for free (https://newrelic.com/signup).",
+      "Step 1: Find  data center region",
+      "data center is the one  account was created in. Check the address you use to log in to New Relic and pick the matching region:",
+      "| You log in at          | Data Center Region (select in Nango) |",
+      "|------------------------|--------------------------------------|",
+      "| one.newrelic.com     | metric-api.newrelic.com            |",
+      "| one.eu.newrelic.com  | metric-api.eu.newrelic.com         |",
+      "| one.jp.newrelic.com  | metric-api.jp.nr-data.net          |",
+      "Step 2: Create a license key",
+      "1. Log in to New Relic, open the user menu and go to Administration > API Keys.",
+      "2. Click Create a key in the top-right corner.",
+      "3. Choose the account, select Ingest - License as the Key type, enter a name and optional notes, then click Create a key.",
+      "4. Click Copy key in the banner to copy the new license key. Copy it now: the banner says you won't be able to see it again.",
+      "Step 3: Enter  region and license key in the Connect UI",
+      "1. Open the form where you need to authenticate with New Relic Ingest.",
+      "2. Select  Data Center Region and enter  key in the License Key field.",
+      "3. Submit the form. The connection is saved without checking the key: if the key is wrong, the first API request returns an authentication error.",
+      "You are now connected to New Relic Ingest."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/new-relic-ingest/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "License Key, Data Center Region",
+    "whatItDoes": "New Relic Ingest sends events, logs and metrics into New Relic."
+  }
+}

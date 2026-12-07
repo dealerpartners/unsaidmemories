@@ -1,0 +1,468 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "pipedrive",
+  "docs_url": "https://nango.dev/docs/api-integrations/pipedrive",
+  "is_enabled": true,
+  "name": "Pipedrive",
+  "notes": {
+    "actionsCount": "30",
+    "apAuthorizeUrl": "https://oauth.pipedrive.com/oauth/authorize",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Sales CRM and pipeline management software",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-pipedrive",
+    "apPiece": "pipedrive",
+    "apScopes": "base admin contacts:full users:read deals:full activities:full leads:full products:full webhooks:full",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pipedrive",
+    "apTokenUrl": "https://oauth.pipedrive.com/oauth/token",
+    "apVersion": "0.10.4",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Files / My library; Marketing & Social; Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Follower; Create Note; Add Labels to Person; Add Product to Deal; Attach File; Create Activity; Update Activity; Create Deal; Update Deal; Create Lead; Update Lead; Create Organization; Update Organization; Create Person; Update Person; Create Product; Update Product",
+    "canRead": "Retrieve a Note; Find Deals Associated With Person; Find Product; Find Products; Find Notes; Retrieve a Product; Find Organization; Find Person; Find Deal; Find Activity; Find User; Find Lead",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://oauth.pipedrive.com/oauth/authorize",
+      "baseUrl": "${connectionConfig.api_domain}/api",
+      "connectionFields": [
+        {
+          "description": "",
+          "name": "api_domain",
+          "required": true,
+          "secret": false,
+          "title": "api_domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://oauth.pipedrive.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Person; New Deal; New Activity; New Note; Updated Person; Updated Deal; Updated Deal Stage; New Lead; New Organization; Updated Organization",
+    "eventsPolled": "Activity Matching Filter; Deal Matching Filter; Person Matching Filter; Organization Matching Filter",
+    "howToGetClient": "Create an application: 1. Sign up for a sandbox account at https://developers.pipedrive.com/. 2. Click your profile, then navigate to the developer hub page. 3. Click the Create an app button. 4. You can create two different types of applications: - Public Application: This is public and can be used by anyone who uses Pipedrive. It needs to be approved by the Pipedrive team before you start using it. - Private Application: This is private and can only be used by selected users. You don't need to go through the application approval process. Configure Basic Info: 1. Go to the Basic Info tab of the application. 2. Fill out the required fields: - App name: Enter a name for your application. - Callback URL: Enter your redirect URI 3. Click Save to save your changes. Configure OAuth and access scopes: 1. Navigate to the OAuth and access scopes tab. 2. Configure the Access Scopes of the application based on your integration requirements. 3. Scroll down to find the OAuth credentials: Client ID and Client Secret. Obtain API credentials:",
+    "icon": "https://cdn.activepieces.com/pieces/pipedrive.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a follower to a deal, person, organization or product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Follower*, Target Object*, Target Object ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Follower"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a note by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Note ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Retrieve a Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new note.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content*, Deal ID, Pin note to deal?, Person ID, Pin note to person?, Organization ID, Pin note to organization?, Lead ID, Pin note to lead?",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds existing labels to an existing person.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person ID*, Label*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Labels to Person"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Adds a product to a deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal ID*, Product ID*, Price*, Quantity*, Discount, Discount Type, Comments, Enable Product?, Tax Method, Tax Percentage",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Add Product to Deal"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file and attaches it to a deal,person,organization,activity or product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, File Name*, Deal ID, Person ID, Organization ID, Product ID, Activity ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Attach File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new activity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Organization ID, Person ID, Deal ID, Lead ID, Assign To, Activity Type, Due Date, Due Time, Duration, Mark as Done?, Free or Busy, Note, Public Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Activity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing activity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Activity ID*, Subject, Organization ID, Person ID, Deal ID, Lead ID, Assign To, Activity Type, Due Date, Due Time, Duration, Mark as Done?, Free or Busy, Note, Public Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Activity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Creation Time, Status, Stage, Pipeline, Owner, Organization ID, Person ID, Label, Probability, Expected Close Date, Value, Currency, Visible To, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal ID*, Title, Creation Time, Status, Stage, Pipeline, Owner, Organization ID, Person ID, Label, Probability, Expected Close Date, Value, Currency, Visible To, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Owner, Organization ID, Person ID, Label, Expected Close Date, Visible To, Channel, Lead Value Amount, Lead Value Currency, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead ID*, Title, Owner, Organization ID, Person ID, Label, Expected Close Date, Visible To, Channel, Lead Value Amount, Lead Value Currency, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new organization.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Owner, Visible To, Label, Address, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing organization.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization ID*, Name, Owner, Visible To, Label, Address, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new person.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name, Owner, Organization ID, Email, Phone, Label, First Name, Last Name, Visible To, Marketing Status, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing person.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person ID*, Name, Owner, Organization ID, Email, Phone, Label, First Name, Last Name, Visible To, Marketing Status, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Person"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a new product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Code, Description, Unit, Tax percentage, Is Active ?, Owner, Currency, Price, Cost, Overhead Cost, Visible To, Custom Fields",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates an existing product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Name, Code, Description, Unit, Tax percentage, Is Active ?, Owner, Currency, Price, Cost, Overhead Cost, Visible To, Custom Fields",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds multiple deals related to a specific person.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Person ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Deals Associated With Person"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Finds a product by name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Finds a product or products by name or product code.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Field to search by*, Field Value*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Products"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds notes by Deal, Lead, Person, or Organization ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Notes"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Finds a product by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Retrieve a Product"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds an organization.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Field to search by*, Field Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a person.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Field to search by*, Field Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a deal by any field.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Field to search by*, Field Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds an activity by subject.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subject*, Exact Match, Assign To, Activity Type, Filter, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Activity"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user by name or email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Field to search by*, Field Value*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds leads by title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Title*, Exact Match",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Lead"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new person is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new deal is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new activity is added",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Activity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new note is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a person is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal's stage is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Deal Stage"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new organization is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an existing organization is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigges when an activity newly matches a Pipedrive filter for the first time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Activity Matching Filter"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Trigges when a deal newly matches a Pipedrive filter for the first time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Deal Matching Filter"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a person newly matches a Pipedrive filter for the first time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Matching Filter"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an organization newly matches a Pipedrive filter for the first time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Organization Matching Filter"
+      }
+    ],
+    "listPulls": "Deals Associated With Person; Products",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "a Note; Product; Notes; a Product; Organization; Person; Deal; Activity; User; Lead",
+    "nango": "pipedrive",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/pipedrive/callback",
+    "registerPortal": "https://developers.pipedrive.com/",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/pipedrive/how-to-register-your-own-pipedrive-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "14",
+    "whatItDoes": "Pipedrive is a popular, easy sales CRM focused on visual deal pipelines."
+  }
+}

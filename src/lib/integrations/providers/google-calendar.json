@@ -1,0 +1,202 @@
+{
+  "api_base_url": "https://www.googleapis.com",
+  "category": "other",
+  "code": "google-calendar",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-calendar",
+  "is_enabled": true,
+  "name": "Google Calendar",
+  "notes": {
+    "actionsCount": "9",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Operations",
+    "apDescription": "Get organized and stay on schedule",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-google-calendar",
+    "apPiece": "google-calendar",
+    "apScopes": "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-calendar",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.14.0",
+    "appModules": "Calendar",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Attendees to Event; Create Quick Event; Create Event; Update Event",
+    "canDelete": "Delete Event",
+    "canRead": "Get Events; Find Busy/Free Periods in Calendar; Get Event by ID",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Event",
+    "eventsPolled": "New or Updated Event; Event Ends; Event Start (Time Before); New Event Matching Search; Event Cancelled; New Calendar",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-calendar.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds guests to an existing event.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Calendar*, Event ID*, Attendees*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Add Attendees to Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates an event from a plain-language phrase.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Calendar*, Event Text*, Send Updates",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Quick Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates an event with a title, time, guests and options.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Calendar*, Title*, Start Time*, End Time, Location, Description, Color, Attendees, Guests Can Modify, Guests Can Invite Others, Guests Can See Other Guests, Send Notifications*, Create Google Meet Link",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists events in a calendar, with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Calendar*, Event Types*, Search Term, Start Time, End Time, Expand Recurring Events",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing event; empty fields keep their value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Calendar*, Event ID*, Markdown, Title, Start Time, End Time, Location, Description, Color, Attendees, Guests Can Modify, Guests Can Invite Others, Guests Can See Other Guests",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Update Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an event from Google Calendar.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Calendar*, Event ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete Event"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Finds busy periods across calendars in a time range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Calendars*, Start Time*, End Time*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Busy/Free Periods in Calendar"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch event details by its unique ID from Google Calendar.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Calendar*, Event ID*, Max Attendees, Time Zone",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Event by ID"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an event is added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New or Updated Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new event is created in a calendar, or when you are invited to one.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an event ends.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Event Ends"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires at a specified amount of time before an event starts (e.g., a reminder).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Event Start (Time Before)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new event is created, or you are invited to one, that matches a specified search term.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Event Matching Search"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an event is canceled or deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Event Cancelled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Fires when a new calendar is created or becomes accessible.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Calendar"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/iam-admin/serviceaccounts",
+    "listPulls": "Events",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Busy/Free Periods in Calendar; Event by ID",
+    "nango": "google-calendar",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-calendar/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Create a key under [Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts): **Keys** > **Add key** > **JSON**. Share each calendar with the service account email, or set up [domain-wide delegation](https://support.google.com/a/answer/162106) and fill **User Email** to act as that user. Service Account JSON Key: Paste the whole JSON key file. User Email: Needed only with domain-wide delegation."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-calendar/how-to-register-your-own-google-calendar-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "7",
+    "userFields": "Service Account JSON Key*, User Email",
+    "whatItDoes": "Google Calendar is Google's calendar app for scheduling events and meetings."
+  }
+}

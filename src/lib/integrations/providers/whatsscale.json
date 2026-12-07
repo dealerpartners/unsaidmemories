@@ -1,0 +1,465 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "whatsscale",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Whatsscale",
+  "notes": {
+    "actionsCount": "41",
+    "apCategory": "Communication",
+    "apDescription": "Send WhatsApp messages, manage contacts, and automate conversations via WAHA",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-whatsscale",
+    "apPiece": "whatsscale",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/whatsscale",
+    "apVersion": "1.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library; Mailboxes / Messages; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To obtain your API key: 1. Log in to your WhatsScale account at https://whatsscale.com/dashboard 2. Navigate to Setting => API Keys section 3. Create a new API key if you don't have one already 4. Copy your API key and paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send a Message to a Contact; Send a Message to a Group; Send a Text to a Channel; Send a Message to a CRM Contact; Send an Image to a Contact; Send an Image to a Group; Send an Image to a Channel; Send an Image to a CRM Contact; Send a Video to a Contact; Send a Video to a Group; Send a Video to a Channel; Send a Video to a CRM Contact; Send a Document to a Contact; Send a Document to a Group; Send a Document to a CRM Contact; Update a CRM Contact; Add Tags to a CRM Contact; Remove a Tag from a CRM Contact; Create a CRM Contact; Send an Audio Message (By ID); Send a Location (By ID); Send a Poll (By ID); Add Participants to a Group; Remove Participants from a Group; Promote Group Admins; Demote Group Admins; Post a Text Status; Post an Image Status; Post a Video Status",
+    "canDelete": "Delete a CRM Contact; Leave a Group",
+    "canRead": "Get a CRM Contact; Find a CRM Contact by Phone; List CRM Contacts; List CRM Tags; List Group Participants; Check WhatsApp Number; List WhatsApp Sessions; List WhatsApp Contacts; List WhatsApp Groups",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsInstant": "Watch Channel Messages; Watch Group Messages; Watch Incoming Messages; Watch Specific Group Messages; Watch Specific Channel Messages",
+    "icon": "https://cdn.activepieces.com/pieces/whatsscale.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a text message to a WhatsApp contact selected from your contact list",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Contact*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send a Message to a Contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a text message to a WhatsApp group selected from your group list",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send a Message to a Group"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a text message to a WhatsApp Channel",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Channel*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send a Text to a Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a text message to a contact from your WhatsScale CRM",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, CRM Contact*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send a Message to a CRM Contact"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Send an image to a WhatsApp contact selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Contact*, Image*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send an Image to a Contact"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Send an image to a WhatsApp group selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Image*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send an Image to a Group"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Broadcast an image to a WhatsApp Channel selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Channel*, Image*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send an Image to a Channel"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Send an image to a WhatsScale CRM contact selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, CRM Contact*, Image*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send an Image to a CRM Contact"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Send a video to a WhatsApp contact selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Contact*, Video*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send a Video to a Contact"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Send a video to a WhatsApp group selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Video*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send a Video to a Group"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Broadcast a video to a WhatsApp Channel selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Channel*, Video*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send a Video to a Channel"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Send a video to a WhatsScale CRM contact selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, CRM Contact*, Video*, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send a Video to a CRM Contact"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Send a document to a WhatsApp contact selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Contact*, Document*, Filename, Caption",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send a Document to a Contact"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Send a document to a WhatsApp group selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Document*, Filename, Caption",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send a Document to a Group"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Send a document to a WhatsScale CRM contact selected from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, CRM Contact*, Document*, Filename, Caption",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send a Document to a CRM Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a CRM contact by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CRM Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get a CRM Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the name or tags of an existing CRM contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "CRM Contact*, Name, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update a CRM Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a contact from your WhatsScale CRM",
+        "direction": "Your app -> service (deletes)",
+        "fields": "CRM Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete a CRM Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add one or more tags to an existing CRM contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "CRM Contact*, Tags*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tags to a CRM Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a single tag from a CRM contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "CRM Contact*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove a Tag from a CRM Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new contact to your WhatsScale CRM",
+        "direction": "Your app -> service (writes)",
+        "fields": "Phone Number*, Name, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create a CRM Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up a CRM contact using their phone number",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Phone Number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find a CRM Contact by Phone"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a paginated list of CRM contacts with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter by Tag, Search, Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List CRM Contacts"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List every unique tag currently used across CRM contacts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List CRM Tags"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Send an audio file to a contact, group, channel, or CRM contact by ID rather than picking from a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Recipient Type*, Recipient ID*, Audio*, Send as Voice Note, Filename, Caption",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send an Audio Message (By ID)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send GPS coordinates to a contact, group, channel, or CRM contact by ID rather than picking from a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Recipient Type*, Recipient ID*, Latitude*, Longitude*, Location Name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send a Location (By ID)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send an interactive poll to a contact, group, channel, or CRM contact by ID rather than picking from a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Recipient Type*, Recipient ID*, Question*, Options*, Allow Multiple Answers",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send a Poll (By ID)"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add contacts to a WhatsApp group, both selected from dropdowns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Participants*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Participants to a Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove members from a WhatsApp group, both selected from dropdowns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Participants*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove Participants from a Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Grant admin rights to members of a WhatsApp group, both selected from dropdowns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Participants*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Promote Group Admins"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Revoke admin rights from members of a WhatsApp group, both selected from dropdowns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Group*, Participants*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Demote Group Admins"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Make the connected session leave a WhatsApp group selected from the dropdown.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "WhatsApp Session*, Group*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Leave a Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the members of a WhatsApp group selected from the dropdown, and their roles.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "WhatsApp Session*, Group*, Limit, Offset",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Group Participants"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a text-only WhatsApp Status (story) with an optional background color.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Text*, Background Color",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Post a Text Status"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post an image WhatsApp Status (story) with an optional caption.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Image*, Caption",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Post an Image Status"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a video WhatsApp Status (story) with an optional caption.",
+        "direction": "Your app -> service (writes)",
+        "fields": "WhatsApp Session*, Video*, Caption",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Post a Video Status"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Check if a phone number has WhatsApp",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "WhatsApp Session*, Phone Number*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Check WhatsApp Number"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List every WhatsApp session (device) connected to this account, and its status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List WhatsApp Sessions"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List the raw WhatsApp contacts synced to a session. Not the same as the WhatsScale CRM contacts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "WhatsApp Session*, Limit",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List WhatsApp Contacts"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List the WhatsApp groups a session belongs to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "WhatsApp Session*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List WhatsApp Groups"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is posted to any WhatsApp Channel (includes own posts).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Watch Channel Messages"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new message is received in any WhatsApp group.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Watch Group Messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new 1-on-1 WhatsApp message is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Watch Incoming Messages"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new message is received in a specific WhatsApp group.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Watch Specific Group Messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is posted to a specific WhatsApp Channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Watch Specific Channel Messages"
+      }
+    ],
+    "keySource": "https://whatsscale.com/dashboard",
+    "listPulls": "CRM Contacts; CRM Tags; Group Participants; WhatsApp Sessions; WhatsApp Contacts; WhatsApp Groups",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "a CRM Contact; a CRM Contact by Phone; Check WhatsApp Number",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your API key: 1. Log in to your WhatsScale account at https://whatsscale.com/dashboard 2. Navigate to Setting => API Keys section 3. Create a new API key if you don't have one already 4. Copy your API key and paste it here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "WhatsScale automates WhatsApp messages and contacts."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "api_base_url": "https://circleback.ai/api",
+  "category": "other",
+  "code": "circleback",
+  "docs_url": "https://nango.dev/docs/api-integrations/circleback",
+  "is_enabled": true,
+  "name": "Circleback",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://circleback.ai/api",
+    "appModules": "Calendar / Mailboxes (meeting notes)",
+    "auth_mode": "API_KEY",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://circleback.ai/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Circleback account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/people?limit=1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/circleback.png",
+    "iconSource": "mixed",
+    "keySource": "https://circleback.ai",
+    "loginType": "API key",
+    "nango": "circleback",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/circleback",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Circleback, you need:",
+      "1. API Key \u2014 a personal API key (cb_) created in Circleback settings. Requests made with it read the meetings of the Circleback user who created it.",
+      "This guide will walk you through obtaining  API key from Circleback.",
+      "Prerequisites",
+      "- A Circleback account with access to the meetings you want to sync. Each person connects their own key; there is no workspace-wide key that reads other users' meetings.",
+      "Step 1: Obtaining  API key",
+      "1. Log in to Circleback (https://circleback.ai) and open Settings from the account menu.",
+      "2. Select API keys in the settings sidebar.",
+      "3. Click Create API key. Circleback shows the full secret (cb_...) once at creation time; the key list only shows masked previews afterwards, and a deleted key cannot be retrieved.",
+      "4. Copy the secret somewhere secure until you have pasted it into Nango.",
+      "Treat this API key as a password: never put it in source code, URLs, logs, or client-side applications. Nango stores it encrypted and only uses it server-side to call the Circleback API on  behalf.",
+      "Step 2: Enter  API key in the Connect UI",
+      "Once you have  API key:",
+      "1. Open the form where you need to authenticate with Circleback.",
+      "2. Enter  API Key in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Circleback."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/circleback/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Circleback takes AI meeting notes and action items."
+  }
+}

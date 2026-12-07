@@ -1,0 +1,568 @@
+{
+  "api_base_url": "https://demo.docusign.net",
+  "category": "other",
+  "code": "docusign-sandbox",
+  "docs_url": "https://nango.dev/docs/api-integrations/docusign-sandbox",
+  "is_enabled": true,
+  "name": "DocuSign (Sandbox)",
+  "notes": {
+    "actionsCount": 47,
+    "activepiecesMatch": "Docusign",
+    "apiBaseUrl": "https://demo.docusign.net",
+    "appModules": "Files / My library",
+    "auth_mode": "OAUTH2",
+    "canCreate": "AI text / analysis; Design / mockup; Email; File / document; Invoice / payment / subscription; Record native to this service; Teammate / role",
+    "canDelete": "File / document; Record native to this service; Teammate / role",
+    "canRead": "Contact / company / deal; Design / mockup; File / document; Record native to this service; Teammate / role",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://account-d.docusign.com/oauth/auth",
+      "baseUrl": "https://demo.docusign.net",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://account-d.docusign.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "brands; connect-configurations; custom-fields; envelopes; folders; groups; permission-profiles; signing-groups; templates; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/docusign-sandbox.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Add users to a group",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-group-users"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a Connect webhook configuration to receive envelope event notifications.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-connect-configuration"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Configure a DocuSign Connect webhook that fires when any recipient opens or views a document, without needing to know the underlying \"recipient-delivered\" event name.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-document-opened-trigger"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create an envelope using a template, supplying role assignments and pre-fill data.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-envelope-from-template"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create or send an envelope with documents and recipients",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-envelope"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a DocuSign Connect webhook that publishes JSON notifications for any chosen set of envelope, recipient, template or other events.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-event-subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create one or more custom groups.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-group"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Add signature, date, text, checkbox and other tabs to a recipient on a draft envelope.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-recipient-tabs"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate an embedded signing URL for a recipient",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "create-recipient-view"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Create a reusable envelope template with documents, roles, and tabs.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "create-template"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new account user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a Connect webhook configuration",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-connect-configuration"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Remove recipients from a draft envelope.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-envelope-recipients"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move a draft envelope to the recycle bin (soft delete).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-envelope"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete one or more custom groups",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Close/remove users from the account.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve all account-level settings and feature flags.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account-settings"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a specific brand by ID. Requires Branding feature (enterprise plans).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-brand"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve the audit trail for an envelope.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-envelope-audit-events"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve form field (tab) data filled in by recipients.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-envelope-form-data"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a single envelope's metadata.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-envelope"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Retrieve a template by ID including documents, recipients, and tabs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-template"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a user's detailed profile and settings.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List branding profiles for the account. Requires Branding feature (enterprise plans).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-brands"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List Connect (webhook) configurations for the account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-connect-configurations"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List document metadata for an envelope (no binary download).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-envelope-documents"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List all recipients for an envelope.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-envelope-recipients"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Search and list envelopes with filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-envelopes"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List envelopes contained in a specific folder.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-folder-envelopes"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List all envelope folders for the authenticated user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-folders"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users that belong to a specific group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all account groups.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all permission profiles for the account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-permission-profiles"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve all tabs for a specific recipient in an envelope.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-recipient-tabs"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List signing groups (shared signature groups) for the account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-signing-groups"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List recipient roles defined in a template",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-template-recipients"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List account templates with optional search and pagination",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-templates"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List account users with optional filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove users from a group.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-group-users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing Connect webhook configuration.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-connect-configuration"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update recipients on a draft envelope",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-envelope-recipients"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update a draft envelope's fields (subject, email body, expiration, etc.).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-envelope"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a group's name or permission profile.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-group"
+      },
+      {
+        "dataType": "Email",
+        "description": "Update tabs on a recipient in a draft envelope.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-recipient-tabs"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Update a template's metadata: name, description, emailSubject, or emailBlurb.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "update-template"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user's profile or settings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Void a sent envelope that has not yet been completed.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "void-envelope"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync branding profiles. Requires Branding feature (enterprise plans).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "brands"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Sync Connect webhook configurations with full-refresh delete tracking",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "connect-configurations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync account-level custom field definitions (text and list types).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "custom-fields"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync envelope metadata incrementally by last-modified date.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "envelopes"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync envelope folder structure with full-refresh delete tracking.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "folders"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync account groups with full-refresh delete tracking.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync account permission profiles with full-refresh delete tracking.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "permission-profiles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync signing groups (shared signature pools) with full-refresh delete tracking.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "signing-groups"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Sync template metadata with full-refresh delete tracking.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "templates"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync account users with full-refresh delete tracking.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "docusign-sandbox",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/docusign-sandbox",
+    "registerGuide": "https://nango.dev/docs/api-integrations/docusign-sandbox/how-to-register--own-docusign-sandbox-oauth-app",
+    "setupInstructions": [
+      "DocuSign (Sandbox) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A DocuSign (Sandbox) window opens. Sign in with the DocuSign (Sandbox) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own DocuSign (Sandbox) OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/docusign-sandbox/how-to-register--own-docusign-sandbox-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/docusign-sandbox",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 10,
+    "whatItDoes": "DocuSign is an electronic signature service (test environment)."
+  }
+}

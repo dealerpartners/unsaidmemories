@@ -1,0 +1,305 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "mailchimp",
+  "docs_url": "https://nango.dev/docs/integrations/all/mailchimp",
+  "is_enabled": true,
+  "name": "Mailchimp",
+  "notes": {
+    "actionsCount": "17",
+    "apAuthorizeUrl": "https://login.mailchimp.com/oauth2/authorize",
+    "apCategory": "Marketing & Social",
+    "apDescription": "All-in-One integrated marketing platform for managing audiences, sending campaigns, tracking engagement, and automating lifecycle communications.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-mailchimp",
+    "apPiece": "mailchimp",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mailchimp",
+    "apTokenUrl": "https://login.mailchimp.com/oauth2/token",
+    "apVersion": "0.5.10",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Operations & Orders; Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add or Update Subscriber; Add Note to Subscriber; Add Subscriber to Tag; Remove Subscriber from Tag; Update Member in an Audience (List); Create Campaign; Create Audience; Create Tag; Send Campaign; Create Custom Event",
+    "canDelete": "Archive Subscriber; Unsubscribe Email",
+    "canRead": "Get Campaign Report; Find Campaign; Find Customer; Find Tag; Find Subscriber",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://login.mailchimp.com/oauth2/authorize",
+      "baseUrl": "https://${connectionConfig.dc}.api.mailchimp.com",
+      "connectionFields": [
+        {
+          "description": "The data center for your account",
+          "name": "dc",
+          "required": true,
+          "secret": false,
+          "title": "Data Center"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://login.mailchimp.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "Member Subscribed to Audience; Member Unsubscribed from Audience; New Campaign; Link Clicked; Email Opened; Subscriber Updated; New Customer; New Order; New Segment Tag Subscriber",
+    "howToGetClient": "Mailchimp > Profile > Extras > Registered apps > Register An App; enter redirect URI.",
+    "icon": "https://cdn.activepieces.com/pieces/mailchimp.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a new subscriber to an audience or update existing subscriber",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email Address*, Status if New*, Email Type, Status, First Name, Last Name, Language, VIP, Skip Merge Validation",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add or Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a note to a subscriber in your Mailchimp audience.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email Address*, Note Content*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Note to Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a subscriber to a specific tag in your Mailchimp audience.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email Address*, Tag Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Subscriber to Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a subscriber from a specific tag in your Mailchimp audience.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email Address*, Tag Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Subscriber from Tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a member in an existing Mailchimp audience (list)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Audience*, Status*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update Member in an Audience (List)"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new Mailchimp campaign",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Type*, Audience*, Subject Line*, Campaign Title*, From Name*, From Email*, Reply To Email*, To Name, Content Type*, Content URL, Template ID, HTML Content",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get comprehensive report details for a specific sent campaign including opens, clicks, bounces, and performance metrics",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign*, Include Fields, Exclude Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Campaign Report"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new audience (list) in your Mailchimp account",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Name*, Company*, Address Line 1*, Address Line 2, City*, State/Province, ZIP/Postal Code, Country*, Phone, Permission Reminder*, Default From Name*, Default From Email*, Default Subject*, Language*, Email Type Option, Use Archive Bar, Notify on Subscribe, Notify on Unsubscribe, Double Opt-in, Marketing Permissions",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Archive an existing audience member",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Audience*, Subscriber Hash or Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Archive Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe an email address from an audience",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Audience*, Email Address*, Skip Merge Validation, Skip Duplicate Check, Update Existing",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Search all campaigns for the specified query terms",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Fields, Exclude Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a customer by email address in a store",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store*, Email Address*, Include Fields, Exclude Fields, Count, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Search for tags on a list by name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audience*, Tag Name",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Search for subscribers across all lists or within a specific list. This action provides comprehensive subscriber information including merge fields, interests, and activity data.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audience*, Email Address*, Include Fields, Exclude Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new tag in a Mailchimp audience",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Tag Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Send a draft campaign to the subscribers in its audience, segment, or tag",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Send Campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Log a custom event for an existing subscriber, for use in automations and segmentation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email Address*, Event Name*, Properties",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Custom Event"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a new subscriber joins your Mailchimp audience. This trigger captures new subscriptions, opt-ins, and audience growth events with comprehensive subscriber information.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Member Subscribed to Audience"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a subscriber unsubscribes from your Mailchimp audience. This trigger captures unsubscribe events, opt-outs, and audience churn with comprehensive subscriber information for retention analysis.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Member Unsubscribed from Audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a new campaign is created or sent",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a recipient clicks a specified link in a campaign",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Link Clicked"
+      },
+      {
+        "dataType": "Email",
+        "description": "Fires when a recipient opens a an email in a specific campaign",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Opened"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a subscriber profile is updated, including changes to merge fields, interests, or contact information. This trigger captures profile updates, new subscriptions, and subscriber modifications.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new customer is added to a connected store",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Fires when a new order is created in the connected store",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a subscriber joins a specific segment or tag",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Segment Tag Subscriber"
+      }
+    ],
+    "listPulls": "Campaign; Customer; Tag; Subscriber",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Campaign Report",
+    "nango": "mailchimp",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/mailchimp/callback",
+    "registerPortal": "https://admin.mailchimp.com/account/oauth2/",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/mailchimp",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "9",
+    "whatItDoes": "Mailchimp is the best-known email marketing platform for small businesses, managing audiences, newsletters, and automated campaigns."
+  }
+}

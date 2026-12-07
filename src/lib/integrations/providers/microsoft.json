@@ -1,0 +1,387 @@
+{
+  "api_base_url": "https://graph.microsoft.com",
+  "category": "other",
+  "code": "microsoft",
+  "docs_url": "https://nango.dev/docs/api-integrations/microsoft",
+  "is_enabled": true,
+  "name": "Microsoft",
+  "notes": {
+    "actionsCount": 31,
+    "apiBaseUrl": "https://graph.microsoft.com",
+    "appModules": "Mailboxes; Calendar; Files / My library",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Record native to this service; Teammate / role",
+    "canDelete": "Record native to this service; Teammate / role",
+    "canRead": "Contact / company / deal; Record native to this service; Teammate / role",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+      "baseUrl": "https://graph.microsoft.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+      "verify": null
+    },
+    "eventsPolled": "applications; directory-roles; groups; organizations; service-principals; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/microsoft.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a member (user, group, or service principal) to a group in Microsoft.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-group-member"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new application in Microsoft Entra ID",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "create-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a group in Microsoft",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a service principal in Microsoft Entra ID for an existing application.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "create-service-principal"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user in Microsoft Azure AD",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete or archive an application in Microsoft.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete or archive a group in Microsoft",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a service principal in Microsoft Entra ID",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-service-principal"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete or archive a user in Microsoft",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single application from Microsoft.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single directory role from Microsoft.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-directory-role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single group from Microsoft.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-group"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single organization from Microsoft.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single service principal from Microsoft.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-service-principal"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user from Microsoft",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List applications from Microsoft Graph API",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-applications"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List devices from Microsoft Graph",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-devices"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all members (users and service principals) assigned to a directory role in Microsoft.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-directory-role-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List directory roles from Microsoft Graph. Returns activated directory roles in the tenant.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-directory-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all direct members of a group in Microsoft",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List groups from Microsoft",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations from Microsoft Graph.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List service principals from Microsoft Graph",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-service-principals"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all groups, directory roles, and administrative units that a user is a member of in Microsoft.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-memberships"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users from Microsoft",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove a member from a group in Microsoft.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-group-member"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an application in Microsoft Entra",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a group in Microsoft.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-group"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the properties of a Microsoft organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a service principal in Microsoft Entra ID.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-service-principal"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user in Microsoft Entra ID",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync applications from Microsoft Graph",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "applications"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync directory roles from Microsoft",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "directory-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync groups from Microsoft Graph with incremental delta tracking",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync organizations from Microsoft",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organizations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync service principals from Microsoft Graph",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "service-principals"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users from Microsoft",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "microsoft",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/microsoft",
+    "registerGuide": "https://nango.dev/docs/api-integrations/microsoft/how-to-register--own-microsoft-api-oauth-app",
+    "setupInstructions": [
+      "Microsoft connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Microsoft window opens. Sign in with the Microsoft account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own Microsoft OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/microsoft/how-to-register--own-microsoft-api-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 6,
+    "whatItDoes": "Microsoft account login covering Microsoft 365 and Microsoft Graph."
+  }
+}

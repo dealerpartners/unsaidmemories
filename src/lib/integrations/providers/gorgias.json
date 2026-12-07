@@ -1,0 +1,152 @@
+{
+  "api_base_url": null,
+  "category": "commerce_channel",
+  "code": "gorgias",
+  "docs_url": "https://nango.dev/docs/integrations/all/gorgias",
+  "is_enabled": true,
+  "name": "Gorgias",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Helpdesk platform for ecommerce teams to manage tickets, customers, and support conversations.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-gorgias",
+    "apPiece": "gorgias",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/gorgias",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Support",
+    "authFields": [
+      {
+        "help": "To connect your Gorgias account: 1. Copy your helpdesk subdomain (for example, \\`acme\\` from \\`https://acme.gorgias.com\\`). 2. In Gorgias, create or copy an API key. 3. Use the email address associated with that API key. Authentication uses HTTP Basic auth with \\`email:api_key\\`.",
+        "label": "Gorgias"
+      },
+      {
+        "help": "Your Gorgias subdomain only, for example `acme` from https://acme.gorgias.com.",
+        "label": "Helpdesk Domain"
+      },
+      {
+        "help": "The email address associated with your Gorgias API key.",
+        "label": "Email Address"
+      },
+      {
+        "help": "Your Gorgias API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Ticket; Update Ticket; Create Message",
+    "canRead": "Get Ticket; List Tickets; Get Customer",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.subdomain}.gorgias.com/oauth/authorize",
+      "baseUrl": "https://${connectionConfig.subdomain}.gorgias.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Gorgias account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Gorgias Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.gorgias.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Create a Gorgias partner account, create a draft app; draft gives Client ID and Secret. Public listing needs Gorgias approval.",
+    "icon": "https://cdn.activepieces.com/pieces/gorgias.png",
+    "integrationPoints": [
+      {
+        "dataType": "Support ticket",
+        "description": "Create a new Gorgias ticket with an initial message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Address*, To Address*, Subject*, Message*, Channel*, Via*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Retrieve a Gorgias ticket by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Ticket ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Update a Gorgias ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket ID*, Subject, Status, Channel, Customer ID, Customer Email, From Agent, Is Unread, Spam, External ID",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List Gorgias tickets with cursor-based pagination support.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID, Cursor, Limit, Order By",
+        "kind": "Action",
+        "module": "Support",
+        "name": "List Tickets"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a reply or message on an existing Gorgias ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket ID*, From Agent*, Sender ID*, Receiver ID*, From Address*, To Address*, Message*, Subject, Channel*, Via*, Sent Datetime",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a Gorgias customer by ID or find one by email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID, Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://acme.gorgias.com",
+    "listPulls": "Tickets",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Ticket; Customer",
+    "nango": "gorgias",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/gorgias/callback",
+    "registerPortal": "https://developers.gorgias.com/docs/oauth2-authentication-for-creating-apps-with-gorgias",
+    "setupInstructions": [
+      "To connect your Gorgias account: 1. Copy your helpdesk subdomain (for example, `acme` from `https://acme.gorgias.com`). 2. In Gorgias, create or copy an API key. 3. Use the email address associated with that API key. Authentication uses HTTP Basic auth with `email:api_key`. Helpdesk Domain: Your Gorgias subdomain only, for example `acme` from https://acme.gorgias.com. Email Address: The email address associated with your Gorgias API key. API Key: Your Gorgias API key."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/gorgias",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Helpdesk Domain*, Email Address*, API Key*",
+    "whatItDoes": "Gorgias is a help desk built for e-commerce stores, especially Shopify."
+  }
+}

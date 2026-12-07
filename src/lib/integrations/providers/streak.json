@@ -1,0 +1,285 @@
+{
+  "api_base_url": "https://api.streak.com/api",
+  "category": "other",
+  "code": "streak",
+  "docs_url": "https://nango.dev/docs/api-integrations/streak",
+  "is_enabled": true,
+  "name": "Streak",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Sales & Customers",
+    "apDescription": "CRM built into Gmail. Manage pipelines, boxes, tasks, comments, contacts and organizations from your flows.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-streak",
+    "apPiece": "streak",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/streak",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar; Marketing & Social; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your personal Streak API key. **How to get your API key:** 1. Open Gmail with the Streak Chrome extension installed. 2. Click the Streak icon in the right sidebar. 3. Click the **Settings** (gear) button, then go to **Integrations**. 4. In the **Streak API** section, click **Create New Key** and copy the key. Your API key gives full access to your Streak account \u2014 keep it secret.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Box; Update Box; Create Stage; Create Task; Create Comment; Create or Find Contact; Create or Find Organization",
+    "canRead": "Get Box; Find Boxes; Get Current User",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.streak.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key for your Streak account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/users/me",
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Box; Updated Box; Box Stage Changed; Box Moved to Different Pipeline; New Comment; New Task; Task Completed; Task Due; New Meeting or Call Log; New Contact; Updated Contact",
+    "icon": "https://cdn.activepieces.com/pieces/streak.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new box (record) in a pipeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Name*, Stage, Notes, Assigned To (Emails)",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Box"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the name, notes, stage, assignees, or custom fields on an existing box.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Box*, New Name, Stage, Clear Notes, Notes, Assigned To (Emails), Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Box"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a single box with its current stage, fields, and counts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Pipeline*, Box*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Box"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search boxes by name or query. Returns matching boxes across all pipelines, optionally filtered to one pipeline.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Pipeline",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Boxes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new stage (column) to a pipeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Stage Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Stage"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task on a box.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Box*, Task Text*, Due Date, Assigned To (Emails)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to a box.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Box*, Message*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact in a team. If a contact with the same email already exists, return that contact instead of creating a duplicate.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Email Addresses*, First Name, Last Name, Title, Phone Numbers, Addresses, Twitter Handle, LinkedIn Handle, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an organization in a team. If an organization with the same domain already exists, return that organization instead of creating a duplicate.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Organization Name, Domains, Industry, Employee Count, Phone Numbers, Addresses, Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Find Organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the Streak user associated with the connected API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new box is created in the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Box"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a field on a box is updated in the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Box"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a box moves between stages in the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Box Stage Changed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a box is moved out of (or into) the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Box Moved to Different Pipeline"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a comment is added to a box in the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is created on a box in the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task on a box in the selected pipeline is marked complete.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Completed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task becomes due (but has not yet been completed) on a box in the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Due"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a meeting note or call log is created on a box in the selected pipeline.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Meeting or Call Log"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created in the selected team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact in the selected team is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Contact"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/streak/connect",
+    "listPulls": "Boxes",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Box; Current User",
+    "nango": "streak",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your personal Streak API key. **How to get your API key:** 1. Open Gmail with the Streak Chrome extension installed. 2. Click the Streak icon in the right sidebar. 3. Click the **Settings** (gear) button, then go to **Integrations**. 4. In the **Streak API** section, click **Create New Key** and copy the key. Your API key gives full access to your Streak account \u2014 keep it secret."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/streak",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "11",
+    "userFields": "API Key",
+    "whatItDoes": "Streak is a CRM built directly into Gmail."
+  }
+}

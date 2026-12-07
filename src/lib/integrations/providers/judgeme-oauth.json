@@ -1,0 +1,251 @@
+{
+  "api_base_url": "https://api.judge.me",
+  "category": "commerce_channel",
+  "code": "judgeme-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/judgeme-oauth",
+  "is_enabled": true,
+  "name": "Judge.me (OAuth)",
+  "notes": {
+    "actionsCount": 18,
+    "apiBaseUrl": "https://api.judge.me",
+    "appModules": "Catalog & Design > Products / Listings / SKUs; Marketing & Social",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Email; Invoice / payment / subscription; Product / inventory; Record native to this service",
+    "canDelete": "Invoice / payment / subscription",
+    "canRead": "Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.judge.me/oauth/authorize",
+      "baseUrl": "https://api.judge.me",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://judge.me/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "orders; products; reviews",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/judgeme-oauth.jpg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new review for a product.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-review"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Register a webhook subscription for a review lifecycle event.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Remove a webhook subscription by id.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fetch the ready-to-render review widget/badge HTML for one or more products.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product-review-widget"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fetch a single product by its Judge.me product id",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a single review by its Judge.me review id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-review"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a single reviewer profile by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-reviewer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch specific named settings for the shop.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-shop-settings"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List orders known to Judge.me for this shop within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-orders"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List products known to Judge.me for this shop.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-products"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List reviews for the shop with optional filters",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-reviews"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List webhook subscriptions configured for the shop.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Publish (show) a previously hidden review.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "publish-review"
+      },
+      {
+        "dataType": "Email",
+        "description": "Post a public reply to a review, shown on the storefront widget.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "reply-to-review"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Resolve a platform product id to the internal Judge.me product id.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "resolve-product-by-external-id"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send a manual review request email for an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "send-manual-review-request"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send a private email reply to a reviewer instead of posting publicly.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "send-private-review-reply"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Hide a published review from the storefront.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "unpublish-review"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync orders known to Judge.me for the shop.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "orders"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync all products known to Judge.me for the shop.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync all reviews for the shop.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "reviews"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "judgeme-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/judgeme-oauth",
+    "registerGuide": "https://nango.dev/docs/api-integrations/judgeme-oauth/how-to-register--own-judgeme-oauth-api-oauth-app",
+    "setupInstructions": [
+      "Overview",
+      "To connect with Judge.me, you need:",
+      "1. Shop domain \u2013 The domain of the e-commerce store connected to  Judge.me account.",
+      "This guide walks you through finding this value.",
+      "Prerequisites",
+      "- A Judge.me account with an app installed on  store.",
+      "Instructions",
+      "Step 1: Finding  shop domain",
+      "shop domain is the domain of the e-commerce store connected to Judge.me (e.g. example.myshopify.com). You can find it in  store admin's URL or domain settings.",
+      "Step 2: Authorize in Nango",
+      "1. Open the Nango Connect form.",
+      "2. Enter  Shop domain in the field provided.",
+      "3. Continue through the flow to log in to Judge.me and authorize access.",
+      "You are now connected to Judge.me."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/judgeme-oauth/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "userFields": "Shop Domain",
+    "whatItDoes": "Judge.me collects and displays product reviews for online stores."
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "lobstermail",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Lobstermail",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Communication",
+    "apDescription": "Email infrastructure for AI agents \u2014 create inboxes, send and receive email, search, threads, and webhooks.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-lobstermail",
+    "apPiece": "lobstermail",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/lobstermail",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes",
+    "authFields": [
+      {
+        "help": "To get your LobsterMail API key: 1. Sign up or log in at **https://lobstermail.ai** 2. Go to **Settings \u2192 API Keys** 3. Click **Create New Key** 4. Copy the key \u2014 it starts with \\`lm_sk_test_\\` (sandbox) or \\`lm_sk_live_\\` (production) Need help? See https://lobstermail.ai/docs",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Inbox; Send Email",
+    "canDelete": "Delete Inbox",
+    "canRead": "Get Inbox; List Inboxes; List Emails; Get Email; Search Emails; Get Account",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Email Received; New Email Thread; Thread Reply Received; Email Bounced; Email Sent",
+    "icon": "https://cdn.activepieces.com/pieces/lobstermail.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Create a new email inbox on LobsterMail.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Display Name, Email Username, Domain",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Inbox"
+      },
+      {
+        "dataType": "Email",
+        "description": "Get details for a single inbox including its address, status, and settings.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Inbox*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Inbox"
+      },
+      {
+        "dataType": "Email",
+        "description": "Permanently delete an inbox and release its address. This action cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Inbox*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Delete Inbox"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all email inboxes on the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Inboxes"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send an email from one of your LobsterMail inboxes. Requires a verified account (Tier 1+).",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*, Subject*, Body (Plain Text), Body (HTML), CC, In-Reply-To Message ID, Thread ID",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "List emails in a specific inbox.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Inbox*, Direction, Unread Only, Limit",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Emails"
+      },
+      {
+        "dataType": "Email",
+        "description": "Get a single email with full body content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Inbox*, Email ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Search emails across inboxes using full-text search and optional filters. Rate limited to 30 requests/minute.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Inbox, Direction, Sender Filter, Has Attachments, Limit",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Search Emails"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get account details including subscription tier, usage, and sending limits.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers instantly when a new email is received in an inbox.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email Received"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a brand-new conversation (thread) is started in an inbox.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email Thread"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when someone replies to an existing email thread. Useful for follow-up and support automation.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Thread Reply Received"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when an outbound email fails to deliver. Use this to update CRM records, retry with a different address, or alert your team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Bounced"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when an outbound email is successfully delivered. Use for audit logs, CRM updates, or confirming delivery.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Sent"
+      }
+    ],
+    "keySource": "https://lobstermail.ai",
+    "listPulls": "Inboxes; Emails; Emails",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Inbox; Email; Account",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your LobsterMail API key: 1. Sign up or log in at **https://lobstermail.ai** 2. Go to **Settings \u2192 API Keys** 3. Click **Create New Key** 4. Copy the key \u2014 it starts with `lm_sk_test_` (sandbox) or `lm_sk_live_` (production) Need help? See https://lobstermail.ai/docs"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "LobsterMail creates email inboxes for AI agents to send and receive mail."
+  }
+}

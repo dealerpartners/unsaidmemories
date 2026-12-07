@@ -1,0 +1,94 @@
+{
+  "api_base_url": "https://api.supadata.ai",
+  "category": "other",
+  "code": "supadata",
+  "docs_url": "https://nango.dev/docs/api-integrations/supadata",
+  "is_enabled": true,
+  "name": "Supadata",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Data",
+    "apDescription": "YouTube Transcripts",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-supadata",
+    "apPiece": "supadata",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/supadata",
+    "apVersion": "0.2.1",
+    "appModules": "Calendar / Mailboxes (meeting notes)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Get Transcript",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.supadata.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Supadata API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/supadata.png",
+    "integrationPoints": [
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Fetches transcript of a YouTube video.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "YouTube URL*, Language Preference, Merge Text",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://supadata.ai",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Transcript",
+    "nango": "supadata",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your free Supadata API Key, sign up at [Supadata](https://supadata.ai) and then copy the key available in the [dashboard](https://dash.supadata.ai)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/supadata",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Supadata fetches YouTube and web video transcripts."
+  }
+}

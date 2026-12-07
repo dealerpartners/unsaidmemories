@@ -1,0 +1,93 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.atlassian.net",
+  "category": "other",
+  "code": "confluence-basic",
+  "docs_url": "https://nango.dev/docs/integrations/all/confluence-basic",
+  "is_enabled": true,
+  "name": "Confluence (Basic Auth)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Confluence",
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.atlassian.net",
+    "appModules": "Files / My library",
+    "auth_mode": "BASIC",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.atlassian.net",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The email address for your Confluence account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Email Address"
+        },
+        {
+          "description": "The API token for your Confluence account",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API token"
+        }
+      ],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/wiki/api/v2/spaces",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "keySource": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "loginType": "Username and password / API token",
+    "nango": "confluence-basic",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/confluence-basic",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Confluence's REST APIs using Basic Authentication, you need:",
+      "1. Email Address -  Atlassian account email address",
+      "2. API Token - A secure token that acts as  password for API access",
+      "3. Subdomain -  Atlassian domain (e.g. -domain.atlassian.net)",
+      "This guide will walk you through setting up Basic Authentication for Confluence.",
+      "Prerequisites:",
+      "- An Atlassian account",
+      "- Access to  Confluence instance",
+      "Step 1: Getting  API Token",
+      "1. Go to https://id.atlassian.com/manage-profile/security/api-tokens (https://id.atlassian.com/manage-profile/security/api-tokens)",
+      "2. Click \"Create Classic API token\"",
+      "3. Give  token a meaningful label (e.g. \"Nango Integration\") and an Expiry Date",
+      "4. Click \"Create\"",
+      "5. Copy the API token immediately - you won't be able to see it again",
+      "Important:",
+      "- Store this token securely and never share it. It provides the same access as  password.",
+      "- Basic authentication is not as secure as other methods. We recommend using it for scripts and manual calls to the REST APIs.",
+      "Note: As of March 13, 2024, API tokens have a lifespan of 1 to 365 days after which a new one has to be generated.",
+      "Step 2: Finding  Atlassian Domain",
+      "Atlassian domain is part of  Confluence URL. For example:",
+      "- If you access Confluence at https://-company.atlassian.net",
+      "- Then  domain is -company",
+      "Step 3: Connecting to Confluence",
+      "To authenticate:",
+      "1. Enter  Atlassian account email address",
+      "2. Enter  API token in the password field",
+      "3. Enter  Atlassian domain (without .atlassian.net)",
+      "4. Click \"Connect\""
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/confluence-basic/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Email Address, API token, Confluence Subdomain",
+    "whatItDoes": "Confluence is Atlassian's team wiki and knowledge base."
+  }
+}

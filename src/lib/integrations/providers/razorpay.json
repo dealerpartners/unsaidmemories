@@ -1,0 +1,103 @@
+{
+  "api_base_url": "https://api.razorpay.com",
+  "category": "payments",
+  "code": "razorpay",
+  "docs_url": "https://nango.dev/docs/integrations/all/razorpay",
+  "is_enabled": true,
+  "name": "Razorpay",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Finance",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-razorpay",
+    "apPiece": "razorpay",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/razorpay",
+    "apVersion": "0.2.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR",
+    "authFields": [
+      {
+        "help": "Enter your Key ID and Key Secret Login to your Dashboard with appropriate credentials. Select the mode (Test or Live) for which you want to generate the API key Navigate to Settings > API Keys > Generate Key to generate keys for the selected mode. The Key ID and Key Secret appear in a pop-out window.",
+        "label": "Key ID"
+      },
+      {
+        "help": null,
+        "label": "Key Secret"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Payment Link",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.razorpay.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Key ID",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Key ID"
+        },
+        {
+          "description": "Your Key Secret",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Key Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/orders",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/razorpay.png",
+    "integrationPoints": [
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a payment link",
+        "direction": "Your app -> service (writes)",
+        "fields": "Amount*, Currency*, Reference ID, Description, Customer Name, Customer Contact*, Notify via SMS, Customer Email, Notify via Email, Notes, Callback URL, Callback Method",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Link"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/razorpay/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "razorpay",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Key ID and Key Secret Login to your Dashboard with appropriate credentials. Select the mode (Test or Live) for which you want to generate the API key Navigate to Settings > API Keys > Generate Key to generate keys for the selected mode. The Key ID and Key Secret appear in a pop-out window. Key ID: Key Secret:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/razorpay",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Key ID*, Key Secret*",
+    "whatItDoes": "Razorpay is a major Indian payment gateway."
+  }
+}

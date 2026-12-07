@@ -1,0 +1,188 @@
+{
+  "api_base_url": "https://api.twilio.com",
+  "category": "other",
+  "code": "twilio",
+  "docs_url": "https://nango.dev/docs/integrations/all/twilio",
+  "is_enabled": true,
+  "name": "Twilio",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Communication",
+    "apDescription": "Cloud communications platform for building SMS, Voice & Messaging applications",
+    "apLoginType": "BASIC_AUTH",
+    "apPackage": "@activepieces/piece-twilio",
+    "apPiece": "twilio",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/twilio",
+    "apVersion": "0.7.3",
+    "appModules": "CRM & Contacts > Parties (data check); Calendar / Mailboxes (meeting notes); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To find your credentials: 1. Sign in to the [Twilio Console](https://console.twilio.com). 2. On the home page, find **Account Info**. 3. Copy the **Account SID** and the **Auth Token** (click **Show** to reveal it).",
+        "label": "Account SID"
+      },
+      {
+        "help": "Starts with AC. Shown under Account Info in the Twilio Console.",
+        "label": "Auth Token"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Send SMS; Call Phone",
+    "canRead": "Phone Number Lookup; Get Message; Download Recording Media",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.twilio.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Twilio Account SID",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Account SID"
+        },
+        {
+          "description": "Your Twilio Auth Token",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Auth Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/2010-04-01/Accounts/${credentials.username}/Messages.json",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Incoming SMS; New Phone Number; New Recording; New Transcription; New Call",
+    "icon": "https://cdn.activepieces.com/pieces/twilio.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an SMS from one of your Twilio numbers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send SMS"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Look up the carrier and line type (mobile, landline) of a number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Phone Number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Phone Number Lookup"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Call a number and read a message aloud.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*, Message*, Voice, Language, Keys to Dial, Ring Timeout",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Call Phone"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get the status and details of a sent or received message.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message SID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Message"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Download a call recording as an audio file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Recording SID*, Format, Channels",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Download Recording Media"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when the selected Twilio number receives an SMS.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Incoming SMS"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Triggers when you add a new phone number to your account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "New Phone Number"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Triggers when a new call recording is added to your account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Recording"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Triggers when a new call recording transcription is completed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Transcription"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a call completes (incoming or outgoing).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Call"
+      }
+    ],
+    "keySource": "https://console.twilio.com",
+    "liveRequirements": "None listed",
+    "loginType": "Username & password",
+    "loginTypes": [
+      "Username & password"
+    ],
+    "lookupOnly": "Phone Number Lookup; Message; Recording Media",
+    "nango": "twilio",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To find your credentials: 1. Sign in to the [Twilio Console](https://console.twilio.com). 2. On the home page, find **Account Info**. 3. Copy the **Account SID** and the **Auth Token** (click **Show** to reveal it)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/twilio",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "5",
+    "userFields": "Username, Password",
+    "whatItDoes": "Twilio is the leading platform for sending and receiving text messages and phone calls from software."
+  }
+}

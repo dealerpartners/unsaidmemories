@@ -1,0 +1,348 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "zendesk",
+  "docs_url": "https://nango.dev/docs/api-integrations/zendesk",
+  "is_enabled": true,
+  "name": "Zendesk",
+  "notes": {
+    "actionsCount": "18",
+    "apAuthorizeUrl": "https://{subdomain}.zendesk.com/oauth/authorizations/new",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Customer service software and support ticket system",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-zendesk",
+    "apPiece": "zendesk",
+    "apScopes": "read write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zendesk",
+    "apTokenUrl": "https://{subdomain}.zendesk.com/oauth/tokens",
+    "apVersion": "0.5.3",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Files / My library; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Support; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "The email address you use to login to Zendesk",
+        "label": "API Token"
+      },
+      {
+        "help": "The API token you can generate in Zendesk",
+        "label": "Agent Email"
+      },
+      {
+        "help": "The subdomain of your Zendesk instance",
+        "label": "Token"
+      },
+      {
+        "help": null,
+        "label": "Organization (e.g activepieceshelp)"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Unique identifier (client ID), Secret",
+    "canCreate": "Create Ticket; Update Ticket; Add Tag to Ticket; Remove Tag(s) from Ticket; Attach File to Ticket; Add Comment to Ticket; Create Organization; Update Organization; Create User; Update User",
+    "canDelete": "Delete User",
+    "canRead": "Find Organization(s); Find Ticket(s); Find User(s); Find an Agent; Find a Group; Find Latest Comment",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.subdomain}.zendesk.com/oauth/authorizations/new",
+      "baseUrl": "https://${connectionConfig.subdomain}.zendesk.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Zendesk account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Zendesk Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.zendesk.com/oauth/tokens",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Ticket; Updated Ticket; Tag Added to Ticket; New Organization; New User; New Suspended Ticket; New Action on Ticket; Tag Added to User",
+    "eventsPolled": "New ticket in view; New Group",
+    "howToGetClient": "A per-account OAuth client is made in Admin Center > Apps and integrations > APIs > OAuth Clients. For one-click across all customers you need a global OAuth client, which requires Zendesk Marketplace partner approval.",
+    "icon": "https://cdn.activepieces.com/pieces/zendesk.png",
+    "integrationPoints": [
+      {
+        "dataType": "Support ticket",
+        "description": "Create a new ticket in Zendesk.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject, Comment Body, Comment HTML Body, Requester Email, Requester Name, Assignee Email, Priority, Type, Status, Tags, Organization*, Group, External ID, Collaborator Emails, Follower Emails, Due Date, Custom Fields, Public Comment, Brand, Forum Topic ID, Problem Ticket",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Modify ticket fields or status via API call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, Subject, Comment Body, Comment HTML Body, Public Comment, Assignee Email, Priority, Type, Status, Tags, Organization*, Group, External ID, Due Date, Custom Fields, Custom Status ID, Forum Topic ID, Collaborator Emails, Follower Emails, Requester Email, Safe Update, Updated Timestamp, Brand, Problem Ticket",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Ticket"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Apply one or more tags to a ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, Tags*, Safe Update, Updated Timestamp",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tag to Ticket"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove one or more tags from a ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, Tags*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag(s) from Ticket"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Attach a file to a ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Attach File to Ticket"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Append a public/private comment to a ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, Comment Body, Comment HTML Body, Public Comment, Author Email, Attachment Tokens, Via Followup Source ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment to Ticket"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new organization record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization Name*, Details, Notes, External ID, Group, Domain Names, Tags, Organization Fields, Shared Tickets, Shared Comments",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update existing organization fields.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Organization Name, Details, Notes, External ID, Group, Domain Names, Tags, Organization Fields, Shared Tickets, Shared Comments",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a new user to the Zendesk instance.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Email, Role, Custom Role, Organization*, Organization Name, Phone, Alias, Details, Notes, External ID, Time Zone, Locale, Verified, Active, Shared, Shared Agent, Moderator, Suspended, Restricted Agent, Only Private Comments, Report CSV, Skip Verify Email, Ticket Restriction, Signature, Group, Agent Brand Access, Tags, User Fields, Identities",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove a user and associated records from the account.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User*, Confirm Deletion*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search organizations by name, domain, external ID, or other criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Type*, Organization Name, Domain, External ID, Tag, Details, Custom Query, Sort By, Sort Order",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Organization(s)"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Search tickets by ID, field, or content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Type*, Date Time Filter, Ticket ID, Status, Priority, Type, Tag, Requester Email, Assignee Email, Content, Custom Query, Sort By, Sort Order",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Find Ticket(s)"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search users by email, name, role, or other criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Type*, Email Address, Name, Role, Organization, Tag, External ID, Custom Query, Sort By, Sort Order",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User(s)"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Find an agent by email or name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Search Value*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Find an Agent"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Find a group by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group Name*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find a Group"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Find the latest comment on a ticket.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Ticket*, Include Private Comments",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Latest Comment"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update existing user fields.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, Name, Email, Phone, Tags, User Fields",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when a new ticket is created in a view",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New ticket in view"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Fires when a new ticket is created (optionally filtered by organization). Requires a Zendesk Trigger with Notify active webhook.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Fires when an existing ticket is updated. Requires a Zendesk Trigger with Notify active webhook.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Updated Ticket"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a ticket update includes the specified tag. Requires a Zendesk Trigger with Notify active webhook.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Added to Ticket"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new organization record is created. Uses Zendesk event webhook (no Trigger needed).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a new user is created. Uses Zendesk event webhook (no Trigger needed).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Fires when a ticket is suspended. Requires a Zendesk Trigger with Notify active webhook. Suspended tickets auto-delete after 14 days.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Suspended Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Fires when the specified ticket updates. Requires a Zendesk Trigger with Notify active webhook.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Action on Ticket"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a new group is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when one or more tags are added to a user.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Added to User"
+      }
+    ],
+    "keySource": "https://ORGANIZATION_NAME.zendesk.com",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "an Agent; a Group; Latest Comment",
+    "nango": "zendesk",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zendesk/callback",
+    "registerPortal": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+    "searchOnly": "Organization(s); Ticket(s); User(s)",
+    "setupInstructions": [
+      "**Organization**: The organization name can be found in the URL (e.g https://ORGANIZATION_NAME.zendesk.com). **Agent Email**: The email you use to log in to Zendesk. **API Token**: You can find this in the Zendesk Admin Panel under Settings > APIs > Zendesk API. Zendesk is retiring API tokens \u2014 see [Zendesk's migration timeline](https://developer.zendesk.com/documentation/authentication/oauth-migration/#migration-timeline). Consider using the OAuth2 connection type instead. Agent Email: The email address you use to login to Zendesk Token: The API token you can generate in Zendesk Organization (e.g activepieceshelp): The subdomain of your Zendesk instance"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/zendesk/how-to-register-your-own-zendesk-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "10",
+    "userFields": "Agent Email*, Token*, Organization (e.g activepieceshelp)*, Organization (e.g activepieceshelp) (user enters at connect)",
+    "whatItDoes": "Zendesk is one of the most widely used customer-service and support-ticket systems."
+  }
+}

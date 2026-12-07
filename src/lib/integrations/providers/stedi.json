@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://healthcare.us.stedi.com",
+  "category": "other",
+  "code": "stedi",
+  "docs_url": "https://nango.dev/docs/api-integrations/stedi",
+  "is_enabled": true,
+  "name": "Stedi (Healthcare)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://healthcare.us.stedi.com",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://healthcare.us.stedi.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Stedi API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/2024-04-01/payers?pageSize=10",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/stedi.png",
+    "iconSource": "mixed",
+    "keySource": "https://portal.stedi.com/app",
+    "loginType": "API key",
+    "nango": "stedi",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/stedi",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Stedi, you need:",
+      "1. API Key \u2014 a key created in  Stedi account, scoped as either Test or Production.",
+      "This guide will walk you through creating  API key in Stedi.",
+      "Prerequisites",
+      "- A Stedi account (https://portal.stedi.com/app).",
+      "Step 1: Creating an API key",
+      "1. Log in to  Stedi account (https://portal.stedi.com/app).",
+      "2. Click API keys in the side navigation.",
+      "3. Click + Generate new API Key.",
+      "4. Enter a descriptive name for the key.",
+      "5. Choose Test or Production as the Mode. Test keys return mock responses for eligibility checks and most claims endpoints; Production keys send real transactions to payers.",
+      "6. Click Generate, then copy the key immediately \u2014 Stedi won't show it again once you close the dialog.",
+      "Step 2: Enter  API key in the Connect UI",
+      "Once you have  API key:",
+      "1. Open the form where you need to authenticate with Stedi.",
+      "2. Enter  API Key in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Stedi."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/stedi/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Stedi is a healthcare clearinghouse API for eligibility checks and claims."
+  }
+}

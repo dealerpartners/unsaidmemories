@@ -1,0 +1,578 @@
+{
+  "api_base_url": "https://${connectionConfig.environment}",
+  "category": "tax",
+  "code": "tripletex",
+  "docs_url": "https://nango.dev/docs/api-integrations/tripletex",
+  "is_enabled": true,
+  "name": "Tripletex",
+  "notes": {
+    "actionsCount": 45,
+    "apiBaseUrl": "https://${connectionConfig.environment}",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "TWO_STEP",
+    "canCreate": "Bank / ledger transaction; Contact / company / deal; Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service; Task / project",
+    "canDelete": "Contact / company / deal; Order / fulfillment; Product / inventory; Record native to this service; Task / project",
+    "canRead": "Bank / ledger transaction; Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service; Task / project",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environment}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The consumer token issued by Tripletex for this environment.",
+          "name": "consumerToken",
+          "required": true,
+          "secret": true,
+          "title": "Consumer Token"
+        },
+        {
+          "description": "The employee token the end user generates in their Tripletex tenant.",
+          "name": "employeeToken",
+          "required": true,
+          "secret": true,
+          "title": "Employee Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Basic ${base64(${connectionConfig.proxyCompanyId}:${credentials.token})}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.environment}/v2/token/session/:create",
+      "verify": null
+    },
+    "eventsPolled": "contacts; customers; employees; invoices; ledger-accounts; orders; products; projects; suppliers",
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an activity.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "create-activity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact, typically linked to a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create (finalize) an invoice from one or more existing orders.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a manual general ledger voucher (balanced double-entry posting).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-ledger-voucher"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Add a line item to an existing order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-order-line"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create an order for a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a product.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a supplier.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "create-supplier"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete one or more contacts by id.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a customer.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Delete an order",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "delete-order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a product",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a project.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a supplier.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "delete-supplier"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a contact.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a department.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-department"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve an employee.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-employee"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve an invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a general ledger voucher.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-ledger-voucher"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve an order.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a product.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a supplier.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-supplier"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List activities (used for timesheet/project time entries).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-activities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List contacts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contacts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List countries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-countries"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List currencies.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-currencies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List departments.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-departments"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List employees.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employees"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoices within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-invoices"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List general ledger (chart of accounts) accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-accounts"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List general ledger vouchers within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-vouchers"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List orders within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-orders"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List products.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-products"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List projects.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List suppliers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-suppliers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a contact.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a supplier.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "update-supplier"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync contacts.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync employees.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employees"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync invoices.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync the chart of accounts.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "ledger-accounts"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync orders.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "orders"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync products.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync projects.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync suppliers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "suppliers"
+      }
+    ],
+    "loginType": "Two-step token exchange",
+    "nango": "tripletex",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/tripletex",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Tripletex you need:",
+      "1. Consumer Token \u2014 provided to you by the developer of the integration. It identifies the integration, not  account.",
+      "2. Employee Token \u2014 generated by you inside  Tripletex tenant. It controls which data the integration can read or write on  behalf.",
+      "This guide walks you through generating the employee token within Tripletex.",
+      "Prerequisites",
+      "- A Tripletex account. Nango supports both the production environment (tripletex.no) and the sandbox (api-test.tripletex.tech); you choose which one to connect to in Step 1.",
+      "- The consumer token and the integration's application name, both supplied by the developer.",
+      "Instructions",
+      "The steps are identical for both environments \u2014 only the host differs. Generate the tokens inside the tenant you plan to connect (production at tripletex.no or the sandbox at api-test.tripletex.tech), then select that same environment in Step 1. The production consumer token comes from a Tripletex-registered partner application rather than a free test account.",
+      "Step 1: Selecting  environment",
+      "Pick the Tripletex host you want to connect to from the Environment dropdown:",
+      "- tripletex.no \u2014 production.",
+      "- api-test.tripletex.tech \u2014 sandbox / test accounts.",
+      "Both the session-token exchange and every subsequent API call are routed to the host you choose here, so it must match the tenant where  consumer and employee tokens were issued.",
+      "Step 2: Obtain the consumer token",
+      "The consumer token is shared once across all customers of an integration. The developer of the integration sends it to you, along with the application name registered with Tripletex.",
+      "Step 3: Generate an employee token",
+      "1. Log in to  Tripletex tenant.",
+      "2. Click the avatar in the top-right corner and pick My profile.",
+      "3. Above the profile pane, click More \u25be and choose API access.",
+      "4. On the API employee tokens page, click New token at the bottom of the list.",
+      "5. In the New employee token dialog, pick the developer's integration from the Application dropdown, or tick Adapted setup to configure the token self.",
+      "6. To control exactly what the integration can access, tick Adapted setup and select Manual set-up. This grants granular, per-module entitlements instead of all-or-nothing access.",
+      "7. Tripletex groups entitlements by module (general access, time sheet, invoicing, accounting, salary, and more). Enable only the scopes the integration needs.",
+      "8. Give the token a memorable name and click Create token.",
+      "If you see *\"The application could not be found\"*, the application name does not match what the developer registered with Tripletex. The name is case-sensitive and must match exactly.",
+      "9. Tripletex shows the generated employee token in a one-time popup. Copy it immediately \u2014 it cannot be recovered. If you misplace it, generate a new one (which invalidates the old one).",
+      "Step 4: Set the proxy company ID",
+      "Leave this at 0 unless the integration developer specifically told you otherwise. A non-zero value is only required for"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/tripletex/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 9,
+    "userFields": "Consumer Token, Employee Token, Environment, Proxy Company ID",
+    "whatItDoes": "Tripletex is Norwegian accounting software."
+  }
+}

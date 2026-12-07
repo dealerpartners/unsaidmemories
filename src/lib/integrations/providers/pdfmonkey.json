@@ -1,0 +1,150 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "pdfmonkey",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Pdfmonkey",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Documents & Files",
+    "apDescription": "Generate PDF documents from templates and JSON data.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-pdfmonkey",
+    "apPiece": "pdfmonkey",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pdfmonkey",
+    "apVersion": "0.3.2",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library",
+    "authFields": [
+      {
+        "help": "Your PDFMonkey secret API key. In PDFMonkey, open [My Account](https://dashboard.pdfmonkey.io/account) and copy the API Secret Key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Generate Document; Update Document",
+    "canDelete": "Delete Document",
+    "canRead": "Find Document; List Documents; Download Document; List Templates; Get Template; Get Account Info",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "Document Generated",
+    "icon": "https://cdn.activepieces.com/pieces/pdfmonkey.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generates a new document using a specified template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID*, Payload*, Meta, Custom File Name, Document Status, Wait for Completion",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds a document by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List documents, newest first, filtered by template, status, file name or update date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Template ID, Status, Search, Updated Since, Page",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Documents"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Change a document's data, metadata, file name or template, and optionally generate it again.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Template ID, Payload, Meta, Custom File Name, Generate Now",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download a generated document as a file you can attach or upload in later steps.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document ID*, File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Deletes a document.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Document"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List the document templates in your PDFMonkey workspaces.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Templates"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Get a template with its HTML, test data and page settings.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Template ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Template"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the connected PDFMonkey account, its plan and how many documents it can still generate.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Info"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document generation completes successfully.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Generated"
+      }
+    ],
+    "keySource": "https://dashboard.pdfmonkey.io/account",
+    "listPulls": "Documents; Templates",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Document; Document; Template; Account Info",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your PDFMonkey secret API key. In PDFMonkey, open [My Account](https://dashboard.pdfmonkey.io/account) and copy the API Secret Key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "PDFMonkey generates PDFs (invoices, reports) from templates and data."
+  }
+}

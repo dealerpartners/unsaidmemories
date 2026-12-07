@@ -1,0 +1,277 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "campaign-monitor",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Campaign Monitor",
+  "notes": {
+    "actionsCount": "21",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email marketing platform for delivering exceptional email campaigns.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-campaign-monitor",
+    "apPiece": "campaign-monitor",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/campaign-monitor",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Mailboxes; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Subscriber; Update Subscriber; Create List; Send Smart Transactional Email; Create Draft Campaign; Send Campaign; Add Emails to Suppression List; Remove Email from Suppression List; Create Custom Field",
+    "canDelete": "Unsubscribe Subscriber; Delete Subscriber; Delete Draft Campaign",
+    "canRead": "Find Subscriber; Get List Subscribers; List Clients; List Lists; List Smart Emails; List Sent Campaigns; Get Campaign Summary; Get Campaign Activity; Get List Stats",
+    "capability": "Marketing & Social",
+    "customApiCall": "No",
+    "eventsInstant": "New Subscriber Added; Subscriber Unsubscribed",
+    "eventsPolled": "New Client; New Campaign Sent",
+    "icon": "https://cdn.activepieces.com/pieces/campaign-monitor.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Adds a new subscriber to a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, List ID*, Email Address*, Name, Phone, Consent to Track*, Consent to Send SMS, Resubscribe, Custom Fields*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update an existing subscriber in a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, List ID*, Email Address*, New Email Address, Name, Phone, Consent to Track, Consent to Send SMS, Resubscribe, Custom Fields*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a subscriber from a list.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Client Account*, List ID*, Email Address*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Find a subscriber by email in a specific list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*, List ID*, Email Address*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Moves a subscriber to the Deleted state of a list.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Client Account*, List ID*, Email Address*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns one page of subscribers in a list, filtered by state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*, List ID*, State*, Page, Page Size, Order By, Order Direction",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get List Subscribers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Returns all clients in your Campaign Monitor account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Clients"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns all subscriber lists of a client.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Lists"
+      },
+      {
+        "dataType": "Email",
+        "description": "Returns the smart transactional emails of a client.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*, Status",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Smart Emails"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new subscriber list for a client.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, Title*, Unsubscribe Setting*, Confirmed Opt-In, Unsubscribe Page URL, Confirmation Success Page URL",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create List"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns one page of campaigns a client has sent.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*, Sent From Date, Sent To Date, Tags, Page, Page Size, Order Direction",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Sent Campaigns"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns the reporting summary of a sent campaign.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*, Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Campaign Summary"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sends a smart transactional email to one or more recipients.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, Smart Email*, To*, CC, BCC, Data, Add Recipients to List, Consent to Track*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Smart Transactional Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Creates a draft campaign from hosted HTML content.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, Campaign Name*, Subject*, From Name*, From Email*, Reply-To Email*, HTML Content URL*, Text Content URL, Lists, Segments",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Draft Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sends or schedules a draft campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, Draft Campaign*, Confirmation Email*, Send Date*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Send Campaign"
+      },
+      {
+        "dataType": "Email",
+        "description": "Permanently deletes a draft campaign.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Client Account*, Draft Campaign*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Delete Draft Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns one page of recipients, opens, clicks or bounces.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*, Campaign*, Activity Type*, Since Date, Page, Page Size, Order Direction",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Campaign Activity"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Returns subscriber growth and totals for a list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Account*, List ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get List Stats"
+      },
+      {
+        "dataType": "Email",
+        "description": "Stops a client from sending to the given email addresses.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, Email Addresses*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Add Emails to Suppression List"
+      },
+      {
+        "dataType": "Email",
+        "description": "Lets a client send to a suppressed email address again.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, Email Address*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Remove Email from Suppression List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a custom field to a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Account*, List ID*, Field Name*, Data Type*, Options, Visible in Preference Center",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Custom Field"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggered when a new subscriber is added to a list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Subscriber Added"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggered when a subscriber unsubscribes from a list",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Unsubscribed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when a new client is added to Campaign Monitor.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Client"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a client sends a new campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign Sent"
+      }
+    ],
+    "keySource": "https://www.campaignmonitor.com",
+    "listPulls": "Subscriber; List Subscribers; Clients; Lists; Smart Emails; Sent Campaigns; Campaign Activity; List Stats",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Campaign Summary",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To use Campaign Monitor, you need to get an API key: 1. Login to your account at https://www.campaignmonitor.com. 2. Navigate to Account Settings. 3. Click on API Keys. 4. Create a new API key or use an existing one."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Campaign Monitor is an email marketing service for designing and sending branded campaigns."
+  }
+}

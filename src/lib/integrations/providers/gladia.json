@@ -1,0 +1,101 @@
+{
+  "api_base_url": "https://api.gladia.io",
+  "category": "other",
+  "code": "gladia",
+  "docs_url": "https://nango.dev/docs/api-integrations/gladia",
+  "is_enabled": true,
+  "name": "Gladia",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-gladia",
+    "apPiece": "gladia",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/gladia",
+    "apVersion": "0.2.1",
+    "appModules": "Calendar / Mailboxes (meeting notes); Files / My library",
+    "authFields": [
+      {
+        "help": "Enter your Gladia API Key. You can find it in your Gladia account (https://app.gladia.io/apikeys).",
+        "label": "Gladia API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Transcription; Upload Audio File",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.gladia.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Gladia API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-gladia-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/pre-recorded?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/gladia.png",
+    "integrationPoints": [
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Initiate a pre-recorded transcription job from an audio or video URL",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audio URL*, Language, Enable Code Switching, Enable Subtitles, Subtitles Format, Enable Diarization, Enable Translation, Enable Summarization, Summarization Type, Enable Sentiment Analysis, Enable Sentences, Custom Metadata",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Create Transcription"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload an audio or video file for use in a pre-recorded transcription job",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audio File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Audio File"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.gladia.io/apikeys",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "gladia",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Gladia API Key. You can find it in your Gladia account (https://app.gladia.io/apikeys)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/gladia",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Gladia API Key",
+    "whatItDoes": "Gladia is a speech-to-text transcription API."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}/api",
+  "category": "other",
+  "code": "conductorone",
+  "docs_url": "https://nango.dev/docs/api-integrations/conductorone",
+  "is_enabled": true,
+  "name": "ConductorOne",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}/api",
+    "appModules": "Workspace > Teammates / Roles; System & Personal > Audit log",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your ConductorOne Client ID",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your ConductorOne Client Secret",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/auth/v1/token",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "loginType": "Client credentials",
+    "nango": "conductorone",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/conductorone",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with ConductorOne, you will need:",
+      "1. Hostname - The hostname extracted from  Client ID (the portion between the @ and / symbols).",
+      "2. Client ID -  ConductorOne API client identifier in the format @/.",
+      "3. Client Secret - A secret token used in conjunction with  Client ID to generate an access token for API authentication.",
+      "This guide will walk you through obtaining  Hostname, Client ID, and Client Secret within ConductorOne.",
+      "Prerequisites:",
+      "- You must have a ConductorOne account.",
+      "Instructions:",
+      "Step 1: Obtaining  Client Credentials",
+      "1. In the ConductorOne app, navigate to the User API Settings page by clicking  username at the bottom of the screen and selecting API Keys.",
+      "2. Click Create credential.",
+      "3. Enter a descriptive name for  API key and submit the form.",
+      "4.  new key is created, and its Client ID and Client Secret are generated and displayed.",
+      "The Client ID follows a stable format that includes a random ID, the base hostname, and the use-case. It is represented in the format: @/. For example: strange-hydra-68836@acme.conductor.one/pcc.",
+      "The Client Secret follows the format: secret-token:conductorone.com:${base64url encoded JWK}. It contains an ed25519 private key that you may parse to extract the private key.",
+      "Step 2: Obtaining  Hostname",
+      "Client ID is in the format @/. The hostname for  API client is the portion of  Client ID immediately following the @ symbol and preceding the / symbol.",
+      "For instance, for the Client ID strange-hydra-68836@acme.conductor.one/pcc, the hostname is acme.conductor.one.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Hostname, Client ID, and Client Secret:",
+      "1. Open the form where you need to authenticate with ConductorOne.",
+      "2. Enter  Hostname, Client ID, and Client Secret in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to ConductorOne."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/conductorone/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Hostname",
+    "whatItDoes": "ConductorOne manages employee access reviews and permissions."
+  }
+}

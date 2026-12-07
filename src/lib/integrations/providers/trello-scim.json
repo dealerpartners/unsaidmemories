@@ -1,0 +1,78 @@
+{
+  "api_base_url": "https://trello.com/scim",
+  "category": "other",
+  "code": "trello-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/trello-scim",
+  "is_enabled": true,
+  "name": "Trello (SCIM API)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Trello",
+    "apiBaseUrl": "https://trello.com/scim",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://trello.com/scim",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Trello scim account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/users?sortBy=displayName&count=10",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/trello-scim.svg",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "trello-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/trello-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Trello, you need one key pieces of information:",
+      "1. API Key -  Trello API Key",
+      "This guide will walk you through finding or creating those credentials within Trello.",
+      "Prerequisites:",
+      "- You must set up an Enterprise account with Trello.",
+      "Step 1: Finding  Trello API Key",
+      "1. Log in to  Enterprise Trello account. Once logged in visit https://trello.com/power-ups/admin/ and click New",
+      "2. You should now see a pop-up that allows you to populate the appropriate fields for creating a Power-Up.",
+      "Note: If you already have a power up created and want to access its associated API key, you can skip this step.",
+      "3. you can get an API key by clicking \u201cGenerate a new API key.\u201d",
+      "4. Once you\u2019ve clicked this, you\u2019ll see a pop-up that confirms that this API key will replace the one used for GDPR compliance and personal data storage.",
+      "It also warns you that you have 14 days to update  API key to maintain compliance.",
+      "Click \u201cGenerate API key.\u201d",
+      "5. Copy and store  API Key securely",
+      "Step 2: Connect  Trello Account",
+      "To authenticate using  API credentials, navigate to the Trello authentication form.",
+      "Enter  credentials as follows:",
+      "- API Key:  API key",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/trello-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Trello SCIM provisions Trello users."
+  }
+}

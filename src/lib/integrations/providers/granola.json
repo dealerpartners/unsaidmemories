@@ -1,0 +1,123 @@
+{
+  "api_base_url": "https://public-api.granola.ai",
+  "category": "other",
+  "code": "granola",
+  "docs_url": "https://nango.dev/docs/api-integrations/granola",
+  "is_enabled": true,
+  "name": "Granola",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Communication",
+    "apDescription": "AI-powered meeting notes \u2014 automatically captures and summarizes your meetings.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-granola",
+    "apPiece": "granola",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/granola",
+    "apVersion": "0.1.3",
+    "appModules": "Calendar / Mailboxes (meeting notes)",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Open the **Granola desktop app**. 2. Go to **Settings > API**. 3. Click **Create API Key**. 4. Copy the key and paste it here. **Note:** You need a Business or Enterprise plan to use API keys.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "List Notes; Get Note",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://public-api.granola.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Granola account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/notes?page_size=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Note; Updated Note",
+    "icon": "https://cdn.activepieces.com/pieces/granola.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List your meeting notes with optional date filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Created After, Created Before, Updated After, Page Size",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Notes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single meeting note by its ID, with optional transcript.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Note ID*, Include Transcript",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Note"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new meeting note is created in Granola.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing meeting note is updated in Granola (e.g. summary edited, attendees changed).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Updated Note"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/granola/connect",
+    "listPulls": "Notes",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Note",
+    "nango": "granola",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Open the **Granola desktop app**. 2. Go to **Settings > API**. 3. Click **Create API Key**. 4. Copy the key and paste it here. **Note:** You need a Business or Enterprise plan to use API keys."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/granola",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Granola is an AI notepad that captures and summarizes meetings."
+  }
+}

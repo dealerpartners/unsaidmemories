@@ -1,0 +1,102 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "mixmax",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Mixmax",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Communication",
+    "apDescription": "Email productivity and automation platform for Gmail \u2014 sequences, tracking, templates, and integrations",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-mixmax",
+    "apPiece": "mixmax",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mixmax",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes",
+    "authFields": [
+      {
+        "help": "Your Mixmax API token (X-API-Token). Find it at Settings > API in Mixmax.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Contact; Create Code Snippet",
+    "canRead": "Find Contact; List Contacts; List Code Snippets",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/mixmax.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in Mixmax. [See the documentation](https://developer.mixmax.com/reference/contacts-1)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Name, Enrich Contact",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for a contact in Mixmax. [See the documentation](https://developer.mixmax.com/reference/contactsquery)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Include Salesforce Contacts",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List contacts in Mixmax. [See the documentation](https://developer.mixmax.com/reference/contacts)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Sort By",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contacts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new code snippet in Mixmax. [See the documentation](https://developer.mixmax.com/reference/codesnippets-1)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title, HTML*, Language, Background Color, Editor Theme",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Code Snippet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all code snippets in Mixmax. [See the documentation](https://developer.mixmax.com/reference/codesnippets)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Code Snippets"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Contacts; Code Snippets",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Contact",
+    "setupInstructions": [
+      "Your Mixmax API token (X-API-Token). Find it at Settings > API in Mixmax."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "Mixmax adds email sequences, tracking, and scheduling to Gmail."
+  }
+}

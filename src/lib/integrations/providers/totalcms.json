@@ -1,0 +1,293 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "totalcms",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Totalcms",
+  "notes": {
+    "actionsCount": "23",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Flat-file content management system for websites, with collections, blogs, images and files.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-totalcms",
+    "apPiece": "totalcms",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/totalcms",
+    "apVersion": "1.0.2",
+    "appModules": "Catalog & Design > Products / Listings / SKUs; Catalog & Design > Studio / My library; Files / My library; Mailboxes / Messages; Website / CMS",
+    "authFields": [
+      {
+        "help": "Connect a Total CMS 3 site. 1. Sign in to your Total CMS admin. 2. Go to **Utilities \u2192 API Keys** (or open \\`/admin/utils/api-keys\\`). 3. Click **Create New API Key**, give it a name, choose the HTTP methods and endpoints Activepieces may use (all endpoints is simplest), and copy the key. It is shown only once. 4. Paste your site address and the key below. API keys need the Pro edition of Total CMS (local development domains such as localhost include it).",
+        "label": "Total CMS Connection"
+      },
+      {
+        "help": "The address of your Total CMS site, e.g. https://www.example.com",
+        "label": "Site URL"
+      },
+      {
+        "help": "A Total CMS API key, starting with tcms_",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Object; Update Object; Duplicate Object; Upload File to Field; Increase or Decrease Number; Create or Update Blog Post; Set Blog Post Image; Add Image to Blog Post Gallery; Save Text; Save Toggle; Save Date; Save Image; Add Image to Gallery; Save File; Add File to Depot; Save Video",
+    "canDelete": "Delete Object",
+    "canRead": "List Collections; Get Collection Fields; Find Objects; Get Object; Get Blog Post",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Blog Post; New Object; Updated Object",
+    "icon": "https://cdn.activepieces.com/pieces/totalcms.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Lists all collections on the site.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Collections"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Lists the fields of a collection, with their types.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Collection Fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches, filters and sorts the objects of a collection.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection*, Search, Only Include, Exclude, Sort By, Limit, Offset",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Find Objects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one object (all its fields) from a collection.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection*, Object*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new object in any collection.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Object ID, Fields*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Changes some fields of an object and keeps the others.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Object*, Fields to Change*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Update Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Copies an object under a new ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Object*, New Object ID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Duplicate Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes an object and its files.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Collection*, Object*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete Object"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file or image to an image, gallery, file or depot field of an object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Object*, Field*, File, File URL, Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds to or subtracts from a number field, such as a counter or stock level.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Object*, Number Field*, Change*, Amount*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Increase or Decrease Number"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Gets a blog post with its full content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Blog*, Post*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Blog Post"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a blog post, or updates the post with the given ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Post ID, Title, Date, Author, Summary, Content, Extra Content, Media URL, Categories, Tags, Status, Featured",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create or Update Blog Post"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Uploads the main image of a blog post, replacing the current one.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Blog*, Post*, Image, Image URL, Alt Text",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Set Blog Post Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Adds an image to the gallery of a blog post.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Blog*, Post*, Image, Image URL, Alt Text",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Add Image to Blog Post Gallery"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates or replaces a text object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, Text*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Save Text"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Turns a toggle object on or off.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, On*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Save Toggle"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates or replaces a date object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, Date*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Save Date"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Uploads an image to an image object, replacing the current image.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, Image, Image URL, Alt Text",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Save Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Adds an image to a gallery object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, Image, Image URL, Alt Text",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Add Image to Gallery"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file to a file object, replacing the current file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, File, File URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Save File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds a file to a depot (file library) object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, File, File URL, Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add File to Depot"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Creates or replaces a video object from a video link.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection ID*, Object ID*, Video URL*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Save Video"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when a new post is added to a blog.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "New Blog Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an object is added to a collection.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "New Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an object in a collection is changed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Updated Object"
+      }
+    ],
+    "keySource": "https://www.example.com",
+    "listPulls": "Collections; Collection Fields; Objects; Object",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Blog Post",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect a Total CMS 3 site. 1. Sign in to your Total CMS admin. 2. Go to **Utilities \u2192 API Keys** (or open `/admin/utils/api-keys`). 3. Click **Create New API Key**, give it a name, choose the HTTP methods and endpoints Activepieces may use (all endpoints is simplest), and copy the key. It is shown only once. 4. Paste your site address and the key below. API keys need the Pro edition of Total CMS (local development domains such as localhost include it). Site URL: The address of your Total CMS site, e.g. https://www.example.com API Key: A Total CMS API key, starting with tcms_"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "Site URL*, API Key*",
+    "whatItDoes": "Total CMS is a flat-file content management system."
+  }
+}

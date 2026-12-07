@@ -1,0 +1,168 @@
+{
+  "api_base_url": "https://open.tiktokapis.com",
+  "category": "social",
+  "code": "tiktok-personal",
+  "docs_url": "https://nango.dev/docs/integrations/all/tiktok-personal",
+  "is_enabled": true,
+  "name": "TikTok Personal",
+  "notes": {
+    "actionsCount": 11,
+    "apiBaseUrl": "https://open.tiktokapis.com",
+    "appModules": "Marketing & Social",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Email; Image / video / audio",
+    "canRead": "File / document; Image / video / audio; Record native to this service; Teammate / role",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.tiktok.com/v2/auth/authorize/",
+      "baseUrl": "https://open.tiktokapis.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://open.tiktokapis.com/v2/oauth/token/",
+      "verify": null
+    },
+    "eventsPolled": "user-profile; videos",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/tiktok-personal.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch creator posting capabilities and limits.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-creator-info"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Check TikTok publish status for an upload.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-publish-status"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetch TikTok user profile fields allowed by granted scopes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-info"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetch extended TikTok user profile including bio description, profile deep link, and verification status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-profile"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetch TikTok user statistics including follower count, likes count, and video count.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-stats"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Retrieve a single video from TikTok Accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-video"
+      },
+      {
+        "dataType": "Email",
+        "description": "Initialize a TikTok video upload to a creator inbox as a draft.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "init-inbox-video-upload"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Initialize a TikTok photo post.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "init-photo-upload"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Initialize a TikTok direct video upload or pull-from-url post.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "init-video-upload"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "List videos from TikTok Accounts",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-videos"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Fetch TikTok video details by IDs.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "query-videos"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync TikTok user profile and stats including follower count, likes count, bio, and verification status",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "user-profile"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Sync videos from TikTok Accounts.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "videos"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "tiktok-personal",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/tiktok-personal",
+    "setupInstructions": [
+      "TikTok Personal connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A TikTok Personal window opens. Sign in with the TikTok Personal account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/tiktok-personal",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "whatItDoes": "TikTok personal account login."
+  }
+}

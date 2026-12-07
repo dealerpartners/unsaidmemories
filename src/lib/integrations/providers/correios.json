@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://${connectionConfig.environment}",
+  "category": "other",
+  "code": "correios",
+  "docs_url": "https://nango.dev/docs/api-integrations/correios",
+  "is_enabled": true,
+  "name": "Correios",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.environment}",
+    "appModules": "Operations & Orders (shipping)",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environment}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The username of your company's Meu Correios account.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Meu Correios Username"
+        },
+        {
+          "description": "The API access code generated in Correios Web Services (CWS).",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Access Code"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.environment}/token/v1/autentica/contrato",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://cws.correios.com.br",
+    "loginType": "Two-step token exchange",
+    "nango": "correios",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/correios",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Correios, you need:",
+      "1. Meu Correios Username - the login of  company's Meu Correios account.",
+      "2. API Access Code - an access code generated in Correios Web Services (CWS).",
+      "3. Contract Number -  commercial contract number with Correios.",
+      "This guide will show you how to get them.",
+      "Prerequisites",
+      "- A company (CNPJ) Meu Correios account.",
+      "- A commercial contract with Correios, with the APIs you need enabled on it.",
+      "Step 1: Create an API access code",
+      "1. Log in to Correios Web Services (CWS) (https://cws.correios.com.br) with  Meu Correios account.",
+      "2. Open Gest\u00e3o de acesso a APIs and generate an API access code.",
+      "3. Copy the access code and keep it safe: it is used as the password for the API.",
+      "Step 2: Find  contract number",
+      "1. Find  commercial contract number in CWS or in  contract with Correios.",
+      "2. Use the production environment (api.correios.com.br) unless Correios has set you up for homologation (apihom.correios.com.br).",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Correios.",
+      "2. Choose the Environment, then enter  Meu Correios Username, API Access Code and Contract Number.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "Nango sends them to the Correios Token API, which returns a token for the other Correios APIs. Wrong credentials are rejected there, so the connection is only created when they are valid.",
+      "You are now connected to Correios."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/correios/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Meu Correios Username, API Access Code, Environment, Contract Number",
+    "whatItDoes": "Correios is Brazil's national postal service (shipping and tracking)."
+  }
+}

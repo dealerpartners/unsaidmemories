@@ -1,0 +1,239 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "emailit",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Emailit",
+  "notes": {
+    "actionsCount": "21",
+    "apCategory": "Communication",
+    "apDescription": "Send transactional emails with Emailit",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-emailit",
+    "apPiece": "emailit",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/emailit",
+    "apVersion": "0.2.3",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Calendar; Catalog & Design > Studio / My library; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Get your API key from your [Emailit Workspace Settings](https://app.emailit.com/settings/api-keys). A **Full Access** key works with every action. A **Sending Only** key can send, reschedule, cancel, retry and forward emails, but not read emails or manage domains, audiences, contacts or suppressions.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Email; Reschedule Email; Retry Email; Forward Email; Check Domain Verification; Add Subscriber to Audience; Update Subscriber; Create or Update Contact; Suppress Email Address; Verify Email Address",
+    "canDelete": "Cancel Scheduled Email; Remove Subscriber; Remove Suppression",
+    "canRead": "Get Email; Find Emails; List Sending Domains; Get Sending Domain; List Audiences; Find Contact; List Templates",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/emailit.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send an email to one or more recipients via Emailit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Sender Name, Sender Email*, CC, BCC, Reply-To, Subject, Content Type*, Email Body, Plain-Text Version, Custom Headers, Send At, Template, Template Variables, Metadata, Open & Click Tracking, Attachments (by URL), Attachment (file), Idempotency Key",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Get one sent or received email with its status, headers, body and attachment list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Search sent or received emails, newest first (last 14 days unless you set dates).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Direction, Recipient, Status, Search, From Date, To Date, Limit, Page",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Emails"
+      },
+      {
+        "dataType": "Email",
+        "description": "Change the send time of a scheduled email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email ID*, New Send Time*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reschedule Email"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Cancel an email that is scheduled, queued or waiting to retry.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Email ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Cancel Scheduled Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send a bounced, failed, suppressed or held email again as a new email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Retry Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send a copy of a sent email to new recipients.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email ID*, To*, Add Forwarded-Message Header, Note, Sender, Subject, Idempotency Key",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Forward Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the sending domains of the workspace with their verification status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Limit, Page",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Sending Domains"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get a sending domain with its verification status and the DNS records to publish.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Sending Domain"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Re-check a sending domain's DNS records now and update its verification status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Check Domain Verification"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List the audiences (subscriber lists) of the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Limit, Page",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Audiences"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add an email address to an audience, creating the contact if needed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email*, First Name, Last Name, Custom Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Subscriber to Audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Subscribe or unsubscribe someone from an audience, or change their name.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Subscriber*, Subscribed, First Name, Last Name",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete someone's membership in an audience. The contact is kept.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Audience*, Subscriber*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Subscriber"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up a contact by email address or contact ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email or Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact, or update the existing contact with the same email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Custom Fields, Add to Audiences, Unsubscribed from Campaigns",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Email",
+        "description": "Stop Emailit from sending to an address, permanently or until a date.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Type, Reason, Keep Until",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Suppress Email Address"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a suppression so Emailit can send to the address again.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Suppression ID or Email*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Remove Suppression"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Check whether an address is valid and safe to send to. Costs 5 credits per check.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Mode",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Verify Email Address"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List the published email templates of the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains, Limit, Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Templates"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.emailit.com/settings/api-keys",
+    "listPulls": "Email; Emails; Sending Domains; Audiences; Templates",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Sending Domain; Contact",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Get your API key from your [Emailit Workspace Settings](https://app.emailit.com/settings/api-keys). A **Full Access** key works with every action. A **Sending Only** key can send, reschedule, cancel, retry and forward emails, but not read emails or manage domains, audiences, contacts or suppressions."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Emailit is a transactional email-sending service."
+  }
+}

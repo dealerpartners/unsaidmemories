@@ -1,0 +1,161 @@
+{
+  "api_base_url": "https://api.cursor.com",
+  "category": "other",
+  "code": "cursor",
+  "docs_url": "https://nango.dev/docs/integrations/all/cursor",
+  "is_enabled": true,
+  "name": "Cursor",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Technical & Automation",
+    "apDescription": "AI-powered code editor with cloud agents that can work on your repositories. Launch agents, monitor their status, and automate code-related tasks.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-cursor",
+    "apPiece": "cursor",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cursor",
+    "apVersion": "0.1.9",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "User API Keys provide secure, programmatic access to your Cursor account, including the Cloud Agent API. To get your API Key: 1. Go to cursor.com/dashboard?tab=cloud-agents 2. Scroll to the \"User API Keys\" section 3. Click \"+ New API Key\" 4. Copy the generated key (format: key_...) Treat your API key like a password: keep it secure and never share it publicly. Note: The Cloud Agent API is in beta.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Launch Agent; Add Followup Instruction to Agent",
+    "canDelete": "Delete Agent",
+    "canRead": "Find Agent Status",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.cursor.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key for your Cursor account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v0/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsInstant": "Agent Status Changed (Webhook)",
+    "eventsPolled": "New Agent; Agent Status Equals; Agent Pull Request Created; New Agent Conversation Message",
+    "icon": "https://cdn.activepieces.com/pieces/cursor.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Start a new cloud agent to work on your repository",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Prompt*, Images, Model, Repository URL*, Base Branch/Ref, Auto Create Pull Request, Open as Cursor GitHub App, Skip Reviewer Request, Custom Branch Name, Webhook URL, Webhook Secret",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Launch Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Adds follow-up instructions to a running cloud agent",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Instruction Text*, Images",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Add Followup Instruction to Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Retrieve the current status and results of a cloud agent",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Find Agent Status"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Delete a cloud agent. This action is permanent and cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Agent*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a new Cursor agent is created or when agent status changes",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a Cursor agent has the specified status (e.g., \"FINISHED\", \"FAILED\")",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Agent Status Equals"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a background agent creates a pull request",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Agent Pull Request Created"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a new message appears in a specific agent's conversation",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Agent Conversation Message"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when an agent status changes (ERROR or FINISHED). Configure this webhook URL when launching an agent.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Agent Status Changed (Webhook)"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/cursor/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Agent Status",
+    "nango": "cursor",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "User API Keys provide secure, programmatic access to your Cursor account, including the Cloud Agent API. To get your API Key: 1. Go to cursor.com/dashboard?tab=cloud-agents 2. Scroll to the \"User API Keys\" section 3. Click \"+ New API Key\" 4. Copy the generated key (format: key_...) Treat your API key like a password: keep it secure and never share it publicly. Note: The Cloud Agent API is in beta."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/cursor",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "Cursor is an AI-powered code editor whose cloud agents can work on code repositories."
+  }
+}

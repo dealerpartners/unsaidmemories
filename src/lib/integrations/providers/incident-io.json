@@ -1,0 +1,675 @@
+{
+  "api_base_url": "https://api.incident.io",
+  "category": "other",
+  "code": "incident-io",
+  "docs_url": "https://nango.dev/docs/integrations/all/incident-io",
+  "is_enabled": true,
+  "name": "Incident.io",
+  "notes": {
+    "actionsCount": 66,
+    "apiBaseUrl": "https://api.incident.io",
+    "appModules": "Support; System & Personal > Notifications",
+    "auth_mode": "API_KEY",
+    "canCreate": "Campaign / audience / subscriber; Support ticket; Task / project",
+    "canDelete": "Campaign / audience / subscriber; Support ticket",
+    "canRead": "Calendar event / booking; Campaign / audience / subscriber; File / document; Product / inventory; Support ticket; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.incident.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Incident.io account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/identity",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/incident-io.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add alert tags in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "add-alert-tags"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Connect a follow-up to an external issue in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "connect-follow-up-external-issue"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create action in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-action"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create follow up in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-follow-up"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create incident alert in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-incident-alert"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create incident timeline item in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-incident-timeline-item"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create incident update in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-incident-update"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create incident in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-incident"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Delete action in incident.io.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-action"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Delete follow up in incident.io.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-follow-up"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get action in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-action"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get alert in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-alert"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get catalog entry in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-catalog-entry"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get catalog type in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-catalog-type"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get follow up in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-follow-up"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get incident role in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-incident-role"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get incident status in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-incident-status"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get incident timestamp in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-incident-timestamp"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get incident type in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-incident-type"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get incident in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-incident"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get postmortem document content in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-postmortem-document-content"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get postmortem document in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-postmortem-document"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get schedule override in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-schedule-override"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get schedule replica in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-schedule-replica"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get schedule sync rule in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-schedule-sync-rule"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get schedule in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-schedule"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get severity in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-severity"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get team in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a user paging provider in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-paging-provider"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get user in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List actions in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-actions"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List alert tags in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-alert-tags"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List alerts in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-alerts"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalog entries in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalog-entries"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalog resources in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalog-resources"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalog types in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalog-types"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List follow ups in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-follow-ups"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident alerts in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-alerts"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident participant workloads in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-participant-workloads"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident participants in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-participants"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident roles in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-roles"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident statuses in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-statuses"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident timeline items in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-timeline-items"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident timestamps in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-timestamps"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident types in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-types"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incident updates in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incident-updates"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incidents in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incidents"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List postmortem documents in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-postmortem-documents"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List schedule entries in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-schedule-entries"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List schedule overrides in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-schedule-overrides"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List schedule replicas in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-schedule-replicas"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List schedule sync rules in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-schedule-sync-rules"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List schedules in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-schedules"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List severities in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-severities"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user notification methods in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-notification-methods"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user notification rules in incident.io.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-notification-rules"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users in incident.io. Returns one page; pass next_cursor as after to continue.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove alert tags in incident.io.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "remove-alert-tags"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Resolve alert in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "resolve-alert"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Set alert tags in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "set-alert-tags"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Transition incident alert in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "transition-incident-alert"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Update action in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-action"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Update follow up in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-follow-up"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Update incident timeline item in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-incident-timeline-item"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Update incident in incident.io.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-incident"
+      }
+    ],
+    "keySource": "https://app.incident.io/settings/api-keys",
+    "loginType": "API key",
+    "nango": "incident-io",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/incident-io",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Incident.io, you will need:",
+      "1. API Key - A key that grants Nango permission to interact with the Incident.io API.",
+      "This guide will walk you through generating  API Key within Incident.io.",
+      "Prerequisites:",
+      "- You must have a registered account with Incident.io with at least a Teams tier Plan.",
+      "Instructions:",
+      "Step 1: Generating  API Key",
+      "1. Login to  Incident.io (https://app.incident.io/settings/api-keys) dashboard.",
+      "2. Navigate to the Settings menu and select API Keys.",
+      "3. Click Add New to create a new API Key and choose what actions it can take for  account.",
+      "4. Copy and store  API Key securely as it will only be shown once.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have the API Key:",
+      "1. Open the form where you need to authenticate with Incident.io.",
+      "2. Enter the API Key in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Incident.io."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/incident-io/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "incident.io manages incidents and on-call response."
+  }
+}

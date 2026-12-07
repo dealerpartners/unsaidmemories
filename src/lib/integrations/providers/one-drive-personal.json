@@ -1,0 +1,232 @@
+{
+  "api_base_url": "https://api.onedrive.com",
+  "category": "storage",
+  "code": "one-drive-personal",
+  "docs_url": "https://nango.dev/docs/integrations/all/one-drive-personal",
+  "is_enabled": true,
+  "name": "OneDrive Personal",
+  "notes": {
+    "actionsCount": 17,
+    "apiBaseUrl": "https://api.onedrive.com",
+    "appModules": "Files / My library",
+    "auth_mode": "OAUTH2",
+    "canCreate": "File / document; Record native to this service",
+    "canDelete": "File / document; Teammate / role",
+    "canRead": "File / document; Record native to this service; Teammate / role",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize",
+      "baseUrl": "https://api.onedrive.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://login.microsoftonline.com/consumers/oauth2/v2.0/token",
+      "verify": null
+    },
+    "eventsPolled": "folder-children; user-files-selection; user-files",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/one-drive-personal.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Create a folder in the personal OneDrive",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a share link for a file or folder in OneDrive.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-sharing-link"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Start a resumable upload session for a large file to OneDrive personal drive.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-upload-session"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a file or folder from OneDrive",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-item"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove a sharing permission from an item.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-permission"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download the binary content of a file",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "download-item-content"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the personal drive metadata",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-drive"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a file or folder by ID or path.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-item"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a sharing permission on an item.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-permission"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Grant item access to recipients and optionally send invitations.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "invite-recipients"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List items under a folder in OneDrive Personal.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-children"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List sharing permissions on an item",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-permissions"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List versions for a file.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-versions"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move or rename a file or folder in OneDrive Personal.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "move-item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search drive items by keyword.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "search-items"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update mutable file or folder metadata.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-item"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a small file in a single request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-small-file"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync children for selected folders",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "folder-children"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync selected OneDrive files from metadata",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "user-files-selection"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync file metadata from the personal OneDrive",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "user-files"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "one-drive-personal",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/one-drive-personal",
+    "setupInstructions": [
+      "OneDrive Personal connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A OneDrive Personal window opens. Sign in with the OneDrive Personal account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/one-drive-personal",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "whatItDoes": "OneDrive Personal is Microsoft's personal cloud file storage."
+  }
+}

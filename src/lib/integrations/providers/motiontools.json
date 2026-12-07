@@ -1,0 +1,110 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "motiontools",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Motiontools",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Operations",
+    "apDescription": "Digitize processes, boost efficiency and excite users with MotionTools, the operating system for fleet-based service providers.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-motiontools",
+    "apPiece": "motiontools",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/motiontools",
+    "apVersion": "0.1.7",
+    "appModules": "Calendar; Operations & Orders (shipping)",
+    "authFields": [
+      {
+        "help": "API Key for authenticating with Motiontools. Refer https://help.motiontools.io/en/articles/10476909-create-an-api-key",
+        "label": "Motiontools API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create 1-stop Booking; Create 2-stop Booking",
+    "capability": "Operations",
+    "customApiCall": "No",
+    "eventsInstant": "Booking Created; Booking Status Update; Booking Stop Status Update; Package Created; Package Status Update",
+    "icon": "https://cdn.activepieces.com/pieces/motiontools.png",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a hailing booking (1-stop).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Scheduled At, Payment Method*, Stop Type, Latitude, Longitude, Street, Street Number, City, Country, Postal Code, Address Additional Line, Location Name, Contact First Name, Contact Last Name, Contact Phone Number, Contact Email",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create 1-stop Booking"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a hailing booking with two stops (pickup + dropoff).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Scheduled At, Payment Method*, Additional Information, Metadata, Stop 1 Type, Stop 1 Metadata, Stop 1 Latitude, Stop 1 Longitude, Stop 1 Street, Stop 1 Street Number, Stop 1 City, Stop 1 Country, Stop 1 Postal Code, Stop 1 Address Additional Line, Stop 1 Location Name, Stop 1 Contact First Name, Stop 1 Contact Last Name, Stop 1 Contact Phone, Stop 1 Contact Email, Stop 2 Type, Stop 2 Metadata, Stop 2 Latitude, Stop 2 Longitude, Stop 2 Street, Stop 2 Street Number, Stop 2 City, Stop 2 Country, Stop 2 Postal Code, Stop 2 Address Additional Line, Stop 2 Location Name, Stop 2 Contact First Name, Stop 2 Contact Last Name, Stop 2 Contact Phone, Stop 2 Contact Email",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create 2-stop Booking"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a new booking is created.  Only available if you have a MotionToolsadmin account",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Created"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a booking status is updated.  Only available if you have a MotionToolsadmin account",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Status Update"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Stop Status Update"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Triggers when a package is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "Package Created"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "Package Status Update"
+      }
+    ],
+    "keySource": "https://help.motiontools.io/en/articles/10476909-create-an-api-key",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API Key for authenticating with Motiontools. Refer https://help.motiontools.io/en/articles/10476909-create-an-api-key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "Motiontools API Key",
+    "whatItDoes": "MotionTools is software for delivery and mobility service operations."
+  }
+}

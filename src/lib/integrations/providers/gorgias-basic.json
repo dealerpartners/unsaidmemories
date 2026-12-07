@@ -1,0 +1,950 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.gorgias.com",
+  "category": "other",
+  "code": "gorgias-basic",
+  "docs_url": "https://nango.dev/docs/integrations/all/gorgias-basic",
+  "is_enabled": true,
+  "name": "Gorgias (Basic Auth)",
+  "notes": {
+    "actionsCount": 84,
+    "activepiecesMatch": "Gorgias",
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.gorgias.com",
+    "appModules": "Support",
+    "auth_mode": "BASIC",
+    "canCreate": "Campaign / audience / subscriber; Contact / company / deal; Form / survey response; Record native to this service; SMS / call / chat message; Social post / comment; Support ticket; Teammate / role",
+    "canDelete": "Campaign / audience / subscriber; Contact / company / deal; Employee / candidate / time; Record native to this service; Support ticket; Teammate / role",
+    "canRead": "Campaign / audience / subscriber; Contact / company / deal; Email; Employee / candidate / time; Form / survey response; Record native to this service; Report / metric; Support ticket; Teammate / role",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.gorgias.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Gorgias account Username",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your Gorgias API Key",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "custom-fields; customers; events; integrations; macros; rules; satisfaction-surveys; tags; teams; ticket-messages; tickets; users; views",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "integrationPoints": [
+      {
+        "dataType": "Support ticket",
+        "description": "Add one or more existing tags to a ticket (additive, does not remove existing tags).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "add-ticket-tags"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Bulk update custom field definitions.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "bulk-update-custom-fields"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Cancel a pending/running bulk-operation job",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "cancel-job"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create a custom field definition for tickets or customers.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-custom-field"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer with one or more contact channels.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a macro with one or more actions (e.g. setResponseText).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-macro"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Create an automation rule with JavaScript-like condition/action code.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-rule"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Create a satisfaction survey record for a ticket and customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-satisfaction-survey"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a tag.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Add a new message to an existing ticket.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-ticket-message"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create a ticket, finding or creating the customer by email/phone and choosing the phone vs. email message channel based on account settings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-ticket"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new user with a role in Gorgias. Defaults to agent if a role is not provided.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create a view (saved filter) for tickets or customers.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-view"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Clear a single custom field value on a customer.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer-custom-field-value"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a customer.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a macro",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-macro"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a rule.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-rule"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a tag.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete multiple tags in one call.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a team",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-team"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Clear a single custom field value on a ticket",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-ticket-custom-field-value"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Delete a message from a ticket.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-ticket-message"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Delete a ticket.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-ticket"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a user in Gorgias.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a view.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "delete-view"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get details about the current Gorgias account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single custom field definition.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-custom-field"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single customer, including their contact channels.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single event.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single integration's configuration.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-integration"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single job's status/progress.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-job"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single macro.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-macro"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single automation rule, including its code and parsed AST.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-rule"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Retrieve a single satisfaction survey.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-satisfaction-survey"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve a named statistic over a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-stats-overview"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a single tag.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Retrieve a single message on a ticket.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-ticket-message"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Retrieve a single ticket, including its full messages array.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-ticket"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single view.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "get-view"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List account-level settings (business hours, ticket assignment, satisfaction survey config, access/SSO, auto-merge, auto-split, default integration, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-account-settings"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List custom field definitions for tickets or customers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-custom-fields"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all custom field values set on a customer.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-custom-field-values"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customers, optionally filtered by email, name, external ID, language, timezone, view, or channel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List account audit-trail events, filterable by object type/ID, event types, user, and creation-date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-events"
+      },
+      {
+        "dataType": "Email",
+        "description": "List configured integrations (email senders, HTTP integrations, apps, etc.) on the account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-integrations"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List bulk-operation jobs (e.g., bulk delete/export), filterable by status and type.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-jobs"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List macros (canned response templates), optionally searched, filtered by tags/language/archived state, or ranked by relevance to a ticket/message.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-macros"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List automation rules, optionally searched.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-rules"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List satisfaction surveys, optionally filtered by ticket.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-satisfaction-surveys"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List tags, optionally searched or ordered by usage.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List all custom field values set on a ticket.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-ticket-custom-field-values"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List messages on a specific ticket",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-ticket-messages"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List tags currently applied to a ticket.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-ticket-tags"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List tickets, optionally filtered by customer, view, rule, or specific IDs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-tickets"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users (agents/admins/bots), optionally filtered by role, email, or search term.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List the tickets or customers matching a view's saved filter.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-view-items"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List views (saved ticket/customer filter definitions), optionally filtered to system or user-created views.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-views"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Merge one customer into another, deleting the source customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "merge-customers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Merge one or more source tags into a destination tag.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "merge-tags"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Remove one or more tags from a ticket.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "remove-ticket-tags"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search across agents, customers, customer channels/profiles, integrations, teams, or tags by a text query.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "search"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Set arbitrary structured JSON data on a customer data field.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "set-customer-data"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Replace a ticket's full tag list with the given set of existing tags.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "set-ticket-tags"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Unarchive up to 30 macros in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "unarchive-macros"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a custom field definition, or deactivate it.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-custom-field"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Set a single custom field value on a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer-custom-field-value"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Set multiple custom field values on a customer in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer-custom-field-values"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer's fields (name, email, channels, language, timezone, external ID).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a macro's name, actions, tags, or language.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-macro"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Reorder the execution priority of multiple rules in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "update-rule-priorities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a rule's name, code, or description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-rule"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Update a satisfaction survey (e.g. record a customer's score).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-satisfaction-survey"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Rename a tag or change its decoration or description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a team's name or description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-team"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Set a single custom field value on a ticket.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-ticket-custom-field-value"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Set multiple custom field values on a ticket in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-ticket-custom-field-values"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Update a message's fields (e.g. body_text/body_html).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-ticket-message"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Update a ticket's fields (subject, status, priority, assignee, tags, channel, custom fields, etc.).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-ticket"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user's fields (name, email, role, bio, etc.).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a view's fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "update-view"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Sync custom field definitions for both tickets and customers",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "custom-fields"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customers and their contact channels.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync the account's audit-trail events (ticket/customer/user/tag/rule/etc. lifecycle events).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "events"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sync configured integrations (email senders, HTTP integrations, apps, etc.)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "integrations"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Sync macros (canned response templates).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "macros"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync automation rules.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "rules"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Sync satisfaction surveys.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "satisfaction-surveys"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync tags.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync teams.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Sync messages across all tickets.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "ticket-messages"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Sync tickets with their full messages.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "tickets"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users (agents/admins/bots).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Sync views (saved ticket/customer filter definitions), including built-in system views.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "views"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "gorgias-basic",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/gorgias-basic",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Gorgias, you need one key pieces of information:",
+      "1. API Key -  Gorgias Access Key",
+      "2. Domain -  Gorgias SubDomain",
+      "This guide will walk you through finding or creating those credentials within Gorgias.",
+      "Prerequisites:",
+      "- You must set up an administrator account with Gorgias.",
+      "Step 1: Finding Gorgias API Key Secret",
+      "1. Log into  Gorgias account and navigate to  Profile.",
+      "2. Navigate to settings and then choose Rest API.",
+      "3. Click the Create API key button.",
+      "4. Copy/paste  username and API key in a secure location.",
+      "Step 2: Connect  Gorgias Account",
+      "To authenticate using  API credentials, navigate to the Gorgias authentication form.",
+      "Enter  credentials for Username, Password and Domain in their respective fields.",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/gorgias-basic/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 13,
+    "userFields": "Username, API Key, Gorgias Domain",
+    "whatItDoes": "Gorgias is a customer support helpdesk for e-commerce stores."
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "api_base_url": "https://api.cal.com",
+  "category": "other",
+  "code": "cal-com-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/cal-com-oauth",
+  "is_enabled": true,
+  "name": "Cal.com (OAuth)",
+  "notes": {
+    "actionsCount": 28,
+    "activepiecesMatch": "Cal.com",
+    "apiBaseUrl": "https://api.cal.com",
+    "appModules": "Calendar",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Calendar event / booking; Record native to this service; Teammate / role",
+    "canDelete": "Calendar event / booking; Record native to this service; Teammate / role",
+    "canRead": "Calendar event / booking; Record native to this service; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.cal.com/auth/oauth2/authorize",
+      "baseUrl": "https://api.cal.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.cal.com/v2/auth/oauth2/token",
+      "verify": null
+    },
+    "eventsPolled": "availability-schedules; bookings; calendars; event-types; events; teams; webhooks",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/cal-com-oauth.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Cancel a Cal.com booking.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "cancel-booking"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create an availability schedule in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-availability-schedule"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a booking in Cal.com",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-booking"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an event type in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-event-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a team in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a webhook in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete an availability schedule in Cal.com.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "delete-availability-schedule"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an event type in Cal.com.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "delete-event-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a team in Cal.com.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a webhook in Cal.com.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieve a single availability schedule from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-availability-schedule"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get available time slots for an event type from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-available-slots"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieve a single booking from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-booking"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single event type from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-event-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single team from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single webhook from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-webhook"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List availability schedules from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-availability-schedules"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List bookings from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-bookings"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List calendars from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-calendars"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List event types from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-event-types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List webhooks from Cal.com.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Reschedule a Cal.com booking.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "reschedule-booking"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update a availability schedule in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-availability-schedule"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update a booking in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-booking"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an event type in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-event-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a team in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a webhook in Cal.com.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-webhook"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync availability schedules from Cal.com.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "availability-schedules"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync bookings from Cal.com",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "bookings"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync calendars from Cal.com.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "calendars"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync event types from Cal.com",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "event-types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve all upcoming events per a user",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "events"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync teams from Cal.com.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync webhooks from Cal.com",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "webhooks"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "cal-com-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/cal-com-oauth",
+    "registerGuide": "https://nango.dev/docs/api-integrations/cal-com-oauth/how-to-register--own-cal-com-oauth-app",
+    "setupInstructions": [
+      "Cal.com (OAuth) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Cal.com (OAuth) window opens. Sign in with the Cal.com (OAuth) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own Cal.com (OAuth) OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/cal-com-oauth/how-to-register--own-cal-com-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/cal-com-oauth",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 7,
+    "whatItDoes": "Cal.com is open-source scheduling software for booking meetings."
+  }
+}

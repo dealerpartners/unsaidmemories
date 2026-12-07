@@ -1,0 +1,234 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "mailgun",
+  "docs_url": "https://nango.dev/docs/integrations/all/mailgun",
+  "is_enabled": true,
+  "name": "Mailgun",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Communication",
+    "apDescription": "Email delivery service for sending, receiving, and tracking emails",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-mailgun",
+    "apPiece": "mailgun",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mailgun",
+    "apVersion": "0.1.3",
+    "appModules": "CRM & Contacts > Parties (data check); Mailboxes; Marketing & Social / CRM & Contacts Segments; Operations & Orders (shipping)",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your [Mailgun dashboard](https://app.mailgun.com) 2. Go to **Settings > API Security** 3. Copy your **Private API Key** (starts with \\`key-\\`)",
+        "label": "Mailgun Connection"
+      },
+      {
+        "help": "Your Mailgun private API key (starts with `key-`)",
+        "label": "API Key"
+      },
+      {
+        "help": "Select the region your Mailgun account is in. Most accounts use US.",
+        "label": "Region"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Send Email; Add Mailing List Member",
+    "canDelete": "Delete Bounces (Bulk)",
+    "canRead": "Validate Email; Get Events; Get Domain Stats; List Bounces; Get Domain Health",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}.mailgun.net",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v4/domains",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Bounce Event; New Complaint Event; New Delivery Event; New Failed Delivery Event; New Open Event; New Click Event; New Unsubscribe Event",
+    "eventsPolled": "Bulk Bounce Threshold Exceeded",
+    "icon": "https://cdn.activepieces.com/pieces/mailgun.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send an email using your Mailgun domain",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain*, From*, To Email Address*, CC Email Address, BCC Email Address, Reply-To Email Address, Email Subject*, Email Body (Plain Text), Email Body (HTML)",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Validate an email address using Mailgun validation service. Requires a Mailgun account with email validation enabled.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email Address*, Provider Lookup",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Validate Email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a new member to a Mailgun mailing list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mailing List*, Member Email Address*, Member Name, Update If Exists*, Subscribed, Custom Variables",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Mailing List Member"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve email events from your Mailgun domain (deliveries, failures, opens, clicks, etc.). Useful for monitoring and alerting.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, Event Type*, Severity, Begin Date, End Date, Max Results",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Events"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieve aggregated email statistics for a Mailgun domain (delivered, failed, opened, etc.). Useful for monitoring delivery health and detecting anomalies.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, Event Types*, Duration*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Domain Stats"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of bounced email addresses for a Mailgun domain. Useful for cleanup after delivery issues or spam attacks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, Max Results",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Bounces"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove bounced addresses from the Mailgun suppression list, either all at once for a domain or a single address.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Domain*, Scope*, Address",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Delete Bounces (Bulk)"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Fetch the health of a Mailgun domain: current state, whether it has been disabled, and DNS verification status for sending and receiving records.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Domain Health"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an email permanently fails to deliver (hard bounce) in Mailgun",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Bounce Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a recipient reports an email as spam in Mailgun",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Complaint Event"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Triggers when an email is successfully delivered in Mailgun",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "New Delivery Event"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Triggers when an email temporarily fails to deliver in Mailgun (will be retried)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "New Failed Delivery Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a recipient opens an email in Mailgun",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Open Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a recipient clicks a tracked link in an email in Mailgun",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Click Event"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a recipient unsubscribes from emails in Mailgun",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Unsubscribe Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers once when too many emails bounce within a set time period. Useful for catching spam attacks or deliverability problems early.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Bulk Bounce Threshold Exceeded"
+      }
+    ],
+    "keySource": "https://app.mailgun.com",
+    "listPulls": "Events; Bounces",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Validate Email; Domain Stats; Domain Health",
+    "nango": "mailgun",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your [Mailgun dashboard](https://app.mailgun.com) 2. Go to **Settings > API Security** 3. Copy your **Private API Key** (starts with `key-`) API Key: Your Mailgun private API key (starts with `key-`) Region: Select the region your Mailgun account is in. Most accounts use US."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/mailgun",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "8",
+    "userFields": "API Key*, Region*",
+    "whatItDoes": "Mailgun is a developer email service for sending, receiving, and tracking transactional email."
+  }
+}

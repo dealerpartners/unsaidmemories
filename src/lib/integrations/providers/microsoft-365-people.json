@@ -1,0 +1,125 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-365-people",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft 365 People",
+  "notes": {
+    "actionsCount": "7",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Manage contacts in Microsoft 365 People",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-365-people",
+    "apPiece": "microsoft-365-people",
+    "apScopes": "Contacts.ReadWrite offline_access openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-365-people",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.3.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create a Contact; Update a Contact; Create a Contact Folder",
+    "canDelete": "Delete a Contact",
+    "canRead": "Get a Contact Folder; Search Contacts",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New or Updated Contact",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-365-people.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in People with detailed attributes (email, phone, address, etc.).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Display Name, Given Name, Middle Name, Surname, Email Addresses, Mobile Phone, Assistant Name, Birthday, Business Street, Business City, Business State, Business Postal Code, Business Country or Region, Children, Company Name, Department, Home Street, Home City, Home State, Home Postal Code, Home Country or Region, Instant Messaging Addresses, Initials, Job Title, Manager, Nick Name, Office Location, Other Street, Other City, Other State, Other Postal Code, Other Country or Region, Parent Folder, Personal Notes, Profession, Spouse Name, Title",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create a Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently remove a contact.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete a Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Modify fields of an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Display Name, Given Name, Middle Name, Surname, Email Addresses, Mobile Phone, Assistant Name, Birthday, Business Street, Business City, Business State, Business Postal Code, Business Country or Region, Children, Company Name, Department, Home Street, Home City, Home State, Home Postal Code, Home Country or Region, Instant Messaging Addresses, Initials, Job Title, Manager, Nick Name, Office Location, Other Street, Other City, Other State, Other Postal Code, Other Country or Region, Parent Folder, Personal Notes, Profession, Spouse Name, Title",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update a Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Organize contacts by adding a new contact folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Folder Name*, Parent Folder",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create a Contact Folder"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve metadata (name, ID) of a specified contact folder.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact Folder*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get a Contact Folder"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find contacts by name, email, or other properties.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Contacts"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is created or updated in Microsoft 365 People.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Contact"
+      }
+    ],
+    "listPulls": "Contacts",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "a Contact Folder",
+    "nango": "microsoft-people",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft-people/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft-people/how-to-register-your-own-microsoft-people-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "Microsoft 365 People is the contacts address book in Outlook and Microsoft 365."
+  }
+}

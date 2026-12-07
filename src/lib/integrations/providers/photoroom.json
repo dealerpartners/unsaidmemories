@@ -1,0 +1,92 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "photoroom",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Photoroom",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apDescription": "AI photo editing: remove backgrounds, generate AI backgrounds, create images from prompts and retouch product photos",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-photoroom",
+    "apPiece": "photoroom",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/photoroom",
+    "apVersion": "0.2.0",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library",
+    "authFields": [
+      {
+        "help": "Create an API key in the [Photoroom API dashboard](https://app.photoroom.com/api-dashboard). Prefix the key with `sandbox_` to make free, watermarked test calls.",
+        "label": "API key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Remove background; Edit Image; Generate Image; Get Account Details",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/photoroom.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove the background of the image given as input",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image file*, Generated filename*, Output Format, Channels, Background Color, Output Size, Crop to Subject, Despill",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Remove background"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Edit an image with Photoroom AI: background removal or generation, shadows, relighting, text removal, upscaling, expand and more in one call",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image File*, Generated filename*, Remove Background, Background Prompt, Background Color, Background Image, Background Seed, Shadow, Relight, Text Removal, Upscale, Expand, Uncrop, Beautify, Padding, Margin, Output Size, Export Format, Export DPI",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Edit Image"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a new image from a text prompt with Photoroom AI",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Generated filename*, Seed, Image Size, Export Format",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Image"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve the Photoroom API plan and the remaining image credits",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Details"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.photoroom.com/api-dashboard",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Remove background; Edit Image; Generate Image; Account Details",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Create an API key in the [Photoroom API dashboard](https://app.photoroom.com/api-dashboard). Prefix the key with `sandbox_` to make free, watermarked test calls. API key:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API key*",
+    "whatItDoes": "Photoroom is AI photo editing, best known for background removal of product photos."
+  }
+}

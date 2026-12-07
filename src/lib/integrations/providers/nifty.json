@@ -1,0 +1,229 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "nifty",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Nifty",
+  "notes": {
+    "actionsCount": "17",
+    "apAuthorizeUrl": "https://nifty.pm/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Project management made simple",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-nifty",
+    "apPiece": "nifty",
+    "apScopes": "task project subtask milestone subteam",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/nifty",
+    "apTokenUrl": "https://openapi.niftypm.com/oauth/token",
+    "apVersion": "0.3.1",
+    "appModules": "Tasks (pinned); Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Task; Update Task; Complete or Reopen Task; Add Task Assignees; Remove Task Assignees; Create Project; Update Project; Create Milestone",
+    "canDelete": "Delete Task",
+    "canRead": "Get Task; Find Tasks; Get Project; Find Projects; List Statuses; List Milestones and Lists; List Members",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Task; Task Completed; New Project",
+    "howToGetClient": "Nifty: Settings > App Center > Integrations > create app (developer account via team@niftypm.com).",
+    "icon": "https://cdn.activepieces.com/pieces/nifty.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create a task in Nifty.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Portfolio, Project*, Status*, Milestone, Task Name*, Task Description, Parent Task, Start Date, Due Date, Assignees",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change the name, description, status, milestone, dates or story points of a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Portfolio, Project*, Task*, New Name, New Description, Clear Description, Status, Milestone, Start Date, Clear Start Date, Due Date, Clear Due Date, Story Points",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Mark a task as complete, or reopen a completed task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Portfolio, Project*, Task*, Action*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Complete or Reopen Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete a task.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Portfolio, Project*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a task by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List tasks filtered by project, status, milestone, assignee, completion or due date, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID, Status ID, Milestone or List ID, Assignee Member ID, Completion, Include Subtasks, Include Archived, Due From, Due To, Limit, Offset",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Tasks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Assign members to a task, keeping the current assignees.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Member IDs*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Task Assignees"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Unassign members from a task, keeping the other assignees.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Member IDs*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Remove Task Assignees"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Portfolio, Project Name*, Description, Access Type, Default Tasks View",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Rename a project, change its description, access or view, or archive it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Portfolio, Project*, New Name, New Description, Access Type, Default Tasks View, Archive",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a project by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find projects by name, optionally in one portfolio.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains, Portfolio ID, Include Archived",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a dated milestone, or a plain task list, in a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Portfolio, Project*, Name*, Description, Start Date, End Date, Create as List",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Milestone"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the status columns of a project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*, Include Archived",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Statuses"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the milestones and task lists of a project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*, Kind",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Milestones and Lists"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the members of your Nifty workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Include Removed Members",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Members"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is created, in one project or in any project you can see.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is marked complete.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Completed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new project appears in your Nifty workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      }
+    ],
+    "listPulls": "Tasks; Statuses; Milestones and Lists; Members",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Task; Project; Projects",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://developers.niftypm.com/docs/authorization",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "whatItDoes": "Nifty is a project-management tool combining tasks, docs, and chat."
+  }
+}

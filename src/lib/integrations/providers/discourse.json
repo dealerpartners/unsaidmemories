@@ -1,0 +1,196 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "discourse",
+  "docs_url": "https://nango.dev/docs/integrations/all/discourse",
+  "is_enabled": true,
+  "name": "Discourse",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Modern open source forum software",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-discourse",
+    "apPiece": "discourse",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/discourse",
+    "apVersion": "0.3.4",
+    "appModules": "Mailboxes / Messages; Marketing & Social; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Connect to your Discourse forum with an API key. 1. In Discourse go to **Admin \u2192 Advanced \u2192 API Keys** (\\`https://your-forum.example.com/admin/api/keys\\`) and click **New API Key**. 2. Choose **User Level: All Users** and **Scope: Global** (admin, moderation and webhook triggers need a global key created by an admin). A granular key works only for the endpoints you tick. 3. Copy the key, and enter the username the requests should act as (for example \\`system\\` or your admin username).",
+        "label": "API Key"
+      },
+      {
+        "help": "Username the API calls act as, for example system.",
+        "label": "API Username"
+      },
+      {
+        "help": "Base URL of your forum, for example https://forum.example.com or https://example.com/forum for a subfolder install. Must use https.",
+        "label": "Website URL"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Post; Create Topic; Change User Trust Level; Add Users to Group; Send Private Message",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.defaultHost}",
+      "connectionFields": [
+        {
+          "description": "The domain of your Discourse account",
+          "name": "defaultHost",
+          "required": true,
+          "secret": false,
+          "title": "Domain"
+        },
+        {
+          "description": "The API username of your Discourse account",
+          "name": "apiUsername",
+          "required": true,
+          "secret": false,
+          "title": "API Username"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Discourse account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "api-key": "${apiKey}",
+        "api-username": "${connectionConfig.apiUsername}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Post; New Topic; New User; Post Edited; User Added to Group",
+    "icon": "https://cdn.activepieces.com/pieces/discourse.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a new post in discourse",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post Content*, Topic ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new topic in Discourse",
+        "direction": "Your app -> service (writes)",
+        "fields": "Topic Title*, Topic Content*, Category ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Topic"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Change the trust level of a user (needs an admin API key)",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, New Trust Level*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Change User Trust Level"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add users to a group",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group Id*, Users*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Users to Group"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a private message in Discourse",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message Title*, Message Content*, Users*, Groups",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Private Message"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new post or reply is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new topic is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Topic"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a user account is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is edited.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Post Edited"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a user joins or is added to a group.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "User Added to Group"
+      }
+    ],
+    "keySource": "https://your-forum.example.com/admin/api/keys",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "discourse",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your Discourse forum with an API key. 1. In Discourse go to **Admin \u2192 Advanced \u2192 API Keys** (`https://your-forum.example.com/admin/api/keys`) and click **New API Key**. 2. Choose **User Level: All Users** and **Scope: Global** (admin, moderation and webhook triggers need a global key created by an admin). A granular key works only for the endpoints you tick. 3. Copy the key, and enter the username the requests should act as (for example `system` or your admin username). API Key: API Username: Username the API calls act as, for example system. Website URL: Base URL of your forum, for example https://forum.example.com or https://example.com/forum for a subfolder install. Must use https."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/discourse",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "API Key*, API Username*, Website URL*",
+    "whatItDoes": "Discourse is open-source forum software for community discussion."
+  }
+}

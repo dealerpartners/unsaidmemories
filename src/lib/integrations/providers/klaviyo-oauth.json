@@ -1,0 +1,820 @@
+{
+  "api_base_url": "https://a.klaviyo.com",
+  "category": "commerce_channel",
+  "code": "klaviyo-oauth",
+  "docs_url": "https://nango.dev/docs/integrations/all/klaviyo-oauth",
+  "is_enabled": true,
+  "name": "Klaviyo (OAuth)",
+  "notes": {
+    "actionsCount": 69,
+    "activepiecesMatch": "Klaviyo",
+    "apiBaseUrl": "https://a.klaviyo.com",
+    "appModules": "Marketing & Social; Mailboxes; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Campaign / audience / subscriber; Design / mockup; Email; Image / video / audio; Product / inventory; Record native to this service; Report / metric",
+    "canDelete": "Campaign / audience / subscriber; Design / mockup; Product / inventory; Record native to this service",
+    "canRead": "Campaign / audience / subscriber; Design / mockup; Form / survey response; Image / video / audio; Invoice / payment / subscription; Product / inventory; Record native to this service; Report / metric",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.klaviyo.com/oauth/authorize",
+      "baseUrl": "https://a.klaviyo.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {
+        "revision": "2024-07-15"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://a.klaviyo.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "campaigns; catalog-categories; catalog-items; coupon-codes; coupons; events; flows; forms; images; lists; metrics; profiles; reviews; segments; tags; templates",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/klaviyo-oauth.jpg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Add profiles to a list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "add-profiles-to-list"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Assign a reusable template's content to a campaign message.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "assign-template-to-campaign-message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Bulk-import profiles, optionally onto a list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "bulk-import-profiles"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a draft email or SMS campaign",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-campaign"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a catalog category.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-catalog-category"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a catalog item (product).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-catalog-item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a variant of a catalog item.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-catalog-variant"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a unique coupon code under a coupon",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-coupon-code"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a coupon.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-coupon"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an event",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-event"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Upload an image from a URL.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "create-image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a profile.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-profile"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a segment from a condition definition.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-segment"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a tag group.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-tag-group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a tag.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-tag"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Create an HTML email template.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "create-template"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a campaign.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-campaign"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a catalog category",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-catalog-category"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a catalog item.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-catalog-item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a catalog variant.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-catalog-variant"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a coupon code.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-coupon-code"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a coupon.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-coupon"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a flow.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-flow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a list.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-list"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a segment.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-segment"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a tag group.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-tag-group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a tag.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-tag"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Delete a template.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "delete-template"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a campaign.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-campaign"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Retrieve an image.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a list.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a profile.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-profile"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a segment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-segment"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Retrieve a template.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-template"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List campaigns.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-campaigns"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalog categories.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalog-categories"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalog items.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalog-items"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalog item variants.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalog-variants"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List coupon codes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-coupon-codes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List coupons.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-coupons"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List flows.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-flows"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List forms.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-forms"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "List images.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-images"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List lists.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-lists"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "List metrics.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-metrics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List profiles.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-profiles"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List product reviews.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-reviews"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List segments.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-segments"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List tag groups.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-tag-groups"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List tags.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-tags"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List templates.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-templates"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List webhook subscriptions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Merge one profile into another.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "merge-profiles"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Query aggregate performance metrics for campaigns.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "query-campaign-values-report"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Query aggregated event data for a metric",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "query-metric-aggregates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove profiles from a list.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "remove-profiles-from-list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submit a GDPR/CCPA data-privacy deletion request for a profile.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "request-profile-deletion"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Send a campaign immediately.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "send-campaign"
+      },
+      {
+        "dataType": "Email",
+        "description": "Subscribe profiles to email/SMS marketing on a list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "subscribe-profiles"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe profiles from email/SMS marketing on a list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "unsubscribe-profiles"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a campaign's name, audiences, or send strategy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-campaign"
+      },
+      {
+        "dataType": "Email",
+        "description": "Update a flow's status (draft/manual/live/archived).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-flow-status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a profile",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-profile"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a segment's name or definition.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-segment"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Rename a tag.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-tag"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Update a template.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "update-template"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync campaigns.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "campaigns"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync catalog categories.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "catalog-categories"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync catalog items (products)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "catalog-items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync coupon codes.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "coupon-codes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync coupons.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "coupons"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync events.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync flows.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "flows"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Sync forms.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "forms"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Sync images.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "images"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync lists.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "lists"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Sync metrics.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "metrics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync profiles.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "profiles"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync product reviews",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "reviews"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync segments.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "segments"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync tags.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "tags"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Sync templates.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "templates"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "klaviyo-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/klaviyo-oauth",
+    "setupInstructions": [
+      "Klaviyo (OAuth) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Klaviyo (OAuth) window opens. Sign in with the Klaviyo (OAuth) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/klaviyo-oauth",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 16,
+    "whatItDoes": "Klaviyo is email and SMS marketing for e-commerce brands."
+  }
+}

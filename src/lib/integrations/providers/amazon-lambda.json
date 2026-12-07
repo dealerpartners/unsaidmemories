@@ -1,0 +1,94 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "amazon-lambda",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Amazon Lambda",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Invoke functions and watch for new ones",
+    "apLoginType": "CUSTOM_AUTH OR OIDC",
+    "apPackage": "@activepieces/piece-amazon-lambda",
+    "apPiece": "amazon-lambda",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/amazon-lambda",
+    "apVersion": "0.0.2",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "Found in AWS IAM Console \u2192 Users \u2192 Security credentials.",
+        "label": "AWS Lambda (Access Key)"
+      },
+      {
+        "help": "Shown only once when the access key is created.",
+        "label": "Access Key ID"
+      },
+      {
+        "help": null,
+        "label": "Secret Access Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Invoke Function; Custom Action",
+    "canRead": "Get Function Details",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "eventsPolled": "New Function Created",
+    "icon": "https://cdn.activepieces.com/pieces/amazon-lambda.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Invoke a Lambda function synchronously or asynchronously and return the status code, function error, and payload.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Function name or ARN*, Invocation type*, Qualifier, Payload, Fail step on function error",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Invoke Function"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Return a function's ARN, runtime, handler, memory, timeout, and state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Function name or ARN*, Qualifier, Include environment variables",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Function Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a SigV4-signed request to the Lambda API in the connection's region. Method, path, query, headers, and JSON body are yours.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Method*, Path*, Query parameters, Headers, Body, Timeout (seconds)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Custom Action"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a Lambda function ARN appears that was not present the last time this trigger ran. Enabling it records the current functions and stays quiet.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Function Created"
+      }
+    ],
+    "keySource": "https://console.aws.amazon.com/iam/",
+    "loginType": "Custom credentials or OIDC",
+    "loginTypes": [
+      "Custom credentials",
+      "OIDC"
+    ],
+    "lookupOnly": "Function Details",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect with an IAM user's access key. **How to get your credentials:** 1. Open the [AWS IAM Console](https://console.aws.amazon.com/iam/) and go to **Users**. 2. Select your user (or create one), then open **Security credentials**. 3. Click **Create access key** and copy the Access Key ID and the Secret Access Key. 4. Attach a policy that allows the Lambda calls this piece makes: `lambda:ListFunctions`, `lambda:GetFunctionConfiguration`, and `lambda:InvokeFunction`. `AWSLambda_ReadOnlyAccess` plus `lambda:InvokeFunction` covers the built-in actions. The custom action needs whatever the path you call requires. Saving the connection calls `ListFunctions` once. A bad key, region, or missing permission is rejected here. Access Key ID: Found in AWS IAM Console \u2192 Users \u2192 Security credentials. Secret Access Key: Shown only once when the access key is created. Region: AWS region of the Lambda functions this connection uses. Another region needs another connection. Connect with an IAM role via OIDC. No long-lived access key is stored. Activepieces acts as an OIDC identity provider. AWS trusts it and issues temporary credentials with `AssumeRoleWithWebIdentity`. **Setup steps:** 1. In AWS I"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Access Key ID*, Secret Access Key*, Region*, Role ARN*, Region*",
+    "whatItDoes": "AWS Lambda runs small pieces of code in Amazon's cloud on demand, without managing servers."
+  }
+}

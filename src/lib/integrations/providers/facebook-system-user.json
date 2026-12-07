@@ -1,0 +1,76 @@
+{
+  "api_base_url": "https://graph.facebook.com",
+  "category": "commerce_channel",
+  "code": "facebook-system-user",
+  "docs_url": "https://nango.dev/docs/api-integrations/facebook-system-user",
+  "is_enabled": true,
+  "name": "Facebook (System User Token)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://graph.facebook.com",
+    "appModules": "Marketing & Social",
+    "auth_mode": "API_KEY",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://graph.facebook.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "A long-lived access token generated for a system user.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "System User Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v22.0/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/facebook-system-user.svg",
+    "iconSource": "mixed",
+    "keySource": "https://business.facebook.com",
+    "loginType": "API key",
+    "nango": "facebook-system-user",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/facebook-system-user",
+    "setupInstructions": [
+      "Overview",
+      "A system user access token lets  app call the Facebook Graph API on behalf of a Business Manager, without any per-user OAuth login. You need one thing to connect: a system user access token.",
+      "Prerequisites",
+      "- A Meta Business Manager (https://business.facebook.com) account with admin access.",
+      "- An app created in that Business Manager (added under Business Settings > Accounts > Apps).",
+      "Instructions",
+      "Step 1: Generating a system user access token",
+      "1. In Business Settings (https://business.facebook.com/settings), go to Users > System Users.",
+      "2. Click Add, name the system user, and choose a role:",
+      "- Admin \u2014 gets access to all assets in the Business Manager automatically.",
+      "- Employee \u2014 needs assets assigned to it individually (see next step).",
+      "3. Open the system user you just created, click Assign Assets, select Apps, choose  app, and grant it at least Manage app access.",
+      "4. Reload the page and confirm the app shows Full Access.",
+      "5. Click Generate token, select  app, choose a token expiration (pick Never for a permanent token \u2014 Nango does not run a refresh flow for this integration), and select the permissions  integration needs.",
+      "6. Copy the generated token \u2014 Facebook only shows it once.",
+      "Step 2: Authorize in Nango",
+      "1. Open the form where you need to authenticate with Facebook (System User Token).",
+      "2. Enter  System User Access Token in its respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Facebook (System User Token)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/facebook-system-user/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "System User Access Token",
+    "whatItDoes": "Facebook system user token for server-to-server access to Meta business assets."
+  }
+}

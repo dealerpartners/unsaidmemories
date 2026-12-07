@@ -1,0 +1,130 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "base44",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Base44",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Build and manage custom apps with databases and entities",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-base44",
+    "apPiece": "base44",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/base44",
+    "apVersion": "0.2.1",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "Authenticate with your Base44 app using your App ID and API token. **App ID**: Your Base44 application ID (required) **Token**: Your Base44 service token (optional). When set, requests run with the service role (admin access to all app data); without it only publicly readable data is available. You can find these in your Base44 app settings or dashboard.",
+        "label": "Authentication"
+      },
+      {
+        "help": "Your Base44 application ID",
+        "label": "App ID"
+      },
+      {
+        "help": "Your Base44 service token. Leave empty to access only public app data.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Entity; Find or Create Entity; Update Entity Record",
+    "canDelete": "Delete Entity Record",
+    "canRead": "Find Entity Record; Get Entity Record; List Entity Records",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "eventsPolled": "Entity Event",
+    "icon": "https://cdn.activepieces.com/pieces/base44.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates an entity (record) in your Base44 app",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Entity Data*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a matching entity record in your Base44 app",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity Type*, Search Query*, Sort, Limit",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Find Entity Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a matching entity record, or create one if not found",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Search Query*, Create Data*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Find or Create Entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single entity record by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity Type*, Record ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Entity Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates fields of an existing entity record",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Record ID*, Update Data*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Entity Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes an entity record by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Entity Type*, Record ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Entity Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists records of an entity type with sorting and paging",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity Type*, Sort, Limit, Skip",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Entity Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an entity is created or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "Entity Event"
+      }
+    ],
+    "listPulls": "Entity Record; Entity Records",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Entity Record",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Authenticate with your Base44 app using your App ID and API token. **App ID**: Your Base44 application ID (required) **Token**: Your Base44 service token (optional). When set, requests run with the service role (admin access to all app data); without it only publicly readable data is available. You can find these in your Base44 app settings or dashboard. App ID: Your Base44 application ID API Token: Your Base44 service token. Leave empty to access only public app data."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "App ID*, API Token",
+    "whatItDoes": "Base44 is an AI no-code app builder with its own database of app entities."
+  }
+}

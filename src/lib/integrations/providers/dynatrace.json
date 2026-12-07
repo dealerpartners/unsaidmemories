@@ -1,0 +1,309 @@
+{
+  "api_base_url": "https://${connectionConfig.environmentId}.live.dynatrace.com",
+  "category": "other",
+  "code": "dynatrace",
+  "docs_url": "https://nango.dev/docs/api-integrations/dynatrace",
+  "is_enabled": true,
+  "name": "Dynatrace",
+  "notes": {
+    "actionsCount": 23,
+    "apiBaseUrl": "https://${connectionConfig.environmentId}.live.dynatrace.com",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "canCreate": "Record native to this service; Report / metric; Social post / comment",
+    "canDelete": "Social post / comment",
+    "canRead": "AI text / analysis; Campaign / audience / subscriber; Record native to this service; Report / metric; Social post / comment; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environmentId}.live.dynatrace.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Dynatrace API token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Api-Token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "entities; problems",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/dynatrace",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to a problem",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "add-problem-comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a problem comment",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-problem-comment"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get full details (properties, tags, relationships) for a single monitored entity.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-entity"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get the full descriptor (unit, dimensions, aggregation types) for a single metric.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-metric-descriptor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get full details of a single problem.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-problem"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get full details of a single security problem.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-security-problem"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get full details of a single SLO.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-slo"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Push a custom event (info, alert, or annotation) onto one or more entities.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "ingest-events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List API tokens configured in this environment (metadata only, not the secret values).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-api-tokens"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List monitored entities (hosts, services, applications, process groups, etc.) matching an entity selector.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-entities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all monitored entity types known to this environment with their properties and relationships schema.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-entity-types"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List events in a time window",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-events"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "List/search available metric keys.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-metrics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List configured network zones.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-network-zones"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List comments on a problem.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-problem-comments"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "List detected problems in a time window.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-problems"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List software releases/deployments tracked for monitored entities.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-releases"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "List detected security vulnerabilities (Runtime Application Protection).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-security-problems"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List configured objects for a given Settings 2.0 schema.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-settings-objects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List available Settings 2.0 schema IDs",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-settings-schemas"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List Service Level Objectives.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-slos"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Query time-series data points for one or more metrics.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "query-metric-data"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Update the text of an existing problem comment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-problem-comment"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync monitored entities (hosts, services, applications, process groups) and their properties",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "entities"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Sync detected problems (Davis AI-correlated issues).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "problems"
+      }
+    ],
+    "keySource": "https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication#token-scopes",
+    "loginType": "API key",
+    "nango": "dynatrace",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/dynatrace",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Dynatrace, you need:",
+      "1. Environment ID - The subdomain of  Dynatrace SaaS environment.",
+      "2. API Token - A Dynatrace API token with the required scopes.",
+      "This guide walks you through generating an API token in Dynatrace and connecting  account.",
+      "Prerequisites",
+      "- Access to a Dynatrace SaaS environment",
+      "- Permission to manage access tokens (requires the apiTokens.write scope or an admin account)",
+      "Instructions",
+      "Step 1: Find  environment ID",
+      "Dynatrace environment URL follows the pattern:",
+      "https://.apps.dynatrace.com",
+      "If you have more than one environment, select the one you want to connect to first. For example, if  URL is https://abc12345.apps.dynatrace.com,  environment ID is abc12345.",
+      "Step 2: Generate an API token",
+      "1. Log in to  Dynatrace account. If you have more than one environment, select the one you want to connect to.",
+      "2. Use the search bar to find Access Tokens.",
+      "3. Select Generate new token.",
+      "4. Enter a name for  token. Use a meaningful name that identifies the application using it.",
+      "5. Select the required scopes for  integration. For common scopes, see the full scope reference (https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authenticationtoken-scopes) for all available scopes.",
+      "6. Select Generate token.",
+      "7. Copy the generated token immediately.",
+      "The token is shown only once. Copy it and store it securely \u2014 it cannot be retrieved after you close the dialog. If lost, you must generate a new token.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Dynatrace.",
+      "2. Enter  Environment ID and API Token in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Dynatrace."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/dynatrace/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "userFields": "API Token, Environment ID",
+    "whatItDoes": "Dynatrace monitors application performance and infrastructure."
+  }
+}

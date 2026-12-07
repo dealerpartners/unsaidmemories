@@ -1,0 +1,650 @@
+{
+  "api_base_url": "https://${connectionConfig.environmentUrl}/api/v2",
+  "category": "other",
+  "code": "make",
+  "docs_url": "https://nango.dev/docs/integrations/all/make",
+  "is_enabled": true,
+  "name": "Make",
+  "notes": {
+    "actionsCount": 52,
+    "apiBaseUrl": "https://${connectionConfig.environmentUrl}/api/v2",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "canCreate": "AI text / analysis; Calendar event / booking; Design / mockup; Lookup / enrichment / verification; Record native to this service; Teammate / role",
+    "canDelete": "Record native to this service; Teammate / role",
+    "canRead": "Bank / ledger transaction; Contact / company / deal; Design / mockup; Record native to this service; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environmentUrl}/api/v2",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Make account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/users/me",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "connections; data-store-records; data-stores; hooks; incomplete-executions; organizations; scenario-executions; scenarios; teams",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/make",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Duplicate a scenario into the same or a different team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "clone-scenario"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new record in a data store.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "create-data-store-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new data store",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "create-data-store"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new data structure (schema) that data stores or scenarios can use.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "create-data-structure"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new custom webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "create-hook"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Create a new scenario from a blueprint.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "create-scenario"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new team within an organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete one or more records from a data store.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "delete-data-store-records"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete one or more data stores from a team.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-data-store"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a webhook.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "delete-hook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete one or more incomplete executions for a scenario.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "delete-incomplete-executions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a scenario.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "delete-scenario"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Disable a hook so it stops accepting incoming data.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "disable-hook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Enable a disabled hook to start accepting incoming data",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "enable-hook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a single connection",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-connection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a single data store.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-data-store"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a single data structure.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-data-structure"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the full payload of a single queued webhook item.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-hook-incoming"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a single hook.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-hook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details of a single organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Retrieve the current blueprint (flow definition) of a scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-scenario-blueprint"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the status and result of a single scenario execution.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-scenario-execution"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single execution log entry for a scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-scenario-log"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve operations and data-transfer usage for a scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-scenario-usage"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve all properties of a single scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-scenario"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve details of a single team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Put a hook into learning mode to auto-detect the payload structure of the next request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "learn-start-hook"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Stop payload structure detection for a hook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "learn-stop-hook"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List connections for a team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-connections"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List records stored in a data store.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-data-store-records"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List data stores for a team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-data-stores"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List data structures (schemas) for a team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-data-structures"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List queued webhook payloads waiting for processing by a scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-hook-incomings"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List webhooks/mailhooks for a team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-hooks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List incomplete/failed executions (DLQ) for a scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-incomplete-executions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations the API token's user is a member of.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List execution and edit history log entries for a scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-scenario-logs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List operation logs for a single module within a scenario.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-scenario-module-logs"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List scenarios for a team or organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-scenarios"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams within an organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Check whether a hook is active and inspect its learned data structure.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "ping-hook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Manually execute an active scenario.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "run-scenario"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Activate (turn on) a scenario so it can run on its schedule or trigger.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "start-scenario"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deactivate (turn off) a running scenario.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "stop-scenario"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verify that a connection's saved credentials are still valid.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "test-connection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rename a connection.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-connection-name"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a single record in a data store.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-data-store-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a data store's name, structure, or size limit.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-data-store"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a data structure's name or field spec.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-data-structure"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rename a hook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-hook"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Update a scenario's name, blueprint, or scheduling.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "update-scenario"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a team's name or operations limit.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync connections for a team.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "connections"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync records inside each data store for a team.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "data-store-records"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync data store metadata (not records) for a team.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "data-stores"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync webhooks/mailhooks for a team",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "hooks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync incomplete/failed executions (dead-letter queue) for each scenario in a team.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "incomplete-executions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync organizations the API token's user belongs to.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organizations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync execution history (run logs) for each scenario in a team",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "scenario-executions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync scenarios for a team",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "scenarios"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync teams across accessible organizations.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      }
+    ],
+    "keySource": "https://www.make.com/help",
+    "loginType": "API key",
+    "nango": "make",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/make",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Make, you need the following information:",
+      "1. API Key - A unique key that provides secure access to  Make account.",
+      "2. Domain - The domain of  Make account, typically  Make workspace URL.",
+      "This guide will walk you through finding or generating these credentials within Make.",
+      "---",
+      "Prerequisites:",
+      "- You must have a Make account.",
+      "- You should have administrative access to generate an API Key.",
+      "- Confirm the domain of  Make workspace.",
+      "---",
+      "Step 1: Generating an API Key",
+      "1. Log into  Make account.",
+      "2. Navigate to Account Settings by clicking on  profile icon in the bottom-left corner and selecting Profile.",
+      "3. Under the API Access tab, click Add Token.",
+      "4. In the Add token dialog, do the following:",
+      "Label: type a custom name for  token that will help you recognize what the token is used for",
+      "Scopes: select the scopes you need for working with API resources.",
+      "5. Click Save.",
+      "6 Make generates  token. Copy and securely store this key. Once you leave the Profile section, parts of  token will be hidden for security reasons. You won't be able to see or copy  token again.",
+      "---",
+      "Step 2: Finding  Domain",
+      "1. Identify  Make workspace domain. It typically appears as the subdomain of  account URL, for example:",
+      "https://-workspace-name.make.com , -workspace-name is the domain of  Make account.",
+      "2. Copy this domain name for use during the authentication process.",
+      "---",
+      "Step 3: Connecting  Make Account",
+      "To link  Make account:",
+      "1. Navigate to the Make authentication form in  application.",
+      "2. Enter the following details:",
+      "- API Key: Paste the key you generated in Step 1.",
+      "- Domain: Enter the domain of  Make account from Step 2.",
+      "3. Click Connect to complete the authentication process.",
+      "---",
+      "Notes:",
+      "- API Key: Ensure you handle  API Key securely, as it provides full access to  Make account.",
+      "- Domain: Double-check the domain for accuracy to avoid connection errors.",
+      "- For troubleshooting or additional support, refer to the Make Help Center (https://www.make.com/help)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/make/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 9,
+    "userFields": "API Key, Domain",
+    "whatItDoes": "Make (formerly Integromat) is a no-code automation platform."
+  }
+}

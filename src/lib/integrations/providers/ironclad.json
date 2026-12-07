@@ -1,0 +1,507 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.ironcladapp.com",
+  "category": "other",
+  "code": "ironclad",
+  "docs_url": "https://nango.dev/docs/integrations/all/ironclad",
+  "is_enabled": true,
+  "name": "Ironclad",
+  "notes": {
+    "actionsCount": 46,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.ironcladapp.com",
+    "appModules": "Files / My library",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; File / document; Invoice / payment / subscription; Record native to this service; Social post / comment; Teammate / role; Web page / search data",
+    "canDelete": "Record native to this service",
+    "canRead": "Design / mockup; Employee / candidate / time; File / document; Lookup / enrichment / verification; Record native to this service; Social post / comment; Teammate / role",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.subdomain}.ironcladapp.com/oauth/authorize",
+      "baseUrl": "https://${connectionConfig.subdomain}.ironcladapp.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.ironcladapp.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "entities; records; workflows",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.activepieces.com/pieces/ironclad.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancel an in-progress workflow.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "cancel-workflow"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new entity (e.g. a counterparty company, customer, vendor, or partner record).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new standalone record",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-record"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Register a webhook subscription for one or more Ironclad event types.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Launch a new contract workflow asynchronously and poll until completion.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-workflow-async"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a comment on a workflow",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-workflow-comment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Launch a new contract workflow synchronously from a workflow schema/template.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-workflow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an entity.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a record.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a webhook",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download the binary content of a specific workflow document.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "download-workflow-document"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Download an XLSX export of records for a given record type and set of properties",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "export-records-xlsx"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single entity by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single record by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-record"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get the signature status of a workflow that has reached its Sign step.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-sign-status"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get the public key used to verify incoming webhook payload signatures.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-webhook-verification-key"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single webhook by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-webhook"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Check the status of an asynchronous workflow-creation job and retrieve the created workflow once done.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-workflow-async-job-status"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Get the full field schema for a single workflow template.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-workflow-schema"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get full details of a single workflow, including its current schema and attribute values.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-workflow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the individual approval request events for a workflow",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-approval-requests"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users eligible to be assigned to a given workflow role.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-eligible-assignees"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List entities.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-entities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the entity type schemas configured in this tenant with their property definitions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-entity-relationship-types"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the full schema of record types and properties configured in this tenant.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-records-metadata"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List contract records",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List registered webhooks.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the approval-group/role structure and current approval state for a workflow.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workflow-approvals"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List comments on a workflow.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-workflow-comments"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List documents attached to a workflow (draft, signature packet, signed copy, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-workflow-documents"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List internal users participating in a workflow.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workflow-participants"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List the workflow templates/schemas available to launch new workflows from.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-workflow-schemas"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the signers and their per-signer signature status on a workflow's signature packet.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-workflow-signatures"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the turn-by-turn history of a workflow.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-workflow-turn-history"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List contract workflows.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-workflows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Pause an in-progress workflow",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "pause-workflow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace a record's full properties object.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "replace-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Resume a paused workflow.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "resume-workflow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a workflow at its Sign step back to the Review step.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "revert-to-review-workflow"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Execute a tenant-configured contract action against a record",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "run-record-action"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Send the signature packet to signers for a workflow at its Sign step.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "send-signature-request"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Set the approval status (approved or pending) of an approval role on a workflow.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-approval-status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an entity's name or properties.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-entity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rename a record without touching its property values.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-record-name"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Update a webhook's target URL or subscribed events.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "update-webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set or clear attribute values on a workflow that is still at its Review step",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-workflow-attributes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync entities (counterparty companies, customers, vendors, partners, etc.).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "entities"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync contract records (structured metadata objects, independent of any workflow).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "records"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync contract workflows.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "workflows"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "ironclad",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/ironclad",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Ironclad, you need:",
+      "1. Subdomain - The unique subdomain associated with  Ironclad environment.",
+      "This guide will walk you through obtaining  Subdomain.",
+      "Prerequisites",
+      "- You must have an Ironclad account.",
+      "Instructions",
+      "Step 1: Finding  Subdomain",
+      "Ironclad operates across multiple environments, each with its own base URL:",
+      "- Production (NA): https://na1.ironcladapp.com",
+      "- Production (EU): https://eu1.ironcladapp.com",
+      "- Demo: https://demo.ironcladapp.com",
+      "- Preview: https://preview.ironcladapp.com",
+      "The available Ironclad environment subdomains are: na1, eu1, demo, and preview.",
+      "Step 2: Enter  Credentials in the Connect UI",
+      "Once you have  Ironclad Environment Subdomain:",
+      "1. Open the form where you need to authenticate with Ironclad.",
+      "2. Enter  Ironclad Environment Subdomain in the corresponding field.",
+      "3. Submit the form to complete authentication.",
+      "You are now connected to Ironclad."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/ironclad/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "userFields": "Subdomain",
+    "whatItDoes": "Ironclad is contract lifecycle management software."
+  }
+}

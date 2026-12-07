@@ -1,0 +1,425 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "mycase-piece",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Mycase Piece",
+  "notes": {
+    "actionsCount": "37",
+    "apAuthorizeUrl": "https://auth.mycase.com/login_sessions/new",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Automate legal case management workflows with MyCase. Create and manage cases, clients, companies, events, tasks, time entries, documents, and more. Get notified when cases, events, people, companies, or leads are added or updated.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-mycase-piece",
+    "apPiece": "mycase-piece",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mycase-piece",
+    "apTokenUrl": "https://auth.mycase.com/tokens",
+    "apVersion": "0.1.7",
+    "appModules": "Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Files / My library; Mailboxes / Messages; Tasks (pinned); Workspace > Staff",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Case; Create Case Stage; Create Company; Create Custom Field; Create Document; Create Event; Create Expense; Create Lead; Create Location; Create Note; Create Person (Client); Create Practice Area; Create Referral Source; Create Task; Create Time Entry; Create Call; Update Case; Update Company; Update Person (Client); API Request",
+    "canRead": "Find Case; Find Call; Find Case Stage; Find Company; Find Location; Find People Group; Find Person (Client); Find Practice Area; Find Referral Source; Find Staff; Find or Create Case; Find or Create Case Stage; Find or Create Company; Find or Create Location; Find or Create Person (Client); Find or Create Practice Area; Find or Create Referral Source",
+    "capability": "Sales & Customers",
+    "customApiCall": "No",
+    "eventsInstant": "Case Added or Updated; Event Added or Updated; Person Added or Updated; Company Added or Updated; Lead Added or Updated",
+    "howToGetClient": "MyCase API access is through its partner program/API plan; request a developer app with OAuth Client ID and Secret from MyCase.",
+    "icon": "https://cdn.activepieces.com/pieces/mycase-piece.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new case in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Case Name*, Case Number, Opened Date, Case Stage, Practice Area, Description, Statute of Limitations Date, Status, Outstanding Balance, Billing Contact ID, Client IDs, Company IDs, Staff ID, Lead Lawyer, Originating Lawyer",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Case"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new case stage in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Case Stage Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Case Stage"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new company in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Name*, Email, Website, Main Phone Number, Fax Phone Number, Address Line 1, Address Line 2, City, State, ZIP Code, Country, Notes, Cases, Clients",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new custom field in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Field Name*, Parent Type*, Field Type*, List Options",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Custom Field"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new document in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Type*, Case, Document Path*, Filename*, Description, Assigned Date, Staff",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new event in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event Name*, Start Date/Time*, End Date/Time*, Staff*, Required Staff, Description, All Day Event, Private Event, Location, Case",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates a new expense in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Activity Name*, Case*, Entry Date*, Cost*, Units*, Billable*, Description, Staff",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Expense"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new lead in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email, Middle Initial, Cell Phone Number, Work Phone Number, Home Phone Number, Birthdate, Drivers License Number, Drivers License State, Lead Details, Address Line 1, Address Line 2, City, State, ZIP Code, Country, Referral Source, Referred By",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new location in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Location Name*, Address Line 1, Address Line 2, City, State, ZIP Code, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Location"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new note for a case, client, or company in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Entity*, Subject*, Note*, Date*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new individual client (person) in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email, Middle Name, Cell Phone Number, Work Phone Number, Home Phone Number, Fax Phone Number, Birthdate, Notes, Address Line 1, Address Line 2, City, State, ZIP Code, Country, People Group, Cases",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person (Client)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new practice area in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Practice Area Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Practice Area"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new referral source in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Referral Source Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Referral Source"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Name*, Priority*, Due Date*, Staff*, Description, Completed, Case",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a new time entry in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Activity Name*, Case*, Staff*, Entry Date*, Rate*, Hours*, Description, Billable, Flat Fee",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Time Entry"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a new call in the call log in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Called At*, Caller Phone Number*, Call For*, Message*, Caller Type*, Caller Name, Client, Lead, Call Type, Resolved",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing case in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Case*, Case Name*, Case Number, Opened Date, Case Stage, Practice Area, Description, Statute of Limitations Date, Status, Outstanding Balance, Billing Contact, Clients, Companies, Staff, Lead Lawyer, Originating Lawyer",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Case"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing company in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Company Name*, Email, Website, Main Phone Number, Fax Phone Number, Address Line 1, Address Line 2, City, State, ZIP Code, Country, Notes, Cases, Clients",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing individual client (person) in MyCase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, First Name*, Last Name*, Email, Middle Name, Cell Phone Number, Work Phone Number, Home Phone Number, Fax Phone Number, Birthdate, Notes, Address Line 1, Address Line 2, City, State, ZIP Code, Country, People Group, Cases",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Person (Client)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Makes a raw HTTP request to the MyCase API",
+        "direction": "Your app -> service (writes)",
+        "fields": "Method*, Path*, Query Parameters, Request Body, Additional Headers",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "API Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for cases with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Updated After, Page Size, Client Fields, Custom Field Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Case"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Searches for calls with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Updated After, Page Size",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for case stages with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Updated After, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Case Stage"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for companies with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, Email, Main Phone Number, Fax Phone Number, Updated After, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Company"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for locations with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Updated After, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Location"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for people groups with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Updated After, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find People Group"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for clients (people) with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "First Name, Last Name, Email, Cell Phone Number, Work Phone Number, Home Phone Number, Updated After, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Person (Client)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for practice areas with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Updated After, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Practice Area"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for referral sources with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Updated After, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Referral Source"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Searches for staff members with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Updated After, Page Size",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Staff"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a case by name or creates a new one if it does not exist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Case Name*, Case Number, Opened Date, Case Stage, Practice Area, Description, Statute of Limitations Date, Status, Outstanding Balance, Billing Contact, Clients, Companies, Staff, Lead Lawyer, Originating Lawyer",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Case"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a case stage by name or creates a new one if it does not exist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Case Stage Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Case Stage"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a company by name or creates a new one if it does not exist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Name*, Email, Website, Main Phone Number, Fax Phone Number, Address Line 1, Address Line 2, City, State, ZIP Code, Country, Notes, Cases, Clients",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Company"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a location by name or creates a new one if it does not exist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location Name*, Address Line 1, Address Line 2, City, State, ZIP Code, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Location"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a person by first and last name or creates a new one if not found",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "First Name*, Last Name*, Email, Middle Name, Cell Phone Number, Work Phone Number, Home Phone Number, Fax Phone Number, Birthdate, Notes, Address Line 1, Address Line 2, City, State, ZIP Code, Country, People Group, Cases",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Person (Client)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a practice area by name or creates a new one if it does not exist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Practice Area Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Practice Area"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a referral source by name or creates a new one if it does not exist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Referral Source Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Referral Source"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a case has been added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Case Added or Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an event has been added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Event Added or Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a person has been added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Added or Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a company has been added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Company Added or Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a lead has been added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Lead Added or Updated"
+      }
+    ],
+    "listPulls": "Case; Call; Case Stage; Company; Location; People Group; Person (Client); Practice Area; Referral Source; Staff",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "or Create Case; or Create Case Stage; or Create Company; or Create Location; or Create Person (Client); or Create Practice Area; or Create Referral Source",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "No public portal - see steps",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "whatItDoes": "MyCase is case-management software for law firms (cases, clients, billing)."
+  }
+}

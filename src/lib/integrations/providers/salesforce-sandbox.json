@@ -1,0 +1,388 @@
+{
+  "api_base_url": "${connectionConfig.instance_url}",
+  "category": "commerce_channel",
+  "code": "salesforce-sandbox",
+  "docs_url": "https://nango.dev/docs/api-integrations/salesforce-sandbox",
+  "is_enabled": true,
+  "name": "Salesforce (Sandbox)",
+  "notes": {
+    "actionsCount": 28,
+    "activepiecesMatch": "Salesforce",
+    "apiBaseUrl": "${connectionConfig.instance_url}",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Order / fulfillment; Product / inventory; Record native to this service; SMS / call / chat message",
+    "canDelete": "Product / inventory; Record native to this service",
+    "canRead": "Record native to this service; Teammate / role",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.hostname}/services/oauth2/authorize || https://test.salesforce.com/services/oauth2/authorize",
+      "baseUrl": "${connectionConfig.instance_url}",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/services/oauth2/token || https://test.salesforce.com/services/oauth2/token",
+      "verify": null
+    },
+    "eventsPolled": "accounts; articles; cases; contacts; opportunities; records-by-soql; tickets; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Execute multiple independent Salesforce REST subrequests in one batch call",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "composite-batch-request"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Execute a dependent graph of subrequests in one composite graph call. Supports up to 500 subrequests across multiple graphs with automatic rollback on failure.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "composite-graph-request"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Execute multiple Salesforce REST subrequests in one composite call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "composite-request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a Salesforce sObject record for a specified object type.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-record"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create multiple sObject records in one collection request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-sobject-collection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a Salesforce sObject record by type and record ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-record"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete multiple records in one sObject collection request.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-sobject-collection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List available sObject types and global metadata for the org.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "describe-global"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve schema metadata for a specific sObject type",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "describe-sobject"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the current Salesforce user and org identity context.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve current org API usage and platform limits",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-limits"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve default field values for a quick action",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-quick-action-defaults"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a record by external ID field and value.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-record-by-external-id"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a Salesforce record by object type and record ID",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve basic metadata for a specific sObject type including object properties, recent items, and URIs for related resources.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-sobject-basic-info"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Discover supported Salesforce REST resource versions and root URLs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-available-resources"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List quick actions available in the org or on an sObject",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-quick-actions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List recently viewed records visible to the authenticated user",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-recent-items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run a parameterized search request across Salesforce objects.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "parameterized-search-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run a SOQL query that also includes deleted and archived records.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "query-all-records"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Run a SOQL query and return matching records",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "query-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Continue a SOQL query using a nextRecordsUrl locator",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "retrieve-query-more"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run a SOSL search across searchable Salesforce objects",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "search-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a record by external ID field and value.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-record-by-external-id"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Partially update a Salesforce record by object type and record ID.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-record"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update multiple records in one sObject collection request",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-sobject-collection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create or update a Salesforce record using an external ID field.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "upsert-record"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Upsert multiple records using external IDs in one collection request",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "upsert-sobject-collection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Salesforce Account records with a practical default field set",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "accounts"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Sync Salesforce knowledge articles with title, content, and modified timestamps",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "articles"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Salesforce Case records with common service and status fields.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "cases"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Salesforce Contact records with a practical default field set",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Salesforce Opportunity records with amount, stage, close date, and owner fields.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync arbitrary Salesforce records from a caller-provided SOQL query",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "records-by-soql"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Sync Salesforce case tickets with core fields and related conversation context.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "tickets"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync Salesforce User records with profile, email, and active state fields.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "salesforce-sandbox",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/salesforce-sandbox",
+    "registerGuide": "https://nango.dev/docs/api-integrations/salesforce-sandbox/how-to-register--own-salesforce-sandbox-api-oauth-app",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Salesforce Sandbox, you will need:",
+      "1. Hostname _(optional)_ \u2014  Salesforce sandbox instance hostname.",
+      "This guide will walk you through finding  hostname in Salesforce.",
+      "Prerequisites",
+      "- A Salesforce sandbox account",
+      "Instructions",
+      "Step 1: Finding  Hostname",
+      "1. Log in to  Salesforce sandbox account.",
+      "2. Once logged in, click on  profile to view  hostname (e.g. acme--sandboxname.sandbox.my.salesforce.com).",
+      "The hostname is optional. If not provided, Nango uses Salesforce's default sandbox login endpoint (test.salesforce.com).",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  Hostname (optional):",
+      "1. Open the form where you need to authenticate with Salesforce Sandbox.",
+      "2. Enter  Hostname in the respective field, or leave it blank to use the default sandbox login endpoint.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Salesforce (Sandbox)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/salesforce-sandbox/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 8,
+    "userFields": "Hostname",
+    "whatItDoes": "Salesforce is the leading CRM for sales, service and marketing (test environment)."
+  }
+}

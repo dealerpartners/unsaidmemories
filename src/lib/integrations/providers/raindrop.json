@@ -1,0 +1,105 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "raindrop",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Raindrop",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://raindrop.io/oauth/authorize",
+    "apCategory": "Documents & Files",
+    "apDescription": "Bookmark manager to save, search, and organize content from the web",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-raindrop",
+    "apPiece": "raindrop",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/raindrop",
+    "apTokenUrl": "https://raindrop.io/oauth/access_token",
+    "apVersion": "0.2.1",
+    "appModules": "Files / My library",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Bookmark; Update Bookmark",
+    "canDelete": "Delete Bookmark",
+    "canRead": "Get Bookmark; Find Bookmarks",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "howToGetClient": "Raindrop settings > Integrations > For Developers > Create new app; add redirect URI.",
+    "icon": "https://cdn.activepieces.com/pieces/raindrop.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Saves a new bookmark to your Raindrop.io account",
+        "direction": "Your app -> service (writes)",
+        "fields": "URL*, Title, Excerpt, Note, Collection, Tags, Mark as Favourite",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Bookmark"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the details of a bookmark by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bookmark ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Bookmark"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates the details of an existing bookmark",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bookmark ID*, New Title, New Excerpt, New Note, Collection, Tags, Mark as Favourite",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Bookmark"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Moves a bookmark to the trash. To permanently delete it, empty the trash in Raindrop.io.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Bookmark ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Bookmark"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists bookmarks from a collection, with optional keyword search",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection, Search Query, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Bookmarks"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Bookmarks",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Bookmark",
+    "nango": "raindrop-mcp",
+    "nangoAuthMode": "MCP_OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/raindrop-mcp/callback",
+    "registerPortal": "https://app.raindrop.io/settings/integrations",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/raindrop-mcp",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "whatItDoes": "Raindrop is a bookmark manager."
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "lemon-squeezy",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Lemon Squeezy",
+  "notes": {
+    "actionsCount": "35",
+    "apCategory": "Finance",
+    "apDescription": "Lemon Squeezy is a payment gateway for e-commerce and subscription-based businesses.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-lemon-squeezy",
+    "apPiece": "lemon-squeezy",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/lemon-squeezy",
+    "apVersion": "0.3.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Any screen (works on input you give it); CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "authFields": [
+      {
+        "help": "To get your API Key: 1. Go to your Lemon Squeezy dashboard 2. Navigate to Settings \u00bb API 3. Create a new API key 4. Copy the API key and paste it here Keys created in test mode only see test-mode data, and webhooks for this connection are created in the same mode.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Checkout; Create Customer; Update Customer; Generate Order Invoice; Resume Subscription; Pause Subscription; Unpause Subscription; Change Subscription Plan; Create Discount; Update License Key",
+    "canDelete": "Cancel Subscription; Delete Discount",
+    "canRead": "List Products; List Orders; Get Order; List Subscriptions; List Customers; List Stores; Get Customer; Find Customer by Email; List Order Items; Get Product; List Variants; Get Subscription; List Subscription Invoices; List Discounts; Get License Key; List License Keys; Get Discount; List License Key Activations; List Affiliates; List Discount Redemptions; List Subscription Items; Validate License Key",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsInstant": "Order Created; Order Refunded; Subscription Created; Subscription Updated; Subscription Cancelled; Subscription Resumed; Subscription Expired; Subscription Paused; Subscription Unpaused; Subscription Payment Success; Subscription Payment Failed; Subscription Payment Recovered; Subscription Payment Refunded; License Key Created; License Key Updated; Affiliate Activated",
+    "icon": "https://cdn.activepieces.com/pieces/lemon-squeezy.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a paginated list of products from your Lemon Squeezy store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store, Page, Per Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Products"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve a paginated list of orders from your Lemon Squeezy store, with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store, Customer Email, Order Status, Page, Per Page",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve the details of a specific order by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a paginated list of subscriptions from your Lemon Squeezy store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store, Order, Order Item ID, Product, Variant, Customer Email, Subscription Status, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Subscriptions"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create a checkout URL for a specific Lemon Squeezy product variant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Store*, Product, Variant*, Customer Email, Customer Name, Custom Price (cents), Discount Code, Redirect URL, Expires At, Custom Data",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Checkout"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a paginated list of customers from your Lemon Squeezy store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store, Email, Page, Per Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Customers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the stores your API key can access.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Stores"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up a customer by email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*, Store",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer by Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer in a store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Store*, Name*, Email*, City, Region, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer's details or archive the customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Name, Email, City, Region, Country, Archive Customer",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List order items, filtered by order, product or variant.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID, Product ID, Variant ID, Page, Per Page",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Order Items"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a downloadable PDF invoice for an order.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order ID*, Billing Name*, Address*, City*, State / Region, ZIP / Postal Code*, Country*, Notes, Language",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Order Invoice"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a product by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List product variants, optionally for one product.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID, Status, Page, Per Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Variants"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a subscription by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subscription ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a subscription at the end of its billing period.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Subscription ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Undo a cancellation during the grace period.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscription ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Resume Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Pause payment collection for a subscription.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscription ID*, Pause Mode*, Resumes At",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Pause Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Resume payment collection on a paused subscription.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscription ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Unpause Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Move a subscription to another variant (plan). This can charge the customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscription ID*, Product, New Variant*, Charge Prorated Amount Now, Disable Proration",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Change Subscription Plan"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List subscription invoices (renewal payments).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store, Subscription ID, Status, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Subscription Invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List discount codes.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Discounts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a discount code in a store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Store*, Name*, Code*, Amount Type*, Amount*, Max Redemptions, Starts At, Expires At, Duration (subscriptions), Duration in Months",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Discount"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a discount code.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Discount ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Delete Discount"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a license key by ID or by the key itself.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "License Key ID, License Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get License Key"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change a license key's activation limit, expiry or disabled state.",
+        "direction": "Your app -> service (writes)",
+        "fields": "License Key ID*, Activation Limit, Unlimited Activations, Expires At, Never Expires, Status",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update License Key"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List license keys, filtered by store, order or product.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store, Order ID, Order Item ID, Product ID, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List License Keys"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a discount by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Discount ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Discount"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the activations (instances) of license keys.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "License Key ID, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List License Key Activations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List affiliates, optionally by store or email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Store ID, Affiliate Email, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Affiliates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the orders that used a discount.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Discount ID, Order ID, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Discount Redemptions"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List the price items (quantity, usage-based) of subscriptions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subscription ID, Price ID, Page, Per Page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Subscription Items"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Check whether a license key is valid, without activating it.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "License Key*, Instance ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Validate License Key"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a new order is successfully placed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Created"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a full or partial refund is made on an order",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Refunded"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new subscription is successfully created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Created"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription's data is changed or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Updated"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is cancelled manually by the customer or store owner",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Cancelled"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is resumed after being previously cancelled",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Resumed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription has ended after being previously cancelled",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Expired"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription's payment collection is paused",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Paused"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription's payment collection is resumed after being previously paused",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Unpaused"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription payment is successful",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Payment Success"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription renewal payment fails",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Payment Failed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription has a successful payment after a failed payment",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Payment Recovered"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription payment is refunded",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Payment Refunded"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a license key is created from a new order",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "License Key Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a license key is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "License Key Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an affiliate is activated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Affiliate Activated"
+      }
+    ],
+    "listPulls": "Products; Orders; Subscriptions; Customers; Stores; Order Items; Variants; Subscription Invoices; Discounts; License Keys; License Key Activations; Affiliates; Discount Redemptions; Subscription Items",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Order; Customer; Customer by Email; Product; Subscription; License Key; Discount; Validate License Key",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API Key: 1. Go to your Lemon Squeezy dashboard 2. Navigate to Settings \u00bb API 3. Create a new API key 4. Copy the API key and paste it here Keys created in test mode only see test-mode data, and webhooks for this connection are created in the same mode."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "16",
+    "userFields": "API Key",
+    "whatItDoes": "Lemon Squeezy is a payment and merchant-of-record platform for selling software and digital products."
+  }
+}

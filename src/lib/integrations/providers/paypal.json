@@ -1,0 +1,411 @@
+{
+  "api_base_url": "https://api-m.paypal.com",
+  "category": "other",
+  "code": "paypal",
+  "docs_url": "https://nango.dev/docs/integrations/all/paypal",
+  "is_enabled": true,
+  "name": "Paypal",
+  "notes": {
+    "actionsCount": 34,
+    "apiBaseUrl": "https://api-m.paypal.com",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service",
+    "canDelete": "Invoice / payment / subscription",
+    "canRead": "Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.paypal.com/signin/authorize",
+      "baseUrl": "https://api-m.paypal.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.paypal.com/v1/oauth2/token",
+      "verify": null
+    },
+    "eventsPolled": "disputes; invoices; plans; products; subscriptions; transactions",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/paypal",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Reactivate a suspended subscription.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "activate-subscription"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Add shipment tracking information to a captured order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "add-order-tracking"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Authorize an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "authorize-order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a sent invoice.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "cancel-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Capture funds for a previously authorized payment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "capture-authorized-payment"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Capture an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "capture-order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Confirm the payment source for an order to move it toward payer approval, used in server-driven checkout integrations.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "confirm-order-payment-source"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a billing plan.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-plan"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a catalog product.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a subscription.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-subscription"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deactivate a billing plan so it can no longer be subscribed to.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "deactivate-plan"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete a draft invoice that has not yet been sent.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve details for an authorized payment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-authorization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a capture.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-capture"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve an invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve an order.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a billing plan.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-plan"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a catalog product",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve details for a refund.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a subscription.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List disputes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-disputes"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoices.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List billing plans.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-plans"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalog products.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-products"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Record an external (offline) payment against an invoice, e.g. cash or bank transfer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "record-invoice-payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Refund a capture.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "refund-capture"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Send an invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "send-invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update an existing tracking record on a PayPal order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-order-tracking"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update an order with a JSON Patch before it is captured or authorized (e.g. amount, description, shipping address)",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the pricing scheme of one or more billing cycles on a plan.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-plan-pricing"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a catalog product's description or category with a JSON Patch.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Void, or cancel, an authorized payment so it can no longer be captured.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "void-authorized-payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync disputes.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "disputes"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync invoices",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync plans.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "plans"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync products.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync subscriptions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "subscriptions"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync transactions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "transactions"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "paypal",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/paypal",
+    "setupInstructions": [
+      "Paypal connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Paypal window opens. Sign in with the Paypal account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/paypal",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 6,
+    "whatItDoes": "PayPal processes online payments and payouts."
+  }
+}

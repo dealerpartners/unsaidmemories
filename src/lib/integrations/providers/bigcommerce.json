@@ -1,0 +1,336 @@
+{
+  "api_base_url": null,
+  "category": "commerce_channel",
+  "code": "bigcommerce",
+  "docs_url": "https://nango.dev/docs/api-integrations/bigcommerce",
+  "is_enabled": true,
+  "name": "BigCommerce",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Commerce & Web",
+    "apDescription": "BigCommerce is a leading e-commerce platform that enables businesses to create and manage online stores.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-bigcommerce",
+    "apPiece": "bigcommerce",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bigcommerce",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders; Operations & Orders (shipping); Website / CMS",
+    "authFields": [
+      {
+        "help": "Enter your BigCommerce API credentials.",
+        "label": "Store Hash"
+      },
+      {
+        "help": "Your BigCommerce store hash (e.g., abcd1234)",
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Customer; Create a Product; Update a Product; Create Blog Post; Create Customer Address; Find or Create Customer; Find or Create Product; Find or Create Customer\u2019s Address",
+    "canDelete": "Delete a Product",
+    "canRead": "Get Order; List Orders; List Categories; Search Customer; Search Product; Search Customer Address",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://login.bigcommerce.com/oauth2/authorize",
+      "baseUrl": "https://api.bigcommerce.com/stores/${connectionConfig.storeHash}",
+      "connectionFields": [
+        {
+          "description": "The store hash of your BigCommerce account.",
+          "name": "storeHash",
+          "required": true,
+          "secret": false,
+          "title": "Store Hash"
+        },
+        {
+          "description": "",
+          "name": "accountUuid",
+          "required": true,
+          "secret": false,
+          "title": "accountUuid"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {
+        "x-auth-token": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://login.bigcommerce.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Abandoned Cart; Cart Created; Customer Address Created; Customer Address Updated; Customer Created; Customer Updated; Order Created; Order Updated; Order Status Updated; Product Created; Shipment Created",
+    "howToGetClient": "BigCommerce Developer Portal > My Apps > Create an app; set Auth/Load/Uninstall callback URLs and OAuth scopes. Marketplace listing needs approval.",
+    "icon": "https://cdn.activepieces.com/pieces/bigcommerce.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a customer",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name*, Last Name*, Company, Phone, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a Product",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product Name*, Product Type*, SKU, Description, Weight*, Price*, Brand ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create a Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates an existing Product",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Product Name, Product Type, SKU, Description, Weight, Price, Brand ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update a Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Deletes an existing Product",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete a Product"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Gets details of an order",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Lists all orders",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID, Status ID",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Orders"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all categories",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Category Name",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Categories"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a blog post",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Body*, Author, URL, Published Date, Meta Description, Meta Keywords, Tags, Is Published",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Blog Post"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a customer's address",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, First Name*, Last Name*, Address Line 1*, Address Line 2, City*, State/Province*, Postal Code*, Country Code*, Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer Address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for a registered customer",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email, Phone Number, Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Searches for a product in the catalog",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product Name, SKU, Product Type, Brand ID, Weight, Price",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Search Product"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for a customer\u2019s address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customers, Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Customer Address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds or creates a customer",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name*, Last Name*, Company, Phone, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Finds or creates a product",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product Name*, SKU, Product Type*, Weight*, Price*, Description, Brand ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find or Create Product"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds or creates a customer\u2019s address",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, First Name*, Last Name*, Address Line 1*, Address Line 2, City*, State/Province*, Postal Code*, Country Code*, Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Create Customer\u2019s Address"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a cart is abandoned",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Abandoned Cart"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a new cart is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Cart Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer address is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Address Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer address is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Address Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a customer is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Updated"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a new order is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Created"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an order is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Updated"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an order status has changed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Status Updated"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a new product is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product Created"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Triggers when a new shipment is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "Shipment Created"
+      }
+    ],
+    "keySource": "https://www.bigcommerce.com/essentials/",
+    "listPulls": "Orders; Categories; Customer Address",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Order",
+    "nango": "bigcommerce",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/bigcommerce/callback",
+    "registerPortal": "https://devtools.bigcommerce.com/my/apps",
+    "searchOnly": "Customer; Product",
+    "setupInstructions": [
+      "Enter your BigCommerce API credentials. Markdown: 1. Login to https://www.bigcommerce.com/essentials/ 2. Go to Settings 3. Scroll down to API 4. Click on \"Store Level API Accounts\" 5. Click \"Create API Account\" button 6. Enter a name and add required scopes 7. Save - you will get a downloaded file containing your access token and store hash Store Hash: Your BigCommerce store hash (e.g., abcd1234) Access Token: Your BigCommerce API access token"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/bigcommerce/how-to-register-your-own-bigcommerce-api-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "11",
+    "userFields": "Markdown, Store Hash*, Access Token*",
+    "whatItDoes": "BigCommerce is a hosted e-commerce platform for building online stores, competing with Shopify."
+  }
+}

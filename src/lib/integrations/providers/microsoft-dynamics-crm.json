@@ -1,0 +1,350 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-dynamics-crm",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Dynamics Crm",
+  "notes": {
+    "actionsCount": "26",
+    "apAuthorizeUrl": "https://{cloud}/{tenantId}/oauth2/v2.0/authorize",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Customer relationship management software package developed by Microsoft.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-dynamics-crm",
+    "apPiece": "microsoft-dynamics-crm",
+    "apScopes": "{hostUrl}/.default openid email profile offline_access",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-dynamics-crm",
+    "apTokenUrl": "https://{cloud}/{tenantId}/oauth2/v2.0/token",
+    "apVersion": "0.5.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "The full address of your Dynamics 365 environment, including **https://** and without a trailing slash, for example **https://yourorg.crm.dynamics.com**. Without https:// Microsoft rejects the sign-in with error AADSTS70011.",
+        "label": "Environment URL (must start with https://)"
+      },
+      {
+        "help": "You can find this in the Azure portal.",
+        "label": "Tenant ID"
+      },
+      {
+        "help": "Keep empty if not needed. Optional proxy URL used for establishing connections when proxying requests is needed. For example: **https://proxy.com:8080**.",
+        "label": "Proxy URL with Port"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Add Note; Associate Records; Create Record; Create Task; Update Record; Create Account; Create Contact; Create Lead; Create Opportunity; Lose Opportunity; Qualify Lead; Update Account; Update Contact; Update Lead; Update Opportunity; Win Opportunity",
+    "canDelete": "Delete Record; Disassociate Records",
+    "canRead": "Get Record; Run FetchXML Query; Search Records; Find Account; Find Contact; Find Lead; Find Opportunity",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Contact; New Lead; New Opportunity; New Record; Updated Record",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-dynamics-crm.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a note, optionally with a file attachment, to a record such as a contact, account, lead or opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Record ID*, Title, Text, Attachment",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Links two records through a one-to-many or many-to-many relationship.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Record ID*, Relationship*, Related Record*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Associate Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new record in any table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Fields*, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a task, optionally linked to a record (Regarding).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Description, Due Date, Priority, Regarding Table, Regarding Record",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes an existing record.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Record ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Removes the link between two records in a one-to-many or many-to-many relationship. The records themselves are kept.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Record ID*, Relationship*, Related Record*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Disassociate Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves an existing record.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Record ID*, Include Readable Values",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs a FetchXML query (joins, aggregates, advanced filters) and returns the matching rows.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, FetchXML*, Page, Paging Cookie",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Run FetchXML Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists records of any table with an optional OData filter, columns and sort order.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Filter, Columns, Sort By, Page Size, Next Page Link, Include Readable Values",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing record. Fails if the record does not exist.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Record ID*, Fields*, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new account (a company or organization).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Name*, Account Number, Email, Main Phone, Website, Industry, Street, City, State / Province, ZIP / Postal Code, Country / Region, Description, Parent Account, Primary Contact, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact (a person you do business with).",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name*, Email, Business Phone, Mobile Phone, Job Title, Street, City, State / Province, ZIP / Postal Code, Country / Region, Description, Company (Account), Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new lead (a potential customer that is not yet qualified).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Topic, First Name, Last Name*, Company Name, Email, Business Phone, Mobile Phone, Job Title, Lead Source, Rating, Website, Industry, Street, City, State / Province, ZIP / Postal Code, Country / Region, Description, Existing Account, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new opportunity (a potential sale linked to an account or contact).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Topic*, Est. Revenue, Est. Close Date, Probability (%), Rating, Description, Customer Account, Customer Contact, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds accounts by name, account number or email. Returns the most recently modified match first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Search Value*, Match*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds contacts by email address, name or phone. Returns the most recently modified match first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Search Value*, Match*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds leads by email, name, company or topic. Returns the most recently modified match first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Search Value*, Match*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds opportunities by topic. Returns the most recently modified match first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Search Value*, Match*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Closes an opportunity as lost with a status reason.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity*, Closing Subject*, Status Reason*, Actual Revenue, Actual Close Date, Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Lose Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Qualifies a lead and optionally creates an account, contact and opportunity from it. The lead is closed as Qualified.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead*, Create Account, Create Contact, Create Opportunity, Existing Account for Opportunity",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Qualify Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing account. Only the fields you fill in are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Account Name, Account Number, Email, Main Phone, Website, Industry, Street, City, State / Province, ZIP / Postal Code, Country / Region, Description, Parent Account, Primary Contact, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing contact. Only the fields you fill in are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, First Name, Last Name, Email, Business Phone, Mobile Phone, Job Title, Street, City, State / Province, ZIP / Postal Code, Country / Region, Description, Company (Account), Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing lead. Only the fields you fill in are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead*, Topic, First Name, Last Name, Company Name, Email, Business Phone, Mobile Phone, Job Title, Lead Source, Rating, Website, Industry, Street, City, State / Province, ZIP / Postal Code, Country / Region, Description, Existing Account, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing opportunity. Only the fields you fill in are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity*, Topic, Est. Revenue, Est. Close Date, Probability (%), Rating, Description, Customer Account, Customer Contact, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Closes an opportunity as won and records the actual revenue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity*, Closing Subject*, Status Reason*, Actual Revenue, Actual Close Date, Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Win Opportunity"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new opportunity is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Opportunity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record is created in the selected table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record in the selected table is changed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Record"
+      }
+    ],
+    "listPulls": "Run FetchXML Query; Records",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Record; Account; Contact; Lead; Opportunity",
+    "nango": "microsoft-dataverse",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft-dataverse/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [
+      "The full address of your Dynamics 365 environment, including **https://** and without a trailing slash, for example **https://yourorg.crm.dynamics.com**. Without https:// Microsoft rejects the sign-in with error AADSTS70011.",
+      "You can find this in the Azure portal.",
+      "Keep empty if not needed. Optional proxy URL used for establishing connections when proxying requests is needed. For example: **https://proxy.com:8080**."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft-dataverse/how-to-register-your-own-microsoft-dataverse-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "5",
+    "userFields": "Cloud Environment (user enters at connect), Environment URL (must start with https://) (user enters at connect), Tenant ID (user enters at connect), Proxy URL with Port (user enters at connect)",
+    "whatItDoes": "Microsoft Dynamics CRM is Microsoft's enterprise customer-relationship management system."
+  }
+}

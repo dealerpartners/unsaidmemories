@@ -1,0 +1,94 @@
+{
+  "api_base_url": "https://api.rechargeapps.com",
+  "category": "other",
+  "code": "recharge",
+  "docs_url": "https://nango.dev/docs/integrations/all/recharge",
+  "is_enabled": true,
+  "name": "Recharge",
+  "notes": {
+    "actionsCount": 1,
+    "apiBaseUrl": "https://api.rechargeapps.com",
+    "appModules": "Operations & Orders; Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "canCreate": "Contact / company / deal",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.rechargeapps.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Token for your Recharge account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "x-recharge-access-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "customers",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/recharge.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Incrementally fetch all Recharge customers and their subscription details.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Upsert a customer in Recharge",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "upsert-customers"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "recharge",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/recharge",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Recharge, you need:",
+      "1. API Token - A key that grants secure access to the API, enabling authorized applications to interact with Recharge resources and services.",
+      "This guide will walk you through generating the API Token within Recharge.",
+      "Prerequisites:",
+      "- You must have an account with Recharge.",
+      "Instructions:",
+      "Step 1: Generating  API Token",
+      "1. Login to the Recharge merchant Portal.",
+      "2. Navigate to Tools & apps and click API tokens.",
+      "3. On the following page, click Create an API Token to generate a new token for  store.",
+      "4. Use the Details fields to set a name and contact email for the token.",
+      "5. Select No access, Read access, or Read and Write access to set the scope permissions you'd like to grant the token.",
+      "Some of the permissions are only accessible to specific plans i.e Pro or Pro + Retain plans.",
+      "6. Click Save to create  token.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have the API Token:",
+      "1. Open the form where you need to authenticate with Recharge.",
+      "2. Enter the API Token in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Recharge."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/recharge/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "API Token",
+    "whatItDoes": "Recharge manages subscriptions for e-commerce stores."
+  }
+}

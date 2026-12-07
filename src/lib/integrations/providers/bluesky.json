@@ -1,0 +1,419 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "bluesky",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Bluesky",
+  "notes": {
+    "actionsCount": "34",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Decentralized social network built on the AT Protocol.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-bluesky",
+    "apPiece": "bluesky",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bluesky",
+    "apVersion": "0.2.2",
+    "appModules": "Mailboxes; Marketing & Social; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "The Personal Data Server host. Leave empty for default Bluesky network (https://bsky.social)",
+        "label": "PDS Host"
+      },
+      {
+        "help": "Your Bluesky handle or email address",
+        "label": "Identifier"
+      },
+      {
+        "help": "A Bluesky app password (recommended) or your account password",
+        "label": "Password"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Post; Like Post; Repost Post; Unlike Post; Undo Repost; Follow User; Unfollow User; Block User; Unblock User; Mute User; Unmute User; Mark Notifications as Seen; Update Profile; Create List; Add User to List; Remove User from List",
+    "canDelete": "Delete Post; Delete List",
+    "canRead": "Find Post; Find Thread; Get Profile; Search Users; Search Posts; Get User's Posts; Get Home Timeline; Get Post Likes; Get Post Reposts; Get Post Quotes; List Followers; List Following; List Notifications; List Lists; Get List Members",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Posts by Author; New Follower on Account; New Timeline Posts; New Post (with Search Options); New Notification; New Mention or Reply",
+    "icon": "https://cdn.activepieces.com/pieces/bluesky.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a new post on Bluesky",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post Type, Post Text*, Post Language, Image URLs, Image Descriptions, Video URL, Video Description, Video Captions, Video Caption Language, Link to Share, Reply to Post, Quote Post URL, Thread Posts, Hashtags, Content Warnings, Audience",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Like a post on Bluesky",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Method*, Select Post, Post URL",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Like Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Share someone else's post to your timeline",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Method*, Select Post, Post URL",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Repost Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Get detailed information about a specific post",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post URL*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Post"
+      },
+      {
+        "dataType": "Email",
+        "description": "Get a full conversation thread with replies",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post URL*, Thread Depth, Parent Height",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Thread"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Permanently delete one of your own posts",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Post*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Remove your like from a post",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Unlike Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove your repost of a post",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Undo Repost"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a Bluesky profile with follower and post counts",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Profile"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search Bluesky accounts by name, handle or bio",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Search Users"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Search public Bluesky posts",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Sort, Author, Mentions, Language, Link Domain, Link URL, Tags, Since, Until, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Search Posts"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Follow a Bluesky account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Follow User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Stop following a Bluesky account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Unfollow User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Block a Bluesky account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Block User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unblock a Bluesky account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Unblock User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Mute a Bluesky account (private)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Mute User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unmute a Bluesky account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Unmute User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the latest posts and reposts of one account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account, Include, Include Pinned Post, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User's Posts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the posts in your home (Following) timeline",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Home Timeline"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the accounts that liked a post",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Likes"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the accounts that reposted a post",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Reposts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the posts that quote a post",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Quotes"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the accounts that follow an account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Followers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the accounts an account follows",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Following"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List your notifications (likes, reposts, follows, mentions, replies, quotes)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Notification Types, Unread Only, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Notifications"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Mark all notifications up to a time as seen",
+        "direction": "Your app -> service (writes)",
+        "fields": "Seen Up To",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Mark Notifications as Seen"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change your display name, bio or avatar",
+        "direction": "Your app -> service (writes)",
+        "fields": "Display Name, Clear Display Name, Bio, Clear Bio, Avatar Image URL",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the user lists and moderation lists an account created",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account, Kind, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Lists"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the accounts on a Bluesky list",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get List Members"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a user list or moderation list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Kind*, Description",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete one of your lists and its memberships",
+        "direction": "Your app -> service (deletes)",
+        "fields": "List*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete List"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add an account to one of your lists",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add User to List"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove an account from one of your lists",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Account*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove User from List"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom XRPC call to your Bluesky PDS, for example /app.bsky.actor.getProfile?actor=bsky.app",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a selected author creates a new post",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Posts by Author"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when someone new follows your Bluesky account",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Follower on Account"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when new posts appear in your timeline",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Timeline Posts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when posts match your search criteria",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Post (with Search Options)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when you get a new notification (mention, reply, quote, like, repost, follow and more)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Notification"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when someone mentions you, replies to you or quotes your post",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Mention or Reply"
+      }
+    ],
+    "keySource": "https://bsky.social",
+    "listPulls": "Users; Posts; User's Posts; Home Timeline; Post Likes; Post Reposts; Post Quotes; Followers; Following; Notifications; Lists; List Members",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Post; Thread; Profile",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To connect Bluesky: 1. **PDS Host**: Leave the default (https://bsky.social) unless your account lives on a self-hosted Personal Data Server. 2. **Identifier**: Your Bluesky handle (for example yourname.bsky.social) or the email address of the account. 3. **Password**: An **app password**. In Bluesky open **Settings \u2192 Privacy and security \u2192 App passwords**, click **Add App Password**, give it a name and paste the generated password here. Your main account password also works, but it grants full account access, so an app password is strongly recommended. Bluesky limits sign-ins to 30 per 5 minutes and 300 per day per account. PDS Host: The Personal Data Server host. Leave empty for default Bluesky network (https://bsky.social) Identifier: Your Bluesky handle or email address Password: A Bluesky app password (recommended) or your account password"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "6",
+    "userFields": "PDS Host, Identifier*, Password*",
+    "whatItDoes": "Bluesky is a decentralized social network similar to Twitter/X."
+  }
+}

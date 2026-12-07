@@ -1,0 +1,100 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "skyprep",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Skyprep",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Operations",
+    "apDescription": "SkyPrep is a powerful Learning Management System (LMS) designed to help businesses and organizations deliver effective training and educational content to their employees and users.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-skyprep",
+    "apPiece": "skyprep",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/skyprep",
+    "apVersion": "0.0.10",
+    "appModules": "Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Skyprep API Key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Enroll a User Into a Course; Enroll a User Into a User Group; Update User",
+    "capability": "Operations",
+    "customApiCall": "No",
+    "eventsPolled": "Course Failed; Course Passed; New User",
+    "icon": "https://cdn.activepieces.com/pieces/skyprep.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Enroll a user into a course by user email or user ID",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Course*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Enroll a User Into a Course"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Enroll a user into a user group by user email or user ID",
+        "direction": "Your app -> service (writes)",
+        "fields": "User Identifier Type*, User Email, User*, User Group ID*, Enrollment Expiration Date",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Enroll a User Into a User Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update user information. Omitted parameters will not be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User Email*, First Name, Last Name, Role, Title, Cell Phone, Work Phone, Address, Card/ID Number, Email Notifications, SMS Notifications, Access Start Date, Access End Date, Password Expiration Date",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a user fails a course",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Course Failed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a user passes a course",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Course Passed"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Trigger when a new user is created in SkyPrep",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Skyprep API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "SkyPrep is a learning-management system for employee training."
+  }
+}

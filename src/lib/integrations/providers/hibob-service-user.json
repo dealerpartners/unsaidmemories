@@ -1,0 +1,105 @@
+{
+  "api_base_url": "https://api.hibob.com",
+  "category": "payroll",
+  "code": "hibob-service-user",
+  "docs_url": "https://nango.dev/docs/integrations/all/hibob-service-user",
+  "is_enabled": true,
+  "name": "Hibob Service User",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.hibob.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "BASIC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.hibob.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Hibob ID",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Hibob ID"
+        },
+        {
+          "description": "Your Hibob Token",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Hibob Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/company/named-lists",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "employees; unified-employees",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/hibob-service-user.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches a list of all active employees",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches a list of all employees and maps them to the standardized HRIS model",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "unified-employees"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "hibob-service-user",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/hibob-service-user",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Hibob, you need two key pieces of information:",
+      "1. Token - A key that grants access to  application and configurations.",
+      "2. Service User ID - A unique identifier for  application on Hibob.",
+      "This guide will walk you through finding or creating those credentials within Hibob.",
+      "Prerequisites:",
+      "- You must set up an account with Hibob.",
+      "Step 1: Finding  Hibob Service User ID",
+      "1. Log into  admin Hibob account. From the left menu, select Settings > Integrations.",
+      "2. Select Automation. Click the Service Users icon.",
+      "3. Enter a unique name and a display name.",
+      "4. After adding these mandatory fields, click Save and the service user\u2019s ID and token will be displayed.",
+      "5. Securely store the service user ID.",
+      "Step 2: Finding  Hibob Token",
+      "1. From the previous step, securely store  token.",
+      "Step 3: Connect  Hibob Account",
+      "To authenticate using  API credentials, navigate to the Hibob authentication form.",
+      "Enter  credentials as follows:",
+      "- Username:  Hibob ID",
+      "- Password:  Hibob Token",
+      "Click \"Connect\" to complete the authentication.",
+      "Note: Make sure to match the credentials exactly as shown above - the field names in the form may differ from  Hibob dashboard."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/hibob-service-user/connect",
+    "source": "nango",
+    "tier": 2,
+    "triggersCount": 2,
+    "userFields": "Hibob ID, Hibob Token",
+    "whatItDoes": "HiBob (Bob) is HR software for employee records and time off."
+  }
+}

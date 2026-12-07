@@ -1,0 +1,259 @@
+{
+  "api_base_url": "https://api.linear.app",
+  "category": "other",
+  "code": "linear",
+  "docs_url": "https://nango.dev/docs/api-integrations/linear",
+  "is_enabled": true,
+  "name": "Linear",
+  "notes": {
+    "actionsCount": "13",
+    "apCategory": "Operations",
+    "apDescription": "Issue tracking for modern software teams",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-linear",
+    "apPiece": "linear",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/linear",
+    "apVersion": "0.9.3",
+    "appModules": "Marketing & Social; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret, Refresh Token",
+    "canCreate": "Create Issue; Update Issue; Create Project; Update Project; Create Comment; Add Label to Issue; Remove Label from Issue; Attach Link to Issue; Post Project Status Update; Raw GraphQL Query",
+    "canDelete": "Delete Issue",
+    "canRead": "Get Issue; Search Issues",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://linear.app/oauth/authorize",
+      "baseUrl": "https://api.linear.app",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.linear.app/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Comment; New Issue; Updated Issue; Removed Issue; New Project; Project Status Updated; Removed Project; New Project Status Update",
+    "howToGetClient": "Create a Linear account: Create an OAuth2 application: 1. Log in to your Linear account. 2. Under your specific workspace, navigate to Settings  API  OAuth applications. 3. Click the + icon. Configure your OAuth application: 1. Fill in all the required information. For Callback URLs, add your redirect URI and toggle the Public switch to allow installation in other workspaces. Newly created OAuth applications will have the Refresh Tokens option enabled by default. If it is not enabled, you can turn it on to allow new connections to include refresh token functionality. 2. Click Create to save your application. Obtain OAuth credentials: 1. After creating your application, you'll be provided with Client ID and Client Secret. Make a copy of these credentials as they will be needed when configuring your integration in Nango. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/linear.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create an issue in a Linear team.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Title*, Description, Status, Priority, Assignee, Labels, Template, Project, Cycle, Parent Issue, Due Date, Estimate",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change an issue. Only the fields you fill in are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Issue*, Markdown, Title, Description, Status, Priority, Assignee, Labels, Project, Cycle, Parent Issue, Due Date, Estimate",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a project in a Linear team.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Name*, Description, Icon, Color, Start Date, Target Date, Status",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change a project. Only the fields you fill in are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Project*, Markdown, Name, Description, Icon, Color, Start Date, Target Date, Status",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a comment on an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Assignee, Issue*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get an issue by its key, such as ENG-123, or its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search issue titles and descriptions for your words.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Text*, Team, Include Comments, Include Archived Issues, Max Results, Cursor",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search Issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add one label to an issue and keep its other labels",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Issue*, Label*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Label to Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Remove one label from an issue and keep its other labels",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Issue*, Label*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Remove Label from Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Move an issue to the trash. Linear keeps it for 30 days, so it can be restored.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Link a URL to an issue. Attaching it again updates that link.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, URL*, Title*, Subtitle",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Attach Link to Issue"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a status update, with an optional health rating, on a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Project*, Update*, Health",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Post Project Status Update"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send any GraphQL query or mutation to the Linear API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Query*, Variables",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Raw GraphQL Query"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when someone comments on an issue in a public team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue is created in the selected team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue changes. Pick a team to include a private one.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue in the selected team is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Removed Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a project is created in a public team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a project in a public team changes status.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Project Status Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a project in a public team is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Removed Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an update is posted on a project in a public team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project Status Update"
+      }
+    ],
+    "listPulls": "Issues",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Issue",
+    "nango": "linear",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/linear/callback",
+    "registerPortal": "https://linear.app/developers/oauth-2-0-authentication",
+    "setupInstructions": [
+      "To get your API key: 1. In Linear, open **Settings** from the workspace menu at the top left. 2. Go to **Security & access**. 3. Under **Personal API keys**, enter a label and click **Create key**. 4. Copy the key (it starts with `lin_api_`) and paste it here. Triggers need a key created by a workspace admin."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/linear/how-to-register-your-own-linear-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "8",
+    "userFields": "API Key",
+    "whatItDoes": "Linear is a fast, modern issue tracker for software teams."
+  }
+}

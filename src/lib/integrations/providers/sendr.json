@@ -1,0 +1,258 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "sendr",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Sendr",
+  "notes": {
+    "actionsCount": "19",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Create personalized landing pages, dynamic audio, video, and manage campaigns with Sendr.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-sendr",
+    "apPiece": "sendr",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sendr",
+    "apVersion": "0.1.1",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Website / CMS",
+    "authFields": [
+      {
+        "help": "**How to get your API key:** 1. Log in to your Sendr dashboard at https://app.sendr.io. 2. Go to **Settings > API Keys**. 3. Click **Create New Key**. 4. Copy the key and paste it below. Need help? Contact Sendr support at https://sendr.io/support",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Row to Sheet; Generate Sendr Page; Queue Dynamic Audio Generation; Queue Video Generation; Create Webhook; Update Webhook; Reveal Webhook Secret; Toggle Webhook",
+    "canDelete": "Delete Webhook",
+    "canRead": "Get Account Info; List Sheets; Get Sheet; Get Sheet Columns; List Campaigns; Get Campaign; List Page Templates; Get Page Template Variables; List Webhooks",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Page Render; Page Render Updated; New Contact Page Engagement; Contact Page Engagement Updated",
+    "icon": "https://cdn.activepieces.com/pieces/sendr.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Returns information about the currently connected Sendr API user. Useful for verifying that your API key is valid.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Info"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists all available contact lists (sheets) in your Sendr workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Sheets"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Returns details of a specific contact list (sheet).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sheet*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Sheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Returns all columns (fields) of a contact list, including their enrichment status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sheet*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Sheet Columns"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds a new contact or record to a selected contact list (sheet).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sheet*, Markdown, Row Data*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Row to Sheet"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists all campaigns in your Sendr workspace, optionally filtered by status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status Filter",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Campaigns"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns detailed information about a specific campaign.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Campaign"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Lists all available Sendr Page templates you can use to create personalized landing pages.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "List Page Templates"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Returns the custom variables (placeholders) defined in a selected page template \ufffd for example first_name, company, or email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page Template*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page Template Variables"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Creates a personalized Sendr landing page from a template with custom variables.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Page Template*, Website to Screenshot URL, Render GIF, Page Attributes, Webhook URL, Template Variables*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Sendr Page"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Queues a job to generate personalized audio by replacing a target word in a base audio file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base Audio URL*, Target Word*, Replacement Word*, ElevenLabs Voice ID, Language Code, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Queue Dynamic Audio Generation"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Queues a job to merge audio and video or generate a lipsync video.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mode*, Audio URL*, Video URL, Mux Asset ID, Target Word, Replacement Word, Page Slug, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Queue Video Generation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all registered webhooks in your Sendr workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Webhooks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Registers a new webhook in Sendr to receive event notifications.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook Name*, Webhook URL*, Events*, Attributes, Resource Type, Resource ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing Sendr webhook by its URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook*, Webhook Name, Events, Attributes, Resource Type, Resource ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a registered Sendr webhook by its URL.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Webhook*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Reveals the secret key for a registered webhook so you can verify incoming signatures.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Reveal Webhook Secret"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Enables or disables a registered Sendr webhook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook*, Enabled*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Toggle Webhook"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when a new Sendr Page is rendered.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "New Page Render"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when a Sendr Page render is updated (e.g. GIF or audio is ready).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Page Render Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact visits a Sendr Page for the first time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Page Engagement"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact interacts with a Sendr Page again (e.g. replays, re-visits).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Page Engagement Updated"
+      }
+    ],
+    "keySource": "https://app.sendr.io",
+    "listPulls": "Sheets; Sheet; Sheet Columns; Campaigns; Page Templates; Webhooks",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Account Info; Campaign; Page Template Variables",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**How to get your API key:** 1. Log in to your Sendr dashboard at https://app.sendr.io. 2. Go to **Settings > API Keys**. 3. Click **Create New Key**. 4. Copy the key and paste it below. Need help? Contact Sendr support at https://sendr.io/support"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Sendr creates personalized landing pages, audio, and video for outreach."
+  }
+}

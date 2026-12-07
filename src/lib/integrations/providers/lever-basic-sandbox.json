@@ -1,0 +1,336 @@
+{
+  "api_base_url": "https://api.sandbox.lever.co",
+  "category": "other",
+  "code": "lever-basic-sandbox",
+  "docs_url": "https://nango.dev/docs/integrations/all/lever-basic-sandbox",
+  "is_enabled": true,
+  "name": "Lever (Basic Auth Sandbox))",
+  "notes": {
+    "actionsCount": 13,
+    "activepiecesMatch": "Lever",
+    "apiBaseUrl": "https://api.sandbox.lever.co",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "BASIC",
+    "canCreate": "Contact / company / deal; Employee / candidate / time; Teammate / role",
+    "canRead": "Contact / company / deal; Record native to this service; Social post / comment",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.sandbox.lever.co",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your Lever sandbox account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "User name"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "opportunities; opportunities-applications; opportunities-feedbacks; opportunities-interviews; opportunities-notes; opportunities-offers; archive-reasons; feedback-templates; opportunities-panels; opportunities-referrals; postings; postings-questions; requisitions; sources; stages; tags; webhooks",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/lever-basic-sandbox.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Submit an application on behalf of a candidate. This endpoint can only be used to submit applications to published or unlisted postings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "apply-posting"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Action to create a note and add it to an opportunity.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an opportunity and optionally candidates associated with the opportunity",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-opportunity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get all archived reasons",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-archive-reasons"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Get single post for  account in Lever",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-posting"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Get all posts for  account. Note that this does not paginate the response so it is possible that not all postings  are returned.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-postings"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Action to get lists all pipeline stages. Note that this does  not paginate the response so it is possible that not all stages  are returned.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-stages"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the archived state of an opportunity",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-opportunity-archived"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the links in an opportunity",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-opportunity-links"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the sources in an opportunity",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-opportunity-sources"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the stage in an opportunity",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-opportunity-stage"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the tags in an opportunity",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-opportunity-tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists all the users in  Lever account. Only active users are included by default.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches all opportunities",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all applications for a candidate in Lever",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities-applications"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all feedback forms for a candidate for every single opportunity",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities-feedbacks"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all interviews for every single opportunity",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities-interviews"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all notes for every single opportunity",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities-notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all offers for every single opportunity",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities-offers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches all archive reasons configured on the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "archive-reasons"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Fetches all feedback/interview scorecard templates on the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "feedback-templates"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all interview scheduling panels for every single opportunity",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities-panels"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all referrals for every single opportunity",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities-referrals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches a list of all postings in Lever",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "postings"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Fetches a list of all questions included in a posting's application form in Lever",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "postings-questions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches all requisitions on the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "requisitions"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches all candidate sources configured on the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "sources"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all pipeline stages in Lever",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "stages"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fetches all candidate/opportunity tags configured on the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "tags"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fetches all webhook subscriptions configured on the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "webhooks"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "lever-basic-sandbox",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/lever-basic-sandbox",
+    "setupInstructions": [
+      "Lever (Basic Auth Sandbox)) connects with the username and password or API token from your account.",
+      "2. Enter the credentials in the connect form \u2014 you'll fill in: User name.",
+      "3. Click Connect \u2014 the credentials are checked against the API before they're saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/lever-basic-sandbox",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 17,
+    "userFields": "User name",
+    "whatItDoes": "Lever is recruiting and applicant tracking software (test environment)."
+  }
+}

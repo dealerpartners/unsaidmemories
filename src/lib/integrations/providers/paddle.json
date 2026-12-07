@@ -1,0 +1,183 @@
+{
+  "api_base_url": null,
+  "category": "payments",
+  "code": "paddle",
+  "docs_url": "https://nango.dev/docs/api-integrations/paddle",
+  "is_enabled": true,
+  "name": "Paddle",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Finance",
+    "apDescription": "Manage customers, subscriptions, and recurring billing with Paddle Billing.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-paddle",
+    "apPiece": "paddle",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/paddle",
+    "apVersion": "0.1.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Authenticate with a Paddle API key. Live and sandbox keys are supported automatically. You can create API keys from **Developer Tools > Authentication** in the Paddle dashboard.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Update Subscription; Create Transaction",
+    "canDelete": "Cancel Subscription",
+    "canRead": "List Customers; Get Subscription",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.paddle.com",
+      "connectionFields": [
+        {
+          "description": "Use 'api' for live or 'sandbox-api' for sandbox.",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Environment"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Paddle API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Active Subscription; Subscription Canceled; Subscription Past Due; Transaction Completed; Payment Failed",
+    "icon": "https://cdn.activepieces.com/pieces/paddle.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists customers from your Paddle account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email, Status, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Customers"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieves a Paddle subscription by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subscription*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates a Paddle subscription. Send the full recurring item list you want the subscription to keep.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscription*, Recurring Price*, Quantity, Proration Billing Mode, Custom Data",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancels a Paddle subscription immediately or at the next billing period.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Subscription*, Effective From",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Subscription"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Creates a Paddle transaction. When you use recurring prices, completing the transaction starts the subscription.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Address*, Recurring Price*, Quantity, Custom Data",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Create Transaction"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription activates \u2014 a trial converts or the first payment succeeds.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Active Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is canceled \u2014 revoke access or notify support.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Canceled"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription goes past due \u2014 start dunning flows or restrict features.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Past Due"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a transaction completes successfully \u2014 send a receipt or update records.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Transaction Completed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a transaction payment fails \u2014 trigger retry logic or alert the customer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Failed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/paddle/connect",
+    "listPulls": "Customers",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Subscription",
+    "nango": "paddle",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Authenticate with a Paddle API key. Live and sandbox keys are supported automatically. You can create API keys from **Developer Tools > Authentication** in the Paddle dashboard."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/paddle/connect",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "Paddle is a merchant-of-record payment platform for SaaS subscriptions."
+  }
+}

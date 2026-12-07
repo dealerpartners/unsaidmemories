@@ -1,0 +1,257 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "mem",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Mem",
+  "notes": {
+    "actionsCount": "21",
+    "apCategory": "Documents & Files",
+    "apDescription": "Capture and organize your thoughts using Mem.ai",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-mem",
+    "apPiece": "mem",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mem",
+    "apVersion": "0.3.0",
+    "appModules": "Catalog & Design > Products / Listings / SKUs; Files / My library",
+    "authFields": [
+      {
+        "help": "Create an API key in Mem under **Settings \u2192 API** and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Mem; Create Note; Update Note; Set Note Created At; Restore Note; Create Collection; Update Collection; Add Note to Collection; Remove Note from Collection; Move Note",
+    "canDelete": "Trash Note; Delete Note; Delete Collection",
+    "canRead": "Get Note; List Notes; Search Notes; Find Related Notes; Get Collection; List Collections; Search Collections",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Note; Updated Note",
+    "icon": "https://cdn.activepieces.com/pieces/mem.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Send raw content to Mem so it can process and file it for you. Returns only a request ID; the note appears in Mem a few seconds later.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Input*, Instructions, Context, Timestamp",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Mem"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a Markdown note in Mem, optionally adding it to existing collections.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content*, Note ID, Add to Collections, Created At",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the full content and details of a note by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Note ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List notes in chronological order, with optional collection, date and content filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection, Order By, Created After, Created Before, Updated After, Updated Before, Contains Open Tasks, Contains Tasks, Contains Images, Contains Files, Include Note Content, Limit, Page Cursor",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Notes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search notes by text, ranked by relevance, with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Collection IDs, Created After, Created Before, Updated After, Updated Before, Contains Open Tasks, Contains Tasks, Contains Images, Contains Files, Include Note Content, Limit, Offset, Snapshot ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Notes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find notes semantically related to a given note.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Note ID*, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Related Notes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace the full content of a note. The first line becomes the new title.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note ID*, Content*, Version, Updated At",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Backdate the visible creation time of a note without changing its content.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note ID*, Created At*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Set Note Created At"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Move a note to the trash. It can be brought back with Restore Note.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Note ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Trash Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Bring a note back from the trash.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Restore Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a note. It cannot be restored; use Trash Note for a recoverable removal.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Note ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Note"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new collection to group notes.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Description",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get the details of a collection.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List collections in chronological order, with optional date filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order By, Created After, Created Before, Updated After, Updated Before, Limit, Page Cursor",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Collections"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Search collections by text, ranked by relevance.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query, Created After, Created Before, Updated After, Updated Before",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Search Collections"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Rename a collection or change its description.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Title, Description",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Add an existing note to an existing collection.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Note ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Add Note to Collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Remove a note from a collection. Both the note and the collection are kept.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Note ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Remove Note from Collection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Move a note from one collection to another.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source Collection*, Target Collection*, Note ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move Note"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Permanently delete a collection. Its notes are not deleted.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Collection*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete Collection"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new note is created in Mem. Each poll reads every page of changes since the last poll. A note created with a past Created At (for example by Create Note) does not fire this trigger; use Updated Note to catch it.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a note is created or updated in Mem. Each poll reads every page of changes since the last poll.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated Note"
+      }
+    ],
+    "listPulls": "Notes; Notes; Related Notes; Collections; Collections",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Note; Collection",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Create an API key in Mem under **Settings \u2192 API** and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Mem is an AI-powered note-taking app."
+  }
+}

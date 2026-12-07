@@ -1,0 +1,76 @@
+{
+  "api_base_url": "https://app.anydb.com",
+  "category": "other",
+  "code": "anydb",
+  "docs_url": "https://nango.dev/docs/api-integrations/anydb",
+  "is_enabled": true,
+  "name": "AnyDB",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://app.anydb.com",
+    "appModules": "Files / My library",
+    "auth_mode": "API_KEY",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.anydb.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key from Profile > Integrations in AnyDB",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-anydb-api-key": "${apiKey}",
+        "x-anydb-email": "${connectionConfig.userEmail}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/integrations/ext/listteams",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/anydb.svg",
+    "iconSource": "mixed",
+    "keySource": "https://app.anydb.com/auth/signup",
+    "loginType": "API key",
+    "nango": "anydb",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/anydb",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with AnyDB, you need:",
+      "1. API Key \u2014 the API key of  AnyDB user.",
+      "2. AnyDB Account Email \u2014 the email address of the same AnyDB account.",
+      "This guide will show you how to find them.",
+      "Prerequisites",
+      "- An AnyDB account. You can sign up (https://app.anydb.com/auth/signup) for the Free plan.",
+      "Step 1: Copy  API key",
+      "1. Log in to AnyDB (https://app.anydb.com).",
+      "2. Click  user icon at the bottom of the left sidebar to open  profile.",
+      "3. In the profile dialog, open the Integrations tab.",
+      "4. Click Show Key, then Copy Key.",
+      "Step 2: Find  account email",
+      "Use the email address you log in to AnyDB with. It must belong to the same account as the API key from Step 1.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with AnyDB.",
+      "2. Enter  API key in the API Key field and  email address in the AnyDB Account Email field.",
+      "3. Submit the form. Nango checks the key and email with AnyDB before saving the connection.",
+      "You are now connected to AnyDB."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/anydb/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, AnyDB Account Email",
+    "whatItDoes": "AnyDB is an AI-powered workspace database for documents and records."
+  }
+}

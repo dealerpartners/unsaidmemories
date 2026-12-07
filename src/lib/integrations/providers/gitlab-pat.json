@@ -1,0 +1,87 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "gitlab-pat",
+  "docs_url": "https://nango.dev/docs/integrations/all/gitlab-pat",
+  "is_enabled": true,
+  "name": "GitLab  (Personal Access Token)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "GitLab",
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Tasks (pinned); System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Personal Access Token for your GitLab account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "private-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v4/users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/gitlab-pat.svg",
+    "iconSource": "mixed",
+    "keySource": "https://docs.gitlab.com/user/interface_redesign/#turn-new-navigation-on-or-off",
+    "loginType": "API key",
+    "nango": "gitlab-pat",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/gitlab-pat",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with GitLab (Personal Access Token), you will need:",
+      "1. Hostname - The hostname of  GitLab instance (e.g., gitlab.com for GitLab.com or  self-hosted instance domain).",
+      "2. Personal Access Token - A token that grants Nango permission to interact with GitLab's API resources and services.",
+      "This guide will walk you through finding  hostname and creating  Personal Access Token within GitLab.",
+      "Prerequisites:",
+      "- You must have a registered GitLab account.",
+      "Instructions:",
+      "Step 1: Finding  Hostname",
+      "1. Determine  GitLab instance hostname:",
+      "- For GitLab.com (Cloud), use: gitlab.com",
+      "- For self-hosted GitLab instances, use  instance's domain (e.g., gitlab.example.com)",
+      "The hostname is the domain where  GitLab instance is hosted.",
+      "Step 2: Creating  Personal Access Token",
+      "1. Log in to  GitLab instance.",
+      "2. On the left sidebar, select  avatar. If you've turned on the new navigation (https://docs.gitlab.com/user/interface_redesign/turn-new-navigation-on-or-off), this button is in the upper-right corner.",
+      "3. Select Edit profile.",
+      "4. On the left sidebar, select Personal access tokens and click Add new token.",
+      "5. In the Personal Access Token form, fill it out by entering a name, selecting the expiration date, and selecting the scopes (https://docs.gitlab.com/user/profile/personal_access_tokens/personal-access-token-scopes) you need.",
+      "By default, the expiration date can be a maximum of 365 days later than the current date. In GitLab 17.6 or later, you can extend this limit to 400 days. Select a longer period to avoid having to regenerate  token frequently.",
+      "6. Click Create Token to submit the form and generate  Personal Access Token.",
+      "Copy  token immediately. You won't be able to see it again after you leave this page.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Hostname and Personal Access Token:",
+      "1. Open the form where you need to authenticate with GitLab (Personal Access Token).",
+      "2. Enter  Hostname and Personal Access Token in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to GitLab (Personal Access Token)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/gitlab-pat/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Personal Access Token, Hostname",
+    "whatItDoes": "GitLab hosts code repositories, issues and CI/CD (personal access token)."
+  }
+}

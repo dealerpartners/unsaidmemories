@@ -1,0 +1,106 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "apache-kafka",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Apache Kafka",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Publish and consume messages on an Apache Kafka cluster.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-apache-kafka",
+    "apPiece": "apache-kafka",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/apache-kafka",
+    "apVersion": "0.1.1",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Connect with bootstrap servers and SASL or SSL credentials.",
+        "label": "Bootstrap servers"
+      },
+      {
+        "help": "Comma-separated host:port pairs, for example kafka-1.internal:9092, kafka-2.internal:9092.",
+        "label": "Security protocol"
+      },
+      {
+        "help": "How the worker connects to the brokers.",
+        "label": "SASL mechanism"
+      },
+      {
+        "help": "Required for SASL_SSL and SASL_PLAINTEXT. Ignored for SSL and PLAINTEXT.",
+        "label": "Username"
+      },
+      {
+        "help": "SASL username. Required for SASL_SSL and SASL_PLAINTEXT.",
+        "label": "Password"
+      },
+      {
+        "help": "SASL password. Required for SASL_SSL and SASL_PLAINTEXT.",
+        "label": "Verify server certificate"
+      },
+      {
+        "help": "Applies to SSL and SASL_SSL. Keep this on. For a private or self-signed certificate, paste its CA certificate instead. Turning this off disables certificate checks and is unsafe outside testing.",
+        "label": "CA certificate"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Publish message; Publish messages",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "eventsPolled": "New message in topic; New messages in topic",
+    "icon": "https://cdn.activepieces.com/pieces/apache-kafka.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Publishes one message to a Kafka topic and returns its partition and offset.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Topic*, Key, Value*, Headers, Partition",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Publish message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Publishes several messages to a Kafka topic in one step and returns a partition and offset for each.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Topic*, Messages*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Publish messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Reads each new message on a topic, including its payload, key, partition, and offset. Messages are marked as read before the flow runs, so if a run fails, that message is not delivered again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New message in topic"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Reads a batch of new messages on a topic in one run. Messages are marked as read before the flow runs, so if a run fails, those messages are not delivered again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New messages in topic"
+      }
+    ],
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect with bootstrap servers and SASL or SSL credentials. Markdown: 1. Copy the cluster bootstrap servers as host:port pairs, separated by commas. Example: kafka-1.internal:9092, kafka-2.internal:9092. 2. Choose the security protocol the cluster uses. 3. For SASL_PLAINTEXT or SASL_SSL, choose the mechanism and enter the username and password. 4. For SSL or SASL_SSL, leave server certificate verification on unless the cluster uses a private CA. Paste that CA in the certificate field. Bootstrap servers: Comma-separated host:port pairs, for example kafka-1.internal:9092, kafka-2.internal:9092. Security protocol: How the worker connects to the brokers. SASL mechanism: Required for SASL_SSL and SASL_PLAINTEXT. Ignored for SSL and PLAINTEXT. Username: SASL username. Required for SASL_SSL and SASL_PLAINTEXT. Password: SASL password. Required for SASL_SSL and SASL_PLAINTEXT. Verify server certificate: Applies to SSL and SASL_SSL. Keep this on. For a private or self-signed certificate, paste its CA certificate instead. Turning this off disables certificate checks and is unsafe outside testing. CA certificate: Optional PEM CA certificate for a private certificate authority. Used with SSL a"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Markdown, Bootstrap servers*, Security protocol*, SASL mechanism, Username, Password, Verify server certificate*, CA certificate",
+    "whatItDoes": "Apache Kafka is open-source event-streaming software that large companies use to move huge volumes of real-time data between systems."
+  }
+}

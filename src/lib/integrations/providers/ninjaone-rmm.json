@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://${connectionConfig.instance} || https://app.ninjarmm.com",
+  "category": "other",
+  "code": "ninjaone-rmm",
+  "docs_url": "https://nango.dev/docs/integrations/all/ninjaone-rmm",
+  "is_enabled": true,
+  "name": "NinjaOne RMM",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.instance} || https://app.ninjarmm.com",
+    "appModules": "Support; Dashboard & Analytics / Reports",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.instance} || https://app.ninjarmm.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your NinjaOne RMM OAuth Client ID",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your NinjaOne RMM OAuth Client Secret",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.instance}/ws/oauth/token || https://app.ninjarmm.com/ws/oauth/token",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "loginType": "Client credentials",
+    "nango": "ninjaone-rmm",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/ninjaone-rmm",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with NinjaOne RMM, you need:",
+      "1. Instance \u2013 The hostname of the NinjaOne instance hosting  tenant (app.ninjarmm.com for North America, us2.ninjarmm.com for US2, eu.ninjarmm.com for EU, ca.ninjarmm.com for Canada, oc.ninjarmm.com for Oceania)",
+      "2. Client ID \u2013  OAuth application's Client ID",
+      "3. Client Secret \u2013  OAuth application's Client Secret",
+      "This guide walks you through creating an OAuth Client Application in NinjaOne RMM.",
+      "Prerequisites:",
+      "- Admin access to  NinjaOne RMM tenant.",
+      "Instructions:",
+      "Step 1: Create an OAuth Client Application",
+      "1. Log in to  NinjaOne instance (app.ninjarmm.com for North America, us2.ninjarmm.com for US2, eu.ninjarmm.com for EU, ca.ninjarmm.com for Canada, or oc.ninjarmm.com for Oceania, depending on where  tenant is hosted).",
+      "2. Navigate to Administration > Apps > API.",
+      "3. Click on the Client App IDs tab.",
+      "4. Click the Add button to open the Application Configuration form.",
+      "5. Select API Services (machine-to-machine) as the Application Platform.",
+      "6. Select the appropriate permissions for  application (Monitoring, Management, and/or Control).",
+      "7. Ensure Client Credentials is selected in Allowed Grant Types.",
+      "8. Click Add to create the application. You may have to perform a multi-factor authentication step to finish adding  new application.",
+      "Step 2: Copy  credentials",
+      "1. After creating the application, the Client ID and Client Secret will be displayed.",
+      "2. Important: Copy and securely store both values immediately. The Client Secret is only shown once and cannot be retrieved later.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Client ID and Client Secret:",
+      "1. Open the form where you need to authenticate with NinjaOne RMM.",
+      "2. Select the Instance hosting  NinjaOne tenant.",
+      "3. Enter  Client ID and Client Secret in their respective fields.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to NinjaOne RMM."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/ninjaone-rmm/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Instance",
+    "whatItDoes": "NinjaOne remotely monitors and manages computers for IT teams."
+  }
+}

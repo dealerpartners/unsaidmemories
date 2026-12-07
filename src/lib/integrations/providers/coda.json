@@ -1,0 +1,406 @@
+{
+  "api_base_url": "https://coda.io/apis/v1",
+  "category": "other",
+  "code": "coda",
+  "docs_url": "https://nango.dev/docs/integrations/all/coda",
+  "is_enabled": true,
+  "name": "Coda",
+  "notes": {
+    "actionsCount": "35",
+    "apCategory": "Data",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-coda",
+    "apPiece": "coda",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/coda",
+    "apVersion": "0.3.2",
+    "appModules": "Files / My library; Website / CMS; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Create an API token in Coda (now Superhuman Docs): open [Account settings](https://coda.io/account), scroll to **API settings**, click **Generate API token**, and paste it here.",
+        "label": "Coda API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Row; Update Row; Upsert Row; Create Doc; Create Page; Update Page; Add Rows; Upsert Rows; Push Button; Share Doc; Trigger Automation",
+    "canDelete": "Delete Doc; Delete Page; Delete Rows; Remove Doc Sharing",
+    "canRead": "Find Row(s); Get Row; List Table(s); Get Table; Get Current User; List Docs; Get Doc; List Folders; List Pages; Get Page; Get Page Content; List Columns; List Rows; List Named Formulas; Get Named Formula; List Controls; Get Control; Get Mutation Status; List Doc Sharing",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://coda.io/apis/v1",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Coda account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/whoami",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Row Created",
+    "icon": "https://cdn.activepieces.com/pieces/coda.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new row in the selected table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document*, Table*, Row Data*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing row in the selected table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document*, Table*, Row ID or Name*, Row Data*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new row or updates an existing one if it matches key columns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document*, Table*, Matching Columns*, Row Data*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upsert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find specific rows in the selected table using a column match search.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document*, Table*, Search Column*, Search Value*, Max Rows",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Row(s)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single row by specified ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document*, Table*, Row ID or Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List tables in a selected document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document*, Max Tables*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Table(s)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the details of a specific table: name, type, row count, display column and layout.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document*, Table*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Table"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Returns the Coda account and workspace that the connected API token belongs to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the docs the connected account can open, one page at a time, with optional search and filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Only Docs I Own, Only Starred Docs, Folder ID, Workspace ID, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Docs"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Gets the details of a doc: name, owner, links, folder, workspace and size.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Doc"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new doc, either blank (optionally with a first page) or as a copy of an existing doc.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Copy From Doc (ID or Link), Folder ID, Time Zone, First Page Name, First Page Content, Content Format, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Doc"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Permanently deletes a doc. This cannot be undone through the API.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Doc ID or Link*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Doc"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the folders the connected account can see, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace ID, Only Starred Folders, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Folders"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Lists the pages of a doc, one page of results at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Limit, Page Token",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "List Pages"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Gets a page's details: name, subtitle, parent, subpages, visibility and links.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Page ID or Name*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Exports a page's content as Markdown or HTML text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Page ID or Name*, Format*, Export ID",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page Content"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Adds a new page to a doc, optionally under a parent page and with Markdown or HTML content.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc ID or Link*, Page Name*, Subtitle, Icon Name, Parent Page ID, Content, Content Format, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Renames, hides or shows a page, and can append, prepend or replace its content.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc ID or Link*, Page ID or Name*, New Page Name, New Subtitle, New Icon Name, Visibility, Content, Content Placement, Content Format, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Update Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Deletes a page and everything on it, including its tables.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Doc ID or Link*, Page ID or Name*, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete Page"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists a table's columns with their IDs, names and types, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Table ID or Name*, Visible Columns Only, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Columns"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists rows of a table one page at a time, optionally only rows where a column equals a value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Table ID or Name*, Filter Column, Filter Value, Sort By, Key Values by Column Name, Value Format, Visible Columns Only, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds one or more rows to a table, each given as column \u2192 value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc ID or Link*, Table ID or Name*, Rows*, Store Values Exactly as Given, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates rows whose key columns match, and adds the rest as new rows.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc ID or Link*, Table ID or Name*, Key Columns*, Rows*, Store Values Exactly as Given, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upsert Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes rows from a table by row ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Doc ID or Link*, Table ID or Name*, Row IDs*, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Presses a button in a table row, running whatever action the button is set up to do. If the button is disabled for that row, Coda accepts the press but nothing happens.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc ID or Link*, Table ID or Name*, Row ID*, Button Column ID or Name*, Wait for Coda to Apply",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Push Button"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the named formulas in a doc, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Named Formulas"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets the current value of a named formula.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Formula ID or Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Named Formula"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the controls (sliders, pickers, buttons\u2026) in a doc, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Controls"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets the type and current value of a control.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Control ID or Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Control"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Checks whether an earlier change (by its Request ID) has been applied by Coda.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Request ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Mutation Status"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists who a doc is shared with and their access level, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc ID or Link*, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Doc Sharing"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Shares a doc with a person (by email) or with everyone at an email domain.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc ID or Link*, Share With*, Email or Domain*, Access*, Do Not Send Notification Email",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Share Doc"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Stops sharing a doc with a person or domain, by permission ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Doc ID or Link*, Permission ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Remove Doc Sharing"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs a doc automation whose trigger is \"Webhook invoked\", optionally passing a JSON payload.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc ID or Link*, Automation Rule ID*, Payload",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Trigger Automation"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is added to the selected table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Row Created"
+      }
+    ],
+    "keySource": "https://coda.io/account",
+    "listPulls": "Table(s); Docs; Folders; Pages; Columns; Rows; Named Formulas; Controls; Doc Sharing",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Row; Table; Current User; Doc; Page; Page Content; Named Formula; Control; Mutation Status",
+    "nango": "coda",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Row(s)",
+    "setupInstructions": [
+      "Create an API token in Coda (now Superhuman Docs): open [Account settings](https://coda.io/account), scroll to **API settings**, click **Generate API token**, and paste it here."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/coda",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Coda API Key",
+    "whatItDoes": "Coda is a doc-meets-spreadsheet tool where teams build interactive documents with tables."
+  }
+}

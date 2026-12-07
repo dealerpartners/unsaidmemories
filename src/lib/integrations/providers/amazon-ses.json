@@ -1,0 +1,115 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "amazon-ses",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Amazon Ses",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Communication",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-amazon-ses",
+    "apPiece": "amazon-ses",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/amazon-ses",
+    "apVersion": "0.1.7",
+    "appModules": "CRM & Contacts > Parties (data check); Mailboxes",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Access Key ID"
+      },
+      {
+        "help": null,
+        "label": "Secret Access Key"
+      },
+      {
+        "help": null,
+        "label": "Region"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Email; Create Email Template; Send Templated Email; Update Email Template; Create Custom Verification Email Template; Send Custom Verification Email; Update Custom Verification Email Template",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/amazon-ses.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send a customizable email via Amazon SES with verified sender addresses",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Email*, To*, CC, BCC, Subject*, Email Format*, HTML Content, Text Content, Reply To, Return Path, Configuration Set, Email Tags, Source ARN, Return Path ARN",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Create a reusable HTML or text email template with variables",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template Name*, Template Format*, Subject*, HTML Content, Text Content, Check if Template Exists, Sample Variable Data",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Email Template"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send personalized emails using pre-created templates",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Email*, Email Template*, Template Variables*, To*, CC, BCC, Reply To, Return Path, Configuration Set, Email Tags, Source ARN, Return Path ARN",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Templated Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Modify an existing email template with new content",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template to Update*, Load Current Content, Template Format*, Subject*, HTML Content, Text Content, Preserve Unspecified Content, Sample Variable Data",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Update Email Template"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Create custom email template for identity verification",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template Name*, From Email*, Subject*, Email Content*, Success Redirect URL*, Failure Redirect URL*, Check if Template Exists, Validate URLs",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Create Custom Verification Email Template"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Send verification email to add an email address to SES identities",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email Address*, Verification Template*, Configuration Set, Validate Email Format, Check if Already Verified",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Send Custom Verification Email"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Modify an existing custom verification email template",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template to Update*, Load Current Content, From Email*, Subject*, Email Content*, Success Redirect URL*, Failure Redirect URL*, Preserve Unspecified Fields, Validate URLs",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Update Custom Verification Email Template"
+      }
+    ],
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Access Key ID: Secret Access Key: Region:"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Access Key ID*, Secret Access Key*, Region*",
+    "whatItDoes": "Amazon SES is Amazon's low-cost bulk and transactional email-sending service."
+  }
+}

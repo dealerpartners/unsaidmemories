@@ -1,0 +1,340 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "pandadoc",
+  "docs_url": "https://nango.dev/docs/api-integrations/pandadoc",
+  "is_enabled": true,
+  "name": "Pandadoc",
+  "notes": {
+    "actionsCount": "23",
+    "apCategory": "Documents & Files",
+    "apDescription": "Create, send and track documents, proposals and e-signatures.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-pandadoc",
+    "apPiece": "pandadoc",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pandadoc",
+    "apVersion": "0.3.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library",
+    "authFields": [
+      {
+        "help": "Your PandaDoc API key. 1. In PandaDoc, open **Settings > Integrations > API** (the Developer Dashboard). 2. Copy the **Sandbox** key for testing or the **Production** key for live documents. 3. Paste it here. Sandbox keys are limited to 10 requests per minute and can only send documents to email addresses in your own domain.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Document from Template; Create Attachment; Create or Update Contact; Send Document; Create Document from File; Create Signing Link; Send Document Reminder; Update Document Status; Move Document to Folder; Add Document Recipient; Create Document Folder",
+    "canDelete": "Delete Document; Delete Contact",
+    "canRead": "Find Document(s); Get Document Attachment; Get Document; Download Document; List Document Fields; List Templates; Get Template Details; List Document Folders; Find Contacts",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.${connectionConfig.region}/oauth2/authorize || https://app.pandadoc.com/oauth2/authorize",
+      "baseUrl": "https://api.${connectionConfig.region} || https://api.pandadoc.com",
+      "connectionFields": [
+        {
+          "description": "Your Pandadoc account's data region.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.${connectionConfig.region}/oauth2/access_token || https://api.pandadoc.com/oauth2/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Document Completed; Document State Changed; Document Updated; Recipient Completed; Document Deleted; Document Creation Failed",
+    "howToGetClient": "Open the Developer Dashboard: Create a new application: - Application Name and Application Author - Redirect URI \u2014 use your redirect URI for Nango Cloud Get your credentials:",
+    "icon": "https://cdn.activepieces.com/pieces/pandadoc.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Creates a document from a PandaDoc Template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template*, Document Name*, Recipients*, Template Fields, Variables/Tokens, Folder, Tags, Metadata, Wait Until Ready to Send",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document from Template"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds an attachment to a document, from a file URL or an uploaded file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document*, File URL, File, Attachment Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Attachment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new or update an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID (for Update), Email, First Name, Last Name, Company, Job Title, Custom Job Title, Industry, Custom Industry, Phone, Country, Custom Country, State/Province, Custom State/Province, Street Address, City, Postal Code",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds documents using filters such as name, status, template, folder, contact and dates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query, Document ID, Status, Exclude Status, Template, Form, Folder, Contact, Member, Tag, Custom Tag, Created From, Created To, Completed From, Completed To, Modified From, Modified To, Only Deleted Documents, Results Count, Page Number, Order By, Metadata Filters",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Document(s)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieves details of a specific attachment from a document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document*, Attachment*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Document Attachment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieves comprehensive document data.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Downloads a document as PDF (or a zip of PDFs, one per section).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document*, Download Protected (Completed) Copy, Download as Separate Files, Watermark Text, Custom Watermark Text, Watermark Color, Custom Watermark Color, Watermark Font Size, Watermark Opacity",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sends a draft document to its recipients for viewing or signing.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Email Subject, Email Message, Silent (No Email), Sender Email",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a document from a PDF (or DOCX) file or a public file URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Name*, File, File URL, Recipients*, Field Values, Parse Form Fields, Folder ID, Tags, Metadata, Wait Until Ready to Send",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document from File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a temporary link a recipient can open to view and sign a sent document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Recipient Email*, Lifetime (Seconds)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Signing Link"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Emails a reminder to recipients who have not yet completed a sent document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Recipient IDs, Email Subject, Email Message",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send Document Reminder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Manually marks a document as completed, paid, voided or declined.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, New Status*, Private Note, Notify Recipients",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Document Status"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Deletes a document.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Moves a document into a folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Folder ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move Document to Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds a contact as a recipient of a draft document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Contact ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Document Recipient"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the fields of a document with their current values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Document Fields"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Lists or searches templates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Text, Tag, Folder ID, Results per Page, Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Templates"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Gets a template with its roles, fields and variables.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Template ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Template Details"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists document folders, optionally inside a parent folder.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Parent Folder ID, Results per Page, Page",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Document Folders"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a folder for documents.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder Name*, Parent Folder ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document Folder"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds contacts by exact email, or lists all contacts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deletes a contact.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document is completed (all recipients have signed or approved).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Completed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document status changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document State Changed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a sent document is moved back to draft so it can be edited.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when one recipient finishes their part of a document (signs or approves).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Recipient Completed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Deleted"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when PandaDoc fails to create a document requested through the API (for example a bad file or missing field values).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Creation Failed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/pandadoc-api-key/connect",
+    "listPulls": "Document(s); Document Fields; Templates; Document Folders; Contacts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Document Attachment; Document; Document; Template Details",
+    "nango": "pandadoc",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/pandadoc/callback",
+    "registerPortal": "https://developers.pandadoc.com/",
+    "setupInstructions": [
+      "Your PandaDoc API key. 1. In PandaDoc, open **Settings > Integrations > API** (the Developer Dashboard). 2. Copy the **Sandbox** key for testing or the **Production** key for live documents. 3. Paste it here. Sandbox keys are limited to 10 requests per minute and can only send documents to email addresses in your own domain."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/pandadoc/how-to-register-your-own-pandadoc-api-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "6",
+    "userFields": "API Key",
+    "whatItDoes": "PandaDoc creates, sends, and e-signs proposals, quotes, and contracts."
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "activecampaign",
+  "docs_url": "https://nango.dev/docs/integrations/all/active-campaign",
+  "is_enabled": true,
+  "name": "ActiveCampaign",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email marketing, marketing automation, and CRM tools you need to create incredible customer experiences.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-activecampaign",
+    "apPiece": "activecampaign",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/activecampaign",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "For example https://youraccount.api-us1.com",
+        "label": "API URL"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Add Contact to Account; Add Tag to Contact; Create Account; Create Contact; Update Account; Update Contact; Subscribe or Unsubscribe Contact From List; Remove Tag from Contact; Add Contact to Automation; Create Deal; Update Deal; Add Note; Create Task",
+    "canRead": "Find Contact",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [
+        {
+          "description": "The Hostname for your ActiveCampaign account",
+          "name": "hostname",
+          "required": true,
+          "secret": false,
+          "title": "Hostname"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API Key for your ActiveCampaign account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "api-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/3/users/me",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsInstant": "Deal Task Completed; New Contact Note; New Contact Task; New Deal Added or Updated; New or Updated Account; New Deal Note; New Deal Task; Tag Added or Removed From Contact; Updated Contact; New Campaign Link Click; New Campaign Bounce; New Contact Subscribed; Contact Unsubscribed",
+    "icon": "https://cdn.activepieces.com/pieces/activecampaign.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a contact to an ActiveCampaign account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Account ID*, Job Title",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Account"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Adds a tag to contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Tag ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tag to Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Name*, Account URL, Account Custom Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Phone, Contact Custom Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Account Name, Account URL, Account Custom Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Email, First Name, Last Name, Phone, Contact Custom Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Subscribes a contact to a list, or unsubscribes it. Re-subscribing a contact that unsubscribed needs the resubscribe permission on your ActiveCampaign account; otherwise ActiveCampaign rejects it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Action*, Contact ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscribe or Unsubscribe Contact From List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a contact by email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Removes a tag from a contact. Does nothing when the contact does not have the tag.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Tag ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag from Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Starts an automation for a contact. Each run of this step starts another run of the automation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Automation*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Automation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a deal in a pipeline stage, linked to a contact, an account or both.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Value*, Currency*, Pipeline*, Stage*, Owner, Contact, Account, Description, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a deal. Fields left empty keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal*, Title, Value, Currency, Pipeline, Stage, Owner, Contact, Account, Description, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a note to a contact, deal or account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Add To*, Record ID*, Note*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Note"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a task on a contact or deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Attach To*, Contact or Deal ID*, Task Type*, Title, Note, Due Date*, End Date, Assignee",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal task has been completed. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Deal Task Completed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact note is added. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact task is added. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new deal is created or existing deal is updated. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal Added or Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new account is added or an existing account\u2019s details are updated. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new deal note is created. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new deal task is created. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal Task"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a a Tag is added or removed from a Contact. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Added or Removed From Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an existing contact details are updated. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a contact clicks a link in a campaign message (will only run once for each unique link).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign Link Click"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a contact email address bounces from a sent campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign Bounce"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact subscribes to a list (not on imports). Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Subscribed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact unsubscribes from a list. Also fires for changes made through the API, including this piece's own actions, so a flow that changes the same record can trigger itself again.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Unsubscribed"
+      }
+    ],
+    "keySource": "https://youraccount.api-us1.com",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Contact",
+    "nango": "active-campaign",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your ActiveCampaign API URL and Key, follow these steps: 1. Log in to your ActiveCampaign account. 2. Navigate to **Settings->Developer** section. 3. Under **API Access** ,you'll find your API URL and Key. API URL: For example https://youraccount.api-us1.com API Key:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/active-campaign",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "13",
+    "userFields": "API URL*, API Key*",
+    "whatItDoes": "ActiveCampaign is an email marketing and marketing-automation platform with a built-in CRM, popular with small and mid-size businesses for nurturing leads with automated email sequences."
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "promotekit",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Promotekit",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Affiliate marketing platform integrated with Stripe.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-promotekit",
+    "apPiece": "promotekit",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/promotekit",
+    "apVersion": "0.4.3",
+    "appModules": "Accounting & Finance > Expenses & Bills; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your PromoteKit dashboard. 2. Go to **Settings > API Keys**. 3. Click **Create API Key**. 4. Copy the key and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Affiliate; Update Affiliate; Create Referral",
+    "canRead": "List Affiliates; Find Affiliate; List Referrals; Find Referral; List Commissions; Find Commission; List Campaigns; Find Campaign; List Payouts; Find Payout",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Affiliate Event; New Referral Event; New Commission Event",
+    "icon": "https://cdn.activepieces.com/pieces/promotekit.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List all affiliates in your PromoteKit account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Affiliates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get details of a specific affiliate by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Affiliate ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Affiliate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new affiliate in PromoteKit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Campaign",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Affiliate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing affiliate in PromoteKit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Affiliate ID*, First Name, Last Name, Payout Email, Approved, Banned",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Affiliate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all referrals in your PromoteKit account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Referrals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get details of a specific referral by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Referral ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Referral"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new referral in PromoteKit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Affiliate*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Referral"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all commissions in your PromoteKit account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Commissions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get details of a specific commission by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Commission ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Commission"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List all campaigns in your PromoteKit account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Campaigns"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get details of a specific campaign by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Campaign"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List all payouts in your PromoteKit account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Limit",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "List Payouts"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Get details of a specific payout by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payout ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Find Payout"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a PromoteKit affiliate event is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Affiliate Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a PromoteKit referral webhook event is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Referral Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a PromoteKit commission webhook event is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Commission Event"
+      }
+    ],
+    "listPulls": "Affiliates; Referrals; Commissions; Campaigns; Payouts",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Affiliate; Referral; Commission; Campaign; Payout",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your PromoteKit dashboard. 2. Go to **Settings > API Keys**. 3. Click **Create API Key**. 4. Copy the key and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "PromoteKit is affiliate-marketing software for Stripe businesses."
+  }
+}

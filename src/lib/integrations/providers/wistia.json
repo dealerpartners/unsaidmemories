@@ -1,0 +1,179 @@
+{
+  "api_base_url": "https://api.wistia.com",
+  "category": "other",
+  "code": "wistia",
+  "docs_url": "https://nango.dev/docs/api-integrations/wistia",
+  "is_enabled": true,
+  "name": "Wistia",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "AI & Media",
+    "apDescription": "Video hosting and analytics for business. Manage your projects and media library.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-wistia",
+    "apPiece": "wistia",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/wistia",
+    "apVersion": "0.1.1",
+    "appModules": "Catalog & Design > Studio / My library; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "To get your Wistia API access token: 1. Log in to your Wistia account. 2. Go to **Account Settings > API Access** (or visit https://my.wistia.com/account/api). 3. Click **Create Token** and give it a name. 4. Grant it the permissions you need (read/update/delete) and copy the token \u2014 it is only shown once. 5. Paste the token below.",
+        "label": "API Access Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Project; Update Project; Update Media; Copy Media",
+    "canDelete": "Delete Media",
+    "canRead": "Get Media; Find Media",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.wistia.com",
+      "connectionFields": [
+        {
+          "description": "",
+          "name": "version",
+          "required": true,
+          "secret": false,
+          "title": "version"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Wistia API token or expiring access token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "x-wistia-api-version": "${connectionConfig.version} || 2026-09"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/modern/token",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Media; New Project",
+    "icon": "https://cdn.activepieces.com/pieces/wistia.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project in your Wistia account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project Name*, Admin Email, Allow Anonymous Uploads, Allow Anonymous Downloads, Public",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update the attributes of an existing project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Project Name, Allow Anonymous Uploads, Allow Anonymous Downloads, Public",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the details of a single video or media file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Media*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Media"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search and list media in your account, optionally filtered by project, name, or type.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project, Name, Type, Limit",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Find Media"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the name or description of a video or media file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Media*, Name, Description",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Update Media"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a copy of a video or media file, optionally into a different project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Media*, Project, New Owner Email",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Copy Media"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a video or media file from your account.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Media*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Delete Media"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new video or media file is added to your account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "New Media"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new project is created in your account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      }
+    ],
+    "keySource": "https://my.wistia.com/account/api",
+    "listPulls": "Media",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Media",
+    "nango": "wistia",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Wistia API access token: 1. Log in to your Wistia account. 2. Go to **Account Settings > API Access** (or visit https://my.wistia.com/account/api). 3. Click **Create Token** and give it a name. 4. Grant it the permissions you need (read/update/delete) and copy the token \u2014 it is only shown once. 5. Paste the token below."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/wistia",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Access Token",
+    "whatItDoes": "Wistia is video hosting and analytics for business marketing."
+  }
+}

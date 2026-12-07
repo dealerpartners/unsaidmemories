@@ -1,0 +1,146 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "greip",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Greip",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Detect and prevent fraud in your website or app with Greip's Fraud Prevention API. Protect your business from financial losses and gain better insights into your users.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-greip",
+    "apPiece": "greip",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/greip",
+    "apVersion": "0.1.8",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Any screen (works on input you give it); CRM & Contacts > Parties (data check); Mailboxes; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To get your API Key: 1. Go to your Greip account dashboard 2. Navigate to API settings 3. Copy your API key 4. Paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "ASN Lookup; BIN Lookup; IP Lookup; Email Validation; Detect Profanity; Phone Validation",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "eventsInstant": "Proxy Connection Detected; Fraudulent Payment Detected; Profanity Text Detected; Spam Email Detected; Spam Phone Number Detected",
+    "icon": "https://cdn.activepieces.com/pieces/greip.png",
+    "integrationPoints": [
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Look up details of an Autonomous System Number (ASN)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "AS Number*, Response Format, Environment, JSONP Callback",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "ASN Lookup"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Look up details of a Bank Identification Number (BIN) or Issuer Identification Number (IIN)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "BIN/IIN*, Response Format, Environment, User Identifier, JSONP Callback",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "BIN Lookup"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Look up comprehensive information about an IP address including location, ISP, security, and risk factors",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "IP Address*, Modules, Response Format, Response Language, Environment, User Identifier, JSONP Callback",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "IP Lookup"
+      },
+      {
+        "dataType": "Email",
+        "description": "Validate email addresses by checking domain validity, detecting disposable emails, and assessing risk factors",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email Address*, Response Format, Environment, User Identifier, JSONP Callback",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Email Validation"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Detect offensive or inappropriate language in text using machine learning",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Score Only, List Bad Words, Response Format, Environment, JSONP Callback",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Detect Profanity"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Validate phone numbers by checking syntax and assessing validity and operational status",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Phone Number*, Country Code*, Response Format, Environment, User Identifier, JSONP Callback",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Phone Validation"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a new proxy connection is detected",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Proxy Connection Detected"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new fraudulent payment is detected by Greip",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Fraudulent Payment Detected"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when Greip detects profanity in a specific text",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Profanity Text Detected"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a new email is marked as SPAM by Greip",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Spam Email Detected"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Triggers when a new phone number is marked as SPAM by Greip",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Spam Phone Number Detected"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "ASN Lookup; BIN Lookup; IP Lookup; Email Validation; Detect Profanity; Phone Validation",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API Key: 1. Go to your Greip account dashboard 2. Navigate to API settings 3. Copy your API key 4. Paste it here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "Greip provides fraud detection, IP lookup, and data-validation tools."
+  }
+}

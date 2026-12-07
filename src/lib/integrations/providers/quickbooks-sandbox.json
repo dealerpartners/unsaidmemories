@@ -1,0 +1,250 @@
+{
+  "api_base_url": "https://sandbox-quickbooks.api.intuit.com",
+  "category": "banking",
+  "code": "quickbooks-sandbox",
+  "docs_url": "https://nango.dev/docs/api-integrations/quickbooks-sandbox",
+  "is_enabled": true,
+  "name": "Quickbooks (Sandbox)",
+  "notes": {
+    "actionsCount": "13",
+    "apAuthorizeUrl": "https://appcenter.intuit.com/connect/oauth2",
+    "apCategory": "Finance",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-quickbooks-sandbox",
+    "apPiece": "quickbooks-sandbox",
+    "apScopes": "com.intuit.quickbooks.accounting",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/quickbooks-sandbox",
+    "apTokenUrl": "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer",
+    "apVersion": "0.3.1",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Connects a QuickBooks **Sandbox** company. You can find Company ID under **settings->Additional Info**.",
+        "label": "Company ID"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Invoice; Create Expense; Create Bill; Create Vendor; Record Payment; Record Bill Payment (AP)",
+    "canRead": "Find Invoice; Find Customer; Find Payment; Find Vendor; Find Account; Read AR/AP Aging",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Invoice; New Expense (Purchase); New Customer; New Deposit; New Transfer; New or Updated Invoice; Payment Received; New Bill",
+    "howToGetClient": "Same Intuit developer app as QuickBooks; use the Development (sandbox) keys tab.",
+    "icon": "https://cdn.simpleicons.org/quickbooks",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Search for an invoice by its number in QuickBooks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice Number*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for a customer by display name in QuickBooks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Finds an existing payment in QuickBooks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates an invoice in QuickBooks.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Line Items*, Email Status, Billing Email Address, Due Date, Invoice Number, Transaction Date, Private Note (Memo), Customer Memo (Statement Memo)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates an expense transaction (purchase) in QuickBooks.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bank/Credit Card Account*, Payment Type*, Payee (Vendor), Payment Date, Line Items*, Memo (Private Note)",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Expense"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates a bill (accounts payable) in QuickBooks.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Vendor*, Line Items*, Bill Date, Due Date, Bill Number, Memo (Private Note)",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Bill"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates a vendor in QuickBooks.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Vendor Display Name*, Company Name, Email Address, Phone Number, Billing Address Line 1, Billing Address City, Billing Address State, Billing Address Postal Code, Track for 1099, Tax ID (SSN or EIN), Account Number, Payment Term",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Vendor"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Search for a vendor in QuickBooks by display name, email address, or account number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By, Search Value*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Find Vendor"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List or search the chart of accounts to get an account Id (e.g. an expense account for a bill).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Name Contains, Account Type",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Account"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Records a customer payment in QuickBooks, optionally applying it to invoices.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Total Amount*, Apply to Invoices, Deposit To Account ID, Payment Date, Reference Number, Memo (Private Note)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Record Payment"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Pays one or more vendor bills in QuickBooks, in full or in part, by check or credit card.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Vendor*, Pay With*, Pay From Account*, Bills To Pay*, Payment Date, Reference / Check Number, Memo (Private Note)",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Record Bill Payment (AP)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Reads an accounts receivable or accounts payable aging report from QuickBooks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Report*, As Of Date, Days Per Period, Number of Periods, Aging Method, Minimum Days Past Due",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Read AR/AP Aging"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when an invoice is created .",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Triggers when an Expense (Purchase) is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "New Expense (Purchase)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a Deposit is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "New Deposit"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a Transfer is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "New Transfer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when an invoice is created or updated in QuickBooks.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New or Updated Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new customer payment is recorded in QuickBooks.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Received"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Triggers when a new bill (accounts payable) is created in QuickBooks.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "New Bill"
+      }
+    ],
+    "listPulls": "Account",
+    "liveRequirements": "Paid dev account (Free, self-signup for an [Intuit Developer account](https://developer.intuit.com/app/developer/homepage).); Paid test account (Free sandbox environment is available for testing.); Partnership; Security audit",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Payment; AR/AP Aging",
+    "nango": "intuit",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/intuit/callback",
+    "registerPortal": "https://developer.intuit.com/app/developer/dashboard",
+    "searchOnly": "Invoice; Customer; Vendor",
+    "setupInstructions": [
+      "Connects a QuickBooks **Sandbox** company. You can find Company ID under **settings->Additional Info**."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/intuit",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "8",
+    "userFields": "Company ID (user enters at connect)",
+    "whatItDoes": "A test version of the QuickBooks Online connector for development sandboxes."
+  }
+}

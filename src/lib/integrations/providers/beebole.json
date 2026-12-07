@@ -1,0 +1,119 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "beebole",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Beebole",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Operations",
+    "apDescription": "Time tracking and project management. Create companies, projects, people, and log time entries.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-beebole",
+    "apPiece": "beebole",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/beebole",
+    "apVersion": "0.2.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "To get your Beebole API token: 1. Log in to your Beebole account at https://beebole-apps.com 2. Go to **Customize \u2192 API Token** 3. Generate a new API token 4. Copy the token and paste it below Need help? See https://beebole.com/help/api",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Person; Create Company; Create Project; Create Subproject; Create Multiple Time Entries",
+    "canDelete": "Deactivate Subproject; Delete Multiple Time Entries",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/beebole.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new person in Beebole. An available license is required for the person to be active.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Full Name*, Email, Send Invitation Email, User Group",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new company (customer) in Beebole.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Name*, Internal Company",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new project under a company in Beebole.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Project Name*, Start Date, Description",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new subproject under an existing project in Beebole.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Project*, Subproject Name*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Subproject"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Marks a subproject as inactive in Beebole. Inactive subprojects are hidden from new time entries.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Company*, Project*, Subproject*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Deactivate Subproject"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates time entries (working time or absence) across multiple days in Beebole.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entry Type*, Absence Type, Company, Project, Subproject, Dates*, Hours per Day*, Comment, Continue on Error",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Multiple Time Entries"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Deletes multiple time entries (working time or absence) by their IDs and dates.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Time Entries to Delete*, Continue on Error",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete Multiple Time Entries"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://beebole-apps.com",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Beebole API token: 1. Log in to your Beebole account at https://beebole-apps.com 2. Go to **Customize \u2192 API Token** 3. Generate a new API token 4. Copy the token and paste it below Need help? See https://beebole.com/help/api"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "Beebole is timesheet and project time-tracking software."
+  }
+}

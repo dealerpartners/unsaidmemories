@@ -1,0 +1,101 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "gender-api",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Gender Api",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Predict gender from a first name, full name or email, and find the likely country of origin of a name, using Gender API.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-gender-api",
+    "apPiece": "gender-api",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/gender-api",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties (data check); Dashboard & Analytics / Reports; Mailboxes",
+    "authFields": [
+      {
+        "help": "Your Gender API authentication token. Sign in at gender-api.com, open your account, go to Authentication Tokens and copy a token. New accounts must confirm their email before the token works.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Get Gender by First Name; Get Gender by Full Name; Get Gender by Email; Get Country of Origin; Get Statistics",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/gender-api.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Predict the gender of a person based on their first name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "First Name*, Country Code, Locale",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Gender by First Name"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Predict the gender of a person based on their full name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Full Name*, Country Code, Locale",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Gender by Full Name"
+      },
+      {
+        "dataType": "Email",
+        "description": "Predict the gender of a person based on their email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*, Country Code, Locale",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Gender by Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find the likely countries of origin of a name, from a first name, full name or email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Input Type*, Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Country of Origin"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get account statistics including remaining credits and usage information",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Statistics"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Statistics",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Gender by First Name; Gender by Full Name; Gender by Email; Country of Origin",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Gender API authentication token. Sign in at gender-api.com, open your account, go to Authentication Tokens and copy a token. New accounts must confirm their email before the token works."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Gender API predicts gender and country from a name or email."
+  }
+}

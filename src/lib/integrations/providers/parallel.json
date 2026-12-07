@@ -1,0 +1,129 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "parallel",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Parallel",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Data",
+    "apDescription": "Web research APIs for AI: search, extract, multi-hop research tasks, entity discovery (FindAll), and web monitoring.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-parallel",
+    "apPiece": "parallel",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/parallel",
+    "apVersion": "0.1.3",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "**Get your Parallel API key:** 1. Sign in at https://platform.parallel.ai 2. Navigate to **API Keys** 3. Create a new key and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Search the Web; Extract Web Content; Create Task Run; Get Task Run Status; Get Task Run Result; Create FindAll Run; Get FindAll Result; Chat Completion",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/parallel.png",
+    "integrationPoints": [
+      {
+        "dataType": "Web page / search data",
+        "description": "Search the web with natural-language objectives. Returns LLM-optimized excerpts with citations.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Objective, Search Queries*, Mode, Max Total Characters, Include Domains, Exclude Domains, Session ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search the Web"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extract clean, citation-aware content from specific web URLs. Up to 20 URLs per request.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URLs*, Objective, Search Queries, Include Full Content, Max Total Characters, Session ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Web Content"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Initiate a Parallel research task. Returns immediately with a queued run; use Get Task Run Result to wait for completion.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Input*, Processor*, Output Schema Type, Output Description (Text), Output JSON Schema, Include Domains, Exclude Domains, Metadata",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task Run"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve the current status of a task run by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Run ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task Run Status"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a task run result by run ID. Blocks until the run completes (or until the timeout is reached).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Run ID*, Timeout (seconds)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task Run Result"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Discover and verify entities matching plain-language criteria. Match conditions can be supplied directly or auto-generated from the objective.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Objective*, Entity Type*, Match Conditions, Generator*, Match Limit*, Metadata",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create FindAll Run"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Return the current snapshot of matched candidates for a FindAll run, including any enrichment fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "FindAll ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get FindAll Result"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get a chat completion using a Parallel processor. OpenAI-compatible interface; processor names like 'speed', 'base', 'core', 'pro', 'ultra' map to Parallel tiers.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model / Processor*, System Message, User Message*, Response Format, JSON Schema, JSON Schema Name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Chat Completion"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://platform.parallel.ai",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Task Run Status; Task Run Result; FindAll Result; Chat Completion",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "the Web; Extract Web Content; Create Task Run; Create FindAll Run",
+    "setupInstructions": [
+      "**Get your Parallel API key:** 1. Sign in at https://platform.parallel.ai 2. Navigate to **API Keys** 3. Create a new key and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Parallel provides web research and extraction APIs for AI."
+  }
+}

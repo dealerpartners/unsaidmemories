@@ -1,0 +1,464 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "salla",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Salla",
+  "notes": {
+    "actionsCount": "31",
+    "apAuthorizeUrl": "https://accounts.salla.sa/oauth2/auth",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Saudi e-commerce platform for online stores: manage orders, products, stock, customers and coupons, and react to store events.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-salla",
+    "apPiece": "salla",
+    "apScopes": "offline_access",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/salla",
+    "apTokenUrl": "https://accounts.salla.sa/oauth2/token",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Salla connects through your own private app. It is free and takes about 5 minutes to set up. **Step 1 \u00b7 Create the app** In the [Salla Partners Portal](https://portal.salla.partners), go to **My Apps** \u2192 **Create App** and choose **Private** and **General**. **Step 2 \u00b7 Turn on login** In the app, open **App Details** \u2192 **App Settings**: - **OAuth Mode:** Custom Mode - **Callback URLs:** paste this URL, then save \\`\\`\\`text {{redirectUrl}} \\`\\`\\` **Step 3 \u00b7 Tick the permissions** (under **App Scopes**) - **Read & write:** Orders, Products, Customers, Marketing, Webhooks - **Read:** Categories, Brands, Abandoned Carts, Reviews, Payments, Branches **Step 4 \u00b7 Give the app access to your store** - **To test:** under **App Testing**, click **Create Demo Store**, then **Install App**. - **Your live store:** under **Merchant Store Access Requests**, add your store URL, then approve the request as the store owner. **Step 5 \u00b7 Connect** Copy the **Client ID** and **Client Secret** from **App Keys** into the fields below, click **Connect**, and approve in the Salla window. **Good to know:** if you tick a new permission later, or the connection sits unused for a month, reconnect it.",
+        "label": "Response Language"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Update Order Status; Create Order; Update Order; Add Order Note; Send Order Invoice; Create Product; Update Product; Change Product Status; Adjust Stock; Update Product Price; Update Variant; Add Product Image; Create Customer; Update Customer; Add Customers to Group; Create Coupon",
+    "canDelete": "Cancel Order; Delete Product",
+    "canRead": "Get Order; Find Orders; List Order Items; Get Order Invoice PDF; Get Product; Find Products; Get Customer; Find Customers; Find Coupons; Get Coupon; Find Abandoned Carts; Get Abandoned Cart",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Order; Order Status Changed; Order Updated; Order Cancelled; Order Refunded; Order Payment Updated; New Product; Product Low Stock; Product Price or Status Changed; New Customer; Customer Updated; Abandoned Cart; New Review; Any Store Event",
+    "howToGetClient": "Register and verify a Salla Partners account > create app > choose OAuth mode (Easy/Custom), set redirect URL and scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/salla.png",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Gets one order by ID, with its line items if you want them.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order*, Include Items",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Searches the store orders; with no filters it returns the latest orders.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Statuses, Payment Methods, Created, Customer, Reference Number, Keyword, Branches, Sort By, Max Results",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Moves an order to a new status, optionally with a note.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order*, Status*, Note, Restore Stock, Send Status SMS",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order Status"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Cancels an order, optionally with a note.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Order*, Note, Restore Stock, Send Status SMS",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Cancel Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Creates an order for an existing or new customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Existing Customer, New Customer Name, New Customer Mobile, New Customer Email, Products*, Delivery Method, Branch, Courier ID, Country ID, City ID, District ID, Block (Neighborhood), Street, Building Number, Address Line, Postal Code, Additional Number, Short Address, Latitude, Longitude, Payment Status*, Payment Method, Accepted Payment Method, Bank or Subscription ID, Receipt Image URL, Cash on Delivery Fee, Receiver Name, Receiver Phone, Receiver Email, Receiver Country Code, Notify Receiver, Coupon Code",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Changes the customer, receiver, delivery or payment details of an order.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order*, Customer, Customer Name (not supported), Customer Mobile (not supported), Customer Email (not supported), Delivery Method, Branch, Courier ID, Country ID, City ID, District ID, Block (Neighborhood), Street, Building Number, Address Line, Postal Code, Additional Number, Short Address, Latitude, Longitude, Payment Status, Payment Method, Accepted Payment Methods, Store Bank ID, Receipt Image URL, Cash on Delivery Fee, Receiver Name, Receiver Phone, Receiver Email, Receiver Country Code, Notify Receiver, Coupon Code, Assigned Employee IDs",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Adds a note to the order history without changing its status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order*, Note*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Add Order Note"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Lists the products in an order, with quantities, options and amounts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Order Items"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Gets a link to the printable PDF invoice of an order.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order Invoice PDF"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sends the order invoice to the customer. Salla sends invoices only for orders whose status is Completed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Send Order Invoice"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a product in the store. Salla keeps a new product hidden until it has an image, and shows it as out of stock until it has a quantity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Product Type*, Description, Status, Categories, Brand, Price*, Sale Price, Cost Price, Sale Starts, Sale Ends, SKU, Quantity, Unlimited Quantity, Weight, Weight Unit, Requires Shipping, Image URLs, MPN, GTIN (Barcode), Maximum Quantity per Order, Hide Quantity, Let Customers Upload an Image, Let Customers Add a Note, Subtitle, Promotion Title, Promotion Subtitle, SEO Title, SEO Description, SEO URL Slug, Calories",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Changes the details, prices or stock of a product, found by product or SKU. Use Add Product Image to add an image.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Find By*, Product, Product SKU, Name, Description, Status, Categories, Brand, Price, Sale Price, Cost Price, Sale Starts, Sale Ends, New SKU, Quantity, Unlimited Quantity, Weight, Weight Unit, Requires Shipping, MPN, GTIN (Barcode), Maximum Quantity per Order, Hide Quantity, Let Customers Upload an Image, Let Customers Add a Note, Subtitle, Promotion Title, Promotion Subtitle, SEO Title, SEO Description, SEO URL Slug, Calories",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Gets one product by its product ID or SKU.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Find By*, Product ID or SKU*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Searches the store products; with no filters it returns all products.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Keyword, Status, Category, Max Results",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Products"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Permanently deletes a product from the store.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Product*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Puts a product on sale, marks it out of stock, or hides it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, Status*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Change Product Status"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Adds units to, removes units from, or sets the stock of a product or variant. Salla queues the change, so it can take a few minutes to show in the store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Change*, Find By*, Product, Variant, SKU, Quantity*, Branch, Reason",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Adjust Stock"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sets the price of a product by its SKU, with an optional sale price.",
+        "direction": "Your app -> service (writes)",
+        "fields": "SKU*, Price*, Sale Price, Sale Ends",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product Price"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Changes the SKU, prices, stock or barcode of one product variant (such as Red / M).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product, Variant*, Price, Sale Price, Cost Price, SKU, Barcode, Stock Quantity, Low Stock Alert At, Weight, MPN, GTIN, Branch, Reason",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Variant"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Adds one image to a product from a file or a public link, keeping its other images. A product can have up to 10 images.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, Image Source*, Image File, Image URL, Main Image, Alt Text, Sort Order",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Add Product Image"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a customer to the store. Fails if another customer already has the mobile number or email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Mobile*, Email, Gender, Birthday, Customer Groups, Mobile Country Code, Country Code",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Changes the details of a customer. Only the fields you fill are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, First Name, Last Name, Mobile, Email, Gender, Birthday, Customer Groups, Mobile Country Code, Country Code",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets one customer by ID, with their order count, total spent, wallet balance and loyalty points if you want them.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer*, Include Stats",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches the store customers by name, mobile or email; with no filters it returns the latest customers. Salla allows 500 customer requests every 10 minutes, and large result sets use more of that budget.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Keyword, Date From (date_from), Date To (date_to), Max Results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds one or more customers to a customer group. Their other groups stay as they are.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Group*, Customer IDs*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Customers to Group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a discount coupon customers type at checkout. The expiry date must be at least one day after today in store time. The Salla app needs the Marketing scope.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Code*, Discount Type*, Discount Amount*, Maximum Discount, Free Shipping, Exclude Sale Products, Expiry Date*, Start Date, Minimum Purchase, Usage Limit, Usage Limit per Customer, Only These Products, Only These Categories, Only These Customer Groups, Payment Methods, Status, Works In, Works With Special Offers, Show Maximum Discount, Exclude Products, Exclude Categories, Exclude Brands, Exclude Customer Groups, Exclude Shipping Companies, Email Domain",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Coupon"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches the store coupons by code and dates; with no filters it returns the latest coupons. The Salla app needs the Marketing scope.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Code, Created, Expires, Max Results",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find Coupons"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one coupon by ID, with how many times it was used if you want that. The Salla app needs the Marketing scope.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Coupon*, Include Usage Statistics",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Coupon"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Lists carts that customers left without checking out, with the customer, total and checkout link. The Salla app needs the Abandoned Carts scope.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID or Mobile, Offset (minutes), Max Results",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find Abandoned Carts"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Gets one abandoned cart by ID, with its customer, items, total and checkout link. The Salla app needs the Abandoned Carts scope.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Abandoned Cart*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Abandoned Cart"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a customer or the merchant places a new order in the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when the status of an order changes in the Salla store, including custom statuses. Optionally only for the statuses you pick.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Status Changed"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an existing order changes in the Salla store, for example its items, address, payment or status.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Updated"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an order is cancelled in the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Cancelled"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an order is refunded in the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Refunded"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when the payment of an order changes in the Salla store, for example when a bank transfer is confirmed or the payment method changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Payment Updated"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a product is added to the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a product's stock drops to its low-stock alert level in the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product Low Stock"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a product's price or its status (on sale, out of stock, hidden) changes in the Salla store. Replaces Salla's old \"product updated\" event, which Salla has retired.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product Price or Status Changed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer is added to the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a customer's profile changes in the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Updated"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a shopper leaves items in a cart without paying (also when that cart changes later), or when an abandoned cart is recovered and paid.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Abandoned Cart"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a customer adds a review in the Salla store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Review"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers on any Salla store event you pick, such as shipments, brands, categories, special offers or branches. Use it for events that have no trigger of their own. Salla has retired product.updated and product.available; use Product Price or Status Changed instead.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Any Store Event"
+      }
+    ],
+    "listPulls": "Orders; Order Items; Products; Customers; Coupons; Abandoned Carts",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Order; Order Invoice PDF; Product; Customer; Coupon; Abandoned Cart",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://portal.salla.partners/",
+    "setupInstructions": [
+      "Salla connects through your own private app. It is free and takes about 5 minutes to set up. **Step 1 \u00b7 Create the app** In the [Salla Partners Portal](https://portal.salla.partners), go to **My Apps** \u2192 **Create App** and choose **Private** and **General**. **Step 2 \u00b7 Turn on login** In the app, open **App Details** \u2192 **App Settings**: - **OAuth Mode:** Custom Mode - **Callback URLs:** paste this URL, then save \\`\\`\\`text {{redirectUrl}} \\`\\`\\` **Step 3 \u00b7 Tick the permissions** (under **App Scopes**) - **Read & write:** Orders, Products, Customers, Marketing, Webhooks - **Read:** Categories, Brands, Abandoned Carts, Reviews, Payments, Branches **Step 4 \u00b7 Give the app access to your store** - **To test:** under **App Testing**, click **Create Demo Store**, then **Install App**. - **Your live store:** under **Merchant Store Access Requests**, add your store URL, then approve the request as the store owner. **Step 5 \u00b7 Connect** Copy the **Client ID** and **Client Secret** from **App Keys** into the fields below, click **Connect**, and approve in the Salla window. **Good to know:** if you tick a new permission later, or the connection sits unused for a month, reconnect it.",
+      "Language Salla uses for names, statuses and error messages in responses. Salla answers in Arabic unless you pick English."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "14",
+    "userFields": "Response Language (user enters at connect)",
+    "whatItDoes": "Salla is a leading Saudi e-commerce store platform."
+  }
+}

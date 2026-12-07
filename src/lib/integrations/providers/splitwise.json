@@ -1,0 +1,84 @@
+{
+  "api_base_url": "https://secure.splitwise.com",
+  "category": "payments",
+  "code": "splitwise",
+  "docs_url": "https://nango.dev/docs/integrations/all/splitwise",
+  "is_enabled": true,
+  "name": "Splitwise",
+  "notes": {
+    "actionsCount": "1",
+    "apCategory": "Finance",
+    "apDescription": "Splitwise is a expense splitting app that helps you track and settle bills with friends, family, and roommates.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-splitwise",
+    "apPiece": "splitwise",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/splitwise",
+    "apVersion": "0.1.8",
+    "appModules": "Accounting & Finance > Expenses & Bills",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Consumer Key (client ID), Consumer Secret",
+    "canCreate": "Create Expense",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://secure.splitwise.com/oauth/authorize",
+      "baseUrl": "https://secure.splitwise.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://secure.splitwise.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsPolled": "New Expense",
+    "howToGetClient": "Register application at secure.splitwise.com/apps with callback URL.",
+    "icon": "https://cdn.activepieces.com/pieces/splitwise.png",
+    "integrationPoints": [
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates a new expense, optionally in a group or with specific friends",
+        "direction": "Your app -> service (writes)",
+        "fields": "Split Type*, Cost*, Description*, Details/Notes, Date, Repeat Interval, Currency Code, Category, Group*, Users (Custom Split)",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Expense"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Triggers when a new expense is created. Optionally, filter for a specific group.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "New Expense"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "splitwise",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/splitwise/callback",
+    "registerPortal": "https://secure.splitwise.com/apps",
+    "setupInstructions": [
+      "You can generate an API key from your app's details page on Splitwise. The API key should be kept secure as it provides access to your personal account."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/splitwise",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Splitwise tracks shared expenses between friends and roommates."
+  }
+}

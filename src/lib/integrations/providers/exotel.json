@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "exotel",
+  "docs_url": "https://nango.dev/docs/api-integrations/exotel",
+  "is_enabled": true,
+  "name": "Exotel",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Mailboxes / Messages",
+    "auth_mode": "BASIC",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Exotel API key.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "Your Exotel API token.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/Accounts/${connectionConfig.accountSid}/Balance.json",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "keySource": "https://my.exotel.com",
+    "loginType": "Username and password / API token",
+    "nango": "exotel",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/exotel",
+    "setupInstructions": [
+      "Overview",
+      "To connect with Exotel, you need:",
+      "1. API Hostname \u2014 the API host for  account's region.",
+      "2. Account SID \u2014  Exotel account identifier.",
+      "3. API Key and API Token \u2014  Exotel API credentials.",
+      "Prerequisites",
+      "- An Exotel account. If you don't see Developer in the dashboard menu, ask  account administrator for access.",
+      "Step 1: Find  API credentials",
+      "1. Log in to the Exotel Dashboard (https://my.exotel.com).",
+      "2. At the bottom left, click Developer. The developer portal opens in a new tab on Developer Settings > API Settings.",
+      "3. On the API Credentials tab, copy  Account SID.",
+      "4. In the API keys table, copy the API Key (Username) and API Token (Password). The token is masked, so use its copy icon. If the table is empty, click Create API Key first.",
+      "5. Copy the Subdomain shown on the same tab, such as api.exotel.com. This is the API Hostname you will pick.",
+      "Step 2: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Exotel.",
+      "2. Select  API Hostname and enter  Account SID, API Key, and API Token.",
+      "3. Click Connect.",
+      "You are now connected to Exotel."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/exotel/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, API Token, API Hostname, Account SID",
+    "whatItDoes": "Exotel is a cloud calling and SMS platform."
+  }
+}

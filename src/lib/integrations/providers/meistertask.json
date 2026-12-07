@@ -1,0 +1,248 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "meistertask",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Meistertask",
+  "notes": {
+    "actionsCount": "13",
+    "apAuthorizeUrl": "https://www.mindmeister.com/oauth2/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Intuitive online task manager for teams, personal productivity, and everything in between.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-meistertask",
+    "apPiece": "meistertask",
+    "apScopes": "userinfo.profile userinfo.email meistertask",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/meistertask",
+    "apTokenUrl": "https://www.mindmeister.com/oauth2/token",
+    "apVersion": "0.2.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Files / My library; Marketing & Social; Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Label; Create Task Label; Create Attachment; Create Task; Update Task; Find or Create Attachment; Find or Create Task; Find or Create Label",
+    "canRead": "Find Attachment; Find Label; Find Person; Find Task",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Attachment; New Person; New Section; New Comment; New Task Label; New Checklist Item; New Project; New Label; New Task",
+    "howToGetClient": "MeisterTask shares MindMeister developer portal. Log in (free MindMeister account) > add an OAuth 2.0 application with redirect URI.",
+    "icon": "https://cdn.activepieces.com/pieces/meistertask.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new label",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Label Name*, Color",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task label",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Task*, Label*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task Label"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new attachment",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, File URL*, Attachment Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Attachment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Section*, Task Name*, Notes, Person, Due Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates an existing task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Task*, Task Name, Notes, Status, Person, Due Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds an attachment by searching",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task*, Attachment Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Attachment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a label by searching",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Label Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Label"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a person based on person_id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Person ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Person"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds a task by searching",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Section*, Task Name",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds an attachment by searching, or creates one if it doesn't exist",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Attachment Name*, File URL*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find or Create Attachment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds a task by searching, or creates one if it doesn't exist",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Section*, Task Name*, Notes, Person, Due Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find or Create Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a label by searching, or creates one if it doesn't exist",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Label Name*, Color",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find or Create Label"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when an attachment is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Attachment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new person is added to a project.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Person"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new section is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Section"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new comment is created on a task.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task label is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task Label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new checklist item is added to a task.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Checklist Item"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new project is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a label is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is created or changed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      }
+    ],
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Person",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://developers.mindmeister.com/docs/register-application",
+    "searchOnly": "Attachment; Label; Task",
+    "setupInstructions": [
+      "Authentication for MeisterTask (uses MindMeister OAuth2)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "9",
+    "whatItDoes": "MeisterTask is a visual task manager using Kanban boards."
+  }
+}

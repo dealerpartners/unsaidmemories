@@ -1,0 +1,109 @@
+{
+  "api_base_url": "https://api.anrok.com",
+  "category": "other",
+  "code": "anrok",
+  "docs_url": "https://nango.dev/docs/integrations/all/anrok",
+  "is_enabled": true,
+  "name": "Anrok",
+  "notes": {
+    "actionsCount": 4,
+    "apiBaseUrl": "https://api.anrok.com",
+    "appModules": "Accounting & Finance",
+    "auth_mode": "API_KEY",
+    "canCreate": "Bank / ledger transaction",
+    "canDelete": "Bank / ledger transaction",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.anrok.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Anrok account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/anrok.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Creates an ephemeral transaction in Anrok.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-ephemeral-transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Creates or updates a transaction in Anrok.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-or-update-transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Creates a negation in Anrok.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "negate-transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Voids a transaction in Anrok.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "void-transaction"
+      }
+    ],
+    "keySource": "https://app.anrok.com/sign-in",
+    "loginType": "API key",
+    "nango": "anrok",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/anrok",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Anrok, you will need:",
+      "1. API Key - A key that grants Nango permission to interact with Anrok's APIs resources and services.",
+      "This guide will walk you through generating  API Key within Anrok.",
+      "Prerequisites:",
+      "- You must have a registered account with Anrok.",
+      "Instructions:",
+      "Step 1: Finding  API Key",
+      "1. Log in to  Anrok dashboard (https://app.anrok.com/sign-in) and navigate to the Settings page.",
+      "2. Click Manage API keys.",
+      "3. Click New key, then select Create key.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Anrok.",
+      "2. Enter  API Key in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Anrok."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/anrok/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Anrok calculates and files sales tax and VAT for software companies."
+  }
+}

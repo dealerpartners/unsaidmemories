@@ -1,0 +1,115 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-onedrive",
+  "docs_url": "https://nango.dev/docs/api-integrations/one-drive",
+  "is_enabled": true,
+  "name": "OneDrive for Business",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Documents & Files",
+    "apDescription": "Cloud storage by Microsoft",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-onedrive",
+    "apPiece": "microsoft-onedrive",
+    "apScopes": "Files.ReadWrite offline_access openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-onedrive",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.6.2",
+    "appModules": "Files / My library",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Upload file; Copy File",
+    "canRead": "Get File; List Files; List Folders",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "New File",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-onedrive.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to your Microsoft OneDrive with chunked upload if the file is larger than 4MiB",
+        "direction": "Your app -> service (writes)",
+        "fields": "File name*, File*, Markdown, Parent Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload file"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get and download a file using a File ID or filename.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Look Up By*, File ID / File Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a copy of a file in your OneDrive, optionally in a different folder or with a new name.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Source Folder, File*, Destination Folder, New Name, Conflict Behavior*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List files in a OneDrive folder",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Parent Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List folders in a OneDrive folder",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Parent Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Folders"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Trigger when a new file is uploaded.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New File"
+      }
+    ],
+    "listPulls": "Files; Folders",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "File",
+    "nango": "one-drive",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/one-drive/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/one-drive/how-to-register-your-own-onedrive-for-business-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "OneDrive is Microsoft's cloud file storage, included with Microsoft 365."
+  }
+}

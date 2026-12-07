@@ -1,0 +1,144 @@
+{
+  "api_base_url": "https://api.pinterest.com",
+  "category": "other",
+  "code": "pinterest",
+  "docs_url": "https://nango.dev/docs/integrations/all/pinterest",
+  "is_enabled": true,
+  "name": "Pinterest",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://www.pinterest.com/oauth/",
+    "apCategory": "Marketing & Social",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-pinterest",
+    "apPiece": "pinterest",
+    "apScopes": "ads:read boards:read boards:write boards:read_secret pins:read pins:write pins:read_secret user_accounts:read",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pinterest",
+    "apTokenUrl": "https://api.pinterest.com/v5/oauth/token",
+    "apVersion": "0.2.4",
+    "appModules": "Marketing & Social; Tasks (pinned)",
+    "auth_mode": "OAUTH2",
+    "bringBack": "App ID, App secret key",
+    "canCreate": "Create Pin; Create Board; Update Board",
+    "canDelete": "Delete Pin",
+    "canRead": "Find Board by Name; Find Pin by Keyword",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.pinterest.com/oauth",
+      "baseUrl": "https://api.pinterest.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.pinterest.com/v5/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsPolled": "New Board; New Follower; New Pin on Board",
+    "howToGetClient": "Pinterest developer portal > Connect app / My apps; request trial access, add redirect URI. Standard access requires review.",
+    "icon": "https://cdn.activepieces.com/pieces/pinterest.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a Pin on a board from an image URL or base64 image.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ad Account, Board*, Board Section, Title*, Description, Media Type*, Media*, Destination Link, Dominant Color, Alt Text, Parent Pin ID, Sponsor ID, Product Tag Pins, Note, Removable",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Pin"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new Pinterest board for organizing Pins.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ad Account, Board Name*, Description, Privacy, Ads-Only Board",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Board"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Permanently delete a specific Pin.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Pin*, Ad Account",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Pin"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search for boards by name using Pinterest's search API.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Ad Account, Bookmark",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Board by Name"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Search for Pins using title, description, or keywords.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Ad Account, Search Query*, Bookmark, Max Results",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Pin by Keyword"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a board's name, description, or privacy settings.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Board*, Ad Account, Board Name, Description, Privacy",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Board"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a new board is created in the account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Board"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a user gains a new follower.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Follower"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fires when a new Pin is added to a specific board.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Pin on Board"
+      }
+    ],
+    "listPulls": "Pin by Keyword",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "pinterest",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/pinterest/callback",
+    "registerPortal": "https://developers.pinterest.com/apps/",
+    "searchOnly": "Board by Name",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/pinterest",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "3",
+    "whatItDoes": "Pinterest is a visual discovery network where brands post pins to drive traffic."
+  }
+}

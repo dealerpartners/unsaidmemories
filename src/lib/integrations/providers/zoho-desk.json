@@ -1,0 +1,96 @@
+{
+  "api_base_url": "https://desk.zoho.com/api",
+  "category": "other",
+  "code": "zoho-desk",
+  "docs_url": "https://nango.dev/docs/integrations/all/zoho-desk",
+  "is_enabled": true,
+  "name": "Zoho Desk",
+  "notes": {
+    "actionsCount": "4",
+    "apAuthorizeUrl": "https://accounts.{location}/oauth/v2/auth",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Helpdesk management software",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-zoho-desk",
+    "apPiece": "zoho-desk",
+    "apScopes": "Desk.tickets.ALL Desk.tasks.ALL Desk.settings.ALL Desk.events.ALL Desk.contacts.READ Desk.contacts.WRITE Desk.contacts.UPDATE Desk.contacts.CREATE Desk.contacts.DELETE Desk.accounts.UPDATE Desk.calls.ALL Desk.basic.READ Desk.basic.CREATE Desk.search.READ Desk.articles.READ Desk.articles.CREATE Desk.articles.UPDATE Desk.articles.DELETE",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zoho-desk",
+    "apTokenUrl": "https://accounts.{location}/oauth/v2/token",
+    "apVersion": "0.3.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Support",
+    "authFields": [
+      {
+        "help": "The location of your Zoho Desk account.",
+        "label": "Location"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Ticket",
+    "canRead": "List tickets.; Find Contact",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "howToGetClient": "One Zoho API Console client covers Zoho connectors. Add Client > Server-based Applications > homepage + redirect URI > Create; enable Multi-DC under Settings for users in other regions.",
+    "icon": "https://cdn.activepieces.com/pieces/zoho-desk.png",
+    "integrationPoints": [
+      {
+        "dataType": "Support ticket",
+        "description": "List tickets",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization*, include",
+        "kind": "Action",
+        "module": "Support",
+        "name": "List tickets."
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Creates a new ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Department*, Contact ID, Subject*, Description*, Email, Phone, Status, Priority, Category, Sub Category, Due Date, Channel, Assignee ID, Product ID, Classification, Language, Entity Skills, Custom Fields",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds an existing contact by email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization*, Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects, Organization ID",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "tickets.",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Contact",
+    "nango": "zoho-desk",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zoho-desk/callback",
+    "registerPortal": "https://api-console.zoho.com/",
+    "setupInstructions": [
+      "The location of your Zoho Desk account.",
+      "Authentication for Zoho Desk"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zoho-desk",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Location (user enters at connect)",
+    "whatItDoes": "Zoho Desk is Zoho's customer-support help desk."
+  }
+}

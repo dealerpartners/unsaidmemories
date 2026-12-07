@@ -1,0 +1,143 @@
+{
+  "api_base_url": "https://api.avoma.com",
+  "category": "other",
+  "code": "avoma",
+  "docs_url": "https://nango.dev/docs/integrations/all/avoma",
+  "is_enabled": true,
+  "name": "Avoma",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Communication",
+    "apDescription": "Avoma is an AI Meeting Assistant that automatically records, transcribes, and summarizes your meetings.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-avoma",
+    "apPiece": "avoma",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/avoma",
+    "apVersion": "0.1.7",
+    "appModules": "Calendar; Calendar / Mailboxes (meeting notes); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your Avoma API Key (Bearer token). Generate it from your Avoma API Integration settings: https://help.avoma.com/api-integration-for-avoma",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Call",
+    "canRead": "Get Meeting Recording; Get Meeting Transcription",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.avoma.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key for your Avoma account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Note; New Meeting Scheduled; Meeting Rescheduled; Meeting Cancelled",
+    "icon": "https://cdn.activepieces.com/pieces/avoma.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a new call in Avoma",
+        "direction": "Your app -> service (writes)",
+        "fields": "External ID*, User Email*, Source*, Direction*, Start Time*, From Phone Number*, To Phone Number*, Recording URL*, Participants*, End Time, From Name, To Name, Answered, Is Voicemail, Additional Details",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Returns video and audio recording URLs for a given meeting",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Meeting Recording"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Returns transcription with speakers, timestamps, and VTT file URL",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transcription*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Meeting Transcription"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when notes are successfully generated for meetings or calls",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Note"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a meeting is booked via one of your Avoma scheduling pages",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Meeting Scheduled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a scheduled meeting is rescheduled",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Meeting Rescheduled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a meeting booked via the scheduling page is cancelled",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Meeting Cancelled"
+      }
+    ],
+    "keySource": "https://help.avoma.com/api-integration-for-avoma",
+    "liveRequirements": "Paid dev account (Sign up for a free [account](https://www.avoma.com/sign-up)); Paid test account (The same account can be used to test.); Partnership; App review; Security audit",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Meeting Recording; Meeting Transcription",
+    "nango": "avoma",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Avoma API Key (Bearer token). Generate it from your Avoma API Integration settings: https://help.avoma.com/api-integration-for-avoma"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/avoma",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Avoma is an AI meeting assistant that records, transcribes, and summarizes sales and customer calls."
+  }
+}

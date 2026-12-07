@@ -1,0 +1,93 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "gitlab-group-token",
+  "docs_url": "https://nango.dev/docs/api-integrations/gitlab-group-token",
+  "is_enabled": true,
+  "name": "GitLab (Group Access Token)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "GitLab",
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Tasks (pinned); System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Group Access Token issued for your GitLab group.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Group Access Token"
+        }
+      ],
+      "headers": {
+        "private-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v4/user",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/gitlab-group-token.svg",
+    "iconSource": "mixed",
+    "keySource": "https://docs.gitlab.com/api/groups/#retrieve-a-group",
+    "loginType": "API key",
+    "nango": "gitlab-group-token",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/gitlab-group-token",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with GitLab using a Group Access Token, you need:",
+      "1. Hostname \u2014 the hostname of  GitLab instance, such as gitlab.com or  self-hosted instance domain.",
+      "2. Group ID \u2014 the numeric ID of the GitLab group the token belongs to.",
+      "3. Group Access Token \u2014 a token issued by GitLab that authenticates as an auto-provisioned bot user inside the group.",
+      "This guide walks you through finding  hostname and group ID, creating a Group Access Token in GitLab, and entering the credentials in Nango Connect.",
+      "Prerequisites",
+      "- You must have the Owner role in the target GitLab group to create a Group Access Token.",
+      "- On GitLab.com, Group Access Tokens require a Premium or Ultimate subscription. On GitLab Self-Managed and GitLab Dedicated, they are available on any tier.",
+      "Step 1: Find  hostname",
+      "Use the domain where  GitLab instance is hosted:",
+      "- For GitLab.com, use gitlab.com.",
+      "- For GitLab Self-Managed or GitLab Dedicated, use  instance domain, such as gitlab.example.com.",
+      "Step 2: Find  group ID",
+      "1. Sign in to  GitLab instance.",
+      "2. Open  group's overview page.",
+      "3. Copy the numeric Group ID displayed under the group name.",
+      "Resolve a group's numeric ID from its full URL-encoded path by calling GitLab directly. Set GITLAB_HOSTNAME to the hostname from [Step 1](find-hostname). Authenticate with a token that has access to the group. Private groups require a Personal Access Token, Project Access Token, or Group Access Token with read_api or wider scope. Public groups can be looked up without authentication.",
+      "bash",
+      "Replace acme/platform-team with the group's full path, URL-encoded.",
+      "curl -H \"PRIVATE-TOKEN: \" \\",
+      "\"https://${GITLAB_HOSTNAME}/api/v4/groups/acme%2Fplatform-team\"",
+      "Read the numeric id field from the JSON response. See the GitLab groups API (https://docs.gitlab.com/api/groups/retrieve-a-group) for the response schema.",
+      "Step 3: Create a Group Access Token",
+      "1. From the top bar, select Search or go to and find  group.",
+      "2. Select Settings > Access tokens.",
+      "3. Select Add new token.",
+      "4. Enter a name and expiration date. The name becomes the display name of the auto-provisioned bot user.",
+      "5. Select the bot user's Role based on the operations  integration performs. Lower roles may support viewing or commenting. Creating merge requests generally requires Developer. Approval and protected-branch merge permissions depend on the project's settings.",
+      "6. Select the scopes (https://docs.gitlab.com/user/group/settings/group_access_tokens/scopes-for-a-group-access-token) you need. api grants full read and write access; use narrower scopes such as read_api and read_repository where possible.",
+      "7. Select Create group access token.",
+      "Copy the token immediately. GitLab does not show it again after you leave the page.",
+      "GitLab creates a bot user inside the group when you generate the token. The bot's username follows the pattern group__bot_. The bot counts as a group member but not as a licensed seat.",
+      "Create a Group Access Token with the GitLab API. Au"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/gitlab-group-token/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Group Access Token, Hostname, Group ID",
+    "whatItDoes": "GitLab hosts code repositories, issues and CI/CD (group access token)."
+  }
+}

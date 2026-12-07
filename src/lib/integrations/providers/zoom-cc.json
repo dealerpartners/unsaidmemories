@@ -1,0 +1,219 @@
+{
+  "api_base_url": "https://api.zoom.us",
+  "category": "other",
+  "code": "zoom-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/zoom-cc",
+  "is_enabled": true,
+  "name": "Zoom (Server-to-Server OAuth)",
+  "notes": {
+    "actionsCount": 13,
+    "activepiecesMatch": "Zoom",
+    "apiBaseUrl": "https://api.zoom.us",
+    "appModules": "Calendar / Mailboxes (meeting notes); Calendar",
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "Contact / company / deal; File / document",
+    "canDelete": "Record native to this service",
+    "canRead": "Calendar event / booking; Contact / company / deal; File / document",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.zoom.us",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Zoom app's Client ID.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Zoom app's Client Secret.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://zoom.us/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "data_requests; sub_accounts",
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "/logos/zoom-cc.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancel a pending data export/deletion request.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "cancel-data-request"
+      },
+      {
+        "dataType": "File / document",
+        "description": "File a GDPR-style data export or deletion request for a specific internal user by email",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-data-request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an information barrier policy.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "delete-information-barrier-policy"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the connected account's own basic details (plan type, seats, owner, creation date).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account-details"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get account-wide AI Companion return-on-investment KPI metrics",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-aic-roi-kpis"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the downloadable export files produced by a completed EXPORT data request.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-data-request-files"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get QoS data for one specific participant of a specific webinar.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-webinar-participant-qos"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the history of data export/deletion requests filed on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-data-requests"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List sub-accounts managed by this master account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-sub-accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List domains trusted by this account (used for auto-provisioning/SSO).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-trusted-domains"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update account-wide locked settings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-lock-settings"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update account-wide webinar registration settings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-registration-settings"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a new account-wide virtual background image file. Must be implemented as a proxy script, not an action, due to multipart/form-data requirements.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-virtual-background-file"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync the history of data export/deletion requests filed on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "data_requests"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync sub-accounts managed by this master account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "sub_accounts"
+      }
+    ],
+    "keySource": "https://marketplace.zoom.us/",
+    "loginType": "Client credentials",
+    "nango": "zoom-cc",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/zoom-cc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Zoom using Server-to-Server OAuth, you need the Account ID, Client ID, and Client Secret from a Server-to-Server OAuth app.",
+      "This guide walks you through creating the app and finding these values.",
+      "Prerequisites:",
+      "- A Zoom account with developer permissions on the Zoom App Marketplace (https://marketplace.zoom.us/).",
+      "Instructions:",
+      "Step 1: Creating a Server-to-Server OAuth app",
+      "1. Sign in to the Zoom App Marketplace (https://marketplace.zoom.us/) with an account that has developer permissions.",
+      "2. In the lower-left navigation pane, click Developer. This link only appears if  account has developer permissions \u2014 check with  admin if you don't see it.",
+      "3. On the Created apps page, click Develop and select Build an app.",
+      "4. Select Server-to-Server OAuth app, enter a name and click Create.",
+      "5. On the App Credentials section, note  Account ID, Client ID, and Client Secret \u2014 you'll enter all three in Nango.",
+      "6. Under Information, add a description, company name, and developer contact name and email (required for activation).",
+      "7. Under Scopes, click Add Scopes and add the API scopes  integration needs.",
+      "8. Activate the app. You can't generate an access token until it's activated \u2014 if activation fails, resolve any errors shown before continuing.",
+      "Step 2: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Zoom.",
+      "2. Enter  Account ID, Client ID, and Client Secret in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Zoom."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/zoom-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "userFields": "Client ID, Client Secret, Account ID",
+    "whatItDoes": "Zoom is video meetings and webinars (server-to-server login)."
+  }
+}

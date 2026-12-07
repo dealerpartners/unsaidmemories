@@ -1,0 +1,326 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "bexio",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Bexio",
+  "notes": {
+    "actionsCount": "24",
+    "apAuthorizeUrl": "https://auth.bexio.com/realms/bexio/protocol/openid-connect/auth",
+    "apCategory": "Finance",
+    "apDescription": "Swiss business software for accounting, invoicing, and project management",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-bexio",
+    "apPiece": "bexio",
+    "apScopes": "openid profile email offline_access contact_show contact_edit article_show article_edit kb_invoice_show kb_invoice_edit kb_offer_show kb_offer_edit kb_order_show kb_order_edit project_show project_edit task_show monitoring_edit accounting file",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bexio",
+    "apTokenUrl": "https://auth.bexio.com/realms/bexio/protocol/openid-connect/token",
+    "apVersion": "0.3.1",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Files / My library; Operations & Orders; Operations & Orders (shipping); Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Manual Entry; Create Company; Create Person; Update Person; Update Company; Create File; Create Sales Invoice; Send Sales Invoice; Create Product; Update Product; Create Sales Order; Create Project; Create Sales Quote; Create Time Tracking",
+    "canRead": "Find Account; Find Company; Find Person; Find Product; Find Country; Search Invoice; Search Order; Search Quote; Export Invoice to PDF",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsPolled": "New/Updated Company; New/Updated Person; New Product; New Project; New Sales-Invoice; New Order; New Quotes",
+    "howToGetClient": "Create an app at developer.bexio.com, add redirect URI under Allowed redirect URLs, reveal Client ID and Client Secret (OpenID Connect).",
+    "icon": "https://cdn.activepieces.com/pieces/bexio.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a manual accounting entry (single, compound, or group)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entry Type*, Booking Date*, Reference Number, Entry Details*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Create Manual Entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new company contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Name*, Company Addition, Contact Number, Salutation, Title, Street Name, House Number, Address Addition, Postcode, City, Country, Email, Secondary Email, Phone, Secondary Phone, Mobile Phone, Fax, Website, Skype Name, Remarks, Language, Contact Groups, Contact Sectors, User*, Owner*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new person contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "Last Name*, First Name, Contact Number, Salutation, Salutation Form, Title, Birthday, Street Name, House Number, Address Addition, Postcode, City, Country, Email, Secondary Email, Phone, Secondary Phone, Mobile Phone, Fax, Website, Skype Name, Remarks, Language, Contact Groups, Contact Sectors, User*, Owner*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing person contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person*, Last Name, First Name, Contact Number, Salutation, Salutation Form, Title, Birthday, Street Name, House Number, Address Addition, Postcode, City, Country, Email, Secondary Email, Phone, Secondary Phone, Mobile Phone, Fax, Website URL, Skype Name, Remarks, Language, Contact Groups, Contact Sectors, User, Owner",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing company contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Company Name, Company Addition, Contact Number, Salutation, Title, Street Name, House Number, Address Addition, Postcode, City, Country, Email, Secondary Email, Phone, Secondary Phone, Mobile Phone, Fax, Website URL, Skype Name, Remarks, Language, Contact Groups, Contact Sectors, User, Owner",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for accounts using various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for company contacts using various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Order By, Limit, Offset, Show Archived",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for person contacts using various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Order By, Order Direction, Limit, Offset, Show Archived",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Person"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Search for products by name or code",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Order By, Limit, Offset",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for countries using various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Order By, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Find Country"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Search for invoices using various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Order By, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Search Invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Search for orders using various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Order By, Limit, Offset",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Search Order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Search for quotes using various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Criteria*, Order By, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Search Quote"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a new file to Bexio",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create File"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new product-based sales invoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Number, Title, Contact, Contact Sub, User*, Project, Language*, Bank Account*, Currency*, Payment Type*, Header, Footer, Tax Type*, Tax is Net, Show Position Taxes, Valid From, Valid To, Manual Contact Address, Reference, API Reference, Document Template, Invoice Positions*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Sales Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Export an existing sales invoice as a PDF document",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice*, Letterhead",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Export Invoice to PDF"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Send a sales invoice to an email address",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice*, Recipient Email*, Subject*, Message*, Mark as Open, Attach PDF",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Send Sales Invoice"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new product or service",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Product Type*, Internal Code*, Internal Name*, Internal Description, Contact, Supplier Code, Supplier Name, Supplier Description, Purchase Price, Sale Price, Purchase Total, Sale Total, Currency, Income Tax, Expense Tax, Unit, Is Stock Item, Stock Location, Stock Area, Stock Number*, Minimum Stock*, Width, Height, Weight, Volume, Remarks, Delivery Price, Article Group, Account, Expense Account",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update an existing product or service",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, User, Internal Code, Internal Name, Internal Description, Contact, Supplier Code, Supplier Name, Supplier Description, Purchase Price, Sale Price, Purchase Total, Sale Total, Currency, Income Tax, Expense Tax, Unit, Is Stock Item, Stock Location, Stock Area, Stock Number, Minimum Stock, Width, Height, Weight, Volume, Remarks, Delivery Price, Article Group, Account, Expense Account",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create a new product-based sales order",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Number, Title, Contact*, Contact Sub, User*, Project, Language*, Bank Account*, Currency*, Payment Type*, Header, Footer, Tax Type*, Tax is Net, Show Position Taxes, Valid From*, Manual Contact Address, Delivery Address Type, Manual Delivery Address, API Reference, Document Template, Order Positions*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Sales Order"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Number, Project Name*, Start Date, End Date, Comment, Project Status*, Project Type*, Contact*, Contact Sub, Invoice Type, Invoice Type Amount, Budget Type, Budget Type Amount, User*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new product-based sales quote",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Number, Title, Contact, Contact Sub, User*, Project, Language*, Bank Account*, Currency*, Payment Type*, Header, Footer, Tax Type*, Tax is Net, Show Position Taxes, Valid From*, Valid Until*, Manual Contact Address, Delivery Address Type, Manual Delivery Address, API Reference, Viewed By Client At, Terms of Payment Template ID, Document Template, Quote Positions*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Sales Quote"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Create a new timesheet entry",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Status, Client Service*, Description, Allowable Bill*, Charge, Contact, Sub Contact, Project, Package ID, Milestone ID, Estimated Time, Tracking Type*, Tracking Details*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Time Tracking"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a company is added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New/Updated Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a person is added or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New/Updated Person"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a new product is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a Project is created or updated with the chosen status",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a Sales-Invoice is created or updated with the chosen status",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Sales-Invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an Order is created or updated with the chosen status",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a quote is created or updated with the chosen status",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Quotes"
+      }
+    ],
+    "listPulls": "Account; Company; Person; Product; Country; Invoice; Order; Quote; Invoice to PDF",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://developer.bexio.com",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "7",
+    "whatItDoes": "Bexio is Swiss small-business software for accounting, invoicing, and contacts."
+  }
+}

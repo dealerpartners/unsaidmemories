@@ -1,0 +1,98 @@
+{
+  "api_base_url": "https://${connectionConfig.environment}/firm/${connectionConfig.firmUrlPrefix}",
+  "category": "other",
+  "code": "modmed",
+  "docs_url": "https://nango.dev/docs/api-integrations/modmed",
+  "is_enabled": true,
+  "name": "ModMed",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.environment}/firm/${connectionConfig.firmUrlPrefix}",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environment}/firm/${connectionConfig.firmUrlPrefix}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your API username",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your API password",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        },
+        {
+          "description": "Your API key (x-api-key)",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "accept": "application/fhir+json",
+        "x-api-key": "${credentials.apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.environment}/firm/${connectionConfig.firmUrlPrefix}/ema/ws/oauth2/grant",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://www.modmed.com/become-a-partner/",
+    "loginType": "Two-step token exchange",
+    "nango": "modmed",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/modmed",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with ModMed, you will need:",
+      "1. Environment - The environment you're connecting to (sandbox or production)",
+      "2. Firm URL Prefix - The firm URL prefix for  practice",
+      "3. Username -  ModMed API username",
+      "4. Password -  ModMed API password",
+      "5. API Key -  ModMed API key",
+      "This guide will walk you through finding these credentials within ModMed.",
+      "Prerequisites:",
+      "- You must have a ModMed account with API access.",
+      "Instructions:",
+      "Step 1: Request access to ModMed sandbox",
+      "1. Request access to the ModMed sandbox by visiting https://www.modmed.com/become-a-partner/ (https://www.modmed.com/become-a-partner/) and submitting the partner request form.",
+      "2. Once approved, ModMed will provide you with:",
+      "- Username:  ModMed API username",
+      "- Password:  ModMed API password",
+      "- API Key:  ModMed API key",
+      "To use a production key, you must complete a review process with ModMed. Once the demo and technical discussion are successfully completed and  desired resources are provisioned, you will receive a production key and instructions on how to take practices live with  application. For more details, see the ModMed documentation on requesting resources (https://portal.api.modmed.com/reference/development-basicsrequesting-resources).",
+      "Step 2: Finding  Firm URL Prefix",
+      "The Firm URL Prefix is the practice\u2019s unique identifier for the specific firm (practice) you'll be working with.",
+      "Step 3: Selecting  Environment",
+      "Choose the appropriate environment based on  needs. Use the following table to select the correct environment value:",
+      "| Environment Name | Value |",
+      "| - | - |",
+      "| Generic Sandboxes | stage.ema-api.com/ema-dev |",
+      "| Practice Sandboxes | stage.ema-api.com/ema-training |",
+      "| Production | mmapi.ema-api.com/ema-prod |",
+      "Step 4: Enter credentials in the Connect UI",
+      "Once you have  ModMed credentials:",
+      "1. Open the form where you need to authenticate with ModMed.",
+      "2. Enter  Environment, Firm URL Prefix, Username, Password, and API Key in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to ModMed."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/modmed/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Username, Password, API Key, Environment, Firm URL Prefix",
+    "whatItDoes": "ModMed is electronic health records and practice management for specialty medicine."
+  }
+}

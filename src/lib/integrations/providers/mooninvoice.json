@@ -1,0 +1,116 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "mooninvoice",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Mooninvoice",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Finance",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-mooninvoice",
+    "apPiece": "mooninvoice",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mooninvoice",
+    "apVersion": "0.0.9",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "# MoonInvoice Authentication To authenticate with MoonInvoice API, you need: 1. **Email**: Your MoonInvoice account email address 2. **Secret Key**: Your MoonInvoice secret key for API access ## Getting Your Credentials If you don't have your API credentials yet, please contact us at **support@mooninvoice.com** to get your API secret key or if you have any queries. ## API Documentation For more information about MoonInvoice API, visit: https://www.mooninvoice.com/docs/api",
+        "label": "MoonInvoice API Key"
+      },
+      {
+        "help": "Your MoonInvoice account email address",
+        "label": "Email"
+      },
+      {
+        "help": "Your MoonInvoice API secret key (contact support@mooninvoice.com if you need one)",
+        "label": "Secret Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add New Contact; Create Credit Note; Create Estimate; Create Expense; Create Invoice; Create Product; Create Task",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/mooninvoice.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new contact to a company in MoonInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Organization, First Name, Last Name, Email, Mobile Number, Business Number, Home Number, VAT Number, Registration Number, Fax Number, Internal Notes, Hourly Rate, Currency Code, Is Customer, Is Vendor, Payment Reminder, Billing Address Street 1, Billing Address Street 2, Billing Address City, Billing Address State, Billing Address Country, Billing Address Zip, Shipping Address Street 1, Shipping Address Street 2, Shipping Address City, Shipping Address State, Shipping Address Country, Shipping Address Zip, Payment Terms (Days), Opening Balance, Opening Balance Date, Bank Details",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add New Contact"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new credit note in MoonInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Contact*, Credit Note Number*, Entry Date*, Credit Note Header, Credit Note Terms, Notes, Selected Currency, Discount Before Tax, Round Off, Rounded Amount, Discount Percentage, Billing Address Street 1, Billing Address Street 2, Billing Address City, Billing Address State, Billing Address Country, Billing Address Zip, Shipping Address Street 1, Shipping Address Street 2, Shipping Address City, Shipping Address State, Shipping Address Country, Shipping Address Zip, Product Data (JSON), Task Data (JSON)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Credit Note"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new estimate in MoonInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Contact*, Estimate Number*, Entry Date*, Estimate Header, Estimate Terms, Estimate Notes, Selected Currency, Shipping Cost, Shipping Method, Discount Amount, Discount Before Tax, Round Off, Rounded Amount, Discount Percentage, Billing Address Street 1, Billing Address Street 2, Billing Address City, Billing Address State, Billing Address Country, Billing Address Zip, Shipping Address Street 1, Shipping Address Street 2, Shipping Address City, Shipping Address State, Shipping Address Country, Shipping Address Zip, Product Data (JSON), Task Data (JSON)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Estimate"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Create a new expense in MoonInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Date*, Expense Number*, Contact*, Expense Cost, Expense Notes, Total Amount, Category Name, Payment Type, Selected Currency, Is Recurring, Recurring End Date, Recurring Interval (Days), Recurring Period, Round Off, Rounded Amount, Tax IDs (JSON), Tax is Inclusive",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Expense"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new invoice in MoonInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Contact*, Invoice Number*, Entry Date*, Due Date*, Invoice Header, Terms, Notes, Selected Currency, Shipping Cost, Shipping Method, PO Number, Discount Amount, Discount Before Tax, Deposite Amount, Amount Due, Amount Paid, Total Amount, Sub Total, Is Recurring, Recurring End Date, Recurring Period, Billing Address Street 1, Billing Address Street 2, Billing Address City, Billing Address State, Billing Address Country, Billing Address Zip, Shipping Address Street 1, Shipping Address Street 2, Shipping Address City, Shipping Address State, Shipping Address Country, Shipping Address Zip, Payment Methods (JSON), Product Data (JSON), Task Data (JSON)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new product in MoonInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Product Name*, Product Code, Product Buy Cost, Product Unit Cost, Product Type, Product Quantity, Product Notes, Product Category, Product Currency, HSN Code, Stock Manage, Show In Menu, Product Serialized, Product Batched, Product Diet Type, Product Buy Tax (JSON), Product Sales Tax (JSON)",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task in MoonInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Task Name*, Project*, Hours, Notes, Rate, Task Type, SAC Code, Task Tax (JSON)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      }
+    ],
+    "keySource": "https://www.mooninvoice.com/docs/api",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "# MoonInvoice Authentication To authenticate with MoonInvoice API, you need: 1. **Email**: Your MoonInvoice account email address 2. **Secret Key**: Your MoonInvoice secret key for API access ## Getting Your Credentials If you don't have your API credentials yet, please contact us at **support@mooninvoice.com** to get your API secret key or if you have any queries. ## API Documentation For more information about MoonInvoice API, visit: https://www.mooninvoice.com/docs/api Email: Your MoonInvoice account email address Secret Key: Your MoonInvoice API secret key (contact support@mooninvoice.com if you need one)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Email*, Secret Key*",
+    "whatItDoes": "Moon Invoice is invoicing and estimating software for small businesses."
+  }
+}

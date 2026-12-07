@@ -1,0 +1,172 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "respaid",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Respaid",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Finance",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-respaid",
+    "apPiece": "respaid",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/respaid",
+    "apVersion": "0.1.7",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; Catalog & Design > Products / Listings / SKUs; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "You can find API Key in your Respaid account",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create New Campaign",
+    "canDelete": "Stop Collection for Direct Full Payment; Stop Collection for Direct Partial Payment; Stop Collection for Direct Instalment Payment",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "eventsInstant": "New Campaign Creation Result; New Cancelled Case; New Disputed Case; New Payout; New Successful Collection Paid to Creditor; New Successful Installment Payment via Respaid; New Successful Collection via Legal Officer; New Successful Partial Payment to Creditor; New Successful Partial Payment via Respaid; New Successful Collection via Respaid",
+    "icon": "https://cdn.activepieces.com/pieces/respaid.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Action for creating a new campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Name*, Agency collection?, Import Data (Array of Invoices)*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create New Campaign"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Stops the collection process for a case and mark it as paid directly to the creditor.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Unique Identifier, Email, Invoice Number",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Stop Collection for Direct Full Payment"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Stops the collection process for a case and mark it as partially paid directly to the creditor.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Unique Identifier, Amount, Email, Invoice Number",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Stop Collection for Direct Partial Payment"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Stops the collection process for a case when an instalment plan is set up with the creditor.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Unique Identifier, Email, Invoice Number",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Stop Collection for Direct Instalment Payment"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when the campaign is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign Creation Result"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a collection process for a given sequence (case) was cancelled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "New Cancelled Case"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a collection process was disputed by the debtor.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "New Disputed Case"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Triggers when a payout is successfully sent to your bank account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "New Payout"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a debt is paid directly to the creditor.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Successful Collection Paid to Creditor"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when one of the installment payments is made for a given case within a collection's payment plan.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Successful Installment Payment via Respaid"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a debt is paid to the Legal Officer responsible for the collection campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Successful Collection via Legal Officer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when the debt is partially paid directly to the creditor.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Successful Partial Payment to Creditor"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when the debt is partially paid via Respaid's payment link.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Successful Partial Payment via Respaid"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a debt is paid online via Respaid's payment link.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Successful Collection via Respaid"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can find API Key in your Respaid account"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "10",
+    "userFields": "API Key",
+    "whatItDoes": "Respaid is an AI-powered debt-collection service for unpaid invoices."
+  }
+}

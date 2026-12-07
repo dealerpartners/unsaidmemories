@@ -1,0 +1,204 @@
+{
+  "api_base_url": "https://api.lokalise.com/api2",
+  "category": "other",
+  "code": "lokalise",
+  "docs_url": "https://nango.dev/docs/api-integrations/lokalise",
+  "is_enabled": true,
+  "name": "Lokalise",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Lokalise is a collaborative translation platform.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-lokalise",
+    "apPiece": "lokalise",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/lokalise",
+    "apVersion": "0.1.1",
+    "appModules": "Any screen (works on input you give it); Marketing & Social; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Lokalise API Token. You can generate one from your Lokalise account.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Comment; Create Key; Create Project; Create Task; Update Key; Update Translation",
+    "canDelete": "Delete Key",
+    "canRead": "Retrieve a comment; Retrieve a key; Retrieve a project; Retrieve Translation",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.lokalise.com/oauth2/auth",
+      "baseUrl": "https://api.lokalise.com/api2",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.lokalise.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "Key Added; Key Updated; Translation Updated",
+    "howToGetClient": "Contact Lokalise support: Receive your OAuth credentials: Next:",
+    "icon": "https://cdn.activepieces.com/pieces/lokalise.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Add comments to a key in your Lokalise project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Key*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create one or more keys in your Lokalise project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Key Name*, Description, Platforms*, Tags, Use Automations",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Key"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project in your Lokalise team",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project Name*, Description, Project Type, Base Language ISO, Team ID, Enable Segmentation",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task in your Lokalise project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Task Title*, Description, Task Type, Key, Languages, Source Language ISO, Due Date, Auto Close Languages, Auto Close Task, Closing Tags, Lock Translations, Mark Verified, Save AI Translation to TM, Apply AI TM 100% Matches",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a key from your Lokalise project (software and marketing projects only)",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Key*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Key"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieve a specific comment on a key in your Lokalise project",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Key*, Comment ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Retrieve a comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve detailed information about a specific key in your Lokalise project",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Key*, Disable References",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Retrieve a key"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve detailed information about a Lokalise project",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Retrieve a project"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Retrieve a specific translation from your Lokalise project",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Translation ID*, Disable References",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Retrieve Translation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update properties of a key in your Lokalise project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Key*, Key Name, Description, Platforms, Tags, Merge Tags, Is Plural, Plural Name, Is Hidden, Is Archived, Context, Character Limit",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Key"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Update a translation in your Lokalise project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Translation ID*, Translation*, Mark as Unverified, Mark as Reviewed, Custom Translation Status IDs",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Update Translation"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a new key is added to your Lokalise project",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "Key Added"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a key is updated in your Lokalise project",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "Key Updated"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Trigger when a translation is updated in your Lokalise project",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Translation Updated"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "a comment; a key; a project; Translation",
+    "nango": "lokalise",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/lokalise/callback",
+    "registerPortal": "https://developers.lokalise.com/reference/lokalise-rest-api",
+    "setupInstructions": [
+      "Lokalise API Token. You can generate one from your Lokalise account."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/lokalise/how-to-register-your-own-lokalise-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "API Token",
+    "whatItDoes": "Lokalise is a translation-management platform for apps and websites."
+  }
+}

@@ -1,0 +1,707 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "wedof",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Wedof",
+  "notes": {
+    "actionsCount": "45",
+    "apCategory": "Operations",
+    "apDescription": "Automatisez la gestion de vos dossiers de formations (CPF, EDOF, Kairos, AIF, OPCO et autres)",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-wedof",
+    "apPiece": "wedof",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/wedof",
+    "apVersion": "1.4.8",
+    "appModules": "Files / My library; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Veuillez saisir votre cl\u00e9 API fournie par wedof",
+        "label": "Cl\u00e9 API"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Mettre \u00e0 jour un dossier de formation; Valider le dossier de formation; Passer un dossier de formation \u00e0 l'\u00e9tat : sortie de formation; Passer un dossier de formation \u00e0 l'\u00e9tat : Service fait d\u00e9clar\u00e9; Passer un dossier de formation \u00e0 l'\u00e9tat : En formation; Facturer le dossier de formation; Mettre \u00e0 jour l'assiduit\u00e9 d'un apprenant; Cr\u00e9er un dossier de formation hors CPF; Passer un dossier de certification \u00e0 l'\u00e9tat : Enregistr\u00e9; Passer un dossier de certification \u00e0 l'\u00e9tat : Pr\u00eat \u00e0 passer; Passer un dossier de certification \u00e0 l'\u00e9tat : \u00c0 contr\u00f4ler; Passer un dossier de certification \u00e0 l'\u00e9tat : R\u00e9ussi; Passer un dossier de certification \u00e0 l\u2019\u00e9tat : \u00e0 repasser; Passer un dossier de certification \u00e0 l\u2019\u00e9tat : \u00c9chou\u00e9; Passer un dossier de certification \u00e0 l\u2019\u00e9tat : Refuser; Mettre \u00e0 jour un dossier de certification; Cr\u00e9er un dossier de certification hors CPF; Cr\u00e9er une t\u00e2che; Cr\u00e9er une activit\u00e9; Envoyer un fichier; Cr\u00e9er un audit sur un partenariat de certification; Mettre \u00e0 jour le partenariat; Cr\u00e9er un partenariat; R\u00e9initialiser un partenariat",
+    "canDelete": "Annuler le dossier de formation; Refuser le dossier de formation; Passer un dossier de certification \u00e0 l\u2019\u00e9tat : Abandonn\u00e9; G\u00e9n\u00e9rer un audit g\u00e9n\u00e9ral sur les partenaires d'une certification; Supprimer un partenariat",
+    "canRead": "Lister les statistiques des partenaires; R\u00e9cup\u00e9rer un dossier de formation; Rechercher un ou plusieurs dossiers de formation; Date minimale de d\u00e9but de session de formation; Liste des documents d'un dossier de formation; R\u00e9cup\u00e9rer un dossier de certification; Rechercher un ou plusieurs dossiers de certifications; Liste des documents d'un dossier de certification; Liste de toutes les activit\u00e9s et t\u00e2ches d'un dossier; R\u00e9cup\u00e9rer mes informations; R\u00e9cup\u00e9rer mon organisme; Associer le run \u00e0 wedof; R\u00e9cup\u00e9ration d'une enqu\u00eate; Liste les enqu\u00eates selon des crit\u00e8res; R\u00e9cup\u00e9ration d'un partenariat; Lister les partenariats",
+    "capability": "Operations",
+    "customApiCall": "No",
+    "eventsInstant": "Nouveau dossier de formation; Dossier de formation mis \u00e0 jour; Dossier de formation accept\u00e9; Dossier de formation entre en formation; Dossier de formation sort de formation; Dossier de formation pay\u00e9 (acompte ou pay\u00e9 totalement); \u00c9v\u00e9nement sur le dossier de formation; Dossier de formation \u00e0 facturer; Nouveau dossier de certification; Dossier de certification mis \u00e0 jour; Dossier de certification enregistr\u00e9; Dossier de certification pr\u00eat \u00e0 passer; Dossier de certification \u00e0 contr\u00f4ler; Dossier de certification r\u00e9ussi; Dossier de certification \u00e0 repasser; \u00c9v\u00e9nement sur le dossier de certification; Enqu\u00eate \"Situation professionnelle en d\u00e9but de cursus\" disponible; Enqu\u00eate \"Situation professionnelle en d\u00e9but de cursus\" r\u00e9pondue; Enqu\u00eate \"Situation professionnelle au moins un an\" r\u00e9pondue; Enqu\u00eate \"Situation professionnelle au moins un an\" disponible; Enqu\u00eate \"Situation professionnelle de 6 mois\" r\u00e9pondue; Enqu\u00eate \"Situation professionnelle de 6 mois\" disponible; Demande de partenariat abandonn\u00e9e; Demande de partenariat en traitement; Partenariat actif; Demande de partenariat refus\u00e9e; Partenariat r\u00e9voqu\u00e9; Partenariat suspendu",
+    "icon": "https://cdn.activepieces.com/pieces/wedof.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e8re les statistiques des partenaires de certification",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Identifiant de certification*, \u00c9tat de synchronisation du partenariat, \u00c9tat de conformit\u00e9, Pr\u00e9sence de probl\u00e8me de connexion, Format de la r\u00e9ponse, Nombre de r\u00e9sultats, Ordre de tri, Num\u00e9ro de page, Trier par, \u00c9tat du partenariat",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Lister les statistiques des partenaires"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e9rer un dossier de formation \u00e0 partir de son n\u00b0 de dossier",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 du dossier de formation*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "R\u00e9cup\u00e9rer un dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Liste les dossiers de formation en fonction des crit\u00e8res s\u00e9lectionn\u00e9s",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Recherche, P\u00e9riode, ez*, Financement, Etat du dossier de formation, \u00c9tat de facturation, Etat de controle, \u00c9tat du dossier de certification, Code de proposition commercial, Siret, Certification, ID de colonne, Taux d\u2019assiduit\u00e9, Jours sans mise \u00e0 jour d'assiduit\u00e9, Format de sortie, \u00c9tat du message, Mod\u00e8le de message, Ordre de tri, Type d\u2019organisme, Crit\u00e8re de tri, Tags, ID de l'action de formation, ID de la formation, ID de la session, Nombre de dossiers de formation, N\u00b0 de page de la requ\u00eate",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Rechercher un ou plusieurs dossiers de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Met \u00e0 jour certaines informations modifiables d'un dossier de formation",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de formation*, Champs \u00e0 mettre \u00e0 jour*, Champs s\u00e9lectionn\u00e9s",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Mettre \u00e0 jour un dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Passer l'\u00e9tat du dossier de formation \u00e0 l'\u00e9tat valid\u00e9",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de formation*, Dur\u00e9e totale de la formation, Intensit\u00e9 hebdomadaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Valider le dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de formation vers : sortie de formation",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de formation*, Sortie de formation le, Raison de la sortie de formation*, dur\u00e9e d'absence",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de formation \u00e0 l'\u00e9tat : sortie de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Passe le dossier dans l'\u00e9tat 'service fait d\u00e9clar\u00e9' s'il est dans l'\u00e9tat 'sortie de formation' ou dans l'\u00e9tat 'en formation'. Si depuis l'\u00e9tat 'en formation', le passage \u00e0 l'\u00e9tat interm\u00e9diaire 'sortie de formation' se fera automatiquement.",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de formation*, dur\u00e9e d'absence, Absence pour raison de force majeure, Dur\u00e9e totale de la formation, Raison de la sortie de formation*, Sortie de formation le",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de formation \u00e0 l'\u00e9tat : Service fait d\u00e9clar\u00e9"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de formation vers : En formation",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de formation*, Entr\u00e9e en formation le",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de formation \u00e0 l'\u00e9tat : En formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Associe le dossier de formation \u00e0 un n\u00b0 de facture et transmets les informations de facturation au financeur (EDOF par exemple)",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de formation*, N\u00b0 de facture*, TVA",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Facturer le dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Annuler le dossier de formation",
+        "direction": "Your app -> service (deletes)",
+        "fields": "N\u00b0 du dossier de formation*, Raison de l'annulation du dossier de formation*, Description",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Annuler le dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Refuser le dossier de formation",
+        "direction": "Your app -> service (deletes)",
+        "fields": "N\u00b0 du dossier de formation*, Raison du refus du dossier de formation*, Description",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Refuser le dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e9ration des dates minimales de d\u00e9but de session de formation",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Date minimale de d\u00e9but de session de formation"
+      },
+      {
+        "dataType": "File / document",
+        "description": "R\u00e9cup\u00e9rer la liste de documents d'un dossier de formation \u00e0 partir de son n\u00b0 de dossier",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 du dossier de formation*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Liste des documents d'un dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Mettre \u00e0 jour le taux d'avancement en % d'assiduit\u00e9 d'un apprenant pour un Dossier de formation donn\u00e9.",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de formation*, Taux d'avancement*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Mettre \u00e0 jour l'assiduit\u00e9 d'un apprenant"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de cr\u00e9er un nouveau dossier de formation",
+        "direction": "Your app -> service (writes)",
+        "fields": "ID de session*, L'ID de l'apprenant*, Le prix de la formation TTC*, Type de financement*, L'ID Pole Emploi de l'apprenant, Le d\u00e9partement de l'apprenant, Le num\u00e9ro de devis Pole Emploi de l'apprenant, SIRET du partenaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Cr\u00e9er un dossier de formation hors CPF"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e9rer un dossier de certification \u00e0 partir de son n\u00b0 de dossier",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 du dossier de certification*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "R\u00e9cup\u00e9rer un dossier de certification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Liste les dossiers de certifications en fonction des crit\u00e8res s\u00e9lectionn\u00e9s",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Recherche, P\u00e9riode, ez*, Etat du dossier de certification, \u00c9tat du dossier de formation, Tri sur crit\u00e8re, Ordre, \u00c9tat CDC, Exclus de l'accrochage, Donn\u00e9es apprenant compl\u00e8tes, Inclus dans les prochains accrochages, ID certification, Type de financement, SIRET, Tags, Format de sortie, Limite, Page, Fichier CDC, Donn\u00e9es d'impression de certificat, ID de colonne, Taux d'avancement, Blocs de comp\u00e9tences, Questionnaire de suivi d'insertion professionnelle, Donn\u00e9es personnalis\u00e9es, \u00c9tat du message, Mod\u00e8le de message",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Rechercher un ou plusieurs dossiers de certifications"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : Enregistr\u00e9",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, Date d'inscription \u00e0 la certification, Date de passage de l'examen, Date de fin de passage de l'examen, Type de passage de l'examen, Lieu de passage de l'examen, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l'\u00e9tat : Enregistr\u00e9"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : Pr\u00eat \u00e0 passer",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, Date d'inscription \u00e0 la certification, Date de passage de l'examen, Date de fin de passage de l'examen, Type de passage de l'examen, Lieu de passage de l'examen, Tiers temps*, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l'\u00e9tat : Pr\u00eat \u00e0 passer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : \u00c0 contr\u00f4ler",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, Date d'inscription \u00e0 la certification, Date de passage de l'examen*, Date de fin de passage de l'examen, Type de passage de l'examen*, Lieu de passage de l'examen, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l'\u00e9tat : \u00c0 contr\u00f4ler"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : R\u00e9ussi",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, D\u00e9tail du r\u00e9sultat de l'examen, Nomenclature europ\u00e9eenne pour les certifications de langues, Date d'obtention de la certification*, Lien vers la preuve num\u00e9rique de l'obtention de la certification, Ajoute une mention au dossier de certification, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l'\u00e9tat : R\u00e9ussi"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : \u00e0 repasser",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, D\u00e9tail du r\u00e9sultat de l'examen, Nomenclature europ\u00e9eenne pour les certifications de langues, Date de passage de l'examen, Date de fin de passage de l'examen, Lieu de passage de l'examen, Type de passage de l'examen, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l\u2019\u00e9tat : \u00e0 repasser"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : \u00c9chou\u00e9",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, D\u00e9tail du r\u00e9sultat de l'examen, Nomenclature europ\u00e9eenne pour les certifications de langues, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l\u2019\u00e9tat : \u00c9chou\u00e9"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : Refuser",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l\u2019\u00e9tat : Refuser"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change l'\u00e9tat d'un dossier de certification vers : Abandonn\u00e9",
+        "direction": "Your app -> service (deletes)",
+        "fields": "N\u00b0 du dossier de certification*, Commentaire",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Passer un dossier de certification \u00e0 l\u2019\u00e9tat : Abandonn\u00e9"
+      },
+      {
+        "dataType": "File / document",
+        "description": "R\u00e9cup\u00e9rer la liste de documents d'un dossier de certification \u00e0 partir de son n\u00b0 de dossier",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 du dossier de certification*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Liste des documents d'un dossier de certification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Met \u00e0 jour certaines informations modifiables d'un dossier de certification",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du dossier de certification*, Champs \u00e0 mettre \u00e0 jour*, Champs s\u00e9lectionn\u00e9s",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Mettre \u00e0 jour un dossier de certification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de cr\u00e9er un nouveau dossier de certification",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 du certification*, L'ID de l'apprenant*, Option si appliqu\u00e9e, Date d'inscription \u00e0 la certification, Type de financement*, Dossier \u00e0 l'initiative de, accessModality, accessModality Vae, Tags, Donn\u00e9es personnalis\u00e9es",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Cr\u00e9er un dossier de certification hors CPF"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Liste de toutes les activit\u00e9s et t\u00e2ches d'un dossier (Dossier de formation / Dossier de certification)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Choisir le type de dossier*, N\u00b0 du dossier*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Liste de toutes les activit\u00e9s et t\u00e2ches d'un dossier"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de cr\u00e9er une t\u00e2che d'un dossier (Dossier de formation / Dossier de certification)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Choisir le type de dossier*, N\u00b0 du dossier*, Titre de la t\u00e2che*, Date d'\u00e9ch\u00e9ance, Type de t\u00e2che*, Associ\u00e9e \u00e0 Qualiopi, Description, Responsable (email de l'utilisateur)*, Lien (url) vers la t\u00e2che",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Cr\u00e9er une t\u00e2che"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de cr\u00e9er une activit\u00e9 d'un dossier (Dossier de formation / Dossier de certification)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Choisir le type de dossier*, N\u00b0 du dossier*, Titre de l'activit\u00e9*, Type de t\u00e2che*, Associ\u00e9e \u00e0 Qualiopi, Description, Responsable (email de l'utilisateur)*, Date de d\u00e9but*, Date d'\u00e9ch\u00e9ance, Lien (url) vers la t\u00e2che",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Cr\u00e9er une activit\u00e9"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet d'envoyer un fichier pour un dossier (Dossier de formation / Dossier de certification)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Choisir le type de dossier*, N\u00b0 du dossier*, Titre du fichier, Type du fichier*, Choisir le format d'envoi du fichier, ez*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Envoyer un fichier"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e9rer mes informations et mes d\u00e9tails",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "R\u00e9cup\u00e9rer mes informations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e9rer mon organisme et afficher ses d\u00e9tails",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "R\u00e9cup\u00e9rer mon organisme"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet d'associer une ex\u00e9cution de workflow \u00e0 un ou plusieurs dossiers de (formations / certifications) dans wedof",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Num\u00e9ros de dossier*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Associer le run \u00e0 wedof"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de r\u00e9cup\u00e9rer une enqu\u00eate associ\u00e9e \u00e0 un dossier de certification",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 de dossier de certification*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "R\u00e9cup\u00e9ration d'une enqu\u00eate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e9rer l'ensemble des enqu\u00eates de l'organisme de l'utilisateur connect\u00e9",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 certifInfo, Nombre d'enqu\u00eates, Ordre, N\u00b0 de page de la requ\u00eate, Etat",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Liste les enqu\u00eates selon des crit\u00e8res"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de cr\u00e9er un audit sur un partenariat de certification",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 certifInfo*, N\u00b0 de siret*, Type du mod\u00e8le d'audit*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Cr\u00e9er un audit sur un partenariat de certification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de g\u00e9n\u00e9rer et cl\u00f4turer un audit pour chacun des partenariats (actifs) de certification",
+        "direction": "Your app -> service (deletes)",
+        "fields": "N\u00b0 certifInfo*, Type du mod\u00e8le d'audit*, Cl\u00f4turer les audits automatiquement, Mettre \u00e0 jour la conformit\u00e9 du partenariat, Suspendre automatiquement le partenariat en cas de non-conformit\u00e9",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "G\u00e9n\u00e9rer un audit g\u00e9n\u00e9ral sur les partenaires d'une certification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e9ration d'un partenariat par le certifInfo de la certification et du siret du partenaire",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 certifInfo*, N\u00b0 Siret*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "R\u00e9cup\u00e9ration d'un partenariat"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de mettre \u00e0 jour le partenariat",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 certifInfo*, N\u00b0 Siret*, Champs \u00e0 mettre \u00e0 jour*, Champs s\u00e9lectionn\u00e9s",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Mettre \u00e0 jour le partenariat"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Supprime un partenariat \u00e0 l'\u00e9tat Demande \u00e0 compl\u00e9ter",
+        "direction": "Your app -> service (deletes)",
+        "fields": "N\u00b0 certifInfo*, N\u00b0 Siret*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Supprimer un partenariat"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "R\u00e9cup\u00e8re l'ensemble des partenariats d'une certification",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "N\u00b0 certifInfo*, N\u00b0 Siret Certificateur, \u00c9tat d'acc\u00e8s du certificateur, Conformit\u00e9, Probl\u00e8me de connexion, Limite, Ordre, Page, Requ\u00eate de recherche, Trier par, \u00c9tat",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Lister les partenariats"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de cr\u00e9er un nouveau partenariat avec le SIRET fourni",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 certifInfo*, N\u00b0 siret*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Cr\u00e9er un partenariat"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permet de r\u00e9initialiser les donn\u00e9es du partenariat en \u00e9tat 'Demande en traitement'",
+        "direction": "Your app -> service (writes)",
+        "fields": "N\u00b0 certifInfo*, N\u00b0 siret*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "R\u00e9initialiser un partenariat"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un nouveau dossier de formation est cr\u00e9\u00e9 (non trait\u00e9)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Nouveau dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de formation est mis \u00e0 jour",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de formation mis \u00e0 jour"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de formation passe \u00e0 l'\u00e9tat accept\u00e9",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de formation accept\u00e9"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de formation passe \u00e0 l'\u00e9tat en formation",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de formation entre en formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de formation passe \u00e0 l'\u00e9tat sorti de formation",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de formation sort de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de formation est pay\u00e9",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de formation pay\u00e9 (acompte ou pay\u00e9 totalement)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsque l'\u00e9v\u00e9nement choisi se produit sur un dossier de formation",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "\u00c9v\u00e9nement sur le dossier de formation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de formation est pr\u00eat \u00e0 \u00eatre factur\u00e9 (service fait valid\u00e9)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de formation \u00e0 facturer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un nouveau dossier de certification est cr\u00e9\u00e9",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Nouveau dossier de certification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de certification est mis \u00e0 jour",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de certification mis \u00e0 jour"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de certification est enregistr\u00e9",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de certification enregistr\u00e9"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de certification est pr\u00e9t \u00e0 passer",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de certification pr\u00eat \u00e0 passer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de certification passe \u00e0 controler",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de certification \u00e0 contr\u00f4ler"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un dossier de formation passe \u00e0 l'\u00e9tat r\u00e9ussi",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de certification r\u00e9ussi"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clanche lorsqu'un dossier de certification est pr\u00e9t \u00e0 repasser",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Dossier de certification \u00e0 repasser"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsque l'\u00e9v\u00e9nement choisi se produit sur un dossier de certification",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "\u00c9v\u00e9nement sur le dossier de certification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un une enqu\u00eate de d\u00e9but de cursus est disponible",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Enqu\u00eate \"Situation professionnelle en d\u00e9but de cursus\" disponible"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un une enqu\u00eate de d\u00e9but de cursus est r\u00e9pondue",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Enqu\u00eate \"Situation professionnelle en d\u00e9but de cursus\" r\u00e9pondue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un une enqu\u00eate de au moins un an de cursus est r\u00e9pondue",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Enqu\u00eate \"Situation professionnelle au moins un an\" r\u00e9pondue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un une enqu\u00eate de au moins un an de cursus est disponible",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Enqu\u00eate \"Situation professionnelle au moins un an\" disponible"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un une enqu\u00eate de 6 mois de cursus est r\u00e9pondue",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Enqu\u00eate \"Situation professionnelle de 6 mois\" r\u00e9pondue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche lorsqu'un une enqu\u00eate de 6 mois de cursus est disponible",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Enqu\u00eate \"Situation professionnelle de 6 mois\" disponible"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche Lorsqu'une demande de partenariat estabandonn\u00e9e",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Demande de partenariat abandonn\u00e9e"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche Lorsqu'une demande de partenariat est en traitement",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Demande de partenariat en traitement"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche Lorsqu'une demande de partenariat est actif",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Partenariat actif"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche Lorsqu'une demande de partenariat est refus\u00e9e",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Demande de partenariat refus\u00e9e"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche Lorsqu'un partenariat est r\u00e9voqu\u00e9",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Partenariat r\u00e9voqu\u00e9"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Se d\u00e9clenche Lorsqu'un partenariat est suspendu",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Partenariat suspendu"
+      }
+    ],
+    "listPulls": "Lister les statistiques des partenaires; Rechercher un ou plusieurs dossiers de formation; Liste des documents d'un dossier de formation; Rechercher un ou plusieurs dossiers de certifications; Liste des documents d'un dossier de certification; Liste de toutes les activit\u00e9s et t\u00e2ches d'un dossier; Liste les enqu\u00eates selon des crit\u00e8res; Lister les partenariats",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "R\u00e9cup\u00e9rer un dossier de formation; Date minimale de d\u00e9but de session de formation; R\u00e9cup\u00e9rer un dossier de certification; R\u00e9cup\u00e9rer mes informations; R\u00e9cup\u00e9rer mon organisme; Associer le run \u00e0 wedof; R\u00e9cup\u00e9ration d'une enqu\u00eate; R\u00e9cup\u00e9ration d'un partenariat",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Veuillez saisir votre cl\u00e9 API fournie par wedof"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "28",
+    "userFields": "Cl\u00e9 API",
+    "whatItDoes": "Wedof automates French training-program records (CPF, EDOF)."
+  }
+}

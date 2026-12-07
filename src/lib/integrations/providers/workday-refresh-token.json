@@ -1,0 +1,263 @@
+{
+  "api_base_url": "https://${connectionConfig.tokenDomain}/ccx/api",
+  "category": "payroll",
+  "code": "workday-refresh-token",
+  "docs_url": "https://nango.dev/docs/api-integrations/workday-refresh-token",
+  "is_enabled": true,
+  "name": "Workday (Refresh Token Auth)",
+  "notes": {
+    "actionsCount": 15,
+    "activepiecesMatch": "Workday",
+    "apiBaseUrl": "https://${connectionConfig.tokenDomain}/ccx/api",
+    "appModules": "Workspace > Staff; Accounting & Finance",
+    "auth_mode": "TWO_STEP",
+    "canCreate": "Employee / candidate / time; Order / fulfillment",
+    "canRead": "Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Record native to this service",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.tokenDomain}/ccx/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Workday API Client ID",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Workday API Client Secret",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        },
+        {
+          "description": "Your Workday refresh token for the Integration System User",
+          "name": "refreshToken",
+          "required": true,
+          "secret": true,
+          "title": "Refresh Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.tokenDomain}/ccx/oauth2/${connectionConfig.tenant}/token",
+      "verify": null
+    },
+    "eventsPolled": "organizations; workers",
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/workday-refresh-token.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Execute a Workday Query Language (WQL) query and return structured tabular results",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "execute-wql-query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single custom object definition by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-custom-object-definition"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a single job requisition by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-job-requisition"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single organization by id",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single supervisory organization by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-supervisory-organization"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a single time-off entry's details.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-time-off-detail"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a worker's compensation details (base pay, compensation plans, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-worker-compensation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single worker's record by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-worker"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List open/filled job requisitions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-job-requisitions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations (cost centers, companies, regions, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List supervisory organizations (Workday management-hierarchy org units)",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-supervisory-organizations"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List a worker's current absence/PTO plan balances",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-worker-absence-balances"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List a worker's time-off/absence entries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-worker-time-off"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List worker (employee/contingent worker) records.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-workers"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Submit a new time-off request for a worker",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "submit-time-off-request"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync organizations (cost centers, companies, regions, supervisory orgs, etc.)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organizations"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync worker (employee/contingent worker) records",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "workers"
+      }
+    ],
+    "loginType": "Two-step token exchange",
+    "nango": "workday-refresh-token",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/workday-refresh-token",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Workday (Refresh Token), you will need:",
+      "1. Token Domain - The domain used to obtain tokens for  Workday account",
+      "2. Tenant - The tenant of  Workday account",
+      "3. Client ID -  Workday API Client ID",
+      "4. Client Secret -  Workday API Client Secret",
+      "5. Refresh Token -  Workday refresh token for the Integration System User (ISU)",
+      "This guide will walk you through finding  connection configuration values and obtaining  API client credentials.",
+      "Prerequisites:",
+      "- You must have an active Workday account with administrator access",
+      "- You must have access to register API clients for integrations",
+      "Instructions:",
+      "Step 1: Finding  Token Domain",
+      "1. Log in to  Workday instance.",
+      "2. In  Workday homepage, go to the search bar and type View API Clients then select it.",
+      "3. You can locate  Token Domain within the Token Endpoint field.",
+      "4. The Token Domain is everything after https:// and before ccx.",
+      "- Example: If the endpoint is  https://wd2-impl-services1.workday.com/ccx/oauth2/acme/token,  Token Domain is wd2-impl-services1.workday.com.",
+      "Step 2: Finding  Tenant",
+      "1. In the same Token Endpoint field from the View API Clients report, the Tenant is the final part of the URL after /oauth2/ and before /token.",
+      "- Example: If the endpoint is https://wd2-impl-services1.workday.com/ccx/oauth2/acme/token,  Tenant is acme.",
+      "Step 3: Registering an API Client",
+      "1. Navigate to Register API Client for integration in  Workday instance",
+      "2. Click Register API Client for Integrations",
+      "3. Enter a meaningful name to indicate that this API client is used for  integration (e.g., \"Nango Integration\")",
+      "4. Select Non-Expiring Refresh Tokens to ensure long lived access",
+      "5. Select all the OAuth2 scopes and Functional Area scopes that you need for the recipes you intend to create",
+      "6. Save the Client ID and Client Secret before clicking Done. These will be required to create a Workday connection",
+      "Step 4: Generating a Refresh Token",
+      "After registering  API client, you need to generate a refresh token for  Integration System User (ISU).",
+      "1. Navigate to Action > API Client > Manage Refresh Tokens for Integrations",
+      "2. Select the Integration System User (ISU) to perform all integration actions",
+      "3. If there are no existing refresh tokens, select Generate new refresh token",
+      "4. Copy the new Refresh Token - this will be required to create a Workday connection",
+      "Step 5: Enter credentials in the Connect UI",
+      "Once you have  Token Domain, Tenant, Client ID, Client Secret, and Refresh Token:",
+      "1. Open the form where you need to authenticate with Workday (Refresh Token)",
+      "2. Enter  Token Domain, Tenant, Client ID, Client Secret, and Refresh Token in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated",
+      "You are now connected to Workday (Refresh Token).",
+      "---"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/workday-refresh-token/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "userFields": "Client ID, Client Secret, Refresh Token, Token Domain, Tenant",
+    "whatItDoes": "Workday is enterprise HR and finance software."
+  }
+}

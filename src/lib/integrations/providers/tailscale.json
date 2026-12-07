@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://api.tailscale.com/api",
+  "category": "other",
+  "code": "tailscale",
+  "docs_url": "https://nango.dev/docs/integrations/all/tailscale",
+  "is_enabled": true,
+  "name": "Tailscale (OAuth)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.tailscale.com/api",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "TWO_STEP",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.tailscale.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your OAuth Client ID",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your OAuth Client secret",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.tailscale.com/api/v2/oauth/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "https://cdn.simpleicons.org/tailscale",
+    "keySource": "https://login.tailscale.com/admin",
+    "loginType": "Two-step token exchange",
+    "nango": "tailscale",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/tailscale",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Tailscale (OAuth), you need:",
+      "1. Organization Name - The unique name for  organization.",
+      "2. Client ID - A unique identifier for  OAuth client in Tailscale.",
+      "3. Client Secret - A confidential key used to authenticate the identity of the OAuth client.",
+      "This guide will walk you through finding or creating those credentials within Tailscale.",
+      "Prerequisites:",
+      "- You must have a Tailscale account with admin access to create and manage OAuth clients.",
+      "Instructions:",
+      "Step 1: Finding  Organization Name",
+      "1. Log in to  Tailscale Admin console (https://login.tailscale.com/admin).",
+      "2. Navigate to the General page (https://login.tailscale.com/admin/settings/general).",
+      "3.  Organization Name will be displayed in the Organization field.",
+      "Step 2: Generating  OAuth Client Credentials",
+      "1. In the Tailscale admin console, navigate to the OAuth clients page (https://login.tailscale.com/admin/settings/oauth).",
+      "2. Click Generate OAuth Client to create a new pair of OAuth client credentials.",
+      "3. From the popup that appears, fill in all the required information and select scopes you want to grant the OAuth client and click Generate client.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Organization Name, Client ID and Client secret:",
+      "1. Open the form where you need to authenticate with Tailscale (OAuth).",
+      "2. Enter  Organization Name, Client ID and Client secret in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Tailscale (OAuth)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/tailscale/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client secret, Organization Name",
+    "whatItDoes": "Tailscale is a private network (VPN) for devices and servers."
+  }
+}

@@ -1,0 +1,514 @@
+{
+  "api_base_url": "https://connect.squareup.com",
+  "category": "other",
+  "code": "squareup",
+  "docs_url": "https://nango.dev/docs/api-integrations/squareup",
+  "is_enabled": true,
+  "name": "Squareup",
+  "notes": {
+    "actionsCount": 42,
+    "activepiecesMatch": "Square",
+    "apiBaseUrl": "https://connect.squareup.com",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Operations & Orders; Catalog & Design > Products / Listings / SKUs",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Invoice / payment / subscription; Order / fulfillment; Product / inventory; Teammate / role",
+    "canDelete": "Contact / company / deal; Invoice / payment / subscription; Product / inventory",
+    "canRead": "Contact / company / deal; Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service; Teammate / role",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://connect.squareup.com/oauth2/authorize",
+      "baseUrl": "https://connect.squareup.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://connect.squareup.com/oauth2/token",
+      "verify": null
+    },
+    "eventsPolled": "catalog-objects; customers; invoices; locations; orders; payments; refunds; subscriptions; team-members",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/squareup.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve multiple catalog objects by ID in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "batch-retrieve-catalog-objects"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a published, unpaid invoice.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "cancel-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel (void) a payment that has not yet been captured. Only works on payments in APPROVED status.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "cancel-payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a subscription.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "cancel-subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a payment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a subscription.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a team member.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team-member"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a catalog object (and its child objects, e.g. variations).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-catalog-object"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a customer.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete a draft invoice.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve an invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve one or more orders by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a payment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a refund.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a subscription.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a team member.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team-member"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customers"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoices.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List locations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-locations"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Search orders.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-orders"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List payments.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List refunds.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-refunds"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Pause an active subscription.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "pause-subscription"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Pay an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "pay-order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Publish a draft invoice, moving it out of DRAFT status and sending it to the recipient.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "publish-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Refund a payment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "refund-payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Resume a paused or deactivated subscription.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "resume-subscription"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single catalog object by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "retrieve-catalog-object"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Search catalog objects.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "search-catalog-objects"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search customers by filters (email, phone, name, etc).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "search-customers"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Search subscriptions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "search-subscriptions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List/search team members.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "search-team-members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a draft or unpaid invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update an order (e.g. add line items, discounts, service charges).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a subscription (e.g. swap card_id).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a team member (e.g. name, status, assigned locations).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-team-member"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create/update catalog object.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "upsert-catalog-object"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync catalog objects",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "catalog-objects"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync invoices.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync locations.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "locations"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync orders.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "orders"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync payments",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync refunds.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "refunds"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync subscriptions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "subscriptions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync team members.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "team-members"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "squareup",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/squareup",
+    "registerGuide": "https://nango.dev/docs/api-integrations/squareup/how-to-register--own-squareup-oauth-app",
+    "setupInstructions": [
+      "Squareup connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Squareup window opens. Sign in with the Squareup account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own Squareup OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/squareup/how-to-register--own-squareup-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/squareup",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 9,
+    "whatItDoes": "Square provides point-of-sale, payments and invoicing."
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "api_base_url": "https://api.elasticemail.com",
+  "category": "ads",
+  "code": "elastic-email",
+  "docs_url": "https://nango.dev/docs/api-integrations/elastic-email",
+  "is_enabled": true,
+  "name": "Elastic Email",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Communication",
+    "apDescription": "Email delivery and marketing platform for sending emails, managing contacts, campaigns, and segments.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-elastic-email",
+    "apPiece": "elastic-email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/elastic-email",
+    "apVersion": "0.3.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "To obtain your Elastic Email API key: 1. Log in to your Elastic Email account 2. Navigate to **Settings \u2192 Manage API Keys** 3. Click **Create API Key** 4. Ensure the key has the required permissions (Contacts, Campaigns, Emails, Segments) 5. Copy the key and paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Add Contact to Mailing List; Create Campaign; Create Contact; Create Segment; Send Email; Update Campaign; Update Contact",
+    "canDelete": "Unsubscribe Contact",
+    "canRead": "List Campaigns; List Contacts",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.elasticemail.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Elastic Email API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-elasticemail-apikey": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/elastic-email.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new contact to one or more mailing lists in Elastic Email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Mailing Lists, Status, First Name, Last Name, Custom Fields, Consent IP, Consent Date, Consent Tracking",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Mailing List"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new email campaign in Elastic Email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Name*, From*, Mailing Lists, Segments, Reply To*, Status*, Subject, Template",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in Elastic Email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Status, First Name, Last Name, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new contact segment in Elastic Email using a SQL-like rule.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Segment Name*, Rule*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Segment"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fetch a paginated list of campaigns from Elastic Email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Limit, Offset",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Campaigns"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetch a paginated list of contacts from Elastic Email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contacts"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send an email to one or more recipients via Elastic Email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Recipients*, From*, Subject, Body Content Type, Body Content, Reply To, Template, Merge Fields, Time Offset (minutes), Pool Name, Channel Name, Encoding, Track Opens, Track Clicks",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe one or more email addresses from future emails in Elastic Email.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Email Addresses*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update an existing campaign in Elastic Email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, New Campaign Name, From, Mailing Lists, Segments, Reply To, Subject, Template, Status",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing contact in Elastic Email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Email*, First Name, Last Name, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/elastic-email/connect",
+    "listPulls": "Campaigns; Contacts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "elastic-email",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your Elastic Email API key: 1. Log in to your Elastic Email account 2. Navigate to **Settings \u2192 Manage API Keys** 3. Click **Create API Key** 4. Ensure the key has the required permissions (Contacts, Campaigns, Emails, Segments) 5. Copy the key and paste it here"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/elastic-email",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Elastic Email is a low-cost email delivery and marketing service."
+  }
+}

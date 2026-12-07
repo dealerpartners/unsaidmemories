@@ -1,0 +1,478 @@
+{
+  "api_base_url": "https://api.atlassian.com",
+  "category": "other",
+  "code": "jira",
+  "docs_url": "https://nango.dev/docs/api-integrations/jira",
+  "is_enabled": true,
+  "name": "Jira (OAuth)",
+  "notes": {
+    "actionsCount": 40,
+    "activepiecesMatch": "Jira Cloud",
+    "apiBaseUrl": "https://api.atlassian.com",
+    "appModules": "Tasks (pinned); Support",
+    "auth_mode": "OAUTH2",
+    "canCreate": "File / document; Social post / comment; Task / project",
+    "canDelete": "File / document; Social post / comment; Task / project",
+    "canRead": "Record native to this service; Task / project; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://auth.atlassian.com/authorize",
+      "baseUrl": "https://api.atlassian.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://auth.atlassian.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "fields; issue-types; issues; project-components; project-versions; projects; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/jira",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Attach a file to a Jira issue",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "add-attachment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to a Jira issue.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "add-comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a watcher to a Jira issue",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "add-watcher"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Log time against a Jira issue.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "add-worklog"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Link two Jira issues with a relationship type",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-issue-link"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a Jira issue in a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-issue"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete an attachment from a Jira issue",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-attachment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a comment from a Jira issue",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a link between Jira issues",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-issue-link"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a Jira issue by ID or key",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a worklog from a Jira issue.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-worklog"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve project and issue type metadata for issue creation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-create-issue-metadata"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve editable field metadata for an existing Jira issue",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-edit-issue-metadata"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve Jira field metadata by field ID",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-field"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve the changelog for a Jira issue",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue-changelog"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve Jira issue type metadata by issue type ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue-type"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a Jira issue by ID or key",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the currently authenticated Jira user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-myself"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a Jira priority by priority ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-priority"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a Jira project by ID or key.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a Jira status by status ID or name.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-status"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a Jira user by account ID",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Jira field metadata available to the user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-fields"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List comments on a Jira issue with pagination",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-issue-comments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List Jira issue types available to the user",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-issue-types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Jira priorities available to the user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-priorities"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List components for a Jira project",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-components"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List versions for a Jira project",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-versions"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List Jira projects accessible to the authenticated user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Jira statuses available to the user",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-statuses"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List available workflow transitions for a Jira issue",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-transitions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search Jira users visible to the authenticated account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List watchers on a Jira issue",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-watchers"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List worklogs on a Jira issue",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-worklogs"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Remove a watcher from a Jira issue",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "remove-watcher"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search Jira issues using JQL.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "search-issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Move a Jira issue through a workflow transition.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "transition-issue"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Update a comment on a Jira issue",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update issue fields on an existing Jira issue",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a worklog on a Jira issue.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-worklog"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync Jira field metadata available to the authenticated user.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "fields"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Jira issue types available to the authenticated user",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "issue-types"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Jira issues using JQL-backed search with incremental updates",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Jira project components for projects in scope",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "project-components"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Jira project versions for projects in scope",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "project-versions"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Jira projects accessible to the authenticated user.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync Jira users visible to the authenticated account",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "jira",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/jira",
+    "registerGuide": "https://nango.dev/docs/api-integrations/jira/how-to-register--own-jira-api-oauth-app",
+    "setupInstructions": [
+      "Jira (OAuth) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Jira (OAuth) window opens. Sign in with the Jira (OAuth) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own Jira (OAuth) OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/jira/how-to-register--own-jira-api-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/jira",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 2,
+    "triggersCount": 7,
+    "userFields": "Subdomain",
+    "whatItDoes": "Jira is Atlassian's issue and project tracking software."
+  }
+}

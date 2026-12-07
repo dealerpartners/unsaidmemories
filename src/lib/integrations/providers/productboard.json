@@ -1,0 +1,134 @@
+{
+  "api_base_url": "https://api.productboard.com",
+  "category": "other",
+  "code": "productboard",
+  "docs_url": "https://nango.dev/docs/integrations/all/productboard",
+  "is_enabled": true,
+  "name": "Productboard",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Operations",
+    "apDescription": "Productboard is a product management tool that helps you manage your product roadmap and features.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-productboard",
+    "apPiece": "productboard",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/productboard",
+    "apVersion": "0.1.8",
+    "appModules": "Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Your Productboard API Key. To obtain your API Key: 1. Go to https://app.productboard.com/ 2. Log in to your account 3. Go to Settings \u2192 Integrations \u2192 Public API 4. Generate a new API Key 5. Copy the Key and paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Feature; Create Note; Update Feature",
+    "canRead": "Get Feature",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.productboard.com/oauth2/authorize",
+      "baseUrl": "https://api.productboard.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {
+        "x-version": "1"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://app.productboard.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Feature; New Note; Updated Feature",
+    "howToGetClient": "Register OAuth2 application at app.productboard.com/oauth2/applications (needs Productboard user).",
+    "icon": "https://cdn.activepieces.com/pieces/productboard.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new feature in Productboard",
+        "direction": "Your app -> service (writes)",
+        "fields": "Feature Name*, Description*, Type*, Status*, Parent Type*, Parent*, Archived",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Feature"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new note in Productboard",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note Title*, Content*, User Email, Company Domain, Display URL, Source Origin, Source Record ID, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing feature in Productboard.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Feature*, Feature Name, Description, Status, Archived",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Feature"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get an existing feature in Productboard",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Feature*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Feature"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new feature is created in Productboard",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Feature"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new note is created in Productboard",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing feature is updated in Productboard",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Feature"
+      }
+    ],
+    "keySource": "https://app.productboard.com/",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Feature",
+    "nango": "productboard",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/productboard/callback",
+    "registerPortal": "https://app.productboard.com/oauth2/applications",
+    "setupInstructions": [
+      "Your Productboard API Key. To obtain your API Key: 1. Go to https://app.productboard.com/ 2. Log in to your account 3. Go to Settings \u2192 Integrations \u2192 Public API 4. Generate a new API Key 5. Copy the Key and paste it here"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/productboard",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Productboard is product-management software for feedback and roadmaps."
+  }
+}

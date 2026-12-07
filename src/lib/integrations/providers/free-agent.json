@@ -1,0 +1,115 @@
+{
+  "api_base_url": "https://api.freeagent.com",
+  "category": "banking",
+  "code": "free-agent",
+  "docs_url": "https://nango.dev/docs/api-integrations/freeagent",
+  "is_enabled": true,
+  "name": "FreeAgent",
+  "notes": {
+    "actionsCount": "2",
+    "apAuthorizeUrl": "https://api.freeagent.com/v2/approve_app",
+    "apCategory": "Finance",
+    "apDescription": "Accounting and invoicing software for small businesses",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-free-agent",
+    "apPiece": "free-agent",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/free-agent",
+    "apTokenUrl": "https://api.freeagent.com/v2/token_endpoint",
+    "apVersion": "0.1.9",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Tasks (pinned); Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Task; Create Contact",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://api.freeagent.com/v2/approve_app",
+      "baseUrl": "https://api.freeagent.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.freeagent.com/v2/token_endpoint",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsPolled": "New Invoice; New Contact; New User; New Task",
+    "howToGetClient": "Create a developer account: Register your application: 1. Navigate to your Apps page. 2. Click on the Create New App button. 3. Fill in the required fields. For the OAuth Redirect URIs, enter your redirect URI. 4. Submit the form, and your app will be generated. The OAuth identifier will be your Client ID and the OAuth secret will be your Client Secret needed to configure this in Nango. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/free-agent.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create a task inside a project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Task Name*, Billable, Billing Rate, Billing Period, Status",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in FreeAgent",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Organization Name, Email, Billing Email, Phone Number, Mobile, Address Line 1, Address Line 2, Address Line 3, Town, Region, Postcode, Country, Show Contact Name on Invoices, Default Payment Terms (Days), Charge Sales Tax, Sales Tax Registration Number, Status, Locale",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new invoice is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new user is added",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is added",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "freeagent",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/free-agent/callback",
+    "registerPortal": "https://dev.freeagent.com/apps",
+    "setupInstructions": [
+      "Connect your FreeAgent account"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/freeagent/how-to-register-your-own-freeagent-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "4",
+    "whatItDoes": "FreeAgent is UK accounting and invoicing software for freelancers and small businesses."
+  }
+}

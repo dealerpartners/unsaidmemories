@@ -1,0 +1,348 @@
+{
+  "api_base_url": "https://www.strava.com",
+  "category": "social",
+  "code": "strava-web",
+  "docs_url": "https://nango.dev/docs/integrations/all/strava-web",
+  "is_enabled": true,
+  "name": "Strava (Web)",
+  "notes": {
+    "actionsCount": 27,
+    "apiBaseUrl": "https://www.strava.com",
+    "appModules": "Any screen (works on input you give it)",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Campaign / audience / subscriber; Record native to this service",
+    "canRead": "Campaign / audience / subscriber; File / document; Record native to this service; Report / metric; Shipment / tracking; Social post / comment; Teammate / role",
+    "capability": "Data",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.strava.com/oauth/authorize",
+      "baseUrl": "https://www.strava.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://www.strava.com/api/v3/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "activities; club-activities; clubs; gear; routes; starred-segments",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/strava-web.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a manual activity.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "create-activity"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Search for popular segments within a bounding box.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "explore-segments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the time-series data streams (latlng, distance, altitude, heartrate, etc.) for an activity.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-activity-streams"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Get an activity's heart rate and power zone distribution.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "get-activity-zones"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an activity",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-activity"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get an athlete's recent, year-to-date, and all-time ride/run/swim totals.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-athlete-stats"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Get the authenticated athlete's heart rate and power zones.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "get-athlete-zones"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get authenticated athlete.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-athlete"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a club.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-club"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Get the distance/altitude/latlng streams for a route.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "get-route-streams"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Retrieve a route.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "get-route"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get the distance/altitude/latlng streams for a segment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-segment-streams"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a segment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-segment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Check the processing status of an activity file upload.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-upload-status"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the comments on an activity.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-activity-comments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the athletes who gave kudos on an activity.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-activity-kudoers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the laps of an activity.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-activity-laps"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List athlete activities.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-athlete-activities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List athlete clubs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-athlete-clubs"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "List athlete routes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "list-athlete-routes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List a club's administrators.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-club-admins"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List a club's members.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-club-members"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List the authenticated athlete's efforts on a segment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-segment-efforts"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List the authenticated athlete's starred segments.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-starred-segments"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Star or unstar a segment for the authenticated athlete.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "star-segment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an activity.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "update-activity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update athlete profile fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "update-athlete"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync activities.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "activities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync club activities.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "club-activities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync clubs.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "clubs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync gear.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "gear"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Sync routes.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "routes"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync the authenticated athlete's starred segments.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "starred-segments"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "strava-web",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/strava-web",
+    "setupInstructions": [
+      "Strava (Web) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Strava (Web) window opens. Sign in with the Strava (Web) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/strava-web",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 6,
+    "whatItDoes": "Strava is a social fitness app for runners and cyclists."
+  }
+}

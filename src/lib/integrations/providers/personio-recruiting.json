@@ -1,0 +1,65 @@
+{
+  "api_base_url": "https://api.personio.de/v1",
+  "category": "payroll",
+  "code": "personio-recruiting",
+  "docs_url": "https://nango.dev/docs/integrations/all/personio-recruiting",
+  "is_enabled": true,
+  "name": "Personio Recruiting",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.personio.de/v1",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.personio.de/v1",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Pingboard account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "x-company-id": "${connectionConfig.companyId}",
+        "x-personio-app-id": "${connectionConfig.appId}",
+        "x-personio-partner-id": "${connectionConfig.partnerId}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/xml?language=en",
+        "headers": {
+          "accept": "application/xml",
+          "content-type": "xml"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "personio-recruiting",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/personio-recruiting",
+    "setupInstructions": [
+      "To connect Personio Recruiting, you need an API key from your Personio Recruiting account.",
+      "1. Log in to Personio Recruiting and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key, Company ID, Company Name, Partner ID, App ID.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/personio-recruiting",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Company ID, Company Name, Partner ID, App ID",
+    "whatItDoes": "Personio Recruiting manages job postings and applicants."
+  }
+}

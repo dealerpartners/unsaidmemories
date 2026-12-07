@@ -1,0 +1,142 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "youtube",
+  "docs_url": "https://nango.dev/docs/api-integrations/youtube",
+  "is_enabled": true,
+  "name": "YouTube",
+  "notes": {
+    "actionsCount": "9",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-youtube",
+    "apPiece": "youtube",
+    "apScopes": "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/youtube",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.9.5",
+    "appModules": "Catalog & Design > Studio / My library; Mailboxes / Messages; Marketing & Social",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canRead": "Download Caption; List Captions; Search; List Playlist Items; Get Video; Get Channel; List Playlists; List Comments",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Video In Channel",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/youtube.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Download a caption track's text. Works only on videos you own.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Caption ID*, Format, Target Language, On Behalf Of Content Owner",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Download Caption"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List a video's caption tracks, with the IDs Download Caption needs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Video ID*, Caption IDs, On Behalf Of Content Owner",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Captions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search YouTube for videos, channels or playlists.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query, Type, For Content Owner, For Developer, For Mine, On Behalf Of Content Owner, Channel ID, Channel Type, Order, Safe Search, Published After, Published Before, Max Results, Page Token, Region Code, Relevance Language, Topic ID, Event Type, Location, Location Radius, Video Category ID, Video Duration, Video Definition, Video Dimension, Video Embeddable, Video License, Video Paid Product Placement, Video Syndicated, Video Type, Video Caption",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Search"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the videos in a playlist, or fetch specific playlist items.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Playlist ID, Item IDs, Max Results, Page Token, Video ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Playlist Items"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Retrieve a video by ID, including its statistics and duration.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Video ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Video"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get a channel's details, including subscriber and view counts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Channel ID, Handle",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Channel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the playlists on a channel.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Channel ID*, Max Results, Page Token",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Playlists"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the top-level comment threads on a video.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Video ID*, Order, Max Results, Page Token",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Comments"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Runs when a new video is added to a YouTube channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "New Video In Channel"
+      }
+    ],
+    "listPulls": "Captions; Search; Playlist Items; Playlists; Comments",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Caption; Video; Channel",
+    "nango": "youtube",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/youtube/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "1. Sign in to [Google Cloud Console](https://console.cloud.google.com/). 2. Create a new project or you can use existing one. 3. Go to **APIs & Services** and click **Enable APIs & Services**. 4. Search for **YouTube API** in the search bar and enable it. 5. Go to **OAuth consent screen** and select **External** type and click create. 6. Fill App Name, User Support Email, and Developer Contact Information. Click on the Save and Continue button. 7. Click on **Add or Remove Scopes** and add following scopes and click update. - https://www.googleapis.com/auth/youtube - https://www.googleapis.com/auth/youtube.readonly - https://www.googleapis.com/auth/youtube.upload - https://www.googleapis.com/auth/youtube.force-ssl 8. Click Save and Continue to finish the Scopes step. 9. Click on the Add Users button and add a test email You can add your own email).Then finally click Save and Continue to finish the Test Users portion. 10. Go to **Credentials**. Click on the **Create Credentials** button and select the **OAuth client ID** option. 11. Select the application type as **Web Application** and fill the Name field. 12. Add https://cloud.activepieces.com/redirect in **Authorized redirect URIs** field, and click on the Create button. 13. Copy **Client ID** and **Client Secret**."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/youtube/how-to-register-your-own-youtube-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "YouTube is Google's video platform; this connector manages videos and channel activity."
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "loops",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Loops",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Communication",
+    "apDescription": "Loops is an email platform for sending beautiful transactional and marketing emails. Manage contacts, trigger automations with events, and send transactional emails from your workflows.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-loops",
+    "apPiece": "loops",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/loops",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Your Loops API key. Generate one at [Settings \u2192 API](https://app.loops.so/settings?page=api) in your Loops dashboard.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Contact; Update Contact; Send Event; Send Transactional Email; Create Contact Property",
+    "canDelete": "Delete Contact",
+    "canRead": "Find Contact; List Mailing Lists; List Contact Properties; List Transactional Emails; Check Contact Suppression",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/loops.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact in Loops. Returns an error if a contact with the given email already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, User ID, Subscribed to Marketing, First Name, Last Name, User Group, Source, Mailing Lists, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a contact in Loops, or creates it if no contact matches the email or user ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email, User ID, Subscribed to Marketing, First Name, Last Name, User Group, Source, Mailing Lists, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends an event to Loops for a contact. Events can trigger email automations configured in your Loops dashboard.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email, User ID, Event Name*, Event Properties, Mailing Lists, Contact Properties, Idempotency Key",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Event"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sends a transactional email to a contact using a pre-built template in Loops.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To Email*, Transactional Email ID*, Add to Audience, Data Variables, Idempotency Key",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Transactional Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a contact in Loops by their email address or user ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a contact from Loops by their email address or user ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Email, User ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists the mailing lists in your Loops account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Offset, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Mailing Lists"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists the contact properties in your Loops account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Properties*, Offset, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contact Properties"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a custom contact property in Loops.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Type*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact Property"
+      },
+      {
+        "dataType": "Email",
+        "description": "Lists the transactional emails in your Loops account, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page Size, Cursor",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Transactional Emails"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Checks whether a contact is on the Loops suppression list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Identify Contact By*, Email or User ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Check Contact Suppression"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.loops.so/settings?page=api",
+    "listPulls": "Mailing Lists; Contact Properties; Transactional Emails; Check Contact Suppression",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Contact",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Loops API key. Generate one at [Settings \u2192 API](https://app.loops.so/settings?page=api) in your Loops dashboard."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Loops is an email platform for SaaS companies sending transactional and marketing email."
+  }
+}

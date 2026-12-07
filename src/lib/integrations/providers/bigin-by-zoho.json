@@ -1,0 +1,304 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "bigin-by-zoho",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Bigin By Zoho",
+  "notes": {
+    "actionsCount": "18",
+    "apAuthorizeUrl": "{domain}/oauth/v2/auth",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Bigin by Zoho CRM is a lightweight CRM designed for small businesses to manage contacts, companies, deals (pipeline records), tasks, calls, and events.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-bigin-by-zoho",
+    "apPiece": "bigin-by-zoho",
+    "apScopes": "ZohoBigin.modules.ALL ZohoBigin.settings.ALL ZohoBigin.users.ALL ZohoBigin.notifications.ALL ZohoSearch.securesearch.READ",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bigin-by-zoho",
+    "apTokenUrl": "{domain}/oauth/v2/token",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Mailboxes / Messages; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Select your Zoho data center region for your account",
+        "label": "Your Data Center Region"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Company; Update Company; Create Contact; Update Contact; Create Task; Update Task; Create Call; Create Event; Update Event; Create Pipeline; Update Pipeline; Add Note",
+    "canDelete": "Delete Record",
+    "canRead": "Search Pipeline Record; Search Company Record; Search Contact Record; Search Product Record; Search User",
+    "capability": "Sales & Customers",
+    "customApiCall": "No",
+    "eventsInstant": "New Contact Created; Contact Updated; New Company Created; Company Updated; New Call Created; New Task Created; New Event Created; New Pipeline Record Created; Pipeline Record Updated",
+    "howToGetClient": "One Zoho API Console client covers Zoho connectors. Add Client > Server-based Applications > homepage + redirect URI > Create; enable Multi-DC under Settings for users in other regions.",
+    "icon": "https://cdn.activepieces.com/pieces/bigin-by-zoho.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a Company Record",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Name*, Phone, Website, Tags, Description, Owner, Billing Street, Billing City, Billing State, Billing Country, Billing Code",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing Company and prepopulates its fields for editing.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Company*, Owner, Company Details*, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a Contact Record",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name*, Title, Email, Mobile, Email Opt Out, Owner, Company, Tags, Description, Mailing Street, Mailing City, Mailing State, Mailing Country, Mailing Zip",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Select and update an existing Contact record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Contact*, Contact Fields*, Company, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new Task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Owner, Due Date, Make Task Recurring, Recurring Info, Enable Reminder, Reminder Information, Related Module, Related To, Description, Priority, Status, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "updates a Task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Task*, Owner, Task Details*, Make Task Recurring, Recurring Info, Enable Reminder, Reminder Information, Related Module, Related To, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a Call Log Entry Record",
+        "direction": "Your app -> service (writes)",
+        "fields": "Call Start Time*, Call Duration (minutes)*, Call Type*, Owner, Contacts, Subject, Description, Call Agenda, Reminder, Dialed Number, Related Module, Related To, Tags",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new event in Bigin",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event Title*, Owner, Start Date & Time*, End Date & Time*, All Day Event, Make Event Recurring, Recurring Info, Enable Reminder, Reminder Information, Venue, Related Module, Related To, Participants, Description, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing event in Bigin",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Event*, Event Fields, Make Event Recurring, Recurring Info, Enable Reminder, Reminder Information, Owner, Related Module, Related To, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Event"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new pipeline record in Bigin",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal Name*, Pipelines, Sub Pipeline*, Stage*, Amount, Secondary Contacts, Closing Date*, Owner, Company, Contacts, Associated Products, Tags, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Pipeline"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "updates a pipeline record in Bigin",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline Record, Pipeline Details*, Pipelines, Sub Pipeline*, Stage*, Owner, Company, Contacts, Secondary Contacts, Associated Products, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Pipeline"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches deals by name via criteria or word",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Mode*, Search Term*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Pipeline Record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches companies by full name (criteria) or word",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Mode*, Search Term*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Company Record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches contacts by criteria, email, phone, or word",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Mode*, Search Term*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Contact Record"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Searches products by name/code via criteria or word",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Mode*, Search Term*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Search Product Record"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Locate users by email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*, User Type (optional), Page, Per Page",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Search User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a note to a Bigin record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Module*, Record ID*, Note Title, Note Content*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a Bigin record by module and id.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Module*, Record ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is updated. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new company record is created. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Company Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a company record is updated. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Company Updated"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new call log is created. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Call Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new event is created. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Event Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new pipeline record is created. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Pipeline Record Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a pipeline record is updated. Full records are fetched for the first 10 IDs.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Pipeline Record Updated"
+      }
+    ],
+    "listPulls": "User",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "zoho-bigin",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zoho-bigin/callback",
+    "registerPortal": "https://api-console.zoho.com/",
+    "searchOnly": "Pipeline Record; Company Record; Contact Record; Product Record",
+    "setupInstructions": [
+      "Select your Zoho data center region for your account"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zoho-bigin",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "9",
+    "userFields": "Your Data Center Region (user enters at connect)",
+    "whatItDoes": "Bigin is Zoho's simple, pipeline-focused CRM for very small businesses."
+  }
+}

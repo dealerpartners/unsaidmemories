@@ -1,0 +1,112 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "hume-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Hume Ai",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-hume-ai",
+    "apPiece": "hume-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/hume-ai",
+    "apVersion": "0.1.10",
+    "appModules": "Any screen (works on input you give it); Catalog & Design > Studio / My library",
+    "authFields": [
+      {
+        "help": "Enter your Hume AI API key from the Hume Portal (https://platform.hume.ai/settings/keys)",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Voice",
+    "canDelete": "Delete Voice",
+    "canRead": "Generate Text to Speech; Generate Speech from File; Analyze Emotions from URL; Get Emotion Results",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsPolled": "New Voice",
+    "icon": "https://cdn.activepieces.com/pieces/hume-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Convert text to speech using Hume AI's expressive text-to-speech technology",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Voice Description, Audio Format*, Speed, Number of Generations, Context Text, Context Description, Trailing Silence (seconds), Split Utterances",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Text to Speech"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Convert audio file to speech using Hume AI's expressive text-to-speech technology",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Voice Description, Audio Format*, Speed, Context Text, Context Description, Trailing Silence (seconds), Split Utterances",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Speech from File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Save a custom voice to your account using a TTS generation ID",
+        "direction": "Your app -> service (writes)",
+        "fields": "Generation ID*, Voice Name*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Voice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom voice from your account",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Voice Name*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Delete Voice"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Start a batch emotion analysis job for media files hosted at URLs",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Media URLs*, Models Configuration, Include Transcription, Callback URL, Email Notification",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Analyze Emotions from URL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve emotion analysis predictions from a completed batch job",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Emotion Results"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new voice is created in Hume AI",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "New Voice"
+      }
+    ],
+    "keySource": "https://platform.hume.ai/settings/keys",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Generate Text to Speech; Generate Speech from File; Analyze Emotions from URL; Emotion Results",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Hume AI API key from the Hume Portal (https://platform.hume.ai/settings/keys)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Hume AI provides emotionally expressive voice AI and emotion analysis."
+  }
+}

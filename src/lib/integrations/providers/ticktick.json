@@ -1,0 +1,144 @@
+{
+  "api_base_url": "https://api.ticktick.com",
+  "category": "other",
+  "code": "ticktick",
+  "docs_url": "https://nango.dev/docs/integrations/all/ticktick",
+  "is_enabled": true,
+  "name": "TickTick",
+  "notes": {
+    "actionsCount": "8",
+    "apAuthorizeUrl": "https://ticktick.com/oauth/authorize",
+    "apCategory": "Operations",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-ticktick",
+    "apPiece": "ticktick",
+    "apScopes": "tasks:read tasks:write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/ticktick",
+    "apTokenUrl": "https://ticktick.com/oauth/token",
+    "apVersion": "0.3.2",
+    "appModules": "Tasks (pinned)",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Task; Update Task; Complete Task",
+    "canDelete": "Delete Task",
+    "canRead": "Get Task; Find Task; Get Task List",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://ticktick.com/oauth/authorize",
+      "baseUrl": "https://api.ticktick.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://ticktick.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Task Created",
+    "howToGetClient": "TickTick Developer Center > Manage Apps > New App; set OAuth redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/ticktick.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new in a specific list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Task Title*, Task Content, Description (Checklist), Start Date, Due Date, Priority",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update an existing task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Task ID*, Title, Content, Description (Checklist), Start Date, Due Date, Priority",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves the details of a specific task.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List*, Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes an existing task.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "List*, Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Marks an existing task as completed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Complete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds tasks in a specific project by their title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List*, Task Title*, Match Type*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves the details of a specific task list by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task List"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created in a selected project.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task Created"
+      }
+    ],
+    "listPulls": "Task List",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Task; Task",
+    "nango": "ticktick",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/ticktick/callback",
+    "registerPortal": "https://developer.ticktick.com/",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/ticktick",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "whatItDoes": "TickTick is a personal to-do list and habit tracker."
+  }
+}

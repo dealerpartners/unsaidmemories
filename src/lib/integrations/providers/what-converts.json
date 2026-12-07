@@ -1,0 +1,101 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "what-converts",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "What Converts",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Marketing & Social",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-what-converts",
+    "apPiece": "what-converts",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/what-converts",
+    "apVersion": "0.1.7",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your WhatConverts API Secret.",
+        "label": "API Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Lead; Update Lead",
+    "canRead": "Export Leads; Find Lead",
+    "capability": "Marketing & Social",
+    "customApiCall": "No",
+    "eventsInstant": "New Lead; Updated Lead",
+    "icon": "https://cdn.activepieces.com/pieces/what-converts.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new lead in WhatConverts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Profile*, Lead Type*, First Name, Last Name, Email, Phone Number, Company Name, Notes, Referring Source, Referring Medium, Send Notification*, Creation Date, Quotable, Quote Value, Sales Value",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves all leads from an account, handling pagination automatically.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*, Profile*, Start Date, End Date, Lead Type (Optional), Leads Per Page, Number of Pages",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Export Leads"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing lead's attributes by its ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Profile*, Lead*, Lead Type, Quotable, Sales Value, First Name, Last Name, Email, Phone Number, Notes, Referring Source, Referring Medium, Referring Campaign",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a lead by various criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*, Profile*, Email Address, Phone Number, Lead Type, Leads Per Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new lead is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when an existing lead is updated in WhatConverts.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Lead"
+      }
+    ],
+    "listPulls": "Leads; Lead",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API credentials: 1. Log in to your WhatConverts dashboard. 2. Navigate to an account and select a profile. 3. Select the **Tracking** dropdown menu. 4. Click on **Integrations**, then **API Keys**. 5. Click **Generate API Key** to get your Token and Secret. API Token: Your WhatConverts API Token. API Secret: Your WhatConverts API Secret."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Token*, API Secret*",
+    "whatItDoes": "WhatConverts tracks which marketing sources generate calls, forms, and leads."
+  }
+}

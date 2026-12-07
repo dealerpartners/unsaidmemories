@@ -1,0 +1,212 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "timelines-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Timelines Ai",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Communication",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-timelines-ai",
+    "apPiece": "timelines-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/timelines-ai",
+    "apVersion": "0.2.5",
+    "appModules": "Files / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your TimelinesAI API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Message to Existing Chat; Send Uploaded File to Existing Chat; Send File to Existing Chat; Send Message to New Chat; Close Chat",
+    "canRead": "Find Chat; Find Message; Find Uploaded File; Find Message Status; Find WhatsApp Account",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Outgoing Chat; New Incoming Chat; New Sent Message; New Received Message; New WhatsApp Account",
+    "eventsPolled": "Chat Closed; New Uploaded File",
+    "icon": "https://cdn.activepieces.com/pieces/timelines-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a text message in a chat identified by chat_id",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chat*, Message Text*, File, Label, Attachment Template ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message to Existing Chat"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Send a file (media/attachment) to a chat, with metadata like file name, via existing chat.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chat*, Uploaded File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send Uploaded File to Existing Chat"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Similar to above: send a file attachment to a chat using URL or file input and name.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chat*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send File to Existing Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new chat (new conversation) by specifying the WhatsApp account, phone number, and message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Type*, Contact*, WhatsApp Account, Message, File, Label, Chat Name, Attachment Template ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message to New Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Programmatically mark a chat as closed by its chat_id.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chat*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Close Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Look up a chat by parameters such as chat_id, phone, name, etc.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Labels, WhatsApp Account, Is Group, Responsible, Chat Name, Is Read, Is Closed, ChatGPT Autoresponse Enabled, Created After, Created Before, Page",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lookup a message by its WhatsApp message ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message UID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Message"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Locate an uploaded file by filename or identifier.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filename",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Uploaded File"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lookup a message\u2019s delivery status by message ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message UID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Message Status"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Search for a WhatsApp account (by phone or ID).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "WhatsApp Account ID, Phone Number",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find WhatsApp Account"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a chat is closed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Chat Closed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a new outgoing chat is initiated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Outgoing Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a new incoming chat (i.e. from a user) is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Incoming Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a message is sent (outgoing).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Sent Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a message is received (incoming).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Received Message"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new file is uploaded in a chat.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Uploaded File"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a new WhatsApp account is added/registered.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New WhatsApp Account"
+      }
+    ],
+    "listPulls": "Chat",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Message; Uploaded File; Message Status",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "WhatsApp Account",
+    "setupInstructions": [
+      "Your TimelinesAI API key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "7",
+    "userFields": "API Key",
+    "whatItDoes": "TimelinesAI connects multiple WhatsApp numbers to a shared team inbox and CRM."
+  }
+}

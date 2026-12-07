@@ -1,0 +1,134 @@
+{
+  "api_base_url": null,
+  "category": "banking",
+  "code": "netsuite",
+  "docs_url": "https://nango.dev/docs/integrations/all/netsuite",
+  "is_enabled": true,
+  "name": "NetSuite",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Finance",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-netsuite",
+    "apPiece": "netsuite",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/netsuite",
+    "apVersion": "0.2.2",
+    "appModules": "Accounting & Finance; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your NetSuite account ID",
+        "label": "Account ID"
+      },
+      {
+        "help": "Your NetSuite consumer key",
+        "label": "Consumer Key"
+      },
+      {
+        "help": "Your NetSuite consumer secret",
+        "label": "Consumer Secret"
+      },
+      {
+        "help": "Your NetSuite token ID",
+        "label": "Token ID"
+      },
+      {
+        "help": "Your NetSuite token secret",
+        "label": "Token Secret"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canRead": "Get Vendor; Get Customer; Run SuiteQL Query; Execute Dataset",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.accountId}.app.netsuite.com/app/login/oauth2/authorize.nl",
+      "baseUrl": "https://${connectionConfig.accountId}.suitetalk.api.netsuite.com/services/rest/record/v1",
+      "connectionFields": [
+        {
+          "description": "The account ID of your NetSuite account",
+          "name": "accountId",
+          "required": true,
+          "secret": false,
+          "title": "Account ID"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.accountId}.suitetalk.api.netsuite.com/services/rest/auth/oauth2/v1/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "No central portal: create an Integration record inside a NetSuite account (Setup > Integration > Manage Integrations > New), enable OAuth 2.0 Authorization Code; tenants use per-account domain.",
+    "icon": "https://cdn.activepieces.com/pieces/netsuite.png",
+    "integrationPoints": [
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Gets vendor details from NetSuite.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vendor ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Get Vendor"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets customer details from NetSuite.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run SuiteQL Query on NetSuite.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Query*, Arguments",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Run SuiteQL Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Execute Dataset on NetSuite.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Dataset*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Execute Dataset"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Vendor; Customer; Run SuiteQL Query; Execute Dataset",
+    "nango": "netsuite",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/netsuite/callback",
+    "registerPortal": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html",
+    "setupInstructions": [
+      "Account ID: Your NetSuite account ID Consumer Key: Your NetSuite consumer key Consumer Secret: Your NetSuite consumer secret Token ID: Your NetSuite token ID Token Secret: Your NetSuite token secret"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/netsuite",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Account ID*, Consumer Key*, Consumer Secret*, Token ID*, Token Secret*",
+    "whatItDoes": "NetSuite is Oracle's cloud ERP and accounting system for mid-size and large companies."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "api_base_url": "https://api.omnisend.com",
+  "category": "ads",
+  "code": "omnisend",
+  "docs_url": "https://nango.dev/docs/api-integrations/omnisend",
+  "is_enabled": true,
+  "name": "Omnisend",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Marketing & Social",
+    "apDescription": "All-in-one ecommerce marketing platform for email, SMS, and push notification campaigns with powerful automation and segmentation.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-omnisend",
+    "apPiece": "omnisend",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/omnisend",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create or Update Contact; Send Customer Event",
+    "canRead": "Get Contact; List Contacts; List Campaigns",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.omnisend.com",
+      "connectionFields": [
+        {
+          "description": "",
+          "name": "apiVersion",
+          "required": true,
+          "secret": false,
+          "title": "apiVersion"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Omnisend API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Omnisend-API-Key ${apiKey}",
+        "omnisend-version": "${connectionConfig.apiVersion} || '2026-03-15'"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/omnisend.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact or update an existing contact in Omnisend. If a contact with the same email already exists, it will be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Email Subscription Status*, First Name, Last Name, Country, Country Code, City, Tags, Send Welcome Message",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a contact by their contact ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a paginated list of contacts from Omnisend.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset, Filter by Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Send a customer event to Omnisend. Events track customer behavior and trigger automations (e.g. welcome emails, abandoned cart reminders). Use predefined events or create custom ones.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Email*, Event Name*, Event Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Send Customer Event"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a list of email campaigns.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset, Status",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Campaigns"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.omnisend.com",
+    "listPulls": "Contacts; Campaigns",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Contact",
+    "nango": "omnisend",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your Omnisend API key: 1. Log in to your [Omnisend account](https://app.omnisend.com). 2. Go to **Store settings \u2192 Integrations & API \u2192 API Keys**. 3. Click **Create API Key**, give it a name. 4. Copy the generated key and paste it here."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/omnisend",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Omnisend is email and SMS marketing for e-commerce stores."
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "tableau",
+  "docs_url": "https://nango.dev/docs/integrations/all/tableau",
+  "is_enabled": true,
+  "name": "Tableau (PAT)",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Data",
+    "apDescription": "Business intelligence and analytics platform for data visualization",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-tableau",
+    "apPiece": "tableau",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/tableau",
+    "apVersion": "0.1.7",
+    "appModules": "Any screen (works on input you give it); Dashboard & Analytics / Reports; Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Tableau Server or Tableau Cloud URL (e.g., https://10az.online.tableau.com)",
+        "label": "Server URL"
+      },
+      {
+        "help": "Tableau REST API version (e.g., 3.19, 3.20, 3.26). Check your Tableau server documentation for supported versions. Use 3.26 for most Tableau Cloud instances.",
+        "label": "API Version"
+      },
+      {
+        "help": "Your Tableau site name (leave empty for default site)",
+        "label": "Site Content URL"
+      },
+      {
+        "help": "Your Tableau username (email for Tableau Cloud, or domain\\\\username for Server)",
+        "label": "Username"
+      },
+      {
+        "help": "Your Tableau password",
+        "label": "Password"
+      },
+      {
+        "help": "Name of your Personal Access Token",
+        "label": "Personal Access Token Name"
+      },
+      {
+        "help": "Secret value of your Personal Access Token",
+        "label": "Personal Access Token Secret"
+      }
+    ],
+    "auth_mode": "TWO_STEP",
+    "canCreate": "Run Extract Refresh Task; Refresh Workbook",
+    "canRead": "Download View; Find View; Find Workbook",
+    "capability": "Data",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api/${connectionConfig.version}",
+      "connectionFields": [
+        {
+          "description": "The domain of your Tableau instance",
+          "name": "hostname",
+          "required": true,
+          "secret": false,
+          "title": "HostName"
+        },
+        {
+          "description": "The version of the Tableau API to use",
+          "name": "version",
+          "required": true,
+          "secret": false,
+          "title": "API Version"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Personal Access Token",
+          "name": "pat",
+          "required": true,
+          "secret": false,
+          "title": "Personal Access Token"
+        },
+        {
+          "description": "Your Personal Access Token Secret",
+          "name": "secret",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token Secret"
+        },
+        {
+          "description": "Required for Tableau Cloud. On Tableau Server, leave blank to use the default site.",
+          "name": "contentUrl",
+          "required": true,
+          "secret": false,
+          "title": "Content Url"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "content-type": "application/json",
+        "x-tableau-auth": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/api/${connectionConfig.version}/auth/signin",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "Workbook Event; Workbook Refresh Event; Datasource Event; Datasource Refresh Event; User Deleted; View Deleted; Label Event",
+    "eventsPolled": "New Job; List Extract Refresh Tasks",
+    "icon": "https://cdn.activepieces.com/pieces/tableau.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Download a view from a workbook in the specified format",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "View*, Format*, Max Age (minutes), Image Resolution, Visualization Width, Visualization Height, Page Type, Orientation",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Download View"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Runs the specified extract refresh task and returns job information",
+        "direction": "Your app -> service (writes)",
+        "fields": "Extract Refresh Task*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run Extract Refresh Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Refreshes the specified workbook immediately",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workbook*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Refresh Workbook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a view based on name (URL name)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "View Name*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Find View"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a workbook based on ID or content URL",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Workbook ID, Content URL",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Find Workbook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a workbook event occurs (created, updated, or deleted)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Workbook Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a workbook refresh event occurs (started, succeeded, or failed)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Workbook Refresh Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a datasource event occurs (created, updated, or deleted)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Datasource Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a datasource refresh event occurs (started, succeeded, or failed)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Datasource Refresh Event"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a user is deleted",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "User Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a workbook view is deleted",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "View Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a label event occurs (created, updated, or deleted)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Label Event"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a job matches the specified criteria",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Job"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Lists extract refresh tasks for the site",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Extract Refresh Tasks"
+      }
+    ],
+    "keySource": "https://10az.online.tableau.com",
+    "liveRequirements": "Paid dev account (Free, self-signup [here](https://www.tableau.com/products/trial).); Paid test account (Create free test account [here](https://www.tableau.com/products/trial).); Partnership; App review; Security audit",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "View; View; Workbook",
+    "nango": "tableau",
+    "nangoAuthMode": "TWO_STEP",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "## Tableau Authentication Setup ### For Tableau Cloud: - **Server URL**: Use your Tableau Cloud URL (e.g., https://10az.online.tableau.com or https://us-east-1.online.tableau.com) - **Site Content URL**: Your site name (leave empty for default site) ### For Tableau Server: - **Server URL**: Your Tableau Server URL (e.g., https://tableau.yourcompany.com) - **Site Content URL**: Your site name (leave empty for default site) ### Authentication Methods: Choose **either** Username/Password **or** Personal Access Token: #### Option 1: Username and Password - Enter your Tableau username and password - For Tableau Cloud, use your email address as username - For Tableau Server, use your domain\\username if using Active Directory #### Option 2: Personal Access Token (Recommended) - Go to your Tableau account settings - Generate a Personal Access Token - Enter the token name and secret **Security Note:** Personal Access Tokens are recommended for production use as they provide better security and can be revoked individually. Server URL: Your Tableau Server or Tableau Cloud URL (e.g., https://10az.online.tableau.com) API Version: Tableau REST API version (e.g., 3.19, 3.20, 3.26). Check your Tab"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/tableau",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "9",
+    "userFields": "Server URL*, API Version*, Site Content URL, Username, Password, Personal Access Token Name, Personal Access Token Secret",
+    "whatItDoes": "Tableau is Salesforce's data-visualization and BI platform."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "api_base_url": "https://rest-api.copilot.clari.com",
+  "category": "commerce_channel",
+  "code": "clari-copilot",
+  "docs_url": "https://nango.dev/docs/integrations/all/clari-copilot",
+  "is_enabled": true,
+  "name": "Clari Copilot",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://rest-api.copilot.clari.com",
+    "appModules": "Calendar / Mailboxes (meeting notes)",
+    "auth_mode": "API_KEY",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://rest-api.copilot.clari.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Clari Copilot account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}",
+        "x-api-password": "${connectionConfig.API_PASSWORD}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/calls",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "calls",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/clari-copilot.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetches a list of calls from  account. For the first sync, it will go back to the past one year",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "calls"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "clari-copilot",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/clari-copilot",
+    "setupInstructions": [
+      "To connect Clari Copilot, you need an API key from your Clari Copilot account.",
+      "1. Log in to Clari Copilot and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key, API Password.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/clari-copilot",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "API Key, API Password",
+    "whatItDoes": "Clari Copilot records and analyzes sales calls."
+  }
+}

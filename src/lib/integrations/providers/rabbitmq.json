@@ -1,0 +1,96 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "rabbitmq",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Rabbitmq",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Technical & Automation",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-rabbitmq",
+    "apPiece": "rabbitmq",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/rabbitmq",
+    "apVersion": "0.2.2",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Connect to your RabbitMQ broker over AMQP. Add the Management API URL to let AI agents list queues, exchanges and bindings.",
+        "label": "Host"
+      },
+      {
+        "help": "Broker host name or IP, without scheme or port (for example rabbitmq.example.com).",
+        "label": "Username"
+      },
+      {
+        "help": "Username",
+        "label": "Password"
+      },
+      {
+        "help": "Password",
+        "label": "Port"
+      },
+      {
+        "help": "AMQP port. Usually 5672, or 5671 with TLS.",
+        "label": "Virtual Host"
+      },
+      {
+        "help": "Virtual host name. Leave empty for the default \"/\".",
+        "label": "Use TLS (amqps)"
+      },
+      {
+        "help": "Connect with TLS. Most hosted brokers require this.",
+        "label": "Management API URL"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Message to Exchange; Send Message to Queue",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "eventsPolled": "Message Received",
+    "icon": "https://cdn.activepieces.com/pieces/rabbitmq.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message on a RabbitMQ exchange",
+        "direction": "Your app -> service (writes)",
+        "fields": "Exchange*, Routing Key (Optional), Data*, Persistent, Content Type, Headers",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message to Exchange"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message on a RabbitMQ queue",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue*, Data*, Persistent, Content Type, Headers",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message to Queue"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a message is received on a RabbitMQ queue",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Message Received"
+      }
+    ],
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your RabbitMQ broker over AMQP. Add the Management API URL to let AI agents list queues, exchanges and bindings. Host: Broker host name or IP, without scheme or port (for example rabbitmq.example.com). Username: Username Password: Password Port: AMQP port. Usually 5672, or 5671 with TLS. Virtual Host: Virtual host name. Leave empty for the default \"/\". Use TLS (amqps): Connect with TLS. Most hosted brokers require this. Management API URL: Optional. Base URL of the RabbitMQ Management plugin (for example http://localhost:15672). Uses the same username and password."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Host*, Username*, Password*, Port*, Virtual Host, Use TLS (amqps), Management API URL",
+    "whatItDoes": "RabbitMQ is open-source message-queue software."
+  }
+}

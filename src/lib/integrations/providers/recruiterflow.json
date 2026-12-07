@@ -1,0 +1,212 @@
+{
+  "api_base_url": "https://api.recruiterflow.com",
+  "category": "payroll",
+  "code": "recruiterflow",
+  "docs_url": "https://nango.dev/docs/integrations/all/recruiterflow",
+  "is_enabled": true,
+  "name": "Recruiterflow",
+  "notes": {
+    "actionsCount": 4,
+    "apiBaseUrl": "https://api.recruiterflow.com",
+    "appModules": "Workspace > Staff; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "canCreate": "Employee / candidate / time",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.recruiterflow.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key for your Recruiterflow account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "rf-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/external/user/list",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "candidate-activity-types; candidates; employment-types; job-departments; job-remote-statuses; job-stage-names; job-statuses; jobs; locations; organization-locations; users",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/recruiterflow.webp",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Syncs all candidate activity types from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "candidate-activity-types"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Syncs all candidates from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "candidates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Syncs all employment types from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employment-types"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Syncs all job departments from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "job-departments"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Syncs all job remote statuses from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "job-remote-statuses"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Syncs all job stage names from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "job-stage-names"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Syncs all job statuses from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "job-statuses"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Syncs all jobs from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "jobs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Syncs all locations from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "locations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Syncs all organization locations from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organization-locations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Syncs all users from RecruiterFlow",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches all candidate activities list from RecruiterFlow",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "candidate-activities-list"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches all candidate activities stage movements from RecruiterFlow",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "candidate-activities-stage-movements"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches all candidate scorecards from RecruiterFlow",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "candidate-scorecards"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches all job pipelines from RecruiterFlow",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "job-pipelines"
+      }
+    ],
+    "keySource": "https://help.recruiterflow.com/en/articles/3671870-use-recruiterflow-api-to-build-custom-careers-page",
+    "loginType": "API key",
+    "nango": "recruiterflow",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/recruiterflow",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Recruiterflow, you need:",
+      "1. API Key - A key that grants secure access to the API, enabling authorized applications to interact with Recruiterflow resources and services.",
+      "This guide will walk you through generating the API Key within Recruiterflow.",
+      "Prerequisites:",
+      "- You must have a Recruiterflow account.",
+      "Instructions:",
+      "Step 1: Generating  API Key",
+      "Generating an API key requires contacting Recruiterflow support (https://help.recruiterflow.com/en/articles/3671870-use-recruiterflow-api-to-build-custom-careers-page).",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have the API Key:",
+      "1. Open the form where you need to authenticate with Recruiterflow.",
+      "2. Enter the API Key in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Recruiterflow."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/recruiterflow/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 11,
+    "userFields": "API Key",
+    "whatItDoes": "Recruiterflow is applicant tracking and CRM for recruiting agencies."
+  }
+}

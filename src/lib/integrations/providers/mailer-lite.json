@@ -1,0 +1,215 @@
+{
+  "api_base_url": "https://connect.mailerlite.com/api",
+  "category": "ads",
+  "code": "mailer-lite",
+  "docs_url": "https://nango.dev/docs/api-integrations/mailerlite",
+  "is_enabled": true,
+  "name": "MailerLite",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email marketing software",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-mailer-lite",
+    "apPiece": "mailer-lite",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mailer-lite",
+    "apVersion": "0.10.3",
+    "appModules": "Marketing & Social / CRM & Contacts Segments; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Add Subscriber to Group; Add or Update Subscriber; Remove Subscriber from Group; Create Group",
+    "canDelete": "Unsubscribe Subscriber; Delete Subscriber",
+    "canRead": "Find Subscriber; List Subscribers; List Groups; List Group Subscribers",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://connect.mailerlite.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your MailerLite API token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/groups?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Subscriber Created; Subscriber Fields Updated; Subscriber Unsubscribed; Subscriber Added to Group",
+    "icon": "https://cdn.activepieces.com/pieces/mailer-lite.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add an existing subscriber to a group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber*, Group*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Subscriber to Group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a subscriber, or update the one with this email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Email*, Status, Custom Fields*, Groups, Subscribed On, Opted In On, Signup IP Address, Opt-in IP Address",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add or Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Find a subscriber by email or ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email or Subscriber ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a subscriber from a group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber*, Group*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Subscriber from Group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List subscribers, optionally filtered by status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Subscribers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Set a subscriber status to unsubscribed.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Email*, Markdown",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a subscriber. MailerLite keeps their data in case they re-subscribe.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Subscriber*, Markdown",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Subscriber"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List groups in the account, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group Name*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the subscribers belonging to a group.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group*, Status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Group Subscribers"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a subscriber is added to your list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Created"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a subscriber's fields are updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Fields Updated"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a subscriber unsubscribes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Unsubscribed"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a subscriber is added to a group.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Added to Group"
+      }
+    ],
+    "keySource": "https://dashboard.mailerlite.com/integrations/api",
+    "listPulls": "Subscribers; Groups; Group Subscribers",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Subscriber",
+    "nango": "mailerlite",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your API key, follow these steps: 1. Log in to your MailerLite account. 2. Visit the [API page](https://dashboard.mailerlite.com/integrations/api). 3. Click the **Generate new token** button. 4. Copy the generated API key."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/mailerlite",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "MailerLite is an affordable, easy email-marketing tool for newsletters, landing pages, and automations."
+  }
+}

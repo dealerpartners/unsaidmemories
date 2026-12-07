@@ -1,0 +1,389 @@
+{
+  "api_base_url": null,
+  "category": "commerce_channel",
+  "code": "shopify",
+  "docs_url": "https://nango.dev/docs/api-integrations/shopify",
+  "is_enabled": true,
+  "name": "Shopify",
+  "notes": {
+    "actionsCount": "27",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Ecommerce platform for online stores",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-shopify",
+    "apPiece": "shopify",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/shopify",
+    "apTokenUrl": "https://{shopName}.myshopify.com/admin/oauth/access_token",
+    "apVersion": "0.11.3",
+    "appModules": "Accounting & Finance > Bank transactions / Journal entries; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Files / My library; Mailboxes; Operations & Orders",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Admin Token (legacy custom app)"
+      },
+      {
+        "help": null,
+        "label": "Shop Name"
+      },
+      {
+        "help": null,
+        "label": "Admin Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Secret",
+    "canCreate": "Adjust Inventory Level; Add Product to Collection; Create Customer; Create Draft Order; Create Fulfillment Event; Create Order; Create Product; Update Customer; Update Order; Upload Product Image",
+    "canDelete": "Cancel Order; Close Order; Create Transaction; Update Product",
+    "canRead": "Get Theme File; Get Customer; Get Customers; Get Customer Orders; Get Fulfillment; Get Fulfillments; Get Locations; Get Product; Get Product Variant; Get Products; Get Transaction; Get Order Transactions",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.subdomain}.myshopify.com/admin/oauth/authorize",
+      "baseUrl": "https://${connectionConfig.subdomain}.myshopify.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Shopify account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Shopify Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {
+        "x-shopify-access-token": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.myshopify.com/admin/oauth/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Cancelled Order; New Customer; New Order; Updated Product; New Paid Order",
+    "eventsPolled": "New Abandoned Checkout",
+    "howToGetClient": "Create a Shopify Partner account: Create a new app in your Dev Dashboard: 1. Navigate to the Dev Dashboard, then click Create app and provide a name for your app. 2. Click Create to proceed. Configure OAuth settings: 1. Click the Select Scopes button and select the scopes your integration requires from the list in the Scopes section. 2. Under Redirect URLs, add the following URL: your redirect URI. 3. Click the Release button at the bottom or top right. 4. Fill out the form and click Release to publish this version. Obtain API credentials: 1. Navigate to the created app's Home tab. Under Distribution, click Select distribution method and select Public distribution. 2. Navigate to the created app's Settings tab. 3. Copy the Client ID and Secret from the Credentials section. You'll need these credentials when configuring your integration in Nango. Create a development store for testing (optional): 1. From the same Dev Dashboard, click Dev stores, then click Create dev store. 2. Fill out the Create a dev store form and click Create store to finish. -   Shop-specific authentication: Shopify's API requires a shop-specific subdomain in the authorization URL. Access tokens are shop-specific and cannot be used across different shops. For more details, refer to Shopify's documentation on access tokens. -   Scope management: You can skip adding scopes in Nango if you've already selected them when setting up your app in Shopify. For a complete list of available scopes, see Shopify's OAu",
+    "icon": "https://cdn.activepieces.com/pieces/shopify.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Adjust inventory level of an item at a location.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Inventory Item ID*, Location ID*, Adjustment*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Adjust Inventory Level"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Cancel an order.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Cancel Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Close an order.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Close Order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Add a product to a collection.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Collection ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Add Product to Collection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email, Verified Email, Send Email Invite, First Name, Last Name, Phone Number, Tags, Accepts Marketing",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Email",
+        "description": "Create a draft order with one line item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Variant ID, Product ID, Title, Price, Quantity, Customer ID",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Draft Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Add a tracking status to a fulfillment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order ID*, Fulfillment ID*, Status*, Message",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Fulfillment Event"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create an order with one line item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Variant ID, Product ID, Title, Price, Quantity, Customer ID, Email, Markdown, Send Receipt, Send Fulfillment Receipt, Tags",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Description, Product Type, Product Image, Status, Vendor, Tags",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a new transaction.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Order ID*, Type*, Parent Transaction ID, Amount, Currency, Authorization Key, Source, Test",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Create Transaction"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get a file from a theme, like a template.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Path*, Theme ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Theme File"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a customer by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get every customer in the store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a customer's orders.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get a fulfillment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*, Fulfillment ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Fulfillment"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get every fulfillment of an order.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Fulfillments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get every location in the store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Locations"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get a product by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get a product variant.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Variant ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product Variant"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get every product, or those with a given title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Title",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Products"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Get an existing transaction's information.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*, Transaction ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Get Transaction"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get an order's transactions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order Transactions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Markdown, Email, Markdown, Verified Email, Send Email Invite, First Name, Last Name, Phone Number, Tags, Accepts Marketing",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update an existing order.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order ID*, Markdown, Email, Phone Number, Tags, Note",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update an existing product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Markdown, Title, Description, Product Type, Product Image, Status, Vendor, Tags",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a new product image.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Image*, Position",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Product Image"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a checkout is abandoned.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Abandoned Checkout"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an order is cancelled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Cancelled Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a customer is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an order is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a product is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Updated Product"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an order is paid.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Paid Order"
+      }
+    ],
+    "keySource": "https://example.myshopify.com/admin",
+    "listPulls": "Customers; Fulfillments; Locations; Products",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Theme File; Customer; Customer Orders; Fulfillment; Product; Product Variant; Transaction; Order Transactions",
+    "nango": "shopify",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/shopify/callback",
+    "registerPortal": "https://dev.shopify.com/dashboard/",
+    "setupInstructions": [
+      "Use this option for custom apps created in the Shopify admin **before January 1, 2026**. Shopify no longer lets you create these apps, but existing ones keep working and their Admin API access token does not expire. For a new app, choose the **Dev Dashboard app** option instead. **Shop Name**: You can find your shop name in the URL. For example, if the URL is `https://example.myshopify.com/admin`, then your shop name is **example**. **Admin Token**: 1. Log in to your Shopify admin. 2. Go to **Settings** -> **Apps and sales channels** -> **Develop apps**. 3. Open your existing custom app. 4. Under **Configuration**, check that the Admin API scopes include: `read_orders`, `write_orders`, `read_customers`, `write_customers`, `read_products`, `write_products`, `read_draft_orders`, `write_draft_orders`, `read_locations`, `read_inventory`, `write_inventory`, `read_themes`, `write_fulfillments`, `read_publications`, `write_publications`, `write_files`, `read_merchant_managed_fulfillment_orders`, `write_merchant_managed_fulfillment_orders`, `read_fulfillments`, `read_shipping`, `read_discounts`, `write_discounts`, `read_gift_cards`, `write_gift_cards`, `write_themes`, `read_content`, `writ"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/shopify/how-to-register-your-own-shopify-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "6",
+    "userFields": "Shop Name*, Admin Token*, Shop Name (user enters at connect)",
+    "whatItDoes": "Shopify is the leading e-commerce platform that millions of businesses use to run online stores."
+  }
+}

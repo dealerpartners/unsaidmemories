@@ -1,0 +1,509 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "onfleet",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Onfleet",
+  "notes": {
+    "actionsCount": "33",
+    "apCategory": "Operations",
+    "apDescription": "Last mile delivery software",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-onfleet",
+    "apPiece": "onfleet",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/onfleet",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar; Mailboxes / Messages; Operations & Orders (shipping); Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Recipient; Update Recipient; Create Task; Force Complete Task; Clone Task; Update Task; Create Destination; Create Hub; Update Hub; Create Administrator; Update Administrator; Create Worker; Update Worker; Create Team; Update Team",
+    "canDelete": "Delete Task; Delete Administrator; Delete Worker; Delete Team",
+    "canRead": "Get Recipient; Get Task; Get Tasks; Get Destination; Get Hubs; Get Organization; Get Delegatee Details; Get Administrators; Get Worker; Get Worker Schedule; Get Team; Get Teams; Get Container",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "Task Arrival; Task Assigned; Task Cloned; Task Completed; Task Created; Task Delayed; Task Deleted; Task ETA; Task Failed; Task Started; Task Unassigned; Task Updated; Worker Created; Worker Deleted; Worker Duty Change; Auto Dispatch Completed; SMS Recipient Opt Out; SMS Recipient Response Missed",
+    "icon": "https://cdn.activepieces.com/pieces/onfleet.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a recipient",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Phone*, Notes, Skip SMS Notifications, Skip Phone Number Validation, Use Long Code for Text - Canadian Organizations Only",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Recipient"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a recipient",
+        "direction": "Your app -> service (writes)",
+        "fields": "Recipient ID*, Name, Notes, Skip SMS Notifications",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Update Recipient"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a single recipient",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Recipient ID*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Recipient"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Merchant ID, Executor ID, Destination*, Unparsed Destination*, Destination*, Use Recipient ID*, Complete After, Complete Before, Pickup, Quantity, Recipient Name Override, Recipient Notes Override, Recipient Skip SMS Override, Service Time",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes a task",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Force completes a task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Complete as Success*, Notes",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Force Complete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Clones a task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Clone Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates a task",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Merchant ID, Executor ID, Complete After, Complete Before, Pickup, Quantity, Service Time",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a specific task",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get many task",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From*, To, State",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Tasks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new destination",
+        "direction": "Your app -> service (writes)",
+        "fields": "Destination*, Unparsed Destination*, Notes",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Destination"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a specific destination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Destination ID*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Destination"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get many hubs",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Hubs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new hub",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Destination*, Unparsed Destination*, Teams",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Hub"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing hub",
+        "direction": "Your app -> service (writes)",
+        "fields": "Hub*, Name, Teams",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Update Hub"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get your organization details",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get details of a connected organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization ID*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Delegatee Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new administrator",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Email*, Phone Number, Read Only",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Administrator"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing administrator",
+        "direction": "Your app -> service (writes)",
+        "fields": "Administrator*, Name",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Update Administrator"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get many administrators",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Administrators"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing administrator",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Administrator*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Delete Administrator"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new worker",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Phone*, Teams*, Capacity, Display Name",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Worker"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing worker",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Worker*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Delete Worker"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get an existing worker's details",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Worker*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Worker"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get an existing worker's schedule",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Worker*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Worker Schedule"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing worker",
+        "direction": "Your app -> service (writes)",
+        "fields": "Worker*, Name, Teams, Capacity, Display Name",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Update Worker"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new team",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Workers*, Managers*, Hub, Enable Self Assignment",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete an existing team",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Team*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets an existing team",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets many existing team",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update an existing team",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Name, Workers, Managers, Hub, Enable Self Assignment",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update Team"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a specific container",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Container Type*, Container ID*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Container"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task worker arriving at or closer than threshold value provided, in meters",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Arrival"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is assigned",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Assigned"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is cloned",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Cloned"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is completed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Completed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is delayed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Delayed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is deleted",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Deleted"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task worker ETA less than or equal to threshold value provided, in seconds",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task ETA"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task has failed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Failed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is started",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Started"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is unassigned",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Unassigned"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a worker is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "Worker Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a worker is deleted",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "Worker Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a worker status changes",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "Worker Duty Change"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when team auto-dispatch calculation is completed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "Auto Dispatch Completed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a recipient opts out of SMS notifications",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "SMS Recipient Opt Out"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a recipient responds to a notification via SMS, but the organization is unable to handle it at that time",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "SMS Recipient Response Missed"
+      }
+    ],
+    "listPulls": "Tasks; Hubs; Administrators; Teams",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Recipient; Task; Destination; Organization; Delegatee Details; Worker; Worker Schedule; Team; Container",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get an API key, follow the steps below: 1. Go to settings -> API & Webhooks. 2. Click the plus sign under API Keys. 3. Enter API key name and click create key. 4. Copy the generated key to the input below."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "18",
+    "userFields": "API Key",
+    "whatItDoes": "Onfleet is last-mile delivery management software (drivers, routes, tracking)."
+  }
+}

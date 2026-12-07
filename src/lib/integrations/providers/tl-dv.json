@@ -1,0 +1,138 @@
+{
+  "api_base_url": "https://pasta.tldv.io",
+  "category": "other",
+  "code": "tl-dv",
+  "docs_url": "https://nango.dev/docs/integrations/all/tldv",
+  "is_enabled": true,
+  "name": "tl;dv",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Communication",
+    "apDescription": "Record meetings, get transcripts, and access meeting notes automatically.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-tl-dv",
+    "apPiece": "tl-dv",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/tl-dv",
+    "apVersion": "0.1.7",
+    "appModules": "Calendar; Calendar / Mailboxes (meeting notes); Files / My library",
+    "authFields": [
+      {
+        "help": "Your tl;dv API key. You can find this at https://tldv.io/app/settings/personal-settings/api-keys",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Upload Recording",
+    "canRead": "List Meetings; Get Meeting; Get Transcript; Get Highlights",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://pasta.tldv.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your tl;dv account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "Meeting Ready; Transcript Ready",
+    "icon": "https://cdn.activepieces.com/pieces/tl-dv.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Import a meeting or recording from a URL",
+        "direction": "Your app -> service (writes)",
+        "fields": "Meeting Name*, Recording URL*, Meeting Date, Dry Run, Participants",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Recording"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Search and list meetings",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query, Page, Results Per Page, From Date, To Date, Only Participated, Meeting Type",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Meetings"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get meeting details by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Meeting"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Get meeting transcript by meeting ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get meeting highlights (notes) by meeting ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Highlights"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a meeting has finished processing and is ready",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Meeting Ready"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Triggers when a meeting transcript has been generated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Transcript Ready"
+      }
+    ],
+    "keySource": "https://tldv.io/app/settings/personal-settings/api-keys",
+    "listPulls": "Meetings",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Meeting; Transcript; Highlights",
+    "nango": "tldv",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your tl;dv API key. You can find this at https://tldv.io/app/settings/personal-settings/api-keys"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/tldv",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "tl;dv records meetings and generates transcripts and notes."
+  }
+}

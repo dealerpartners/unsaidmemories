@@ -1,0 +1,142 @@
+{
+  "api_base_url": "https://api.vercel.com",
+  "category": "other",
+  "code": "vercel",
+  "docs_url": "https://nango.dev/docs/api-integrations/vercel",
+  "is_enabled": true,
+  "name": "Vercel",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Deploy projects and manage environment variables on Vercel.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-vercel",
+    "apPiece": "vercel",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/vercel",
+    "apVersion": "0.1.3",
+    "appModules": "Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Authenticate with a Vercel personal access token. Optionally provide a team ID or team slug to operate on team-owned resources.",
+        "label": "Vercel Access Token"
+      },
+      {
+        "help": "Create a token in Vercel Settings \u2192 Tokens.",
+        "label": "Team ID"
+      },
+      {
+        "help": "Optional. Use this to target a specific Vercel team.",
+        "label": "Team Slug"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Deployment; Upsert Environment Variable",
+    "canRead": "List Projects; Get Deployment Status; List Environment Variables",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.vercel.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Token for your Vercel account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/user",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/vercel.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve all Vercel projects for the authenticated user or team.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Projects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a deployment for an existing Vercel project using either a redeploy source deployment ID or a git source payload.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Deployment Source*, Source Configuration, Force New Deployment, Skip Auto Detection Confirmation",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Deployment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a deployment and inspect its current status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Deployment*, Include Git Repository Info",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Deployment Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve environment variables for a Vercel project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Decrypt Values, Git Branch",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Environment Variables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create or update a Vercel environment variable using Vercel's upsert API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Key*, Value*, Variable Type*, Target Environments*, Git Branch, Comment",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Upsert Environment Variable"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to Vercel. The Authorization header is injected automatically. If your connection uses Team ID or Team Slug, add `teamId` or `slug` manually in the URL or Query Parameters for team-scoped requests.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/vercel/connect",
+    "listPulls": "Projects; Environment Variables",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Deployment Status",
+    "nango": "vercel",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Authenticate with a Vercel personal access token. Optionally provide a team ID or team slug to operate on team-owned resources. Vercel Access Token: Create a token in Vercel Settings \u2192 Tokens. Team ID: Optional. Use this to target a specific Vercel team. Team Slug: Optional. Team slug. Ignored when Team ID is provided."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/vercel",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Vercel Access Token*, Team ID, Team Slug",
+    "whatItDoes": "Vercel hosts and deploys websites and front-end apps."
+  }
+}

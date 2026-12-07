@@ -1,0 +1,107 @@
+{
+  "api_base_url": null,
+  "category": "banking",
+  "code": "zuora",
+  "docs_url": "https://nango.dev/docs/integrations/all/zuora",
+  "is_enabled": true,
+  "name": "Zuora",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Finance",
+    "apDescription": "Cloud-based subscription management platform that enables businesses to launch and monetize subscription services.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-zuora",
+    "apPiece": "zuora",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zuora",
+    "apVersion": "0.1.6",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs",
+    "authFields": [
+      {
+        "help": "- **Establish a Dedicated API User** : Zuora recommends creating a distinct API user specifically for OAuth authentication with write permissions. Refer to the [API User Creation Guide](https://knowledgecenter.zuora.com/Zuora_Central_Platform/Tenant_Management/A_Administrator_Settings/Manage_Users/Create_an_API_User) for detailed instructions on setting up this user. - **Create OAuth Client** : After setting up the API user, it's essential to create an OAuth client tailored for this user.Detailed instructions can be found in the [OAuth Client Creation Guide](https://knowledgecenter.zuora.com/Zuora_Central_Platform/Tenant_Management/A_Administrator_Settings/Manage_Users). - **Refer to Base API URL** : Utilize the [Base API URL](https://developer.zuora.com/v1-api-reference/introduction/#section/Introduction/Access-to-the-API) provided by Zuora for your environment. This URL serves as the entry point for accessing the Zuora API.",
+        "label": "Client ID"
+      },
+      {
+        "help": null,
+        "label": "Client Secret"
+      },
+      {
+        "help": null,
+        "label": "Environment"
+      }
+    ],
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "Create Invoice",
+    "canRead": "Find Customer Account; Find Product Rate Plan; Find Product",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.zuora.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.zuora.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/zuora.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a standalone invoice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Account Number*, Auto Pay?, Comments, Due Date*, Invoice Date*, Invoice Items, Status",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves account based on name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer Account"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieves product rate plan with charges.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product Rate Plan Name*, Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Product Rate Plan"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieves product based on sku.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product SKU*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Product"
+      }
+    ],
+    "keySource": "https://knowledgecenter.zuora.com/Zuora_Central_Platform/Tenant_Management/A_Administrator_Settings/Manage_Users/Create_an_API_User",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Customer Account; Product Rate Plan; Product",
+    "nango": "zuora",
+    "nangoAuthMode": "OAUTH2_CC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "- **Establish a Dedicated API User** : Zuora recommends creating a distinct API user specifically for OAuth authentication with write permissions. Refer to the [API User Creation Guide](https://knowledgecenter.zuora.com/Zuora_Central_Platform/Tenant_Management/A_Administrator_Settings/Manage_Users/Create_an_API_User) for detailed instructions on setting up this user. - **Create OAuth Client** : After setting up the API user, it's essential to create an OAuth client tailored for this user.Detailed instructions can be found in the [OAuth Client Creation Guide](https://knowledgecenter.zuora.com/Zuora_Central_Platform/Tenant_Management/A_Administrator_Settings/Manage_Users). - **Refer to Base API URL** : Utilize the [Base API URL](https://developer.zuora.com/v1-api-reference/introduction/#section/Introduction/Access-to-the-API) provided by Zuora for your environment. This URL serves as the entry point for accessing the Zuora API. Client ID: Client Secret: Environment:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zuora",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Client ID*, Client Secret*, Environment*",
+    "whatItDoes": "Zuora is enterprise subscription-billing software."
+  }
+}

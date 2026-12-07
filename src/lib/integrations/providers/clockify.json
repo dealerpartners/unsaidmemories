@@ -1,0 +1,146 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "clockify",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Clockify",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Operations",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-clockify",
+    "apPiece": "clockify",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/clockify",
+    "apVersion": "0.3.3",
+    "appModules": "Tasks (pinned); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "You can obtain your API key by navigating to **Preferences->Advanced**.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Task; Create Time Entry; Start Timer; Stop Timer",
+    "canRead": "Find Task; Find Time Entry; Find Running Timer",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Task; New Time Entry; New Timer Started",
+    "icon": "https://cdn.activepieces.com/pieces/clockify.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new in a specific project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Project*, Task Name*, Status, Assignee",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a new time entry.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Start Datetime*, End Datetime*, Entry Description, Project, Task, Billable, Tags",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Starts a new time entry.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Entry Description, Project, Task, Billable, Tags",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Start Timer"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Stops currently running timer on specified workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Stop Timer"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds an existing task in a specific project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Project*, Task Name*, Exact Match ?",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Finds a time entry by description, start datetime or end datetime.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Start Datetime, End Datetime, Entry Description, Project, Task",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Finds currently running timer on specified workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Running Timer"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created in specified project.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a new time entry is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a new entry is started and running.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Timer Started"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Task; Time Entry; Running Timer",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API key by navigating to **Preferences->Advanced**."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Clockify is a free time-tracking app for teams to log hours on projects."
+  }
+}

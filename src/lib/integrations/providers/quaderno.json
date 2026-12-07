@@ -1,0 +1,101 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "quaderno",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Quaderno",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Finance",
+    "apDescription": "Quaderno is a tax software that handles sales tax, VAT, and GST for your online business. Automatically calculates tax, sends receipts and invoices, and provides instant multi-channel tax reports for your sales around the world.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-quaderno",
+    "apPiece": "quaderno",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/quaderno",
+    "apVersion": "0.1.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Quaderno API Key",
+        "label": "API Key"
+      },
+      {
+        "help": "Your Quaderno account name https://<your_account_name>.quadernoapp.com/ (the subdomain part of your Quaderno URL) https://<your_account_name>.sandbox-quadernoapp.com/",
+        "label": "Account Name"
+      },
+      {
+        "help": "Your Quaderno Private API Key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Contact; Create Expense; Create Invoice",
+    "canRead": "Find Contact",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/quaderno.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in Quaderno (customer or vendor)",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name, Email, Full Name, Kind, Country*, City, Postal Code, Region/State, Street Address Line 1, Street Address Line 2, Tax ID, Tax Status, Language, Phone, Website, Discount, Notes, Processor ID, Processor",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search and list contacts from Quaderno",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query, Processor ID, Results Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Create a new expense in Quaderno",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue Date*, Currency*, Vendor First Name*, Vendor Last Name, Vendor Email, Vendor Country*, Item Description*, Item Quantity*, Item Unit Cost*, Payment Method*, Expense Country*, Purchase Order Number, Tags, Notes",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Expense"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new invoice in Quaderno",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue Date*, Currency*, Invoice Number, Due Date, Customer First Name*, Customer Last Name, Customer Email, Customer Country, Item Description*, Item Quantity*, Item Unit Cost*, PO Number, Tags, Notes",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://<your_account_name",
+    "listPulls": "Contact",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Quaderno API Key Account Name: Your Quaderno account name https://<your_account_name>.quadernoapp.com/ (the subdomain part of your Quaderno URL) https://<your_account_name>.sandbox-quadernoapp.com/ API Key: Your Quaderno Private API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Account Name*, API Key*",
+    "whatItDoes": "Quaderno automates sales tax, VAT, and GST calculations and invoices."
+  }
+}

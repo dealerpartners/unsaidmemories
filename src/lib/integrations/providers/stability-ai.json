@@ -1,0 +1,238 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "stability-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Stability Ai",
+  "notes": {
+    "actionsCount": "21",
+    "apCategory": "AI & Media",
+    "apDescription": "Generate, edit, upscale and restyle images with Stability AI models such as Stable Image Ultra, Core and Stable Diffusion 3.5.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-stability-ai",
+    "apPiece": "stability-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/stability-ai",
+    "apVersion": "0.4.0",
+    "appModules": "Accounting & Finance > Bank transactions / Journal entries; Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Create or copy an API key at https://platform.stability.ai/account/keys.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Generate Image; Image to Image; Upscale Image; Creative Upscale; Get Generation Result; Erase Object; Inpaint; Outpaint; Search and Replace; Search and Recolor; Remove Background; Replace Background and Relight; Sketch to Image; Structure to Image; Style Guide; Style Transfer; Get Account Balance; Get Account Details; List Engines; Text to Image",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/stability-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create an image from a text prompt with Stable Image Ultra (8 credits), Core (3 credits) or Stable Diffusion 3.5 (3.5 to 6.5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Prompt*, Negative Prompt, Aspect Ratio, Style Preset, CFG Scale, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Create a new image from a starting image and a prompt with Stable Image Ultra (8 credits) or Stable Diffusion 3.5 (3.5 to 6.5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Image*, Prompt*, Strength*, Negative Prompt, Style Preset, CFG Scale, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Image to Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Enlarge an image. Fast: 4x larger in about a second (2 credits), input at most 1024x1024 pixels. Conservative: up to 4 megapixels with minimal changes (40 credits, needs a prompt).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Mode*, Image*, Prompt, Negative Prompt, Creativity, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Upscale Image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Upscale a small or degraded image to 4K, reimagining details (60 credits). Runs as a background job; optionally waits up to 4 minutes for the result.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Prompt*, Negative Prompt, Creativity, Style Preset, Seed, Output Format, Wait for Result*, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Creative Upscale"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch the result of a Creative Upscale or Replace Background and Relight job. Free; results are kept for 24 hours.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Generation ID*, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Generation Result"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove unwanted objects, blemishes or text from an image using a mask (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Mask, Grow Mask, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Erase Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fill or replace the masked area of an image with new content from a prompt (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Prompt*, Mask, Negative Prompt, Grow Mask, Style Preset, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Inpaint"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Extend an image beyond its borders in any direction (4 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Left, Right, Up, Down, Prompt, Creativity, Style Preset, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Outpaint"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace an object in an image by describing it, no mask needed (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Search Prompt*, Prompt*, Negative Prompt, Grow Mask, Style Preset, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Search and Replace"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change the color of an object in an image by describing it, no mask needed (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Select Prompt*, Prompt*, Negative Prompt, Grow Mask, Style Preset, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Search and Recolor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Cut out the subject of an image and make the background transparent (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Remove Background"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Put the subject of a photo on a new background described by a prompt or a reference image, and adjust the lighting (8 credits). Runs as a background job; optionally waits up to 4 minutes.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subject Image*, Background Prompt, Background Reference, Foreground Prompt, Negative Prompt, Preserve Original Subject, Original Background Depth, Keep Original Background, Light Source Direction, Light Reference, Light Source Strength, Seed, Output Format, Wait for Result*, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Replace Background and Relight"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Turn a sketch or line drawing into a finished image guided by a prompt (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Prompt*, Control Strength, Negative Prompt, Style Preset, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Sketch to Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Create a new image that keeps the structure of an input image, guided by a prompt (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Prompt*, Control Strength, Negative Prompt, Style Preset, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Structure to Image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new image from a prompt in the style of a reference image (5 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Style Image*, Prompt*, Negative Prompt, Aspect Ratio, Fidelity, Style Preset, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Style Guide"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Restyle an image with the look of a second image while keeping its content (8 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Init Image*, Style Image*, Prompt, Negative Prompt, Style Strength, Composition Fidelity, Change Strength, Seed, Output Format, Output File Name",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Style Transfer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the number of credits left on the Stability AI account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Balance"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the user and organizations behind the connected Stability AI API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the legacy v1 engines available to the connected account, for use as the Engine ID in Text to Image.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Engines"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Generate images from a text prompt with the legacy SDXL 1.0 engine. For newer models use Generate Image.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, cfg_scale, height, width, samples, steps, weight, clip_guidance_preset, style_preset, Engine ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Text to Image"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://platform.stability.ai/account/keys",
+    "listPulls": "Engines",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Generate Image; Image to Image; Generation Result; Erase Object; Inpaint; Outpaint; Remove Background; Sketch to Image; Structure to Image; Style Guide; Style Transfer; Account Balance; Account Details; Text to Image",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Upscale Image; Creative Upscale; and Replace; and Recolor; Replace Background and Relight",
+    "setupInstructions": [
+      "Create or copy an API key at https://platform.stability.ai/account/keys. API Key:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key*",
+    "whatItDoes": "Stability AI makes Stable Diffusion image-generation models."
+  }
+}

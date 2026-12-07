@@ -1,0 +1,103 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "azure-openai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Azure OpenAI",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "AI & Media",
+    "apDescription": "Powerful AI tools from Microsoft",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-azure-openai",
+    "apPiece": "azure-openai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/azure-openai",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "https://<resource name>.openai.azure.com/",
+        "label": "Endpoint"
+      },
+      {
+        "help": "Use the Azure Portal to browse to your OpenAI resource and retrieve an API key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Ask GPT",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.resourceName}.openai.azure.com",
+      "connectionFields": [
+        {
+          "description": "The resource name in your endpoint: https://<resource>.openai.azure.com",
+          "name": "resourceName",
+          "required": true,
+          "secret": false,
+          "title": "Azure resource name"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Azure OpenAI API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "api-key": "${apiKey}"
+      },
+      "source": "hand-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/openai/models?api-version=2024-10-21",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/azure-openai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Ask ChatGPT anything you want!",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Deployment Name*, Question*, Temperature, Maximum Tokens*, Top P, Frequency penalty, Presence penalty, Memory Key, Roles",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask GPT"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://<resource",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Ask GPT",
+    "onKeysList": "Yes - Section C (AI keys)",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Endpoint: https://<resource name>.openai.azure.com/ API Key: Use the Azure Portal to browse to your OpenAI resource and retrieve an API key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Endpoint*, API Key*",
+    "whatItDoes": "Azure OpenAI gives businesses OpenAI's models (like GPT) hosted inside Microsoft's Azure cloud for enterprise compliance."
+  }
+}

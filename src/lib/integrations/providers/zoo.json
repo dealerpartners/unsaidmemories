@@ -1,0 +1,778 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "zoo",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Zoo",
+  "notes": {
+    "actionsCount": "81",
+    "apCategory": "AI & Media",
+    "apDescription": "Generate and iterate on 3D models from text descriptions using ML endpoints.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-zoo",
+    "apPiece": "zoo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zoo",
+    "apVersion": "0.1.8",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library; Operations & Orders; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Zoo API Key (Bearer Token).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Iterate CAD Model; Give Model Feedback; Create API Token; Update Organization; Create Organization; Add Organization Member; Update Organization Payment Info; Create Organization Payment Info; Update Organization Subscription; Create Organization Subscription; Update User Payment Info; Create User Payment Info; Update User Subscription; Create User Subscription; Create Service Account; Create Shortlink; Update Shortlink; Update User; Update Privacy Settings",
+    "canDelete": "Delete API Token; Delete Organization Payment Info; Delete User Payment Info; Delete Service Account; Delete Shortlink; Delete User",
+    "canRead": "Generate CAD Model; KCL Code Completions; List CAD Models; Get CAD Model; Get Async Operation; List Organization API Calls; Get Organization API Call; List User API Calls; Get User API Call; List API Tokens; Get API Token; Get Center of Mass; Convert CAD File; Get Density; Get Mass; Get Surface Area; Get Volume; Get OpenAPI Schema; Return Pong; Send Modeling Command; Get Organization; List Organization Members; Get Organization Member; Get Organization Payment Info; Get Organization Balance; List Organization Invoices; List Organization Payment Methods; Get Organization Subscription; Get User Payment Info; Get User Balance; List User Invoices; List User Payment Methods; Get User Subscription; List Service Accounts; Get Service Account; List Organization Shortlinks; List User Shortlinks; Convert Angle; Convert Area; Convert Current; Convert Energy; Convert Force; Convert Frequency; Convert Length; Convert Mass; Convert Power; Convert Pressure; Convert Temperature; Convert Torque; Convert Volume; Get User; Get Extended User Info; Get OAuth2 Providers; Get User Organization; Get Privacy Settings; Get User Session",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/zoo.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a 3D model from text prompt",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Output Format*, Include KCL Output, Prompt",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate CAD Model"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get code completions for KCL (Kernel Configuration Language)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Temperature, Max Tokens, Stop Sequences",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "KCL Code Completions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new iteration of an existing 3D model",
+        "direction": "Your app -> service (writes)",
+        "fields": "Prompt*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Iterate CAD Model"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a list of your generated 3D models",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List CAD Models"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a specific 3D model",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get CAD Model"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Provide feedback on a generated 3D model",
+        "direction": "Your app -> service (writes)",
+        "fields": "Model ID*, Feedback Type*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Give Model Feedback"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of an asynchronous operation",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Operation ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Async Operation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List API calls made by your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Organization API Calls"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details of a specific API call made by your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Organization API Call"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List API calls made by your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List User API Calls"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve details of a specific API call made by your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all API tokens for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List API Tokens"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new API token for your user account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Token Name*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create API Token"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a specific API token",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Token*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get API Token"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an API token from your user account",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Token*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Delete API Token"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Calculate the center of mass of a CAD file",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CAD File*, Source Format",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Center of Mass"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert a CAD file from one format to another",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CAD File*, Source Format*, Output Format*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert CAD File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Calculate the density of a CAD file",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CAD File*, Source Format, Material Mass*, Material Mass Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Density"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Calculate the mass of a CAD file",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CAD File*, Source Format, Material Density*, Material Density Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Mass"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Calculate the surface area of a CAD file",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CAD File*, Source Format",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Surface Area"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Calculate the volume of a CAD file",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "CAD File*, Source Format",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Volume"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the OpenAPI schema for the Zoo API",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get OpenAPI Schema"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Health check endpoint that returns \"pong\"",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Return Pong"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a command to the modeling WebSocket endpoint",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Command*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send Modeling Command"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details of your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update your organization details",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all members of your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Organization Members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new member to your organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Role*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Organization Member"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get details of a specific organization member",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Organization Member"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve payment information for your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Organization Payment Info"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update payment information for your organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment Method ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Organization Payment Info"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create payment information for your organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment Method ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Organization Payment Info"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete payment information for your organization",
+        "direction": "Your app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Organization Payment Info"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve the current balance for your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Organization Balance"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all invoices for your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Organization Invoices"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all payment methods for your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Organization Payment Methods"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve the current subscription for your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Organization Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the subscription for your organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Organization Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new subscription for your organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Organization Subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve payment information for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Payment Info"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update payment information for your user account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment Method ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User Payment Info"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create payment information for your user account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment Method ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User Payment Info"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete payment information for your user account",
+        "direction": "Your app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User Payment Info"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the current balance for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Balance"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all invoices for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List User Invoices"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all payment methods for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List User Payment Methods"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the current subscription for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update the subscription for your user account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User Subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new subscription for your user account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all service accounts for your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Service Accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new service account for your organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Service Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details of a specific service account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Token*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Service Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a service account from your organization",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Token*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Service Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all shortlinks for your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Organization Shortlinks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all shortlinks for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List User Shortlinks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new shortlink for your user account",
+        "direction": "Your app -> service (writes)",
+        "fields": "URL*, Key",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Shortlink"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing shortlink",
+        "direction": "Your app -> service (writes)",
+        "fields": "Key*, URL*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Update Shortlink"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing shortlink",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Key*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Delete Shortlink"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert angle measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Angle"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert area measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Area"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert electrical current measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Current"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert energy measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Energy"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert force measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Force"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert frequency measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Frequency"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert length measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Length"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert mass measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Mass"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert power measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Power"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert pressure measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Pressure"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert temperature measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Temperature"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert torque measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Torque"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert volume measurements between different units",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Value*, Input Unit*, Output Unit*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Volume"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve your user information",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update your user information",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name, Email",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete your user account",
+        "direction": "Your app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve extended information about your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Extended User Info"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the OAuth2 providers available for your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get OAuth2 Providers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the organization associated with your user account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get your user privacy settings",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Privacy Settings"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update your user privacy settings",
+        "direction": "Your app -> service (writes)",
+        "fields": "Privacy Settings*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Update Privacy Settings"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get details about a specific user session",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session Token*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Session"
+      }
+    ],
+    "listPulls": "CAD Models; Organization API Calls; User API Calls; API Tokens; Mass; Organization Members; Organization Invoices; Organization Payment Methods; User Invoices; User Payment Methods; Service Accounts; Organization Shortlinks; User Shortlinks",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Generate CAD Model; KCL Code Completions; CAD Model; Async Operation; Organization API Call; User API Call; API Token; Center of Mass; Convert CAD File; Density; Surface Area; Volume; OpenAPI Schema; Return Pong; Send Modeling Command; Organization; Organization Member; Organization Payment Info; Organization Balance; Organization Subscription; User Payment Info; User Balance; User Subscription; Service Account; Convert Angle; Convert Area; Convert Current; Convert Energy; Convert Force; Convert Frequency; Convert Length; Convert Mass; Convert Power; Convert Pressure; Convert Temperature; Convert Torque; Convert Volume; User; Extended User Info; OAuth2 Providers; User Organization; Privacy Settings; User Session",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Zoo API Key (Bearer Token)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Zoo generates and edits 3D CAD models from text with AI."
+  }
+}

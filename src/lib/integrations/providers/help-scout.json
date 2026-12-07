@@ -1,0 +1,168 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "help-scout",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Help Scout",
+  "notes": {
+    "actionsCount": "9",
+    "apAuthorizeUrl": "https://secure.helpscout.net/authentication/authorizeClientApplication",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-help-scout",
+    "apPiece": "help-scout",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/help-scout",
+    "apTokenUrl": "https://api.helpscout.net/v2/oauth2/token",
+    "apVersion": "0.3.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Mailboxes / Messages; Marketing & Social / CRM & Contacts Segments; Support; Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "App ID, App Secret",
+    "canCreate": "Create Conversation; Send Reply; Add Note; Create Customer; Update Customer Properties",
+    "canRead": "Find Conversation; Find Customer; Find User",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsInstant": "Conversation Created; Conversation Assigned; New Customer; Tags Updated",
+    "howToGetClient": "Help Scout: Your Profile > My Apps > Create My App; enter redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/help-scout.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Start a new conversation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mailbox*, Subject*, Customer Email*, Conversation Type, From User, Thread Type*, Conversation Status*, Body*, Assigned User, Tags, CC, BCC, Imported",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sends a reply in an existing conversation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation, Reply Text*, Customer Email*, Draft, Conversation Status, User (who adds the reply), CC (emails), BCC (emails)",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Reply"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a note to a conversation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation, Note Text*, User",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Add Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new customer to Help Scout.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Phone, Photo URL, Job Title, Location, Background, Age, Gender, Organization, Social Profile URLs",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates customer's properties.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Customer Properties*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer Properties"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Finds an existing conversation using provided filter.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subject, Mailbox, Status, Assigned User, Email, Tags, Custom Query",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Conversation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a customer by email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user by email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new conversation is started in a mailbox.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Conversation Created"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a conversation is assigned to a user.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Conversation Assigned"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when tags on a conversation are modified.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tags Updated"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Conversation; Customer; User",
+    "nango": "helpscout-mailbox",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/helpscout-mailbox/callback",
+    "registerPortal": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+    "setupInstructions": [
+      "1. Click on your profile icon at the top right and select **Your Profile**. 2. Go to **My Apps** and click on **Create App**. 3. Provide **App Name** and use below redirect URL. 4. Copy the **App ID** and **App Secret**, and provide them as the **Client ID** and **Client Secret**, respectively."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/helpscout-mailbox",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "whatItDoes": "Help Scout is customer-support software with a shared inbox and knowledge base."
+  }
+}

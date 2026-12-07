@@ -1,0 +1,255 @@
+{
+  "api_base_url": "https://api.openai.com",
+  "category": "other",
+  "code": "openai",
+  "docs_url": "https://nango.dev/docs/integrations/all/openai",
+  "is_enabled": true,
+  "name": "OpenAI",
+  "notes": {
+    "actionsCount": "19",
+    "apCategory": "AI & Media",
+    "apDescription": "Chat, images, audio and embeddings from OpenAI models.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-openai",
+    "apPiece": "openai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/openai",
+    "apVersion": "0.13.2",
+    "appModules": "Any screen (works on input you give it); Calendar / Mailboxes (meeting notes); Catalog & Design > Studio / My library; Files / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Go to https://platform.openai.com/api-keys 2. Click **Create new secret key** and copy it. Add credit to your OpenAI account first, or every request fails with a 429 quota error.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Ask Assistant (Deprecated); Upload File",
+    "canDelete": "Delete File",
+    "canRead": "Ask ChatGPT; Vision Prompt; Extract Structured Data; Moderate Text; Analyze Text Sentiment; Create Embedding; Search Embeddings; Generate Image; Edit Image; Text-to-Speech; Transcribe Audio; Translate Audio; List Files; Find File; List Models",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.openai.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your OpenAI account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/models",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/openai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send a question or instruction to an OpenAI model and get a reply.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Question*, Maximum Tokens*, Conversation Memory ID, Markdown, Temperature, Top P, Frequency Penalty, Presence Penalty, Roles",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask ChatGPT"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send a question to an assistant you set up in OpenAI.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Assistant*, Question*, Conversation Memory ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask Assistant (Deprecated)"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Ask a question about an image and get a text reply.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Question*, Maximum Tokens, Detail, Temperature, Top P, Frequency Penalty, Presence Penalty, Roles",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Vision Prompt"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Pull the fields you define out of a block of text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text*, Fields*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Structured Data"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Check text against OpenAI's rules on hate, violence and similar harm.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Moderate Text"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Label text as positive, negative or neutral.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Analyze Text Sentiment"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Turn text into a vector for semantic search or clustering.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text*, Vector Dimensions, User ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Embedding"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rank a list of texts by how closely they match a query.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Query*, Documents*, Max Results",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search Embeddings"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create an image from a text description.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Prompt*, Size, Quality",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Change an image by describing the edit.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Prompt*, Size, Quality, Mask",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Edit Image"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Turn text into a spoken audio file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Model*, Voice*, Audio Format*, Speed, File Name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Text-to-Speech"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Turn speech in an audio file into text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audio*, Language",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Transcribe Audio"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Turn speech in any language into English text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audio*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Translate Audio"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file for assistants, batch jobs, vision or fine-tuning.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, Purpose*, File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the files in your OpenAI account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Purpose, Max Results",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Look up files in your OpenAI account by exact name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Name*, Purpose",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a file you uploaded to OpenAI.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "File ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the models your OpenAI account can use.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Models"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://platform.openai.com/api-keys",
+    "listPulls": "Embeddings; Files; Models",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Ask ChatGPT; Vision Prompt; Extract Structured Data; Moderate Text; Analyze Text Sentiment; Generate Image; Edit Image; Text-to-Speech; Transcribe Audio; Translate Audio; File",
+    "nango": "openai",
+    "nangoAuthMode": "API_KEY",
+    "onKeysList": "Yes - Section C (AI keys)",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Create Embedding",
+    "setupInstructions": [
+      "To get your API key: 1. Go to https://platform.openai.com/api-keys 2. Click **Create new secret key** and copy it. Add credit to your OpenAI account first, or every request fails with a 429 quota error."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/openai",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "OpenAI makes ChatGPT and the GPT models, plus image generation, speech, and embeddings."
+  }
+}

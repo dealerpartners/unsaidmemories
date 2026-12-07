@@ -1,0 +1,107 @@
+{
+  "api_base_url": "https://platform.devtest.ringcentral.com",
+  "category": "other",
+  "code": "ring-central-sandbox",
+  "docs_url": "https://nango.dev/docs/integrations/all/ring-central-sandbox",
+  "is_enabled": true,
+  "name": "RingCentral (Sandbox)",
+  "notes": {
+    "actionsCount": 4,
+    "activepiecesMatch": "RingCentral",
+    "apiBaseUrl": "https://platform.devtest.ringcentral.com",
+    "appModules": "Mailboxes / Messages; Calendar / Mailboxes (meeting notes)",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Teammate / role",
+    "canDelete": "Teammate / role",
+    "canRead": "Contact / company / deal",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://platform.devtest.ringcentral.com/restapi/oauth/authorize",
+      "baseUrl": "https://platform.devtest.ringcentral.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://platform.devtest.ringcentral.com/restapi/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "contacts; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/ring-central-sandbox.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches the list of external contacts from RingCentral",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches the list of users from RingCentral",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new external contact in RingCentral.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a user in RingCentral",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a user in RingCentral",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves information about the current RingCentral account/company.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company-info"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "ring-central-sandbox",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/ring-central-sandbox",
+    "setupInstructions": [
+      "RingCentral (Sandbox) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A RingCentral (Sandbox) window opens. Sign in with the RingCentral (Sandbox) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/ring-central-sandbox",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "whatItDoes": "RingCentral is cloud business phone, messaging and video (test environment)."
+  }
+}

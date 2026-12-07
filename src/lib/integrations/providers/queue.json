@@ -1,0 +1,80 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "queue",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Queue",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Technical & Automation",
+    "apDescription": "A piece that allows you to push items into a queue, providing a way to throttle requests or process data in a First-In-First-Out (FIFO) manner.",
+    "apPackage": "@activepieces/piece-queue",
+    "apPiece": "queue",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/queue",
+    "apVersion": "0.2.1",
+    "appModules": "None (workflow utility / custom call only)",
+    "auth_mode": null,
+    "canCreate": "Push to Queue",
+    "canDelete": "Pull items from queue; Clear queue",
+    "canRead": "Peek at Queue; Get Queue Size",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/queue.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Push item to queue",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Queue Name*, Items*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Push to Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Pull items from queue",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Queue Name*, Number of items*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Pull items from queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read the oldest items in a queue without removing them",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Queue Name*, Number of items",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Peek at Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Count the items waiting in a queue",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Queue Name*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Queue Size"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clears all items inside a queue",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Queue Name*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Clear queue"
+      }
+    ],
+    "loginType": "No authentication",
+    "lookupOnly": "Peek at Queue; Queue Size",
+    "nango": null,
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "whatItDoes": "Built-in helper that pushes items into a queue for later processing."
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "api_base_url": "https://api.attio.com",
+  "category": "other",
+  "code": "attio",
+  "docs_url": "https://nango.dev/docs/api-integrations/attio",
+  "is_enabled": true,
+  "name": "Attio",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Modern, collaborative CRM platform built to be fully customizable and real-time.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-attio",
+    "apPiece": "attio",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/attio",
+    "apVersion": "0.3.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Record; Update Record; Create List Entry; Update List Entry; Create Note; Create Task; Update Task",
+    "canDelete": "Delete Task",
+    "canRead": "Find Record; Get Record; Find List Entry; Get Call Transcript; List Tasks; Get Task",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.attio.com/authorize",
+      "baseUrl": "https://api.attio.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.attio.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Record Created; Record Updated; List Entry Created; List Entry Updated; Call Recording Created",
+    "howToGetClient": "Attio developer dashboard (build.attio.com) > create app > OAuth: redirect URI and scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/attio.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new record such as peron,company or deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, Object Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing record with new attribute values.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, Record ID*, Object Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for records in Attio using filters and return matching results.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object*, Record ID, Object Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single record by ID and return its normalized attribute values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object*, Record ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a record to a specified list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Parent Object*, Parent Record ID*, List Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create List Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the attributes of an existing entry in a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Entry ID*, List Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update List Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for entries in a specific list in Attio using filters and return matching results.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List*, List Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find List Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new note on a record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parent Object*, Parent Record ID*, Title*, Format*, Content*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetches the full transcript for a given call recording.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*, Call Recording*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call Transcript"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task in Attio, optionally linked to a record and assigned to a member.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Content*, Deadline, Mark as Completed, Linked Object, Linked Record, Assignee Email",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List tasks with optional filters by linked record, assignee, or completion status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Linked Object, Linked Record, Assignee, Completion Status",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Tasks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fetch a single task by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete a task by its ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update an existing task in Attio.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Task Content, Deadline, Completion Status, Linked Object, Linked Record, Assignee Email",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record such as person,company or deal is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Record Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing record is updated (people, companies, deals, etc.).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Record Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new entry is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Entry Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing entry is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Entry Updated"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a call recording finishes and its media upload is complete.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Recording Created"
+      }
+    ],
+    "keySource": "https://app.attio.com",
+    "listPulls": "List Entry; Tasks",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Record; Call Transcript; Task",
+    "nango": "attio",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/attio/callback",
+    "registerPortal": "https://build.attio.com",
+    "searchOnly": "Record",
+    "setupInstructions": [
+      "To use Attio, you need to generate an Access Token: 1. Login to your Attio account at https://app.attio.com. 2. From the dropdown beside your workspace name, click Workspace settings. 3. Click the Developers tab. 4. Click on the \"New Access Token\" button. 5. Set the appropriate Scopes for the integration. 6. Copy the generated Access Token."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/attio/how-to-register-your-own-attio-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "5",
+    "userFields": "Access Token",
+    "whatItDoes": "Attio is a modern, highly customizable CRM popular with startups."
+  }
+}

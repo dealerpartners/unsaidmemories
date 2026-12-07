@@ -1,0 +1,83 @@
+{
+  "api_base_url": "https://${connectionConfig.region}",
+  "category": "payroll",
+  "code": "connecteam",
+  "docs_url": "https://nango.dev/docs/api-integrations/connecteam",
+  "is_enabled": true,
+  "name": "Connecteam",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}",
+    "appModules": "Workspace > Staff; Calendar; Mailboxes / Messages",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Connecteam API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/connecteam.png",
+    "iconSource": "mixed",
+    "keySource": "https://developer.connecteam.com/docs/api-access",
+    "loginType": "API key",
+    "nango": "connecteam",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/connecteam",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Connecteam, you need:",
+      "1. Region \u2014 the Connecteam API host for the data location of  account.",
+      "2. API Key \u2014 a Connecteam API key.",
+      "This guide will show you how to get them.",
+      "Prerequisites",
+      "- A Connecteam account on the Expert plan or higher, with API access. See API access (https://developer.connecteam.com/docs/api-access).",
+      "- You must be the account owner: only account owners can create and manage API keys.",
+      "Step 1: Find  region",
+      "Check the address of the Connecteam app you log in to and select the matching value:",
+      "| Region | App you log in to | Value to select |",
+      "|--------|-------------------|-----------------|",
+      "| Global | app.connecteam.com | api.connecteam.com |",
+      "| Australia | app-au.connecteam.com | api-au.connecteam.com |",
+      "See Australian clients (https://developer.connecteam.com/docs/australian-clients) for details.",
+      "Step 2: Create an API key",
+      "1. Log in to Connecteam as the account owner.",
+      "2. Click  admin name in the top-right corner and select Integrations.",
+      "3. In the Integration center, open the API keys tab and click Add API key.",
+      "4. Enter a Key name. The expiry date and time are optional.",
+      "5. Click Create key.",
+      "6.  new key appears in the list. Click the copy icon next to it to copy the API key.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Connecteam.",
+      "2. Select  Region and enter  API Key in the designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Connecteam."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/connecteam/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Region",
+    "whatItDoes": "Connecteam is an app for managing deskless employees (scheduling, time clock, chat)."
+  }
+}

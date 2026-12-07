@@ -1,0 +1,386 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-excel-365",
+  "docs_url": "https://nango.dev/docs/integrations/all/microsoft-excel",
+  "is_enabled": true,
+  "name": "Microsoft Excel",
+  "notes": {
+    "actionsCount": "33",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Data",
+    "apDescription": "Spreadsheet software by Microsoft",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-excel-365",
+    "apPiece": "microsoft-excel-365",
+    "apScopes": "Files.ReadWrite Sites.ReadWrite.All offline_access openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-excel-365",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.8.5",
+    "appModules": "CRM & Contacts > Parties (data check); Files / My library",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Append Row to Worksheet; Append Multiple Rows; Update Worksheet Rows; Add a Worksheet to a Workbook; Create Table; Append Rows to a Table; Convert to Range; Create Workbook; Create Worksheet; Copy Worksheet; Rename Worksheet",
+    "canDelete": "Clear Worksheet; Delete Worksheet; Delete Workbook; Delete Table; Clear Column by Index; Clear Cells by Range; Clear Row by ID; Delete Row",
+    "canRead": "Get Worksheets; Get Worksheet Rows; Get Workbooks; Get Worksheet Columns; Get Table Rows; Get Table Columns; Lookup Table Column; Find Row; Find Workbook; Find Worksheet; Get Cells in Range; Get Row by ID; Get Worksheet by ID",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Row; New Row in Table; New Worksheet; Updated Row",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-excel-365.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Append row of values to a worksheet",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Does the first row contain headers?*, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Append Row to Worksheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Appends multiple row of values to a worksheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Values*, Markdown, Filter Column, Filter Type, Filter Value",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Append Multiple Rows"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve worksheets from a workbook",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Return All, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Worksheets"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve rows from a worksheet",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Range, Header Row, First Data Row, Use Filters ?, Filter",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Worksheet Rows"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update a row in a worksheet",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Row number*, Does the first row contain headers?*, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Worksheet Rows"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Clear a worksheet",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Range",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clear Worksheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a worksheet in a workbook",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Worksheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a list of workbooks",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Workbooks"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List columns of a worksheet.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Worksheet Columns"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a workbook",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Workbook"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Add a worksheet to a workbook",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add a Worksheet to a Workbook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List rows of a table in a worksheet",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Table Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List columns of a table in a worksheet",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Table Columns"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a table in a worksheet",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Select Range*, Range, Has Headers*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a table from a worksheet",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Table"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Lookup a value in a table column in a worksheet",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*, Lookup Column*, Lookup Value*, Return All Matches",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Lookup Table Column"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Append rows to a table",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Append Rows to a Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Converts a table to a range",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert to Range"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new workbook at the specified location",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Workbook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clear contents/formatting of a column by its index.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Column Index*, Clear Type*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clear Column by Index"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clear a block of cells (range) content or formatting.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Range*, Clear Type*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clear Cells by Range"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clear contents/formatting of an entire row by its ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Row Number*, Clear Type*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clear Row by ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an entire row from a worksheet by its row number.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Row Number*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Row"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Add a new worksheet (tab) to an existing workbook with optional default headers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet Name, Headers",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Worksheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Duplicate a worksheet into a new worksheet, in the same workbook or a different one. Copies values, formulas, and number formats.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Folder, Workbook*, Worksheet*, Destination Workbook, New Worksheet Name, Copy Mode*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy Worksheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Locate a row by specifying a lookup column and value (e.g. find a row where \u201cID\u201d = 123).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*, Lookup Column*, Lookup Value*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds an existing workbook by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, File Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Workbook"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds an existing worksheet by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet Name*, Exact Match",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Worksheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the values in a given cell range (e.g., \u201cA1:C10\u201d).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Range*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Cells in Range"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the entire content of a row by its row ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, Table*, Row ID (Index)*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Row by ID"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve metadata of a worksheet by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Worksheet by ID"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Change the name of an existing worksheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Excel File Source*, Sharepoint Site, Sharepoint Document Library, Workbook*, Worksheet*, New Worksheet Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Rename Worksheet"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a new row is added, and it can include existing rows as well.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new row is added to a table within a worksheet.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Row in Table"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new worksheet is created in a workbook.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Worksheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a row (in a worksheet) is added or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated Row"
+      }
+    ],
+    "listPulls": "Worksheets; Workbooks; Worksheet Columns; Table Rows; Table Columns",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Worksheet Rows; Table Column; Row; Workbook; Worksheet; Cells in Range; Row by ID; Worksheet by ID",
+    "nango": "microsoft-excel",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft-excel/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/microsoft-excel",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "Microsoft Excel 365 is the online version of Excel, the world's most used spreadsheet."
+  }
+}

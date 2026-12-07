@@ -1,0 +1,111 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "omnihr",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Omnihr",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Operations",
+    "apDescription": "Smart, all-in-one HR platform for managing employees, time tracking, and HR workflows",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-omnihr",
+    "apPiece": "omnihr",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/omnihr",
+    "apVersion": "0.2.3",
+    "appModules": "Any screen (works on input you give it); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Enter your OmniHR credentials to authenticate:",
+        "label": "Username"
+      },
+      {
+        "help": "Your OmniHR email address",
+        "label": "Password"
+      },
+      {
+        "help": "Your OmniHR password",
+        "label": "Origin"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Generate Report",
+    "canRead": "Get Employee System ID by Email; Get Employee Details by System ID; Get Employee Organizational Chart; Get Employee Direct Reports",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/omnihr.png",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Searches for an employee by email and returns their system ID and user ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Employee Email*, Employment Statuses*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Employee System ID by Email"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves detailed employee information using their system ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "System ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Employee Details by System ID"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves employee organizational relationships including the complete management chain, direct reports, and peers",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "System ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Employee Organizational Chart"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves a list of employees who directly report to the specified employee",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Employee Direct Reports"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate Custom Report. For Snapshot report templates, optionally generate the report as of a past date",
+        "direction": "Your app -> service (writes)",
+        "fields": "Report Template*, Snapshot Options, Map Field Names",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Report"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Employee Direct Reports",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Employee Details by System ID; Employee Organizational Chart",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Employee System ID by Email",
+    "setupInstructions": [
+      "Enter your OmniHR credentials to authenticate: Username: Your OmniHR email address Password: Your OmniHR password Origin: Your OmniHR origin URL"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Username*, Password*, Origin*",
+    "whatItDoes": "Omni HR is an all-in-one HR platform for employees, time, and payroll."
+  }
+}

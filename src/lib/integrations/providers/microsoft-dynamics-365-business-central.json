@@ -1,0 +1,125 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-dynamics-365-business-central",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Dynamics 365 Business Central",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Finance",
+    "apDescription": "All-in-one business management solution by Microsoft.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-dynamics-365-business-central",
+    "apPiece": "microsoft-dynamics-365-business-central",
+    "apScopes": "https://api.businesscentral.dynamics.com/user_impersonation https://api.businesscentral.dynamics.com/Financials.ReadWrite.All openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-dynamics-365-business-central",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.3.2",
+    "appModules": "Accounting & Finance",
+    "authFields": [
+      {
+        "help": "Name of the environment to connect to, e.g. 'Production' or 'Sandbox'. Environment names can be found in the Business Central Admin Center.",
+        "label": "Environment"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create Record; Update Record",
+    "canDelete": "Delete Record",
+    "canRead": "Get Record; Search Records",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsPolled": "New or Updated Record",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-dynamics-365-business-central.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Record Type*, Record Fields*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an existing record.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Company*, Record Type*, Record ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the details of a record by it's ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company*, Record Type*, Record ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Record Type*, Record ID*, Record Fields*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a list of records.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company*, Record Type*, Markdown, Filter Fields*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Search Records"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is added or modified.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "New or Updated Record"
+      }
+    ],
+    "listPulls": "Records",
+    "liveRequirements": "Paid dev account (Free, self-signup for a [Microsoft account](https://account.microsoft.com/account) and [Azure account](https://azure.microsoft.com/free).); Paid test account (Free Microsoft account can be used for testing.); Partnership; Security audit",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Record",
+    "nango": "microsoft-business-central",
+    "nangoAuthMode": "OAUTH2_CC",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft-business-central/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [
+      "Name of the environment to connect to, e.g. 'Production' or 'Sandbox'. Environment names can be found in the Business Central Admin Center."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/microsoft-business-central",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Cloud Environment (user enters at connect), Environment (user enters at connect)",
+    "whatItDoes": "Dynamics 365 Business Central is Microsoft's ERP for small and mid-size companies (finance, sales, inventory)."
+  }
+}

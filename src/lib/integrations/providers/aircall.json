@@ -1,0 +1,189 @@
+{
+  "api_base_url": "https://api.aircall.io",
+  "category": "other",
+  "code": "aircall",
+  "docs_url": "https://nango.dev/docs/integrations/all/aircall",
+  "is_enabled": true,
+  "name": "Aircall",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Communication",
+    "apLoginType": "BASIC_AUTH",
+    "apPackage": "@activepieces/piece-aircall",
+    "apPiece": "aircall",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/aircall",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "You can create API key by naviagting to **Integrations & API** menu.",
+        "label": "API ID"
+      },
+      {
+        "help": null,
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Comment a Call; Create a Contact; Tag a Call; Update Contact",
+    "canRead": "Find Call; Find Contact; Get Call",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://dashboard.aircall.io/oauth/authorize",
+      "baseUrl": "https://api.aircall.io",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.aircall.io/v1/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Call Ended; New Contact; New Note; New Number Created; New SMS",
+    "howToGetClient": "Apply for OAuth credentials as an Aircall tech partner (developer account). Marketplace apps must use OAuth; you provide an install URI and redirect URI.",
+    "icon": "https://cdn.activepieces.com/pieces/aircall.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment (note) to a specific call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Call*, Comment Content*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Comment a Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Phone Numbers*, First Name, Last Name, Company Name, Information, Email Addresses",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create a Contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Finds specific call based on provided filter.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call Direction, Phone Number, Tags",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds contact based on phone or email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Phone Number, Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieves details about a specific call.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add tags to a specific call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Call*, Tags",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag a Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, First Name, Last Name, Company Name, Information",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a call ends.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Ended"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new note is added to a call.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new number is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Number Created"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new SMS message is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New SMS"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/aircall-basic/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Username & password",
+    "loginTypes": [
+      "Username & password"
+    ],
+    "lookupOnly": "Call; Contact; Call",
+    "nango": "aircall",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/aircall/callback",
+    "registerPortal": "https://developer.aircall.io/docs/oauth",
+    "setupInstructions": [
+      "You can create API key by naviagting to **Integrations & API** menu."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/aircall",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "Username, Password",
+    "whatItDoes": "Aircall is a cloud phone system for sales and support teams, giving them business phone numbers, call logging, and CRM-connected calling."
+  }
+}

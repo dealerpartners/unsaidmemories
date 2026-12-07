@@ -1,0 +1,84 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "baremetrics",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Baremetrics",
+  "notes": {
+    "actionsCount": "4",
+    "apAuthorizeUrl": "https://app.baremetrics.com/oauth/authorize",
+    "apCategory": "Data",
+    "apDescription": "Analytics and metrics platform for subscription businesses. Create customers, plans, and subscriptions to track your revenue and customer data.",
+    "apLoginType": "OAUTH2 OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-baremetrics",
+    "apPiece": "baremetrics",
+    "apScopes": "read write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/baremetrics",
+    "apTokenUrl": "https://app.baremetrics.com/oauth/token",
+    "apVersion": "0.0.9",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Customer; Create Plan; Create Subscription; Update Customer",
+    "capability": "Data",
+    "customApiCall": "No",
+    "howToGetClient": "Not self-serve: email Baremetrics support explaining the use case to request OAuth access; they issue the credentials.",
+    "icon": "https://cdn.activepieces.com/pieces/baremetrics.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer record",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source*, Customer ID*, Name, Email, Notes, Created Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new plan for use when creating or updating subscriptions",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source*, Plan ID*, Plan Name*, Currency*, Amount*, Interval*, Interval Count*, Trial Duration, Trial Duration Unit",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Plan"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new subscription for a customer on a plan",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source*, Subscription ID*, Start Date*, Cancellation Date, Customer*, Plan*, Quantity, Discount, Addons",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates the basic information stored on a customer",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source*, Customer*, Name, Email, Notes, Created Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      }
+    ],
+    "loginType": "OAuth 2.0 or API key",
+    "loginTypes": [
+      "OAuth 2.0",
+      "API key"
+    ],
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://developers.baremetrics.com/reference/oauth",
+    "setupInstructions": [
+      "API key found in Baremetrics Settings area"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Baremetrics shows subscription-business metrics like MRR, churn, and lifetime value."
+  }
+}

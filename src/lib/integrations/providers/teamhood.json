@@ -1,0 +1,154 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "teamhood",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Teamhood",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Operations",
+    "apDescription": "Visual project management for boards, tasks, and timelogs in Teamhood.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-teamhood",
+    "apPiece": "teamhood",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/teamhood",
+    "apVersion": "0.1.2",
+    "appModules": "Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Connect your Teamhood account to use this piece. **How to get your credentials:** 1. Log in to your Teamhood account at https://app.teamhood.com. 2. Open **Settings \u2192 Integrations \u2192 Teamhood API**. 3. Copy your API key. 4. Your **API URL** is shown on the same page. It looks like \\`https://api-YOURTENANT.teamhood.com\\` \u2014 replace \\`YOURTENANT\\` with the subdomain from the URL you use to log in.",
+        "label": "API URL"
+      },
+      {
+        "help": "Your tenant-specific Teamhood API URL (e.g. https://api-YOURTENANT.teamhood.com).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Item; Update Item; Create Board Row",
+    "canDelete": "Delete Item",
+    "canRead": "Get Item; Find Items; List Users",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Item; Updated Item; Item Completed",
+    "icon": "https://cdn.activepieces.com/pieces/teamhood.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new item (task) in a Teamhood board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Board*, Title*, Description, Row, Status, Assignee, Owner, Start Date, Due Date, Estimation (hours), Budget, Progress (%), Is Milestone, Mark as Completed, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing Teamhood item. Only fields you fill in will be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Board, Item*, Title, Description, Row, Status, Assignee, Start Date, Due Date, Estimation (hours), Budget, Progress (%), Completed, Archived, Is Milestone, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single Teamhood item by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Board, Item*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a Teamhood item.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workspace*, Board, Item*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for Teamhood items using filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace, Board, Row, Status, Assignee, Owner, Completion Status, Created Since, Modified Since, Completed Since, Include Sub-items, Max Results, Skip",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Items"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new horizontal swimlane row on a Teamhood board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Board*, Row Title*, Start Date, End Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Board Row"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all users in your Teamhood account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Users"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new item (task) is created in Teamhood.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an existing Teamhood item is modified.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a Teamhood item is marked as completed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Item Completed"
+      }
+    ],
+    "keySource": "https://app.teamhood.com",
+    "listPulls": "Items; Users",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Item",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your Teamhood account to use this piece. **How to get your credentials:** 1. Log in to your Teamhood account at https://app.teamhood.com. 2. Open **Settings \u2192 Integrations \u2192 Teamhood API**. 3. Copy your API key. 4. Your **API URL** is shown on the same page. It looks like `https://api-YOURTENANT.teamhood.com` \u2014 replace `YOURTENANT` with the subdomain from the URL you use to log in. API URL: Your tenant-specific Teamhood API URL (e.g. https://api-YOURTENANT.teamhood.com). API Key: Teamhood API key generated from Settings \u2192 Integrations \u2192 Teamhood API in Teamhood."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API URL*, API Key*",
+    "whatItDoes": "Teamhood is visual project management with Kanban boards."
+  }
+}

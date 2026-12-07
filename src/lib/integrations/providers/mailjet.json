@@ -1,0 +1,102 @@
+{
+  "api_base_url": "https://api.mailjet.com",
+  "category": "ads",
+  "code": "mailjet",
+  "docs_url": "https://nango.dev/docs/api-integrations/mailjet",
+  "is_enabled": true,
+  "name": "Mailjet",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Communication",
+    "apDescription": "Email delivery service for sending transactional and marketing emails",
+    "apLoginType": "BASIC_AUTH",
+    "apPackage": "@activepieces/piece-mailjet",
+    "apPiece": "mailjet",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mailjet",
+    "apVersion": "0.2.1",
+    "appModules": "Mailboxes",
+    "authFields": [
+      {
+        "help": "The API Key from Mailjet API Key Management.",
+        "label": "API Key"
+      },
+      {
+        "help": "The Secret Key that belongs to the API Key.",
+        "label": "Secret Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Send Email",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.mailjet.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Mailjet API Key.",
+          "name": "username",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        },
+        {
+          "description": "Your Mailjet Secret Key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/REST/myprofile",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/mailjet.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send a text, HTML or template email through Mailjet",
+        "direction": "Your app -> service (writes)",
+        "fields": "From (Email)*, From (Name), Emails of recipients*, Subject*, Text part, HTML part, Template Id, Template variables",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.mailjet.com",
+    "liveRequirements": "None listed",
+    "loginType": "Username & password",
+    "loginTypes": [
+      "Username & password"
+    ],
+    "nango": "mailjet",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect with a Mailjet API key and secret key. 1. Log in to [Mailjet](https://app.mailjet.com). 2. Open **Account settings** \u2192 **REST API** \u2192 **API Key Management (Primary and Sub-account)**, or go straight to [API keys](https://app.mailjet.com/account/apikeys). 3. Copy the **API Key** and the **Secret Key** and paste them below. If the secret is hidden, use **Generate Secret Key** and copy the new one."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/mailjet",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Username, Password",
+    "whatItDoes": "Mailjet is an email-delivery service for transactional and marketing email."
+  }
+}

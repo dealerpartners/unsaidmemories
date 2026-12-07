@@ -1,0 +1,101 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "intruder",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Intruder",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Intruder is a powerful vulnerability management platform that helps businesses identify, assess, and remediate security risks across their digital assets. With its comprehensive scanning capabilities and user-friendly interface, Intruder enables organizations to stay ahead of potential threats and maintain a robust security posture.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-intruder",
+    "apPiece": "intruder",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/intruder",
+    "apVersion": "0.1.1",
+    "appModules": "Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "API Key for Intruder. Get it from your Intruder account.",
+        "label": "Intruder API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Target; Start Scan",
+    "canRead": "Search For a Target; Search For an Issue; Search For an Issue Occurrence",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/intruder.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new target to your Intruder account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Target Address*, Tags",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Target"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Start a new scan. Optionally specify target addresses and/or tag names. If no targets or tags are provided, the scan will run on all targets.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Target Addresses, Tag Names",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Start Scan"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for targets by address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Target Address*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Search For a Target"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search for issues with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue IDs, Target Addresses, Tag Names, Severity, Snoozed",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search For an Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search for occurrences of an issue by ID with optional snoozed filter",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue ID*, Snoozed",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search For an Issue Occurrence"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "For a Target; For an Issue; For an Issue Occurrence",
+    "setupInstructions": [
+      "API Key for Intruder. Get it from your Intruder account."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Intruder API Key",
+    "whatItDoes": "Intruder scans websites and servers for security vulnerabilities."
+  }
+}

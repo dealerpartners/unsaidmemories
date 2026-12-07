@@ -1,0 +1,330 @@
+{
+  "api_base_url": "https://${connectionConfig.base_url}",
+  "category": "other",
+  "code": "connectsecure",
+  "docs_url": "https://nango.dev/docs/api-integrations/connectsecure",
+  "is_enabled": true,
+  "name": "ConnectSecure",
+  "notes": {
+    "actionsCount": 20,
+    "apiBaseUrl": "https://${connectionConfig.base_url}",
+    "appModules": "System & Personal > Audit log",
+    "auth_mode": "BASIC",
+    "canCreate": "Teammate / role",
+    "canRead": "AI text / analysis; Contact / company / deal; Employee / candidate / time; Product / inventory; Record native to this service; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.base_url}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your ConnectSecure API client ID",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your ConnectSecure API client secret",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "client-auth-token": "${base64(${connectionConfig.tenant}+${credentials.username}:${credentials.password})}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/w/authorize",
+        "headers": {},
+        "method": "POST"
+      }
+    },
+    "eventsPolled": "agents; assets; companies; compliance_master; problem_groups; users; vulnerabilities",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new user account in this tenant.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get full details for a single asset by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "get-asset"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single MSP client company by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the master list of compliance benchmark checks (e.g. CIS controls) with descriptions and remediation commands.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "get-compliance-master"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the tenant's password complexity policy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "get-password-policy"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List monitoring agents installed across assets in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-agents"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users who can act as approvers for a given company.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-approver-users"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List discovered assets (endpoints/devices) across this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-assets"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List MSP client companies (tenant-scoped) in this ConnectSecure account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-companies"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List available compliance framework types and the OS/platform variants each supports.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-compliance-types"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List stored scan/discovery credentials configured for this account",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-credentials"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List third-party integrations configured or available for this account, including their action/parameter definitions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-integrations"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List background jobs (scans, syncs, report generation, etc) run in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-jobs"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List vulnerability/problem severity-group categories used to classify findings.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-problem-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List a summarized, deduplicated view of security problems/vulnerabilities across the account (one row per distinct problem, with aggregate asset/company counts).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-problems-summary"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the fixed vocabulary of assignable user roles.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-roles"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List global/company-level configuration settings for this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-settings"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user accounts in this ConnectSecure tenant.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "List distinct vulnerabilities (CVEs) detected across assets in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-vulnerabilities"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user's assigned roles.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user-role"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync monitoring agents installed across assets in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "agents"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync discovered assets (endpoints/devices) across this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "assets"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync MSP client companies in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "companies"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync the master list of compliance benchmark checks (e.g. CIS controls).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "System & Personal > Audit log",
+        "name": "compliance_master"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync the reference list of vulnerability/problem severity-group categories.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "problem_groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync user accounts in this tenant.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Sync distinct vulnerabilities (CVEs) detected across assets in this account",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "vulnerabilities"
+      }
+    ],
+    "keySource": "https://connectsecure.com/support",
+    "loginType": "Username and password / API token",
+    "nango": "connectsecure",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/connectsecure",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with ConnectSecure, you need four values:",
+      "1. Pod Host \u2014 The hostname of  ConnectSecure pod, such as pod123.myconnectsecure.com.",
+      "2. Tenant \u2014  ConnectSecure tenant identifier.",
+      "3. Client ID \u2014  ConnectSecure API client ID.",
+      "4. Client Secret \u2014  ConnectSecure API client secret.",
+      "This guide walks you through obtaining  credentials from ConnectSecure.",
+      "Prerequisites",
+      "- An active ConnectSecure account.",
+      "- ConnectSecure API credentials for  tenant.",
+      "Step 1: Gather  connection details",
+      "1. Sign in to ConnectSecure.",
+      "2. Copy the hostname from  browser's address bar as the Pod Host, with no scheme or path. For example, if the page URL begins with https://pod123.myconnectsecure.com/, enter pod123.myconnectsecure.com.",
+      "3. Obtain  Tenant, Client ID, and Client Secret from  ConnectSecure administrator or API credential configuration. If API credentials have not been provisioned, contact ConnectSecure support (https://connectsecure.com/support).",
+      "Treat the Client Secret as sensitive and do not share it outside  credential manager or authorization flow.",
+      "Step 2: Enter the values in Nango",
+      "1. Open the form where you need to authenticate with ConnectSecure.",
+      "2. Enter the Pod Host, Tenant, Client ID, and Client Secret in their corresponding fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to ConnectSecure."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/connectsecure/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 7,
+    "userFields": "Client ID, Client Secret, Pod Host, Tenant",
+    "whatItDoes": "ConnectSecure scans IT systems for vulnerabilities and compliance."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "api_base_url": "https://api.canva.com",
+  "category": "other",
+  "code": "canva",
+  "docs_url": "https://nango.dev/docs/integrations/all/canva",
+  "is_enabled": true,
+  "name": "Canva",
+  "notes": {
+    "actionsCount": "13",
+    "apAuthorizeUrl": "https://www.canva.com/api/oauth/authorize",
+    "apCategory": "AI & Media",
+    "apDescription": "Create, export and organize Canva designs and assets",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-canva",
+    "apPiece": "canva",
+    "apScopes": "design:content:read design:content:write design:meta:read asset:read asset:write folder:read folder:write profile:read",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/canva",
+    "apTokenUrl": "https://api.canva.com/rest/v1/oauth/token",
+    "apVersion": "0.3.2",
+    "appModules": "Catalog & Design > Studio / My library; Files / My library; Workspace > Staff",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Design; Upload Asset; Import Design; Move Folder Item; Create Folder",
+    "canRead": "Get Design; Export Design; Find Design; Get Folder; Get Asset; List Folder Items; Get Job Status",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.canva.com/api/oauth/authorize",
+      "baseUrl": "https://api.canva.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.canva.com/rest/v1/oauth/token",
+      "verify": {
+        "endpoint": "/rest/v1/users/me",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "1. Create a Canva Developer Account - Enable Multi-factor Authentication (MFA) on your Canva account - Log in to the Canva Developer Portal 2. Create an Integration - Navigate to \"Your integrations\" page - Click \"Create an integration\" - Choose between Public or Private integration: - Public: Available to all Canva users (requires review) - Private: Only for your team on Canva Enterprise plan - Accept the Canva Developer Terms 3. Configure Your Integration - Set a name for your integration - Save your Client ID and Client Secret - Configure required scopes (see Scopes section below) - Set up redirect URLs (up to 10 allowed) - For local development, use http://127.0.0.1:port 4. Required Scopes - asset:read: View metadata for user's assets - asset:write: Upload, update, or delete assets - brandtemplate:content:read: Read brand template content - brandtemplate:meta:read: View brand template metadata - collaboration:event: Receive webhook notifications - comment:read: View design comments - comment:write: Create comments and replies - design:content:read: View design contents - design:content:write: Create designs - design:meta:read: View design metadata - design:permission:read: View design permissions - design:permission:write: Manage design permissions - folder:permission:read: View folder permissions - folder:permission:write: Manage folder permissions - folder:read: View folder metadata and contents - folder:write: Manage folders - profile:read: Read user profile information",
+    "icon": "https://cdn.activepieces.com/pieces/canva.png",
+    "integrationPoints": [
+      {
+        "dataType": "Design / mockup",
+        "description": "Create a new Canva design from a preset type or custom size. Blank designs are deleted by Canva if not edited within 7 days.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Design Type*, Preset Design Type, Custom Width (pixels), Custom Height (pixels), Design Title, Image Asset",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Design"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Get the details of a design, including owner, edit and view links, and thumbnail.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Design*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Design"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload an image or video to your Canva library and wait until Canva has processed it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Asset File*, Asset Name*, Wait for Completion, Maximum Wait (seconds)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Asset"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Import a file (PDF, PPTX, DOCX, PSD, AI and more) into Canva as a new design and wait for the result.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Design File*, Design Title*, Auto-detect File Type, Wait for Completion, Maximum Wait (seconds)",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Import Design"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Export a design as PDF, JPG, PNG, GIF, PPTX or MP4 and wait for the download links (valid for 24 hours).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Design*, Export Format*, Export Quality, Specific Pages, JPEG Quality, PDF Paper Size, MP4 Quality, Custom Width (pixels), Custom Height (pixels), PNG Lossless, PNG Transparent Background, PNG Merge Pages, Wait for Completion, Maximum Wait (seconds)",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Export Design"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move a design or image into another folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Destination Folder*, Item Type*, Item to Move*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move Folder Item"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Search your Canva designs by keyword, or list them all. Returns one page; use the continuation token for the next page.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query, Ownership, Sort By, Result Limit, Continuation Token",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Find Design"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get the details of a folder, including name, dates and thumbnail.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Folder"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the details of an image or video in your Canva library, including name, tags, dates and thumbnail.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Asset*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Asset"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the designs, images and subfolders in a folder. Returns one page; use the continuation token for the next page.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder*, Item Types, Sort By, Limit, Continuation Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Folder Items"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a folder in your Canva projects, in Uploads, or inside another folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder Name*, Parent Folder*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Folder"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Check an export, upload or import job and get its result (download links, asset or designs).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job Type*, Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Status"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Design; Design; Folder Items",
+    "liveRequirements": "App review (Required for public integrations)",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Design; Folder; Asset; Job Status",
+    "nango": "canva",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/canva/callback",
+    "registerPortal": "https://www.canva.dev/portal",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/canva",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "whatItDoes": "Canva is the hugely popular online graphic design tool for social posts, flyers, presentations, and marketing materials."
+  }
+}

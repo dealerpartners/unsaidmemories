@@ -1,0 +1,133 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "algolia",
+  "docs_url": "https://nango.dev/docs/integrations/all/algolia",
+  "is_enabled": true,
+  "name": "Algolia",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Manage your Algolia search indices \u2014 add, browse, and delete records.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-algolia",
+    "apPiece": "algolia",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/algolia",
+    "apVersion": "0.1.4",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "Authenticate with your Algolia Application ID and API key. To get your credentials: 1. Sign in to the Algolia dashboard. 2. Open **Settings > API Keys**. 3. Copy your **Application ID**. 4. Copy an API key that can list indexes and manage records. This piece needs permissions for \\`listIndexes\\`, \\`browse\\`, \\`addObject\\`, and \\`deleteObject\\`. Search-only API keys won't work for these actions.",
+        "label": "Connection"
+      },
+      {
+        "help": "Your Algolia application ID.",
+        "label": "Application ID"
+      },
+      {
+        "help": "An Algolia API key with index browsing and record write permissions.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Save Records",
+    "canDelete": "Delete Records",
+    "canRead": "Browse Records",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.APP_ID}.algolia.net",
+      "connectionFields": [
+        {
+          "description": "The application ID for your Algolia account",
+          "name": "APP_ID",
+          "required": true,
+          "secret": false,
+          "title": "Application ID"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Algolia account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-algolia-api-key": "${apiKey}",
+        "x-algolia-application-id": "${connectionConfig.APP_ID}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/1/keys/${credentials.apiKey}",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/algolia.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds or updates records in an Algolia index.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Index Name*, Records*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Save Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves records from an Algolia index.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Index*, Limit",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Browse Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes records from an Algolia index by objectID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Index*, Record IDs*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Records"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/algolia/connect",
+    "listPulls": "Browse Records",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "algolia",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Authenticate with your Algolia Application ID and API key. To get your credentials: 1. Sign in to the Algolia dashboard. 2. Open **Settings > API Keys**. 3. Copy your **Application ID**. 4. Copy an API key that can list indexes and manage records. This piece needs permissions for `listIndexes`, `browse`, `addObject`, and `deleteObject`. Search-only API keys won't work for these actions. Application ID: Your Algolia application ID. API Key: An Algolia API key with index browsing and record write permissions."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/algolia",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Application ID*, API Key*",
+    "whatItDoes": "Algolia is a hosted search engine that powers the fast search bar on many websites and online stores."
+  }
+}

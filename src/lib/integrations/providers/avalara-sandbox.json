@@ -1,0 +1,125 @@
+{
+  "api_base_url": "https://sandbox-rest.avatax.com/api/v2",
+  "category": "other",
+  "code": "avalara-sandbox",
+  "docs_url": "https://nango.dev/docs/integrations/all/avalara-sandbox",
+  "is_enabled": true,
+  "name": "Avalara (Sandbox)",
+  "notes": {
+    "actionsCount": 3,
+    "apiBaseUrl": "https://sandbox-rest.avatax.com/api/v2",
+    "appModules": "Accounting & Finance",
+    "auth_mode": "BASIC",
+    "canCreate": "Bank / ledger transaction",
+    "canDelete": "Bank / ledger transaction",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://sandbox-rest.avatax.com/api/v2",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Avalara User Name / Account ID",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "User Name / Account ID"
+        },
+        {
+          "description": "Avalara Password / License Key",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password / License Key"
+        }
+      ],
+      "headers": {
+        "content-type": "application/json",
+        "x-avalara-client": "${connectionConfig.avalaraClient}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/utilities/subscriptions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "transactions",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "integrationPoints": [
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List all transactions with a default backfill date of one year.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "transactions"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Marks a transaction by changing its status to Committed",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "commit-transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Creates a new transaction",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Voids the current transaction uniquely identified by the transactionCode",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "void-transaction"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "avalara-sandbox",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/avalara-sandbox",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Avalara (Sandbox), you will need:",
+      "1. User Name - The User Name associated with  Avalara (Sandbox) AvaTax account, used to authenticate API requests. Alternatively, you can use  AccountID instead of a User Name.",
+      "2. Password - The password linked to  Avalara (Sandbox) AvaTax account, required for secure authentication. Alternatively, you can use  License Key instead of a Password.",
+      "3. AvalaraClient - A key that can help you diagnose and resolve issues with  software.",
+      "This guide will walk you through finding or generating the Account ID/License Key pair within Avalara (Sandbox).",
+      "Prerequisites:",
+      "- You must have a registered account with Avalara.",
+      "- Only account administrators can generate the Account ID/License Key pair.",
+      "Instructions:",
+      "Step 1: Finding  Pair Keys",
+      "1. You can use  username/password pair for authentication, or alternatively, opt for the Account ID/License Key pair. To obtain the later credentials, log in to  Avalara dashboard.",
+      "2. Navigate to Settings and select License and API Keys to obtain both the Account ID and the License Key. Under the License Keys tab, click on Generate New Keys to create new credentials.",
+      "Step 2: Generating an Avalara Client",
+      "1. You can generate an Avalara Client by having a combination of (app name); (app version); (library name); (library version); (machine name)",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have these keys:",
+      "1. Open the form where you need to authenticate with Avalara (Sandbox).",
+      "2. Enter the User Name, Password and Avalara Client in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Avalara (Sandbox)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/avalara-sandbox/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "User Name / Account ID, Password / License Key, Avalara Client",
+    "whatItDoes": "Avalara calculates and files sales tax and VAT (test environment)."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "api_base_url": "https://api.calendly.com",
+  "category": "other",
+  "code": "calendly",
+  "docs_url": "https://nango.dev/docs/api-integrations/calendly",
+  "is_enabled": true,
+  "name": "Calendly",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Operations",
+    "apDescription": "Simple, modern scheduling",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-calendly",
+    "apPiece": "calendly",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/calendly",
+    "apVersion": "0.7.2",
+    "appModules": "Calendar; Mailboxes; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Personal Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create One-Off Meeting Link",
+    "canDelete": "Cancel Event",
+    "canRead": "Find Events by Invitee Email; Find User; Get Event",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://auth.calendly.com/oauth/authorize",
+      "baseUrl": "https://api.calendly.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://auth.calendly.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Event Scheduled; Event Canceled",
+    "howToGetClient": "Create a Calendly developer account: Register a new application: Configure your OAuth app: - Application Name: Enter a name for your application - Redirect URI: Enter your Nango callback URL (found in your Nango integration settings) Save your credentials: Add credentials to Nango: - Client ID: Your Calendly OAuth Client ID - Client Secret: Your Calendly OAuth Client Secret - Calendly OAuth 2.0 documentation - How to register an application - Calendly API documentation",
+    "icon": "https://cdn.activepieces.com/pieces/calendly.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancels a booked meeting and notifies the invitees.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Event*, Reason",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Cancel Event"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Creates a one-off meeting and returns its booking link.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Duration*, Markdown, Start Date*, End Date*, Timezone, Host, Type, Details",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create One-Off Meeting Link"
+      },
+      {
+        "dataType": "Email",
+        "description": "Finds the meetings an invitee booked with you, by the invitee's email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Invitee Email*, Status",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Events by Invitee Email"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user in your Calendly organization by email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a booked event by its URI or ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Event*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Event"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when someone books a Calendly event.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Event Scheduled"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a Calendly event is canceled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Event Canceled"
+      }
+    ],
+    "keySource": "https://calendly.com/integrations/api_webhooks",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Events by Invitee Email; User; Event",
+    "nango": "calendly",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/calendly/callback",
+    "registerPortal": "https://developer.calendly.com/create-a-developer-account",
+    "setupInstructions": [
+      "## Obtain your Calendly Personal Token 1. Go to https://calendly.com/integrations/api_webhooks 2. Click on \"Create New Token\" 3. Select these scopes: `users:read`, `organizations:read`, `event_types:read`, `event_types:write`, `availability:read`, `availability:write`, `scheduled_events:read`, `scheduled_events:write`, `scheduling_links:write`, `shares:write`, `locations:read`, `webhooks:read`, `webhooks:write` 4. Copy the token and paste it in the field below"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/calendly/how-to-register-your-own-calendly-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "userFields": "Personal Token",
+    "whatItDoes": "Calendly is the most popular online scheduling tool; people share a link and others book a time on their calendar."
+  }
+}

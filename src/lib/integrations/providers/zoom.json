@@ -1,0 +1,154 @@
+{
+  "api_base_url": "https://api.zoom.us/v2",
+  "category": "other",
+  "code": "zoom",
+  "docs_url": "https://nango.dev/docs/api-integrations/zoom",
+  "is_enabled": true,
+  "name": "Zoom",
+  "notes": {
+    "actionsCount": "10",
+    "apAuthorizeUrl": "https://zoom.us/oauth/authorize",
+    "apCategory": "Communication",
+    "apDescription": "Video conferencing, web conferencing, webinars, screen sharing",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-zoom",
+    "apPiece": "zoom",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zoom",
+    "apTokenUrl": "https://zoom.us/oauth/token",
+    "apVersion": "0.9.3",
+    "appModules": "Calendar; Calendar / Mailboxes (meeting notes); Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Zoom Meeting; Create Zoom Meeting Registrant; Update Zoom Meeting",
+    "canDelete": "Delete Meeting",
+    "canRead": "Find Zoom Meeting; List Meetings; Get Current User; List Past Meeting Instances; List Cloud Recordings",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://zoom.us/oauth/authorize",
+      "baseUrl": "https://api.zoom.us/v2",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://zoom.us/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Zoom App Marketplace > Develop > Build App > General App (user-managed OAuth); set redirect URL, add scopes. Publishing to other accounts requires Zoom review.",
+    "icon": "https://cdn.activepieces.com/pieces/zoom.png",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a new Zoom Meeting",
+        "direction": "Your app -> service (writes)",
+        "fields": "Meeting's topic*, Start Time, Timezone, Duration (in Minutes), Auto Recording, Audio, Agenda, Password, Pre Schedule, Schedule for, Join URL, Require Zoom Sign-in to Join",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Zoom Meeting"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create and submit a user's registration to a meeting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Meeting ID*, First name*, Last name, Email*, Address, City, State, Zip, Country, Phone, Comments, Custom questions, Industry, Job title, No of employees, Organization, Purchasing time frame, Role in purchase process",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Zoom Meeting Registrant"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieve the details of an existing meeting.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*, Occurrence ID, Show Previous Occurrences",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Zoom Meeting"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update the details of an existing meeting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Meeting*, Meeting's topic, Start Time, Duration (in Minutes), Timezone, Auto Recording, Audio, Agenda, Password, Host Video, Participant Video, Join Before Host, Mute Upon Entry, Waiting Room",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Update Zoom Meeting"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List the meetings of the connected Zoom user, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting Type, Page Size, Next Page Token",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Meetings"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete a meeting, or one occurrence of a recurring meeting.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Meeting ID*, Occurrence ID, Notify Host and Alternative Hosts, Notify Registrants",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete Meeting"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the profile of the Zoom user behind this connection.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List the ended instances (UUID and start time) of a meeting.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Past Meeting Instances"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "List the cloud recordings of the connected user between two dates (paid Zoom plan with cloud recording).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Date*, To Date, Page Size, Next Page Token",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Cloud Recordings"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Meetings; Past Meeting Instances; Cloud Recordings",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Zoom Meeting; Current User",
+    "nango": "zoom",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zoom/callback",
+    "registerPortal": "https://marketplace.zoom.us/develop/create",
+    "setupInstructions": [
+      "1. Go to [marketplace.zoom.us](https://marketplace.zoom.us/) and log in to your account. 2. In the upper-right corner, click **Develop** then **Build App**. 3. Select **General App**. 4. Copy the Client ID and Client Secret.Add Redirect URL and press continue. 5. Go to **Scopes** from left side bar and add the scopes for the actions you use: - Meetings: **meeting:write:meeting**, **meeting:read:meeting**, **meeting:read:list_meetings**, **meeting:update:meeting**, **meeting:delete:meeting** - Registrants: **meeting:write:registrant** - Past meetings: **meeting:read:list_past_instances** - Cloud recordings: **cloud_recording:read:list_user_recordings** - Current user: **user:read:user** 6. After adding scopes to an existing app, reconnect this connection so Zoom grants them."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/zoom/how-to-register-your-own-zoom-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "whatItDoes": "Zoom is the leading video-conferencing platform for meetings and webinars."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "weekdone",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Weekdone",
+  "notes": {
+    "actionsCount": "5",
+    "apAuthorizeUrl": "https://weekdone.com/oauth_authorize",
+    "apCategory": "Operations",
+    "apDescription": "OKR & weekly status reporting tool for teams.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-weekdone",
+    "apPiece": "weekdone",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/weekdone",
+    "apTokenUrl": "https://weekdone.com/oauth_token",
+    "apVersion": "0.1.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social; Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create New Item; Update Item; Create New Objective; Update Objective",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Item; New Objective",
+    "howToGetClient": "Register a new app in Weekdone developer settings (weekdone.com/developer) with redirect URI.",
+    "icon": "https://cdn.activepieces.com/pieces/weekdone.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for items.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User, Team, Period",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Team, Type*, Period, User, Priority, Source ID, Due Date, Visibility",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*, Description, Type, Period (Required when updating Type), Priority, Due Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Assign an item to another user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*, Assign To*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Assign Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an item.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Item"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Get likes for an item.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Item Likes"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a like to an item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Item Like"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Remove your like from an item.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Item Like"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Get comments for an item.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Item Comments"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to an item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Item Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a comment from an item.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User (Filter), Team (Filter), Period (Filter), Item*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Item Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sort items within a type and period.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team, Type*, Period*, Any Item From This List*, Item IDs (in order)*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Sort Items"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get company configuration and settings.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Info"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new report item in Weekdone.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Report Category*, Week, Assign To, Team, Priority, Due Date, Private, External Source ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create New Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing report item in Weekdone.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Search Week, Item*, Description, Report Category, Target Week, Priority, Due Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new OKR objective in Weekdone.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Objective Level*, Level Details*, Quarter",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create New Objective"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates the description of an existing OKR objective in Weekdone.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Filter by Level, Filter by Quarter, Objective*, Description*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Objective"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new item is added to a Weekdone report.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new OKR objective is added in Weekdone.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Objective"
+      }
+    ],
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://weekdone.com/developer",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "whatItDoes": "Weekdone is OKR and weekly status reporting for teams (duplicate connector)."
+  }
+}

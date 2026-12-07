@@ -1,0 +1,155 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "bokio",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Bokio",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Finance",
+    "apDescription": "Bokio is an accounting software platform which offers digital bookkeeping, invoicing, and financial management tools to help simplify accounting processes.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-bokio",
+    "apPiece": "bokio",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bokio",
+    "apVersion": "0.1.1",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; CRM & Contacts > Parties / Customers / Leads; Mailboxes",
+    "authFields": [
+      {
+        "help": "Bokio API Key is required to authenticate requests to Bokio",
+        "label": "Bokio API Key"
+      },
+      {
+        "help": "Enter your Bokio Company ID",
+        "label": "Company ID"
+      },
+      {
+        "help": "Enter your Bokio API Key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Customer; Create Invoice; Add line item to invoice; Create an item; Create a journal entry; Update an invoice",
+    "canRead": "Find Customer; Get Draft Invoice by Customer Name; Get an invoice; Get a journal entry",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/bokio.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer in Bokio",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Name*, Customer Type*, VAT Number, Organization Number, Payment Terms, Customer Number, Email, Phone, Address line 1, Address line 2, Zip Code, City, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new draft invoice in Bokio",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice Type, Customer ID, Invoice Date*, Due Date*, Order Number Reference, Currency, Currency Rate, Item Type*, Item Details",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Adds a line item to an existing draft invoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice*, Item Type*, Item Details",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Add line item to invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new item in Bokio",
+        "direction": "Your app -> service (writes)",
+        "fields": "Item Type*, Item Details",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Create an item"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Creates a new journal entry in Bokio",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title, Date*, Items (JSON)",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Create a journal entry"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates an existing draft invoice in Bokio",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice*, Invoice Type, Customer ID, Invoice Date*, Due Date*, Order Number Reference, Currency, Currency Rate, Line Items (JSON)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update an invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find customers in Bokio by filtering and pagination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter Type, Filter Value, Page, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer"
+      },
+      {
+        "dataType": "Email",
+        "description": "Get all draft invoices for a customer by customer name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer Name*, Page, Page Size",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Draft Invoice by Customer Name"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a specific invoice by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get an invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a specific journal entry by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Journal Entry ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Get a journal entry"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Customer; Draft Invoice by Customer Name",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "an invoice; a journal entry",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Bokio API Key is required to authenticate requests to Bokio Company ID: Enter your Bokio Company ID API Key: Enter your Bokio API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Company ID*, API Key*",
+    "whatItDoes": "Bokio is Swedish accounting and bookkeeping software for small businesses."
+  }
+}

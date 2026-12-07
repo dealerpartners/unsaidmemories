@@ -1,0 +1,199 @@
+{
+  "api_base_url": "https://api.dropboxapi.com",
+  "category": "other",
+  "code": "dropbox",
+  "docs_url": "https://nango.dev/docs/api-integrations/dropbox",
+  "is_enabled": true,
+  "name": "Dropbox",
+  "notes": {
+    "actionsCount": "14",
+    "apAuthorizeUrl": "https://www.dropbox.com/oauth2/authorize",
+    "apCategory": "Documents & Files",
+    "apDescription": "Cloud storage and file synchronization",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-dropbox",
+    "apPiece": "dropbox",
+    "apScopes": "files.metadata.write files.metadata.read files.content.write files.content.read",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/dropbox",
+    "apTokenUrl": "https://api.dropboxapi.com/oauth2/token",
+    "apVersion": "0.10.2",
+    "appModules": "Files / My library; Mailboxes / Messages",
+    "auth_mode": "OAUTH2",
+    "bringBack": "App key, App secret",
+    "canCreate": "Create New Text File; Upload File; Move File; Copy File; Create New Folder; Move Folder; Copy Folder",
+    "canDelete": "Delete File; Delete Folder",
+    "canRead": "Search; Download File; Get Temporary File Link; List Folder",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.dropbox.com/oauth2/authorize",
+      "baseUrl": "https://api.dropboxapi.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.dropboxapi.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Folder",
+    "howToGetClient": "Dropbox App Console > Create app > Scoped access, Full Dropbox or App folder; Settings: redirect URI; Permissions: scopes. Apply for production after 50 users.",
+    "icon": "https://cdn.activepieces.com/pieces/dropbox.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for files and folders",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Path, Max Results, Order By, File Status, Filename Only, File Extensions, File Categories, Account ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a text file from the text you enter",
+        "direction": "Your app -> service (writes)",
+        "fields": "Path*, Text*, Auto Rename, Mute Notifications, Strict Conflict",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create New Text File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to Dropbox",
+        "direction": "Your app -> service (writes)",
+        "fields": "Path*, File*, Auto Rename, Mute Notifications, Strict Conflict",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download a file from Dropbox",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Path*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get a download link that expires after 4 hours",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Path*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Temporary File Link"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a file; it can be restored from Dropbox",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Path*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move or rename a file",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Path*, To Path*, Auto Rename, Allow Ownership Transfer",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Copy a file to a new path in Dropbox",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Path*, To Path*, Auto Rename, Allow Ownership Transfer",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a new empty folder",
+        "direction": "Your app -> service (writes)",
+        "fields": "Path*, Auto Rename",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create New Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a folder and everything in it",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Path*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move or rename a folder",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Path*, To Path*, Auto Rename, Allow Ownership Transfer",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Copy a folder and everything in it to a new path",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Path*, To Path*, Auto Rename, Allow Ownership Transfer",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the files and subfolders in a folder",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Path*, Include Subfolders, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Folder"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a new folder is created inside a watched Dropbox folder.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Folder"
+      }
+    ],
+    "listPulls": "Search; Folder",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "File; Temporary File Link",
+    "nango": "dropbox",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/dropbox/callback",
+    "registerPortal": "https://www.dropbox.com/developers/apps/create",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/dropbox/how-to-register-your-own-dropbox-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "Dropbox is a widely used cloud storage and file-sync service for keeping files backed up and shared across devices and teams."
+  }
+}

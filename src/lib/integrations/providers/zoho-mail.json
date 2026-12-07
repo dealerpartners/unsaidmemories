@@ -1,0 +1,142 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "zoho-mail",
+  "docs_url": "https://nango.dev/docs/integrations/all/zoho-mail",
+  "is_enabled": true,
+  "name": "Zoho Mail",
+  "notes": {
+    "actionsCount": "8",
+    "apAuthorizeUrl": "https://accounts.{location}/oauth/v2/auth",
+    "apCategory": "Communication",
+    "apDescription": "Zoho Mail is a powerful email service that allows you to manage your email, contacts, and calendars efficiently.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-zoho-mail",
+    "apPiece": "zoho-mail",
+    "apScopes": "ZohoMail.accounts.READ ZohoMail.messages.ALL ZohoMail.folders.ALL ZohoMail.organization.accounts.READ",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zoho-mail",
+    "apTokenUrl": "https://accounts.{location}/oauth/v2/token",
+    "apVersion": "0.2.4",
+    "appModules": "Mailboxes",
+    "authFields": [
+      {
+        "help": "The location of your Zoho Mail account.",
+        "label": "Location"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Mark Email as Read; Mark Emai as Unread; Unarchive Email; Move Email to Folder; Send Email",
+    "canDelete": "Archive Email",
+    "canRead": "Get Email Details",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Email Received",
+    "howToGetClient": "One Zoho API Console client covers Zoho connectors. Add Client > Server-based Applications > homepage + redirect URI > Create; enable Multi-DC under Settings for users in other regions.",
+    "icon": "https://cdn.activepieces.com/pieces/zoho-mail.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Retrieves full content and metadata of a specific email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*, Folder*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email Details"
+      },
+      {
+        "dataType": "Email",
+        "description": "Marks an email as read.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Folder*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Mark Email as Read"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Marks an email as unread.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Folder*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Mark Emai as Unread"
+      },
+      {
+        "dataType": "Email",
+        "description": "Archives an email.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Account*, Folder*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Archive Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Unarchives an email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Folder*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Unarchive Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Moves an email to a different folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Current Folder*, Message ID*, Destination Folder*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Move Email to Folder"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sends an email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, From Email Address*, To Email Address*, Subject*, Mail Format*, Content*, CC Email Address, BCC Email Address, Ask for Read Receipt, Attachment, Attachment Name",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a new email is received in a specified folder (or inbox).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email Received"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Email Details",
+    "nango": "zoho-mail",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zoho-mail/callback",
+    "registerPortal": "https://api-console.zoho.com/",
+    "setupInstructions": [
+      "The location of your Zoho Mail account.",
+      "Authentication for Zoho Desk"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zoho-mail",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Location (user enters at connect)",
+    "whatItDoes": "Zoho Mail is Zoho's business email service."
+  }
+}

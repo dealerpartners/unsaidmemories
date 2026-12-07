@@ -1,0 +1,96 @@
+{
+  "api_base_url": "https://${connectionConfig.restServerUrl}",
+  "category": "payroll",
+  "code": "oracle-hcm",
+  "docs_url": "https://nango.dev/docs/integrations/all/oracle-hcm",
+  "is_enabled": true,
+  "name": "Oracle Fusion Cloud (HCM)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.restServerUrl}",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "BASIC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.restServerUrl}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Oracle Cloud service username.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your Oracle Cloud service password.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {
+        "content-type": "application/vnd.oracle.adf.resourceitem+json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "employees; unified-employees",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetch all employees from Oracle HCM in the native Oracle data model",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetch all employees from Oracle HCM",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "unified-employees"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "oracle-hcm",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/oracle-hcm",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Oracle Fusion Cloud (HCM), you need:",
+      "1. REST Server URL - The unique URL of  Oracle Cloud service.",
+      "2. Username - The Oracle Cloud service username with the necessary permissions to access the resources you are using.",
+      "3. Password - The corresponding password for  Oracle Cloud service username.",
+      "This guide will walk you through finding these credentials within Oracle Fusion Cloud (HCM).",
+      "Prerequisites:",
+      "- You must have an account with Oracle Fusion Cloud (HCM).",
+      "Instructions:",
+      "Step 1: Finding  REST Server URL",
+      "-  REST Server URL can be found in  welcome email as  Identity Domain.",
+      "Step 2: Finding  credentials",
+      "- If you haven't signed in after creating  account, you can find  username and password in the welcome email sent to  Oracle Cloud service administrator. If you have already signed in and changed  password, use  updated username and password instead.",
+      "Step 3: Connect  Oracle Fusion Cloud (HCM) Account",
+      "Once you have the REST Server URL, Username and Password:",
+      "1. Open the form where you need to authenticate with Oracle Fusion Cloud (HCM).",
+      "2. Enter  REST Server URL, Username and Password in the designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Oracle Fusion Cloud (HCM)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/oracle-hcm/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "userFields": "Username, Password, REST Server URL",
+    "whatItDoes": "Oracle Fusion Cloud HCM is enterprise HR and payroll software."
+  }
+}

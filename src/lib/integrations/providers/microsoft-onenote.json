@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "storage",
+  "code": "microsoft-onenote",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Onenote",
+  "notes": {
+    "actionsCount": "7",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Documents & Files",
+    "apDescription": "Microsoft OneNote is a note-taking app that allows you to create, edit, and share notes with others.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-onenote",
+    "apPiece": "microsoft-onenote",
+    "apScopes": "Notes.ReadWrite User.Read offline_access openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-onenote",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.5.1",
+    "appModules": "Catalog & Design > Studio / My library; Files / My library; Website / CMS",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create Notebook; Create Section; Create Note in Section; Create Page; Create Image Note; Append Note",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Note in Section",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-onenote.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a notebook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Notebook Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Notebook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new section in notebook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Notebook*, Section Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Section"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new note in a specific section with title and content.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Notebook*, Section*, Note Title*, Note Content",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Note in Section"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a page in section.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Notebook*, Section*, Page Title*, Page Content",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Page"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Create a note containing an embedded image via a public image URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Notebook*, Section*, Page Title*, Image URL*, Image Width, Image Alt Text, Description",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Image Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Append content to the end of an existing note.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Notebook*, Section*, Page*, Content Type*, Content*, Heading Level",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Append Note"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new note is created in a specified section.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Note in Section"
+      }
+    ],
+    "liveRequirements": "Paid dev account (Free, self-signup for a [Microsoft account](https://account.microsoft.com/account) and [Azure account](https://azure.microsoft.com/free).); Paid test account (Free Microsoft account can be used for testing.); Partnership; Security audit",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "one-note",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/one-note/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/one-note",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "OneNote is Microsoft's digital notebook app."
+  }
+}

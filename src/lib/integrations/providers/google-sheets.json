@@ -1,0 +1,337 @@
+{
+  "api_base_url": "https://sheets.googleapis.com",
+  "category": "other",
+  "code": "google-sheets",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-sheet",
+  "is_enabled": true,
+  "name": "Google Sheets",
+  "notes": {
+    "actionsCount": "27",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Data",
+    "apDescription": "Create, edit, and collaborate on spreadsheets online",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-google-sheets",
+    "apPiece": "google-sheets",
+    "apScopes": "https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-sheets",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.20.2",
+    "appModules": "Files / My library",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Row; Add Row at Top; Add Multiple Rows; Update Row; Update Multiple Rows; Find or Create Row; Create Spreadsheet; Create Worksheet; Find or Create Worksheet; Rename Worksheet; Format Row(s); Copy Worksheet; Create Column",
+    "canDelete": "Delete Row; Delete Multiple Rows; Clear Sheet; Clear Row(s); Delete Worksheet",
+    "canRead": "Find Rows; Get Row by Number; Get Next Rows; Get All Rows; Read Data Range; Find Spreadsheet(s); Find Worksheet(s); Export Worksheet",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "eventsInstant": "New or Updated Row; New Row Added",
+    "eventsPolled": "New Spreadsheet; New Worksheet",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-sheets.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new row of data to a specific spreadsheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, First Row Contains Headers, As String, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Inserts a new row at the top of a worksheet, just below the header row.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, First Row Contains Headers, As String, Insert After Row, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Row at Top"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add multiple rows of data at once to a specific spreadsheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Rows Data Format*, Values*, Overwrite Existing Data, Skip Duplicate Rows, Duplicate Value Column, As String, Header Row*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Multiple Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the data in an existing row.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Row Number*, Markdown, First Row Contains Headers, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates multiple rows in a specific spreadsheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Markdown, Values*, As String, Header Row*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Multiple Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a specific row from the selected sheet.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Row Number*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a contiguous range of rows, or a list of specific row numbers. Row numbers are 1-based.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Mode*, Starting Row, Ending Row, Row Numbers",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Multiple Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Look up rows in a worksheet based on a column value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Column Name*, Search Value, Exact Match*, Starting Row, Number of Rows, Header Row*, Use Column Names",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Look up a row by column value; if no match is found, create a new row with the provided values.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Column Name*, Search Value*, Exact Match*, Header Row*, Use Column Names, First Row Contains Headers, As String, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find or Create Row"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a blank spreadsheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Include Shared Drives, Parent Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Spreadsheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a new blank worksheet with a title.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Include Shared Drives, Spreadsheet*, Title*, Headers",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Worksheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Look up a worksheet by title in a spreadsheet; if not found, create it with optional headers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Include Shared Drives, Spreadsheet*, Worksheet Title*, Headers (Only Used When Creating)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find or Create Worksheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Clear every row on a worksheet, keeping the worksheet itself.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, First Row Contains Headers, Header Row*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clear Sheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clears the contents of one or more rows without removing the rows themselves. Useful when you want to keep formatting and references stable.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Starting Row*, Ending Row",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clear Row(s)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Permanently delete a specific worksheet.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Include Shared Drives, Spreadsheet*, Worksheet*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Worksheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Give an existing worksheet a new title.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Include Shared Drives, Spreadsheet*, Worksheet*, New Worksheet Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Rename Worksheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Apply colour and text styling to one or more rows.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Starting Row*, Ending Row, Background Color, Text Color, Bold, Italic, Strikethrough",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Format Row(s)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve one row by its row number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Row Number*, Header Row*, Use Column Names",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Row by Number"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read the next batch of rows from a worksheet, continuing where the last run left off. A batch of only blank rows returns an empty list mid-sheet, so do not stop at the first empty result.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Start Row*, Header Row*, Use Column Names, Markdown, Memory Key*, Group Size*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Next Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read every row from a worksheet.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, First Row Contains Headers",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get All Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read cells from a range using A1 notation (e.g. A1:D10). Returns rows and the resolved range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Range (A1 Notation), Return Data As*, Cell Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Read Data Range"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Find spreadsheet(s) by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Include Shared Drives, Spreadsheet Name*, Exact Match",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Spreadsheet(s)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Find worksheets in a spreadsheet by title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Include Shared Drives, Spreadsheet*, Title*, Exact Match",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Worksheet(s)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new worksheet by copying an existing one.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Include Shared Drives, Source Spreadsheet*, Worksheet to Copy*, Destination Spreadsheet*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy Worksheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new column to a worksheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Column Name*, Column Index",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Column"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download a worksheet as a CSV or TSV file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Spreadsheet*, Worksheet*, Include Shared Drives, Export Format*, Return as Text",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Export Worksheet"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is added or modified in a spreadsheet.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is added to the bottom of a worksheet.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Row Added"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a new spreadsheet is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Spreadsheet"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a worksheet is created in a spreadsheet.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Worksheet"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/",
+    "listPulls": "Next Rows; Rows; Worksheet",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Rows; Row by Number; Data Range; Spreadsheet(s); Worksheet(s)",
+    "nango": "google-sheet",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-sheet/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key. <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access spreadsheets without adding the service account to each one. <br> <br> **Note:** Without a user email, the service account only has access to files/folders you explicitly share with it. Service Account JSON Key: User Email: Email address of the user to impersonate for domain-wide delegation."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-sheet/how-to-register-your-own-google-sheet-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Service Account JSON Key*, User Email",
+    "whatItDoes": "Google Sheets is Google's online spreadsheet app, one of the most used tools in business for tracking data."
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "api_base_url": "https://api.signnow.com",
+  "category": "other",
+  "code": "sign-now",
+  "docs_url": "https://nango.dev/docs/integrations/all/signnow",
+  "is_enabled": true,
+  "name": "SignNow",
+  "notes": {
+    "actionsCount": "8",
+    "apAuthorizeUrl": "https://app.signnow.com/authorize",
+    "apCategory": "Documents & Files",
+    "apDescription": "eSignature platform for sending, signing, and managing documents.",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-sign-now",
+    "apPiece": "sign-now",
+    "apScopes": "*",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sign-now",
+    "apTokenUrl": "https://api.signnow.com/oauth2/token",
+    "apVersion": "0.0.10",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "Connect your SignNow account using OAuth2. You will be redirected to SignNow to authorize access.",
+        "label": "Sign in with SignNow"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Upload Document; Upload Document & Extract Fields; Invite to Sign; Create Document From Template & Send Free Form Invite; Create Document From Template & Send Role-Based Invite; Create Document Group From Template Group & Send Invite",
+    "canDelete": "Cancel Invite to Sign",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.signnow.com/authorize",
+      "baseUrl": "https://api.signnow.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.signnow.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Document; Document Updated; Document Completed; Document Deleted; Document Group Completed",
+    "howToGetClient": "SignNow API dashboard > Apps > create application; gives Client ID and Secret (and Basic authorization token).",
+    "icon": "https://cdn.activepieces.com/pieces/sign-now.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancels an invite to sign a document.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Document ID*, Cancellation Reason*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Cancel Invite to Sign"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a document to your SignNow account. Supports PDF, Word, PowerPoint, Excel, images, and more.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, Parse Text Tags",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a document and automatically converts text tags into SignNow fillable fields.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Document & Extract Fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends an invite to sign an existing document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Sender's Email*, Signers*, Email Subject (All Signers), Email Message (All Signers), CC Recipients, CC Email Subject, CC Email Message",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Invite to Sign"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new document from a template and sends a free form invite to a signer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID*, Document Name, Signer's Email*, Sender's Email*, Email Subject, Email Message, CC Recipients, CC Email Subject, CC Email Message, Language, Redirect URL, Close Redirect URL, Redirect Target",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document From Template & Send Free Form Invite"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new document from a template with fillable fields and sends an invite to one or more signers by role.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID*, Document Name, Sender's Email*, Signers*, Email Subject (All Signers), Email Message (All Signers), CC Recipients, CC Email Subject, CC Email Message, Expiration Days, Language",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document From Template & Send Role-Based Invite"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new document group from a template group and sends an invite to one or more signers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Group Template ID*, Document Group Name*, Signers*, CC Recipients",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document Group From Template Group & Send Invite"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom authenticated request to any SignNow API endpoint.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document has been uploaded to SignNow.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document has been updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Updated"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when all signers have filled in and signed the document.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Completed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document has been deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Deleted"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when all signers have filled in and signed the document group.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Group Completed"
+      }
+    ],
+    "keySource": "https://app.signnow.com/webapp/developer-experience",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "nango": "signnow",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/sign-now/callback",
+    "registerPortal": "https://app.signnow.com/webapp/api-dashboard",
+    "setupInstructions": [
+      "Authenticate using an API key from the SignNow dashboard. 1. Log in to the [SignNow API dashboard](https://app.signnow.com/webapp/developer-experience). 2. Go to **Apps and Keys** and select your application. 3. On the **API Keys** tab, copy your API key. API Key: Your SignNow API key."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/signnow",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "API Key*",
+    "whatItDoes": "SignNow is an affordable e-signature platform for sending and signing documents."
+  }
+}

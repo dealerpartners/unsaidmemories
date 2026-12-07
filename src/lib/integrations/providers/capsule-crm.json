@@ -1,0 +1,174 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "capsule-crm",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Capsule Crm",
+  "notes": {
+    "actionsCount": "10",
+    "apAuthorizeUrl": "https://api.capsulecrm.com/oauth/authorise",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-capsule-crm",
+    "apPiece": "capsule-crm",
+    "apScopes": "read write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/capsule-crm",
+    "apTokenUrl": "https://api.capsulecrm.com/oauth/token",
+    "apVersion": "0.1.7",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Contact; Update Contact; Create Opportunity; Create Project; Create Task; Update Opportunity; Add Note to Entity",
+    "canRead": "Find Contact; Find Project; Find Opportunity",
+    "capability": "Sales & Customers",
+    "customApiCall": "No",
+    "eventsInstant": "New Case; New Opportunity; New Task; New Project",
+    "howToGetClient": "In Capsule: My Preferences > Integrations/API > register a new application with redirect URI; Capsule assigns client ID and secret.",
+    "icon": "https://cdn.activepieces.com/pieces/capsule-crm.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new Person or Organisation in Capsule CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Type*, Details*, About, Owner, Team, Tags, Custom Fields*, Email Addresses, Phone Numbers, Addresses, Websites",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields on an existing Person or Organisation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Details*, Owner, Team, About, Addresses, Websites, Email Addresses, Phone Numbers",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new Opportunity in Capsule CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Party*, Name*, Description, Milestone*, Currency, Amount, Expected Close Date, Probability, Duration Basis, Duration, Owner, Team, Tags, Custom Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new Project in Capsule CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Party*, Name*, Description, Opportunity, Stage, Status, Expected Close Date, Owner, Team, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new Task in Capsule CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Due Date*, Details, Due Time, Link To, Linked Entity, Category, Owner",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing Opportunity in Capsule CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity*, Name, Description, Milestone, Currency, Amount, Expected Close Date, Probability, Duration Basis, Duration, Owner, Team, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Opportunity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a comment/note to an entity (e.g., contact, opportunity, project).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note Content*, Entity Type*, Entity*, Activity Type",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Note to Entity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a Person by search criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find a Project by search criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Project"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find an Opportunity by search criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Opportunity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new case (project) is created in Capsule CRM.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Case"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new opportunity is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a project is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      }
+    ],
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://developer.capsulecrm.com/v2/overview/authentication",
+    "searchOnly": "Contact; Project; Opportunity",
+    "setupInstructions": [
+      "To authenticate with Capsule CRM: 1. Go to your Capsule CRM user settings. 2. Navigate to \"My Preferences\" > \"API Authentication Tokens\". 3. Register a new application to get a Client ID and Client Secret. 4. Add https://cloud.activepieces.com/redirect to the authorized redirect URIs. 5. Use the OAuth2 flow below."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "whatItDoes": "Capsule is a simple CRM for small businesses to track contacts and sales opportunities."
+  }
+}

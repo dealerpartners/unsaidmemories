@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://api.buildkite.com",
+  "category": "other",
+  "code": "buildkite",
+  "docs_url": "https://nango.dev/docs/api-integrations/buildkite",
+  "is_enabled": true,
+  "name": "Buildkite",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.buildkite.com",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.buildkite.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Buildkite API access token",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/access-token",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/buildkite",
+    "keySource": "https://buildkite.com",
+    "loginType": "API key",
+    "nango": "buildkite",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/buildkite",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Buildkite, you need:",
+      "1. API Access Token \u2014 a token that lets Nango call the Buildkite REST API on  behalf.",
+      "This guide will show you how to create one.",
+      "Prerequisites",
+      "- A Buildkite account that is a member of the organization you want to connect.",
+      "Step 1: Create an API access token",
+      "1. Log in to Buildkite (https://buildkite.com).",
+      "2. Click  profile icon in the top-right corner, select Personal Settings, then select API Access Tokens.",
+      "3. Click New API Access Token and enter a description.",
+      "4. Under Organization Access, select the organization you want to connect.",
+      "5. Select the REST API scopes  integration needs, such as read_organizations, read_pipelines, and read_builds.",
+      "6. Under GraphQL API Access, choose whether the token can call the Buildkite GraphQL API:",
+      "- Disabled \u2014 the token can't call the GraphQL API.",
+      "- Read-only \u2014 allows GraphQL queries but rejects mutations.",
+      "- Full access \u2014 allows GraphQL queries and mutations.",
+      "GraphQL access isn't limited by the REST API scopes above. It uses  user account's permissions in the selected organizations.",
+      "7. Optionally, restrict where the token can be used from by entering IP ranges in CIDR notation under Allowed IP Addresses. If you do, add [Nango's public IP addresses](/guides/platform/securityip-allowlist) so Nango can reach the Buildkite API.",
+      "8. Under Token Expiry, select Never so the token doesn't expire. Tokens expire after seven days by default, and an expired token breaks the connection.",
+      "9. Click Create New API Access Token and copy the token. It starts with bkua_.",
+      "Buildkite only shows the token once. Save it somewhere secure before leaving the page. If you set an expiry, you'll need to create a new token and reconnect",
+      "when it expires.",
+      "Step 2: Enter  token in the Connect UI",
+      "1. Open the form where you need to authenticate with Buildkite.",
+      "2. Enter  API Access Token in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Buildkite."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/buildkite/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Access Token",
+    "whatItDoes": "Buildkite runs continuous integration and delivery (CI/CD) pipelines."
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "jogg-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Jogg Ai",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "AI & Media",
+    "apDescription": "AI-powered content creation platform for generating avatar photos, videos, and product content using advanced AI technology.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-jogg-ai",
+    "apPiece": "jogg-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/jogg-ai",
+    "apVersion": "0.1.7",
+    "appModules": "Catalog & Design > Products / Listings / SKUs; Catalog & Design > Studio / My library; Files / My library",
+    "authFields": [
+      {
+        "help": "Your Jogg AI API Key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create AI Avatar Photo; Create Avatar Video; Create Product from URL; Create Product from Product Info; Update Product Info; Upload Media; Create Video from Template",
+    "canRead": "Get Generated Video",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsInstant": "Video Generated Successfully; Video Generation Failed",
+    "icon": "https://cdn.activepieces.com/pieces/jogg-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "Image / video / audio",
+        "description": "Creates an AI avatar photo using JoggAI API",
+        "direction": "Your app -> service (writes)",
+        "fields": "Age*, Appearance, Aspect Ratio*, Avatar Style*, Background, Ethnicity, Gender*, Image URL, Model*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create AI Avatar Photo"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Creates an avatar video using JoggAI API",
+        "direction": "Your app -> service (writes)",
+        "fields": "Screen Style*, Avatar*, Avatar Type*, Voice*, Script, Audio URL, Aspect Ratio, Caption, Video Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Avatar Video"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a product by crawling product information from a URL",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product URL*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product from URL"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a product from product information",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product URL, Product Name, Product Description, Target Audience, Media",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product from Product Info"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates existing product information using product ID",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Product Name, Product Description, Target Audience, Media",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product Info"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Get information about a specific generated video project using its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Generated Video"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Generate a signed URL for file upload. Use the returned sign_url to upload your file with a PUT request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Filename*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Media"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Creates a new video from templates",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template Type*, Template*, Language*, Variables, Avatar Type, Avatar, Voice ID, Enable Captions, Music ID, Video Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Video from Template"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Fires when a video is generated successfully",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Video Generated Successfully"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Fires when video generation fails",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Video Generation Failed"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Generated Video",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Jogg AI API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "JoggAI generates AI avatar photos and marketing videos."
+  }
+}

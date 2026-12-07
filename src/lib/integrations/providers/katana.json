@@ -1,0 +1,83 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "katana",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Katana",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Katana is a cloud-based manufacturing ERP software for inventory, production, and order management.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-katana",
+    "apPiece": "katana",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/katana",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Operations & Orders",
+    "authFields": [
+      {
+        "help": "To generate your API key: 1. Log in to your Katana account 2. Go to **Settings > API** 3. Select **Add new API key** 4. Copy and paste the key here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Customer; Create Sales Order",
+    "canRead": "Find Customer",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/katana.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer in Katana.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, First Name, Last Name, Company, Email, Phone, Currency, Reference ID, Category, Comment, Discount Rate, Addresses",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Creates a new sales order in Katana.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order Number*, Customer*, Product Variant*, Quantity*, Price Per Unit, Total Discount, Tax Rate, Additional Order Lines (JSON), Status, Location, Currency, Order Created Date, Delivery Date, Customer Reference, Additional Info, Tracking Number, Tracking URL, Addresses, E-commerce Order Type, E-commerce Store Name, E-commerce Order ID",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Sales Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a customer by name, email, or phone number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, First Name, Last Name, Company, Email, Phone, Currency, Reference ID, Category, Include Deleted, Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Customer",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To generate your API key: 1. Log in to your Katana account 2. Go to **Settings > API** 3. Select **Add new API key** 4. Copy and paste the key here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Katana is cloud manufacturing and inventory software for makers and small manufacturers."
+  }
+}

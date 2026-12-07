@@ -1,0 +1,221 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "wafeq",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Wafeq",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Finance",
+    "apDescription": "Cloud accounting software for invoicing, bills, expenses, and tax reporting (ZATCA, UAE FTA).",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-wafeq",
+    "apPiece": "wafeq",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/wafeq",
+    "apVersion": "0.1.1",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Invoice; Report Invoice to Tax Authority; Create Contact; Create Bill; Record Payment; Create Simplified Invoice; Create Credit Note; Create Quote; Convert Quote to Invoice; Create Item",
+    "canRead": "Find Contact; Download Invoice PDF; List Items; List Accounts",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Invoice; New Bill; New Contact; New Payment Received",
+    "icon": "https://cdn.activepieces.com/pieces/wafeq.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new sales invoice for a customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Invoice Number*, Invoice Date*, Due Date*, Currency*, Default Sales Account*, Default Tax Rate, Line Items*, Do the prices above include tax?, Status, Printed Language, Reference, Notes / Message to Customer, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Submit an invoice to the tax authority (ZATCA in Saudi Arabia, FTA in UAE). The invoice must already be finalized in Wafeq before you can report it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice*, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Report Invoice to Tax Authority"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new customer or supplier to your Wafeq address book so you can invoice them or record bills from them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Type of Contact*, Email, Phone, VAT / Tax Number, Country Code, City, Street Address, Postal / ZIP Code, Your Customer ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search your Wafeq contacts by name, email, phone, or tax number. Useful for checking if a customer already exists before creating a new one.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search For, Type of Contact, Your Reference ID (optional), Max Results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Record a bill you received from a supplier (e.g. a vendor invoice you need to pay).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Supplier*, Bill Number*, Bill Date*, Due Date*, Currency*, Default Expense Account*, Default Tax Rate, Line Items*, Do the prices above include tax?, Status, Reference, Your PO Number, Internal Notes, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Bill"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Record money received from a customer (paying an invoice) or money sent to a supplier (paying a bill).",
+        "direction": "Your app -> service (writes)",
+        "fields": "What is this payment for?*, Paying*, Total Amount Paid*, Amount in Company Currency*, Currency*, Payment Date*, Paid Through Account*, Contact (optional), Payment Fees (optional), Fees Account, Reference, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Record Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a simplified (retail) tax invoice \u2014 used for walk-in / over-the-counter sales, especially in Saudi Arabia under ZATCA. Use a regular invoice for B2B sales instead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sale Date*, Currency*, Where was the money received?*, Default Sales Account*, Default Tax Rate, Line Items*, Do the prices above include tax?, Customer (optional), Invoice Number (optional), Status, Printed Language, Reference, Notes, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Simplified Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Issue a credit note to a customer \u2014 used when you refund them, correct an overcharge, or take back goods. A credit note reduces how much the customer owes you.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Credit Note Number*, Credit Note Date*, Currency*, Default Sales Account*, Default Tax Rate, Line Items*, Do the prices above include tax?, Status, Printed Language, Reference, Notes / Message to Customer, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Credit Note"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Send a customer a quote (also called an estimate). Quotes can later be converted into an invoice with the \"Convert Quote to Invoice\" action.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Quote Number*, Quote Date*, Currency*, Default Sales Account*, Default Tax Rate, Line Items*, Do the prices above include tax?, Status, Printed Language, Customer's PO Number, Reference, Notes / Message to Customer, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Quote"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Turn a customer-accepted quote into a real invoice. The new invoice copies the customer, line items, and totals from the quote.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Quote*, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Convert Quote to Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Download an invoice as a PDF. You can attach the file to a Gmail / Outlook email, save it to Google Drive or Dropbox, or upload it anywhere else in the flow.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice*, File Name (optional)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Download Invoice PDF"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a product or service to your Wafeq catalog. Catalog items can be quickly added to invoices, bills, and quotes without retyping descriptions or prices.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, SKU / Product Code, Sale Price, Purchase Cost, Sales Account ID (advanced), Cost Account ID (advanced), Sales Tax Rate ID (advanced), Purchase Tax Rate ID (advanced), Track Stock Levels?, Active, Your Product ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Create Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List products and services from your Wafeq catalog. Useful for syncing your catalog to a spreadsheet or another system.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Your Reference ID (optional), Created On or After, Created On or Before, Max Results",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "List Items"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List accounts from your Wafeq chart of accounts. Useful for exporting your chart of accounts or finding account IDs you need elsewhere.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Type, Payment-Enabled Only?, Your Reference ID (optional), Max Results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Accounts"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires every time a new invoice is created in Wafeq. Useful for logging sales to a spreadsheet, posting to Slack, or syncing to another system.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Fires when a new bill from a supplier is created. Useful for approval workflows \u2014 e.g. post the new bill to a Slack channel for a manager to authorize.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "New Bill"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires every time a new customer or supplier is added to your Wafeq address book. Useful for syncing new customers to HubSpot, Mailchimp, or your CRM.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires every time a payment is recorded in Wafeq. Great for celebrating revenue in Slack, triggering commission calculations, or sending the customer a receipt.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment Received"
+      }
+    ],
+    "keySource": "https://app.wafeq.com/accounts/signup/",
+    "listPulls": "Contact; Items; Accounts",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Invoice PDF",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**How to get your Wafeq API Key:** 1. Log in to your [Wafeq account](https://app.wafeq.com/accounts/signup/). 2. In the left-side menu, open the **Developer** section and click **API Keys**. 3. Click **Create new key** and copy the key \u2014 you won't be able to see it again. 4. Click **Enable API**. The API is available on the **Starter plan** or higher (including free trials). 5. Paste the key below."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Wafeq is Middle East cloud accounting and e-invoicing software."
+  }
+}

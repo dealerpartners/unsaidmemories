@@ -1,0 +1,106 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "localai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Localai",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "AI & Media",
+    "apDescription": "The free, Self-hosted, community-driven and local-first. Drop-in replacement for OpenAI running on consumer-grade hardware. No GPU required.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-localai",
+    "apPiece": "localai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/localai",
+    "apVersion": "0.3.2",
+    "appModules": "Any screen (works on input you give it); Calendar / Mailboxes (meeting notes); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "The address of your LocalAI server, for example http://localhost:8080/v1. It must be reachable from Activepieces.",
+        "label": "Server URL"
+      },
+      {
+        "help": "One of the API keys your server was started with (--api-keys or API_KEY). Leave empty if the server has no keys.",
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Ask LocalAI; List Models; Create Embedding; Text to Speech; Transcribe Audio",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/localai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Ask LocalAI anything you want!",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Question*, Temperature, Maximum Tokens, Top P, Frequency penalty, Presence penalty, Roles",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask LocalAI"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the models installed on your LocalAI server.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Models"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Turn text into a vector for semantic search or clustering.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Embedding"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Turn text into a spoken audio file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text*, Voice, Audio Format*, File Name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Text to Speech"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Turn speech in an audio file into text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Audio*, Language",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Transcribe Audio"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Models",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Ask LocalAI; Text to Speech; Transcribe Audio",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Create Embedding",
+    "setupInstructions": [
+      "Server URL: The address of your LocalAI server, for example http://localhost:8080/v1. It must be reachable from Activepieces. Access Token: One of the API keys your server was started with (--api-keys or API_KEY). Leave empty if the server has no keys."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Server URL*, Access Token",
+    "whatItDoes": "LocalAI is a free, self-hosted replacement for OpenAI's API."
+  }
+}

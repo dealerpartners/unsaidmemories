@@ -1,0 +1,116 @@
+{
+  "api_base_url": "https://readwise.io/api/v2",
+  "category": "other",
+  "code": "readwise",
+  "docs_url": "https://nango.dev/docs/integrations/all/readwise",
+  "is_enabled": true,
+  "name": "Readwise",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Documents & Files",
+    "apDescription": "Save and retrieve your highlights from Readwise \u2014 your reading notes, all in one place.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-readwise",
+    "apPiece": "readwise",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/readwise",
+    "apVersion": "0.2.2",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "Your Readwise access token. Get it at https://readwise.io/access_token",
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Highlight",
+    "canRead": "Get Highlights",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://readwise.io/api/v2",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Access Token for your Readwise account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/auth",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Highlight",
+    "icon": "https://cdn.activepieces.com/pieces/readwise.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve your Readwise highlights, optionally filtered by book or date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Book, Updated After, Page Size, Page",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Highlights"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Save a new highlight to Readwise.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Highlight Text*, Source Title, Author, Source URL, Source Type, Category, Note, Location, Location Type, Image URL, Highlight URL, Highlighted At",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Highlight"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new highlight is saved to Readwise.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Highlight"
+      }
+    ],
+    "keySource": "https://readwise.io/access_token",
+    "listPulls": "Highlights",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "readwise",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Readwise access token. Get it at https://readwise.io/access_token"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/readwise",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Access Token",
+    "whatItDoes": "Readwise saves and resurfaces reading highlights."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "binance",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Binance",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Finance",
+    "apDescription": "Get public Binance spot market data: prices, 24h statistics, order book, recent trades, candles and trading pairs. No API key needed.",
+    "apLoginType": "NONE",
+    "apPackage": "@activepieces/piece-binance",
+    "apPiece": "binance",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/binance",
+    "apVersion": "0.5.1",
+    "appModules": "Accounting & Finance; Dashboard & Analytics / Reports; Operations & Orders",
+    "auth_mode": null,
+    "canRead": "Fetch Pair Price; Get Multiple Prices; Get 24h Ticker Stats; Get Price Change (Rolling Window); Get Average Price; Get Order Book; Get Recent Trades; Get Candles (Klines); List Trading Pairs; Get Trading Pair Rules",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/binance.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch the current price of a pair (e.g. BTC/USDT)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "First Coin Symbol*, Second Coin Symbol*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Fetch Pair Price"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the latest trade prices of up to 100 Binance spot trading pairs in one call.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbols*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Multiple Prices"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get 24-hour price change, high, low, volume and best bid/ask for a Binance spot trading pair.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbol*, Detail Level",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get 24h Ticker Stats"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get price change, high, low and volume for a Binance spot trading pair over the last 1 minute to 7 days.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbol*, Window Size",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Price Change (Rolling Window)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get Binance's current average price of a spot trading pair over its short averaging window (5 minutes).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbol*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Average Price"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get the current best bids and asks (order book depth) of a Binance spot trading pair.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbol*, Depth",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order Book"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the most recent trades of a Binance spot trading pair.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbol*, Number of Trades",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Recent Trades"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get open, high, low, close and volume candles of a Binance spot trading pair at a chosen interval.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbol*, Interval*, Start Time, End Time, Time Zone Offset, Number of Candles",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Candles (Klines)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the Binance pairs open for spot trading right now (status TRADING and spot trading allowed), optionally filtered by base or quote asset.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Quote Asset, Base Asset, Maximum Pairs",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "List Trading Pairs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the trading rules of a Binance spot pair: status, tick size, quantity step, minimum and maximum order size and value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Symbol*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Trading Pair Rules"
+      }
+    ],
+    "listPulls": "Order Book; Recent Trades; Candles (Klines); Trading Pairs",
+    "loginType": "No authentication",
+    "loginTypes": [
+      "No authentication"
+    ],
+    "lookupOnly": "Pair Price; 24h Ticker Stats; Price Change (Rolling Window); Average Price; Trading Pair Rules",
+    "oneClick": "No login needed",
+    "searchOnly": "Multiple Prices",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "whatItDoes": "Binance is the world's largest cryptocurrency exchange; this connector reads public market prices and stats."
+  }
+}

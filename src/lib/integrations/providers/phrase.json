@@ -1,0 +1,74 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "phrase",
+  "docs_url": "https://nango.dev/docs/api-integrations/phrase",
+  "is_enabled": true,
+  "name": "Phrase",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Website / CMS",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The OAuth Access Token from your Phrase account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://eu.phrase.com/idm-ui/settings/access-tokens",
+    "loginType": "API key",
+    "nango": "phrase",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/phrase",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Phrase, you need:",
+      "1. Access Token - An OAuth access token that grants Nango permission to interact with the Phrase API on  behalf.",
+      "2. Hostname - The API hostname  Phrase account is hosted on (api.phrase.com for EU, or api.us.app.phrase.com for US).",
+      "This guide walks you through generating an access token and finding  hostname in Phrase.",
+      "Prerequisites",
+      "- An active Phrase (Phrase Strings / Phrase Platform) account.",
+      "Instructions",
+      "Step 1: Generate an access token",
+      "1. Log in to Phrase and go to the Access tokens (https://eu.phrase.com/idm-ui/settings/access-tokens) page.",
+      "2. Click + Generate token, give it a name, select the services and scopes you need, then click Generate token.",
+      "3. Copy the generated token.",
+      "Step 2: Determine  hostname",
+      "Phrase is hosted in two data centers. Use the hostname for the one  account was created in:",
+      "- api.phrase.com \u2014 EU data center (default).",
+      "- api.us.app.phrase.com \u2014 US data center.",
+      "If you're unsure which one applies, check the base URL you use to log in to Phrase in  browser.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Access Token and Hostname:",
+      "1. Open the form where you need to authenticate with Phrase.",
+      "2. Enter  Access Token in the field provided.",
+      "3. Select  Hostname.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Phrase."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/phrase/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Access Token, Hostname",
+    "whatItDoes": "Phrase manages translation and localization of apps and websites."
+  }
+}

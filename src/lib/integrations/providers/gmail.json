@@ -1,0 +1,191 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "gmail",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Gmail",
+  "notes": {
+    "actionsCount": "11",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Communication",
+    "apDescription": "Email service by Google",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-gmail",
+    "apPiece": "gmail",
+    "apScopes": "https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.modify email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/gmail",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.19.0",
+    "appModules": "Files / My library; Mailboxes",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Send Email; Request Approval in Email; Reply to Email; Create Draft Reply; Create Label; Add Label to Email; Remove Label From Email; Archive Email",
+    "canRead": "Get Email; Find Email",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Email; New Labeled Email; New Attachment; New Label",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/gmail.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send an email through a Gmail account",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Cc, Bcc, Subject*, Body Type*, Body*, Reply To, Sender Name, From, Attachments, In Reply To, Save as Draft",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send an email with an approval link and pause until it is answered.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Cc, Bcc, Subject*, Body Type*, Body*, Reply To, Sender Name, From, Attachments, In Reply To",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Request Approval in Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Reply to an existing email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*, Reply Type*, Body Type*, Body*, Sender Name, Attachment, Attachment Name",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Creates a draft reply to an existing email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*, Reply Type*, Body Type*, Body, Include Original Message, Sender Name, Attachment, Attachment Name",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Draft Reply"
+      },
+      {
+        "dataType": "Email",
+        "description": "Read one email by its message ID, including attachments.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Search your mailbox; with no filters it returns the latest emails.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From, To, Subject, Body, Has Attachment, Attachment Name, Label, Category, After, Before, Spam and Trash, Max Results",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new label in the mailbox.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Label Name*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Label"
+      },
+      {
+        "dataType": "Email",
+        "description": "Apply a label to an email message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*, Label*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Add Label to Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Remove a label from an email message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*, Label*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Remove Label From Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Archive an email message by removing it from the inbox.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Archive Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a new email matching the filters arrives.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when this label is added to an email.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Labeled Email"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers for each attachment on a new email.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Attachment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new label is created in Gmail.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Label"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/",
+    "listPulls": "Email",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Email",
+    "nango": "google-mail",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-mail/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key. <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access Gmail without adding the service account to each mailbox. <br> <br> **Note:** A user email with domain-wide delegation is required for Gmail service account access. Service Account JSON Key: User Email: Email address of the user to impersonate. Required for Gmail service account access via domain-wide delegation."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-mail/how-to-register-your-own-gmail-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Service Account JSON Key*, User Email*",
+    "whatItDoes": "Gmail is Google's email service, used by billions of people and millions of businesses on Google Workspace."
+  }
+}

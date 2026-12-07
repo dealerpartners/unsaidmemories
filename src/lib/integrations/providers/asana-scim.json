@@ -1,0 +1,83 @@
+{
+  "api_base_url": "https://app.asana.com/api",
+  "category": "other",
+  "code": "asana-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/asana-scim",
+  "is_enabled": true,
+  "name": "Asana (SCIM API)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Asana",
+    "apiBaseUrl": "https://app.asana.com/api",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.asana.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Asana scim account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/1.0/scim/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/asana-scim.svg",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "asana-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/asana-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Asana, you need one piece of information:",
+      "1. API Key -  Asana API Key",
+      "This guide will walk you through finding or creating those credentials within Asana.",
+      "Prerequisites:",
+      "- You must set up an Enterprise account with Asana (Asana Enterprise or Enterprise+).",
+      "Step 1: Finding Asana API Key",
+      "1. Login to a super admin account on Asana, and navigate to the admin console menu by clicking on  profile picture in the top right,",
+      "and clicking Admin console. Navigate to the Apps tab and click Add service account.",
+      "2. Create a service account",
+      "Note: Adding a service account will generate an API token",
+      "3. After generating a new token, securely copy  API Key.",
+      "Note: you must configure the new token in  Identity provider.",
+      "4.  Configure  Identity Provider",
+      "The setup will depend on the Identity Provider you use.",
+      "Asana supports Okta, OneLogin, Google Workspace and Microsoft Entra ID",
+      "- OKTA setup https://help.asana.com/s/article/provisioning-and-deprovisioning-users-with-scim?language=en_US",
+      "- Entra ID setup https://azuremarketplace.microsoft.com/en-us/marketplace/apps/aad.asana?tab=Overview",
+      "- Google Workspace https://asana.com/apps/google-security",
+      "- OneLogin https://help.asana.com/s/article/provisioning-and-deprovisioning-users-with-scim?language=en_US",
+      "Step 2: Connect  Asana Account",
+      "To authenticate using  API credentials, navigate to the Asana authentication form.",
+      "Enter  credentials as follows:",
+      "- API Key:  API key",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/asana-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Asana is work management software; SCIM provisions Asana users and teams."
+  }
+}

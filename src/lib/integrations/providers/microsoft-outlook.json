@@ -1,0 +1,199 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "microsoft-outlook",
+  "docs_url": "https://nango.dev/docs/api-integrations/outlook",
+  "is_enabled": true,
+  "name": "Outlook",
+  "notes": {
+    "actionsCount": "12",
+    "apAuthorizeUrl": "https://{cloud}/{tenant}/oauth2/v2.0/authorize",
+    "apCategory": "Communication",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-outlook",
+    "apPiece": "microsoft-outlook",
+    "apScopes": "{accessMode}",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-outlook",
+    "apTokenUrl": "https://{cloud}/{tenant}/oauth2/v2.0/token",
+    "apVersion": "0.7.7",
+    "appModules": "Files / My library; Mailboxes",
+    "authFields": [
+      {
+        "help": "Use \"common\" for the default delegated multi-tenant flow. For app-only (Client Credentials), set this to your Directory (tenant) ID.",
+        "label": "Tenant ID"
+      },
+      {
+        "help": "Email/UPN or user object ID of the mailbox to act on. Required for app-only (Client Credentials). Leave blank for delegated access (acts as the signed-in user).",
+        "label": "Mailbox (App-only)"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Send Email; Reply to Email; Create Draft Email; Add Label to Email; Remove Label from Email; Request Approval in Email; Move Email to Folder; Send Draft Email; Forward Email",
+    "canRead": "Download Attachment; Find Email",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Email; New Email in Folder; New Attachment",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-outlook.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send an email from your Outlook mailbox.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Cc, Bcc, Subject*, Body Format*, Body*, Attachments",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Save the files attached to an email so later steps can use them.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Attachment"
+      },
+      {
+        "dataType": "Email",
+        "description": "Reply to an Outlook email, or save the reply as a draft.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Body Format*, Body*, Cc, Bcc, Attachments, Save as Draft",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Save a new email to your Drafts folder without sending it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Cc, Bcc, Subject*, Body Format*, Body*, Attachments",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Draft Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Tag an email with one or more Outlook categories.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Categories*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Add Label to Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Remove one or more Outlook categories from an email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Categories*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Remove Label from Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send an email with an approval link and pause until it is answered.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Subject*, Body*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Request Approval in Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Move an email into another folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Destination Folder*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Move Email to Folder"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send an email that is waiting in your Drafts folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Draft Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Forward an email to new recipients with an optional note.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, To*, Comment",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Forward Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Search your mailbox by keywords, sender or subject.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Folder, Max Results",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a new email arrives in your Inbox.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a new email lands in the folder you pick.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email in Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers once for each attachment on a new email.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Attachment"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Attachment",
+    "nango": "outlook",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/outlook/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "searchOnly": "Email",
+    "setupInstructions": [
+      "Use \"common\" for the default delegated multi-tenant flow. For app-only (Client Credentials), set this to your Directory (tenant) ID.",
+      "Email/UPN or user object ID of the mailbox to act on. Required for app-only (Client Credentials). Leave blank for delegated access (acts as the signed-in user)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/outlook/how-to-register-your-own-outlook-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "3",
+    "userFields": "Cloud Environment (user enters at connect), Access Mode (user enters at connect), Tenant ID (user enters at connect), Mailbox (App-only) (user enters at connect)",
+    "whatItDoes": "Microsoft Outlook is Microsoft's email service and app, the standard for businesses on Microsoft 365."
+  }
+}

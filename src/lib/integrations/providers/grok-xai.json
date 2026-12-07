@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "grok-xai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Grok Xai",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apDescription": "AI chatbot by xAI that answers questions, generates text, extracts data, and provides real-time insights.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-grok-xai",
+    "apPiece": "grok-xai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/grok-xai",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "**Get your xAI API Key** 1. Sign up at [xAI](https://x.ai) 2. Go to your [API dashboard](https://console.x.ai) 3. Generate a new API key 4. Copy and paste the key here Your API key should start with \\`xai-\\`",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Ask Grok; Extract Data From Text; Categorize Text; Generate Image",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.x.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your xAI account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/api-key",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/grok-xai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send prompts to Grok with real-time search, tools, and structured outputs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Messages*, Quick Prompt (Alternative), System Instructions, Image URL (Optional), Temperature, Max Completion Tokens, Response Format, JSON Schema, Enable Real-Time Search, Search Mode, Max Search Results, Search Sources, Tools/Functions, Tool Choice, Parallel Tool Calls, Reasoning Effort, Memory Key",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask Grok"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extract structured data fields from unstructured text (e.g., names, addresses, dates).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text to Extract From*, Extraction Instructions, Fields to Extract*, Enable Context Search, Strict Extraction, Temperature, Max Completion Tokens, Reasoning Effort, Include Confidence Scores",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Data From Text"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Assign categories to input text based on custom or predefined labels.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Text to Categorize*, Categories*, Allow Multiple Categories, Include Confidence Scores, Custom Instructions, Enable Context Search, Temperature, Max Completion Tokens, Reasoning Effort",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Categorize Text"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create images from text prompts using Grok's image generation.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image Prompt*, Image Model*, Number of Images, Response Format",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Image"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://x.ai",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Extract Data From Text; Categorize Text; Generate Image",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Ask Grok",
+    "setupInstructions": [
+      "**Get your xAI API Key** 1. Sign up at [xAI](https://x.ai) 2. Go to your [API dashboard](https://console.x.ai) 3. Generate a new API key 4. Copy and paste the key here Your API key should start with `xai-`"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Grok is xAI's AI model and chatbot."
+  }
+}

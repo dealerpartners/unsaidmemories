@@ -1,0 +1,75 @@
+{
+  "api_base_url": "https://tasks.googleapis.com",
+  "category": "other",
+  "code": "google-tasks",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-tasks",
+  "is_enabled": true,
+  "name": "Google Tasks",
+  "notes": {
+    "actionsCount": "2",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Operations",
+    "apDescription": "Task list management application",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-google-tasks",
+    "apPiece": "google-tasks",
+    "apScopes": "https://www.googleapis.com/auth/tasks email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-tasks",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.8.1",
+    "appModules": "Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Task",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Task",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-tasks.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Add a new task to a specified task list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task List*, Title*, Notes, Due Date, Completed",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is added to a list, or also when one is edited if you choose New and edited tasks.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "google-tasks",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-tasks/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-tasks/how-to-register-your-own-google-tasks-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "Google Tasks is a simple to-do list built into Gmail and Google Calendar."
+  }
+}

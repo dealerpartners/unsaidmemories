@@ -1,0 +1,103 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "sardis",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Sardis",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Finance",
+    "apDescription": "Policy-controlled payments for AI agents.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-sardis",
+    "apPiece": "sardis",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sardis",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries",
+    "authFields": [
+      {
+        "help": "To get your Sardis API key: 1. Log in to your [Sardis Dashboard](https://sardis.sh/dashboard). 2. Navigate to **Settings** -> **API Keys**. 3. Copy your API key (starts with \\`sk_\\`).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Payment; Set Spending Policy",
+    "canRead": "Check Balance; Check Policy; List Transactions",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/sardis.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Execute a policy-controlled payment from a Sardis wallet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Wallet ID*, Recipient*, Amount*, Token, Chain, Memo",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Send Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Check wallet balance and spending limits.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Wallet ID*, Token, Chain",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Check Balance"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Simulate a transaction against spending policies without executing it.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Wallet ID*, Amount*, Merchant*, Token, Chain",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Check Policy"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set or update spending policies on a Sardis agent using natural language.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent ID*, Policy (Natural Language)*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Set Spending Policy"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve transaction history from a Sardis wallet ledger.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Wallet ID*, Limit",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "List Transactions"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://sardis.sh/dashboard",
+    "listPulls": "Transactions",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Check Balance; Check Policy",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Sardis API key: 1. Log in to your [Sardis Dashboard](https://sardis.sh/dashboard). 2. Navigate to **Settings** -> **API Keys**. 3. Copy your API key (starts with `sk_`)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Sardis provides policy-controlled payments for AI agents."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "api_base_url": "https://shopifyscim.com/scim",
+  "category": "other",
+  "code": "shopify-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/shopify-scim",
+  "is_enabled": true,
+  "name": "Shopify (SCIM API)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Shopify",
+    "apiBaseUrl": "https://shopifyscim.com/scim",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://shopifyscim.com/scim",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The SCIM API token generated from your Shopify organization settings.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "SCIM API Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/shopify-scim.svg",
+    "iconSource": "mixed",
+    "keySource": "https://help.shopify.com/en/manual/organization-settings/users/security/scim",
+    "loginType": "API key",
+    "nango": "shopify-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/shopify-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Shopify SCIM, you need one key piece of information:",
+      "1. SCIM API Token - A token generated from  Shopify organization settings to authenticate SCIM requests.",
+      "This guide will walk you through the steps to generate and use this token to connect  Shopify account.",
+      "---",
+      "Prerequisites:",
+      "- You must have an Enterprise Shopify Plus account.",
+      "- You must have a verified domain and a configured SAML Authentication for  organization.",
+      "- The logged-in user must have the necessary admin privileges to generate the SCIM API token.",
+      "---",
+      "Step 1: Generating  SCIM API Token",
+      "1. Log in to  Shopify admin and navigate to Settings > Users.",
+      "2. Select the Security tab.",
+      "3. In the SCIM Integration section, click Generate API Token.",
+      "4. Click Copy to copy the generated API token to  clipboard.",
+      "Important: Store  API token securely, as it will be required to connect  Shopify account.",
+      "---",
+      "Step 2: Base URL for SCIM API Integration",
+      "When connecting  identity provider, you may need to provide a Base URL for Shopify SCIM. Use the following:",
+      "https://shopifyscim.com/scim/",
+      "This URL is required by most identity providers to integrate with Shopify's SCIM API.",
+      "---",
+      "Step 3: Connect  Shopify Account",
+      "To authenticate with Shopify SCIM:",
+      "1. Navigate to the Shopify authentication form in  identity service provider.",
+      "2. Enter the following credentials:",
+      "- API Token: Paste the token generated in Step 1.",
+      "- Base URL: Use https://shopifyscim.com/scim/.",
+      "3. Test the connection to verify the credentials.",
+      "4. Click Connect to complete the authentication process.",
+      "---",
+      "Additional Notes",
+      "- Once connected, you can use SCIM to:",
+      "- Create and update users.",
+      "- Assign or update user roles.",
+      "- Deactivate users.",
+      "- Make sure the users are associated with a verified domain for  organization.",
+      "- For detailed SCIM integration steps with identity providers like Okta, OneLogin, or Entra, refer to the Shopify Help Center (https://help.shopify.com/en/manual/organization-settings/users/security/scim).",
+      "---",
+      "Keep  SCIM API token confidential and do not share it publicly. If the token is compromised, generate a new one immediately."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/shopify-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "SCIM API Token",
+    "whatItDoes": "Shopify SCIM provisions Shopify staff accounts."
+  }
+}

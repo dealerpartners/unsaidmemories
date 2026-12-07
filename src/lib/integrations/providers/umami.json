@@ -1,0 +1,144 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "umami",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Umami",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Data",
+    "apDescription": "Privacy-focused, open-source web analytics.",
+    "apLoginType": "CUSTOM_AUTH OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-umami",
+    "apPiece": "umami",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/umami",
+    "apVersion": "0.3.2",
+    "appModules": "Dashboard & Analytics / Reports; Website / CMS",
+    "authFields": [
+      {
+        "help": "Connect to your own Umami instance using the same credentials you use to log in to your dashboard.",
+        "label": "Self-hosted (Username & Password)"
+      },
+      {
+        "help": "Base URL of your Umami instance (e.g. `https://umami.example.com`). Do not include a trailing slash.",
+        "label": "Instance URL"
+      },
+      {
+        "help": "Your Umami login username.",
+        "label": "Username"
+      },
+      {
+        "help": "Your Umami login password.",
+        "label": "Password"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Event",
+    "canRead": "Get Website Stats; Get Website Metrics; Get Active Visitors; Get Pageviews; List Websites",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Event; New Session",
+    "icon": "https://cdn.activepieces.com/pieces/umami.png",
+    "integrationPoints": [
+      {
+        "dataType": "Website / CMS content",
+        "description": "Returns a summary of visitors, pageviews, bounce rate, and average visit duration for a date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website*, Start Date*, End Date*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Website Stats"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Returns a ranked list for a chosen metric category (e.g. top pages, browsers, or countries) over a date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website*, Start Date*, End Date*, Metric*, Max Results",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Website Metrics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns the number of people currently browsing a website in real time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Active Visitors"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns pageview and session counts over time, broken down by hour, day, week, month, or year.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website*, Start Date*, End Date*, Group By, Timezone",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Pageviews"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Records a custom event or pageview on a website. Leave the event name blank to track a plain pageview.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Website*, Page Path*, Event Name, Event Properties, Referrer, Page Title",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Send Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns all websites tracked in your Umami account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Max Results",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Websites"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new custom event is recorded on a website.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new visitor session is detected on a website.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Session"
+      }
+    ],
+    "keySource": "https://umami.example.com",
+    "listPulls": "Website Stats; Website Metrics; Pageviews; Websites",
+    "loginType": "Custom credentials or API key",
+    "loginTypes": [
+      "Custom credentials",
+      "API key"
+    ],
+    "lookupOnly": "Active Visitors",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your own Umami instance using the same credentials you use to log in to your dashboard. Instance URL: Base URL of your Umami instance (e.g. `https://umami.example.com`). Do not include a trailing slash. Username: Your Umami login username. Password: Your Umami login password. Connect to Umami Cloud using an API key. Create one in **Settings \u2192 API Keys**."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Instance URL*, Username*, Password*, Umami Cloud (API Key)",
+    "whatItDoes": "Umami is open-source, privacy-focused website analytics."
+  }
+}

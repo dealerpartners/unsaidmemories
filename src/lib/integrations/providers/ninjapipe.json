@@ -1,0 +1,617 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "ninjapipe",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Ninjapipe",
+  "notes": {
+    "actionsCount": "54",
+    "apCategory": "Sales & Customers",
+    "apDescription": "NinjaPipe CRM integration with contacts, companies, deals, tasks (under projects), pipelines and pipeline items, products, budgets, projects, orders, lists, and Databin webhook delivery.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-ninjapipe",
+    "apPiece": "ninjapipe",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/ninjapipe",
+    "apVersion": "0.2.2",
+    "appModules": "Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Connect to your NinjaPipe workspace. 1. Log in to NinjaPipe and open **Workspace Settings > NinjaPipe API**. 2. Create an **API key** (starts with \\`np_\\`). Pick **write** permission if your flows create, update or delete records. 3. Enter your workspace **API Base URL**. The default is \\`https://www.ninjapipe.app/api\\`.",
+        "label": "NinjaPipe API Connection"
+      },
+      {
+        "help": "Your workspace API base URL (e.g. https://www.ninjapipe.app/api).",
+        "label": "API Base URL"
+      },
+      {
+        "help": "Your workspace API key from NinjaPipe Settings > API.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Note to Contact; Add to List; Create Budget Expense; Create Budget; Create Company; Create Contact; Create Deal; Create Order; Create Pipeline Item; Create Pipeline; Create Product; Create Project; Create Task; Send to Databin; Update Budget; Update Company; Update Contact; Update Deal; Update Order; Update Pipeline Item; Update Pipeline; Update Product; Update Project; Update Task; Create or Update Contact",
+    "canDelete": "Delete Budget; Delete Company; Delete Contact; Delete Deal; Delete Order; Delete Pipeline; Delete Product; Delete Project; Delete Task; Toggle Client Portal",
+    "canRead": "Get Budget; Get Company; Get Contact; Get Deal; Get Order; Get Pipeline; Get Product; Get Project; Get Task; List Budgets; List Companies; List Contacts; List Deals; List Orders; List Pipelines; List Products; List Projects; List Tasks",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Company; New Contact; New Deal; New or Updated Company; New or Updated Contact; New or Updated Deal; New or Updated Task; New Task",
+    "icon": "https://cdn.activepieces.com/pieces/ninjapipe.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a note to a contact's activity timeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Title*, Content, Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Note to Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a contact or a company to a CRM list. Contact lists take contacts, company lists take companies.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List ID*, Contact, Company",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add to List"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Records an expense against a budget.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Budget*, Description*, Amount*, Category, Date",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Budget Expense"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a budget.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Allocated Amount*, Description, Category*, Period*, Currency, Status, Start Date, End Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Budget"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a company.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Email, Phone, Website, Industry, Status, Owner, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a contact. Choose what happens when a contact with the same email already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Email*, Phone, Status, Company, Owner, Assigned To, Custom Fields, If Contact Exists",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Value, Status, Owner, Contact, Company, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Creates an order.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Name*, Customer Email, Customer Company, Contact, Order Number, Total Amount, Status, Payment Status, Order Date, Delivery Date, Priority, Tracking Number, Notes",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds an item (card) to a stage of a pipeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Stage*, Title*, Description, Value, Priority, Assigned To, Due Date, Email, Phone, Company, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Pipeline Item"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a pipeline (board) with its stages.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Pipeline Type*, Stages*, Description, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Pipeline"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, SKU, Price, Cost, Description, Currency, Status, Category",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Status, Priority, Due Date, Team Member IDs, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a task in a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Title*, Description, Status, Priority, Assignee, Due Date, Parent Task ID, Estimated Hours, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes a budget.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Budget*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Budget"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a company.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Company*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a contact.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a deal.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Deal*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Deal"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Permanently deletes a order.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Delete Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a pipeline. Its items are removed with it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Pipeline*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Pipeline"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Permanently deletes a product.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Product*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete Product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently deletes a project. Its tasks are removed with it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently deletes a task from a project.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one budget by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Budget*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Budget"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets one company by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets one contact by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets one deal by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Deal*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Deal"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Gets one order by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets one pipeline by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Pipeline*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Pipeline"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Gets one product by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets one project by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets one task of a project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists budgets one page at a time, or all pages with Return All.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Budgets"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists companies one page at a time, or all pages with Return All.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Owner, Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists contacts, with optional search, status, owner and assignee filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Owner, Assigned To, Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists deals one page at a time, or all pages with Return All.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Owner, Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Deals"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Lists orders one page at a time, or all pages with Return All.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Orders"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists pipelines one page at a time, or all pages with Return All.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Pipelines"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Lists products one page at a time, or all pages with Return All.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Products"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists projects one page at a time, or all pages with Return All.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Sort By, Sort Order, Limit, Page, Return All",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists every task of a project as a flat list. Use parent_id on each task to build a tree.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Status, Priority, Parent Task ID, Root Tasks Only, Sort By, Sort Order",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Tasks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a JSON payload to a Databin webhook URL of your connected NinjaPipe workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Databin Webhook URL*, Payload*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Send to Databin"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Enables or disables client portal access for a contact. Enabling generates a new portal password and returns it in the step output, where anyone who can see the run can read it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact*, Enable Client Portal*, Portal Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Toggle Client Portal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a budget. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Budget*, Name, Allocated Amount, Description, Category, Period, Currency, Status, Start Date, End Date, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Budget"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a company. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Name, Email, Phone, Website, Industry, Status, Owner, Custom Fields, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a contact. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, First Name, Last Name, Email, Phone, Status, Company, Owner, Assigned To, Custom Fields, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a deal. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal*, Name, Value, Status, Owner, Contact, Company, Custom Fields, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Updates a order. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order*, Customer Name, Customer Email, Customer Company, Contact, Order Number, Total Amount, Status, Payment Status, Order Date, Delivery Date, Priority, Tracking Number, Notes, Clear Fields",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an item (card) of a pipeline or moves it to another stage. Fields left blank keep their value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Pipeline Item*, Stage, Title, Description, Value, Priority, Assigned To, Due Date, Email, Phone, Company, Tags, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Pipeline Item"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Renames a pipeline or changes its type, description or status. Stages are not changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pipeline*, Name, Pipeline Type, Description, Status, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Pipeline"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates a product. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, Name, SKU, Price, Cost, Description, Currency, Status, Category, Clear Fields",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates a project. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Name, Description, Status, Priority, Due Date, Team Member IDs, Tags, Clear Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates a task. Fields left blank keep their value; use Clear Fields to empty them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Task*, Title, Description, Status, Priority, Assignee, Due Date, Parent Task ID, Estimated Hours, Tags, Clear Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a contact by exact email. Updates it when found, creates it when not.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Email*, Phone, Status, Company, Owner, Assigned To, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Sends an authenticated request to the NinjaPipe API of the connected workspace. The URL must be a path or a URL on the connected API Base URL.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a company is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a company is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Deal"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task in the selected project is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New or Updated Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is created in the selected project.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      }
+    ],
+    "keySource": "https://www.ninjapipe.app/api",
+    "listPulls": "Budgets; Companies; Contacts; Deals; Orders; Pipelines; Products; Projects; Tasks",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Budget; Company; Contact; Deal; Order; Pipeline; Product; Project; Task",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your NinjaPipe workspace. 1. Log in to NinjaPipe and open **Workspace Settings > NinjaPipe API**. 2. Create an **API key** (starts with `np_`). Pick **write** permission if your flows create, update or delete records. 3. Enter your workspace **API Base URL**. The default is `https://www.ninjapipe.app/api`. API Base URL: Your workspace API base URL (e.g. https://www.ninjapipe.app/api). API Key: Your workspace API key from NinjaPipe Settings > API."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "8",
+    "userFields": "API Base URL*, API Key*",
+    "whatItDoes": "NinjaPipe is a CRM for contacts, companies, deals, and tasks."
+  }
+}

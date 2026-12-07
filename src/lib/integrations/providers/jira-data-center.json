@@ -1,0 +1,254 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "jira-data-center",
+  "docs_url": "https://nango.dev/docs/integrations/all/jira-data-center",
+  "is_enabled": true,
+  "name": "Jira Data Center",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Operations",
+    "apDescription": "Issue tracking and project management for Jira Data Center and Server",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-jira-data-center",
+    "apPiece": "jira-data-center",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/jira-data-center",
+    "apVersion": "0.2.0",
+    "appModules": "Files / My library; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To generate a Personal Access Token (PAT): 1. Log in to your Jira Data Center instance. 2. Click your **profile icon** (top-right) \u2192 **Profile**. 3. Go to **Personal Access Tokens** \u2192 **Create token**. 4. Set a name and expiry, then copy the generated token.",
+        "label": "Instance URL"
+      },
+      {
+        "help": "The URL of your Jira Data Center instance (e.g. https://jira.yourcompany.com)",
+        "label": "Personal Access Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Issue; Update Issue; Assign Issue; Transition Issue; Add Attachment to Issue; Add Watcher to Issue; Add Issue Comment; Update Issue Comment; Link Issues",
+    "canDelete": "Delete Issue Comment",
+    "canRead": "Get Issue; Find User; Search Issues; Get Issue Attachment; List Issue Comments",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.endpointURL}/rest/oauth2/latest/authorize",
+      "baseUrl": "https://${connectionConfig.endpointURL}/rest/api/latest",
+      "connectionFields": [
+        {
+          "description": "The domain of your Jira Data Center account",
+          "name": "endpointURL",
+          "required": true,
+          "secret": false,
+          "title": "Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.endpointURL}/rest/oauth2/latest/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Issue; Updated Issue; Updated Issue Status",
+    "howToGetClient": "Self-hosted: on each Jira Data Center server, Administration > Applications > Application links > Create link > External application, Incoming (OAuth 2.0). No single platform app.",
+    "icon": "https://cdn.simpleicons.org/jira",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new issue in a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue Type*, Fields*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Changes an issue's fields and, optionally, moves it to a new status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Transition, Markdown, Fields*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets an issue's fields and details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Issue*, Extra Data, Map Field Names, Map Transition Names",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds users by username, name or email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Keyword*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds issues that match a JQL query.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "JQL*, Max Results*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search Issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Assigns an issue to a user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Assignee*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Assign Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Moves an issue to another status, such as resolving it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Transition*, Resolution, Comment",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Transition Issue"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds an attachment to an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Attachment to Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets an attachment's details and downloads its file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Attachment ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue Attachment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds a new watcher to an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, User*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Watcher to Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds a comment to an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Comment Body*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Issue Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates a comment on an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Comment*, Comment Body*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a link between two issues.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, First Issue*, Link Type*, Second Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Link Issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists an issue's comments, newest or oldest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Issue*, Order By*, Max Results*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Issue Comments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes a comment from an issue.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Issue*, Comment*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Issue Comment"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new issue is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue moves to another status.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Issue Status"
+      }
+    ],
+    "keySource": "https://jira.yourcompany.com",
+    "listPulls": "Issues; Issue Comments",
+    "liveRequirements": "Partnership; App review; Security audit",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Issue; User; Issue Attachment",
+    "nango": "jira-data-center",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/jira-data-center/callback",
+    "registerPortal": "{your Jira server}/plugins/servlet/applinks/listApplicationLinks",
+    "setupInstructions": [
+      "To generate a Personal Access Token (PAT): 1. Log in to your Jira Data Center instance. 2. Click your **profile icon** (top-right) \u2192 **Profile**. 3. Go to **Personal Access Tokens** \u2192 **Create token**. 4. Set a name and expiry, then copy the generated token. Instance URL: The URL of your Jira Data Center instance (e.g. https://jira.yourcompany.com) Personal Access Token: Your Jira Data Center Personal Access Token (PAT)"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/jira-data-center",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "Instance URL*, Personal Access Token*",
+    "whatItDoes": "Jira Data Center is the self-hosted version of Jira for large enterprises."
+  }
+}

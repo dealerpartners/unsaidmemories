@@ -1,0 +1,132 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "kallabot-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Kallabot Ai",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Communication",
+    "apDescription": "AI-powered voice agents and conversational interfaces.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-kallabot-ai",
+    "apPiece": "kallabot-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/kallabot-ai",
+    "apVersion": "0.4.7",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Make Call; Add Contacts to List; Create Contact List; Create Campaign",
+    "canDelete": "Edit Contact List; Delete Campaign",
+    "canRead": "Get Call Details; Get Contacts from List",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "Call Events Webhook",
+    "icon": "https://cdn.activepieces.com/pieces/kallabot-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Initiate an outbound call using Kallabot AI agent.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Recipient Phone Number*, Sender Phone Number*, Template Variables, Webhook URL",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve details of a specific call by call SID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call SID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call Details"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve all contacts from a specific contact list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact List*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contacts from List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update/replace all contacts in an existing contact list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact List*, Contacts*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Edit Contact List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a contact or multiple contacts to an existing contact list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact List*, Contacts JSON*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contacts to List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Name*, Description, Contacts JSON*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact List"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new outbound calling campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Name*, Description, Agent*, Contact List*, Sender Phone Numbers*, Delay Between Calls (seconds), Scheduled Time*, Timezone, Rotate Numbers After",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a campaign with optional contact list deletion.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Campaign ID*, Delete Contact List",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Campaign"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Receives webhook data when call events occur from Kallabot AI agents.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Events Webhook"
+      }
+    ],
+    "keySource": "https://kallabot.com/",
+    "listPulls": "Contacts from List",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Call Details",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Follow these steps to obtain your Kallbot API Key: 1. Go to [Kallabot](https://kallabot.com/) and log in to your account. 2. Click on your profile picture in the top right corner. 3. Select **Settings** from the dropdown menu. 4. Navigate to the **API & Integrations** tab. 5. Copy the generated API key and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Kallabot builds AI voice agents for phone calls."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "api_base_url": "https://api.pushover.net",
+  "category": "other",
+  "code": "pushover",
+  "docs_url": "https://nango.dev/docs/api-integrations/pushover",
+  "is_enabled": true,
+  "name": "Pushover",
+  "notes": {
+    "actionsCount": "1",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Simple push notification service",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-pushover",
+    "apPiece": "pushover",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pushover",
+    "apVersion": "0.3.2",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "To connect Pushover: 1. Log in at [pushover.net](https://pushover.net). 2. Copy **Your User Key** from the top of the page. 3. Under **Your Applications**, open your app or click **Create an Application/API Token**, then copy its **API Token/Key**. To notify a group instead, paste its group key as the User Key.",
+        "label": "API Token"
+      },
+      {
+        "help": "The API Token/Key of your Pushover application.",
+        "label": "User Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send Notification",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.pushover.net",
+      "connectionFields": [
+        {
+          "description": "Your Pushover user key or a delivery group key.",
+          "name": "userKey",
+          "required": true,
+          "secret": false,
+          "title": "User or Group Key"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Pushover application API token or Team API token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/1/apps/limits.json",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/pushover.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a push notification to a Pushover user or group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Title, Message*, Enable HTML, Priority, Markdown, Repeat Every, Keep Repeating For, URL, URL Title, Device, Timestamp",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Send Notification"
+      }
+    ],
+    "keySource": "https://pushover.net",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "pushover",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To connect Pushover: 1. Log in at [pushover.net](https://pushover.net). 2. Copy **Your User Key** from the top of the page. 3. Under **Your Applications**, open your app or click **Create an Application/API Token**, then copy its **API Token/Key**. To notify a group instead, paste its group key as the User Key. API Token: The API Token/Key of your Pushover application. User Key: Your user key, or a group key to notify a group."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/pushover",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Token*, User Key*",
+    "whatItDoes": "Pushover sends simple push notifications to phones."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "formio",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Formio",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Build and manage forms and their submissions on Form.io, hosted or self-hosted",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-formio",
+    "apPiece": "formio",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/formio",
+    "apVersion": "0.1.4",
+    "appModules": "Files / My library; Website / CMS",
+    "authFields": [
+      {
+        "help": "Connect to a Form.io project, hosted or self-hosted. **Project URL** \u2014 the URL your forms live under. On a self-hosted server that is usually the host itself, for example \\`https://forms.example.gov\\`, or the host plus the project name if your deployment uses projects, for example \\`https://forms.example.gov/intake\\`. On Form.io's cloud it looks like \\`https://xyzabc.form.io\\`. **API Key** \u2014 a project API key, sent as the \\`x-token\\` header. On a self-hosted server these come from the \\`API_KEYS\\` environment variable; on cloud, from Project Settings \u2192 API Keys. A user login (JWT) is not supported.",
+        "label": "Project URL"
+      },
+      {
+        "help": "For example https://forms.example.gov/intake",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Submission; Update Submission",
+    "canDelete": "Delete Submission",
+    "canRead": "Get Submission; Find Submissions; List Forms; Get Form",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Submission; Updated Submission",
+    "icon": "https://cdn.activepieces.com/pieces/formio.png",
+    "integrationPoints": [
+      {
+        "dataType": "Form / survey response",
+        "description": "Submit data to a Form.io form",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form*, Submission Data*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Create Submission"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Read one submission by its id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form*, Submission ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Submission"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Search a form for submissions matching field filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form*, Filters, Limit, Skip, Sort By, Sort Direction",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Find Submissions"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Replace the data on an existing submission",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form*, Submission ID*, Submission Data*, Merge With Existing Data",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Update Submission"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Delete a submission by its id",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Form*, Submission ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Delete Submission"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List the forms in the Form.io project",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Type, Limit",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Forms"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Read one form definition, including its components",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Form"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Fires when a form receives a new submission",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Submission"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Fires when an existing submission is changed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Updated Submission"
+      }
+    ],
+    "keySource": "https://forms.example.gov",
+    "listPulls": "Submissions; Forms",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Submission; Form",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to a Form.io project, hosted or self-hosted. **Project URL** \u2014 the URL your forms live under. On a self-hosted server that is usually the host itself, for example `https://forms.example.gov`, or the host plus the project name if your deployment uses projects, for example `https://forms.example.gov/intake`. On Form.io's cloud it looks like `https://xyzabc.form.io`. **API Key** \u2014 a project API key, sent as the `x-token` header. On a self-hosted server these come from the `API_KEYS` environment variable; on cloud, from Project Settings \u2192 API Keys. A user login (JWT) is not supported. Project URL: For example https://forms.example.gov/intake API Key: Sent as the x-token header"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Project URL*, API Key*",
+    "whatItDoes": "Form.io is a developer platform for building forms and managing submissions."
+  }
+}

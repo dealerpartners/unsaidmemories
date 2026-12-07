@@ -1,0 +1,204 @@
+{
+  "api_base_url": "https://api.mollie.com",
+  "category": "payments",
+  "code": "mollie",
+  "docs_url": "https://nango.dev/docs/api-integrations/mollie",
+  "is_enabled": true,
+  "name": "Mollie",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Finance",
+    "apDescription": "Automate Mollie payments, orders, refunds, customers, and invoices. Triggers on payment events and statuses.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-mollie",
+    "apPiece": "mollie",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mollie",
+    "apVersion": "0.1.7",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Enter your Mollie API key (starts with live_ or test_)",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Order; Create Payment Link; Create Payment; Create Customer; Create Payment Refund",
+    "canRead": "Search Order; Search Payment; Search Customer",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://my.mollie.com/oauth2/authorize",
+      "baseUrl": "https://api.mollie.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.mollie.com/oauth2/tokens",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Invoice",
+    "eventsPolled": "New Customer; New Order; New Settlement; New Payment; New Refund; New Payment Chargeback",
+    "howToGetClient": "Mollie Dashboard > Developers > Your apps > Create app (Mollie Connect); set redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/mollie.png",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "\u26a0\ufe0f We no longer recommend using the Orders API. Please refer to the Payments API instead.  Create a new order in Mollie",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order Number*, Currency*, Total Amount*, Order Lines*, Billing Title, Billing Given Name*, Billing Family Name*, Billing Organization Name, Billing Street and Number*, Billing Street Additional, Billing Postal Code*, Billing Email*, Billing Phone, Billing City*, Billing Region, Billing Country*, Include Shipping Address, Shipping Title, Shipping Given Name, Shipping Family Name, Shipping Organization Name, Shipping Street and Number, Shipping Street Additional, Shipping Postal Code, Shipping Email, Shipping Phone, Shipping City, Shipping Region, Shipping Country, Locale*, Redirect URL, Cancel URL, Webhook URL, Payment Method, Shopper Country Must Match Billing Country, Expires At, Consumer Date of Birth, Test Mode",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Generate a new payment link targeting a customer, product, or specific amount",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Include Fixed Amount, Currency, Amount, Include Minimum Amount, Minimum Amount Currency, Minimum Amount, Redirect URL, Webhook URL, Include Order Lines, Order Lines, Include Billing Address, Billing Title, Billing Given Name, Billing Family Name, Billing Organization, Billing Street and Number, Billing Street Additional, Billing Postal Code, Billing Email, Billing Phone, Billing City, Billing Region, Billing Country, Include Shipping Address, Shipping Title, Shipping Given Name, Shipping Family Name, Shipping Organization, Shipping Street and Number, Shipping Street Additional, Shipping Postal Code, Shipping Email, Shipping Phone, Shipping City, Shipping Region, Shipping Country, Reusable, Expires At, Allowed Payment Methods, Sequence Type, Customer ID, Test Mode",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new payment in Mollie",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Currency*, Amount*, Redirect URL*, Cancel URL, Webhook URL, Include Order Lines, Order Lines, Include Billing Address, Billing Title, Billing Given Name, Billing Family Name, Billing Organization, Billing Street and Number, Billing Street Additional, Billing Postal Code, Billing Email, Billing Phone, Billing City, Billing Region, Billing Country, Include Shipping Address, Shipping Title, Shipping Given Name, Shipping Family Name, Shipping Organization, Shipping Street and Number, Shipping Street Additional, Shipping Postal Code, Shipping Email, Shipping Phone, Shipping City, Shipping Region, Shipping Country, Locale, Payment Method, Restrict Payment Methods to Country, Sequence Type, Customer ID, Mandate ID, Capture Mode, Capture Delay, Test Mode",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer in Mollie",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name, Email, Locale, Metadata, Test Mode",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates refund for payment",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment*, Description, Currency*, Refund Amount*, Metadata, Include External Reference, External Reference Type, External Reference ID, Reverse Routing, Include Routing Reversals, Routing Reversals, Test Mode",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Refund"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "\u26a0\ufe0f We no longer recommend using the Orders API. Please refer to the Payments API instead.  Searches for orders in Mollie",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Order ID, Limit, Sort Direction, Profile ID, Test Mode",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Search Order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve all payments created with the current website profile",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Payment ID, Limit, Sort Direction, Profile ID, Test Mode",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Search Payment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a list of all customers",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Customer ID, Limit, Sort Direction, Test Mode",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new customer is created in Mollie",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Fires when a new order is created in Mollie",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires upon a new settlement event (e.g. payout)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Settlement"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a new invoice is generated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a new payment is created/received",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a payment refund is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires upon a payment chargeback event",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment Chargeback"
+      }
+    ],
+    "listPulls": "Order; Payment; Customer",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "mollie",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/mollie/callback",
+    "registerPortal": "https://my.mollie.com/dashboard/developers/applications",
+    "setupInstructions": [
+      "Enter your Mollie API key (starts with live_ or test_)"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/mollie/how-to-register-your-own-mollie-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "7",
+    "userFields": "API Key",
+    "whatItDoes": "Mollie is a European payment provider for accepting online payments."
+  }
+}

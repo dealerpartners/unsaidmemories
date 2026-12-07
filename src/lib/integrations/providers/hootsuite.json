@@ -1,0 +1,104 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "hootsuite",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Hootsuite",
+  "notes": {
+    "actionsCount": "4",
+    "apAuthorizeUrl": "https://platform.hootsuite.com/oauth2/auth",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Social media management \u2014 schedule posts and manage multiple networks from one dashboard.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-hootsuite",
+    "apPiece": "hootsuite",
+    "apScopes": "offline post",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/hootsuite",
+    "apTokenUrl": "https://platform.hootsuite.com/oauth2/token",
+    "apVersion": "0.1.1",
+    "appModules": "Calendar; Marketing & Social",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Schedule Post",
+    "canDelete": "Delete Post",
+    "canRead": "Get Post Details",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Scheduled Post; New Published Post",
+    "howToGetClient": "Request a Hootsuite developer app (account menu > Developer / app directory). Hootsuite issues REST API Client ID and Secret after approval.",
+    "icon": "https://cdn.activepieces.com/pieces/hootsuite.png",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Schedules or immediately publishes a post to one or more social media profiles.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Social Profiles*, Post Text*, Scheduled Time, Email Notification",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Schedule Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieves the details of a specific scheduled or published post by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Details"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Permanently deletes a post. Only posts in a deletable state (e.g. SCHEDULED) can be removed.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Post"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a new post is scheduled in Hootsuite.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Scheduled Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is published (sent) in Hootsuite.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Published Post"
+      }
+    ],
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Post Details",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://developer.hootsuite.com/docs/getting-started-with-the-rest-api",
+    "setupInstructions": [
+      "Connect your Hootsuite account. Create an OAuth2 app and get your client credentials at https://developer.hootsuite.com."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "whatItDoes": "Hootsuite is a social media management platform for scheduling posts across networks."
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "api_base_url": "https://start.exactonline.${connectionConfig.extension}/",
+  "category": "tax",
+  "code": "exact-online",
+  "docs_url": "https://nango.dev/docs/integrations/all/exact-online",
+  "is_enabled": true,
+  "name": "Exact Online",
+  "notes": {
+    "actionsCount": 34,
+    "apiBaseUrl": "https://start.exactonline.${connectionConfig.extension}/",
+    "appModules": "Accounting & Finance; Operations & Orders",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; File / document; Invoice / payment / subscription; Order / fulfillment; Product / inventory",
+    "canDelete": "Contact / company / deal; Product / inventory",
+    "canRead": "Bank / ledger transaction; Contact / company / deal; File / document; Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service; Tax / 1099 / contractor; Teammate / role",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://start.exactonline.${connectionConfig.extension}/api/oauth2/auth",
+      "baseUrl": "https://start.exactonline.${connectionConfig.extension}/",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {
+        "accept": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://start.exactonline.${connectionConfig.extension}/api/oauth2/token",
+      "verify": null
+    },
+    "eventsPolled": "contacts; customers; divisions; document-attachments; documents; financial-transactions; gl-accounts; item-groups; items; journals; payments; purchase-invoices; sales-invoices; sales-orders; transaction-lines; vat-codes",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Attach a document/file and optionally link it to a sales invoice",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "attach-file-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact linked to an account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new customer/account in Exact Online.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new sales invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-invoice"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new item/product",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-item"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new purchase invoice/entry",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-purchase-invoice"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create a new sales order",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-sales-order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a contact by ID",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a customer/account by ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete an item/product by ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-item"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single CRM account by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single contact by ID",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-contact"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the current authenticated user and their active division.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single sales invoice by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-sales-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List CRM accounts (customers and/or suppliers)",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List CRM contacts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contacts"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all divisions/administrations accessible to the authenticated user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-divisions"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List document attachment metadata.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-document-attachments"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List documents (invoice PDFs, attachments)",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-documents"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List financial transaction headers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-financial-transactions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List general ledger accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-gl-accounts"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List logistics item groups.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-item-groups"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List logistics items/products.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List financial journals",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-journals"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List outgoing payments from the cashflow module.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List purchase invoice entries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-purchase-invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List sales invoices",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-sales-invoices"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List sales orders.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-sales-orders"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List financial transaction line details including amounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-transaction-lines"
+      },
+      {
+        "dataType": "Tax / 1099 / contractor",
+        "description": "List VAT/tax codes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Contractors / 1099s",
+        "name": "list-vat-codes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing contact.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing customer/account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a sales invoice (only Status 20 = Open invoices)",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-invoice"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update an existing item/product",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-item"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync CRM contacts with incremental updates via Modified timestamp",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync CRM accounts (customers and suppliers) with incremental updates via Modified timestamp.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync divisions/administrations as full snapshot",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "divisions"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync document attachment metadata as full snapshot",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "document-attachments"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync document metadata (invoices, files) with incremental updates.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "documents"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync financial transaction headers with date-window checkpoints",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "financial-transactions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync general ledger accounts as full snapshot.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "gl-accounts"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync item groups as full snapshot (small static dataset).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "item-groups"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync logistics items/products with incremental updates.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync financial journals as full snapshot",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "journals"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync outgoing payments from the cashflow module.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync purchase invoice entries with incremental updates via Modified timestamp",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "purchase-invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync sales invoices with incremental updates via Modified timestamp",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "sales-invoices"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync sales orders with incremental updates",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "sales-orders"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync financial transaction line details including amounts and GL account assignments.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "transaction-lines"
+      },
+      {
+        "dataType": "Tax / 1099 / contractor",
+        "description": "Sync VAT/tax codes as full snapshot",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Contractors / 1099s",
+        "name": "vat-codes"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "exact-online",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/exact-online",
+    "setupInstructions": [
+      "Exact Online connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Exact Online window opens. Sign in with the Exact Online account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/exact-online",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 16,
+    "userFields": "Domain Extension",
+    "whatItDoes": "Exact Online is cloud accounting and ERP software."
+  }
+}

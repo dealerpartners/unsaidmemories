@@ -1,0 +1,129 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "assembled",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Assembled",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Workforce management platform for scheduling and forecasting",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-assembled",
+    "apPiece": "assembled",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/assembled",
+    "apVersion": "0.1.11",
+    "appModules": "Calendar; Support; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "You can obtain API key by navigating to [Settings->API](https://app.assembledhq.com/settings/api) page.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Custom GraphQL; Create OOO Request; Add Shift on Assembled",
+    "canDelete": "Update OOO Request; Delete OOO Request",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New OOO Request; OOO Status Changed; Schedule Updated",
+    "icon": "https://cdn.activepieces.com/pieces/assembled.png",
+    "integrationPoints": [
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make custom API calls to Assembled endpoints",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Perform a custom GraphQL query",
+        "direction": "Your app -> service (writes)",
+        "fields": "Query*, Parameters",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Custom GraphQL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an Out of Office request in Assembled.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mock Mode, User ID*, Start Date*, End Date*, Activity Type ID*, All Day Event, Reason",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create OOO Request"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Add a new shift to a user's schedule in Assembled",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent ID*, Start Time*, End Time*, Shift Type, Activity Type ID*, Notes",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Add Shift on Assembled"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing OOO request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "OOO ID*, Start Date, End Date, Status, Reason, User ID*, Activity Type ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update OOO Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancel/delete a OOO request.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "OOO ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Delete OOO Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new OOO request is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New OOO Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers on approval/rejection of OOO.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "OOO Status Changed"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when user schedule is modified.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Schedule Updated"
+      }
+    ],
+    "keySource": "https://app.assembledhq.com/settings/api",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain API key by navigating to [Settings->API](https://app.assembledhq.com/settings/api) page."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Assembled is workforce-management software for customer-support teams (scheduling agents, forecasting volume)."
+  }
+}

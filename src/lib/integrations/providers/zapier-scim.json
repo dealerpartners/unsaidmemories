@@ -1,0 +1,83 @@
+{
+  "api_base_url": "https://zapier.com/scim/v2",
+  "category": "other",
+  "code": "zapier-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/zapier-scim",
+  "is_enabled": true,
+  "name": "Zapier (SCIM API)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://zapier.com/scim/v2",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://zapier.com/scim/v2",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The SCIM API token generated from the Provision tab in your Zapier account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "SCIM API Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/json, application/scim+json",
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/zapier-scim.svg",
+    "iconSource": "mixed",
+    "keySource": "https://zapier.com/app/login/",
+    "loginType": "API key",
+    "nango": "zapier-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/zapier-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Zapier SCIM, you need one key piece of information:",
+      "1. API Token - A token generated from  Zapier enterprise account settings to authenticate SCIM requests.",
+      "This guide will walk you through the steps to generate and use this token to connect  Zapier account.",
+      "---",
+      "Prerequisites:",
+      "- You must have an Enterprise Zapier account.",
+      "---",
+      "Getting  SCIM API Token",
+      "1. Log in to  Zapier Admin Console (https://zapier.com/app/login/) and navigate to Settings.",
+      "2. Under COMPANY SETTINGS, select User provisioning.",
+      "3. Copy the SCIM Bearer Token.",
+      "Important: Store  API token securely, as it will be required to connect  Zapier account.",
+      "---",
+      "Additional Notes",
+      "- Once connected, you can use SCIM to:",
+      "- Create and update users.",
+      "- Assign or update user roles.",
+      "- Deactivate users.",
+      "- Make sure the users are associated with a verified domain for  organization.",
+      "- For detailed SCIM integration steps refer to the Zapier Help Center (https://help.zapier.com/hc/en-us/articles/8496291497741-Provision-user-accounts-with-SCIMh_01HE8NPZMWPKE66CN8R0AFQ0AR).",
+      "---",
+      "Keep  SCIM API token confidential and do not share it publicly. If the token is compromised, generate a new one immediately."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zapier-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "SCIM API Token",
+    "whatItDoes": "Zapier SCIM provisions Zapier users."
+  }
+}

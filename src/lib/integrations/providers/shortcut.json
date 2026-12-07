@@ -1,0 +1,572 @@
+{
+  "api_base_url": "https://api.app.shortcut.com",
+  "category": "other",
+  "code": "shortcut",
+  "docs_url": "https://nango.dev/docs/integrations/all/shortcut",
+  "is_enabled": true,
+  "name": "Shortcut",
+  "notes": {
+    "actionsCount": 45,
+    "apiBaseUrl": "https://api.app.shortcut.com",
+    "appModules": "Tasks (pinned)",
+    "auth_mode": "API_KEY",
+    "canCreate": "File / document; Record native to this service; Social post / comment; Task / project; Teammate / role",
+    "canDelete": "File / document; Record native to this service; Social post / comment; Task / project; Teammate / role",
+    "canRead": "File / document; Record native to this service; Social post / comment; Task / project; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.app.shortcut.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Shortcut account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "shortcut-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v3/member",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "categories; custom-fields; epics; groups; iterations; labels; members; milestones; projects; stories; workflows",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/shortcut",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a category.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-category"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a workspace custom field.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-custom-field"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to an epic.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-epic-comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an epic.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-epic"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an iteration.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-iteration"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a label.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-label"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Attach a URL-based linked file. Associate it with stories afterward via update-story's linked_file_ids.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-linked-file"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create an Objective.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-milestone"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to a story.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-story-comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Link two stories with a relationship verb (blocks, duplicates, relates to).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-story-link"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a checklist task to a story",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-story-task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a story.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-story"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a category.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-category"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a workspace custom field.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-custom-field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an epic.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-epic"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an iteration.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-iteration"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a label",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-label"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a linked file.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-linked-file"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete an Objective",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-milestone"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a comment from a story.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-story-comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Remove a link between two stories.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-story-link"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a task from a story.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-story-task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a story.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-story"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the authenticated member and their workspace context.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-member"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single epic.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-epic"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single task on a story.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-story-task"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieve a single story with its embedded comments, tasks, and links.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-story"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List categories (used to group Objectives/Milestones).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-categories"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List workspace custom fields available on stories.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-custom-fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List epics.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-epics"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List groups (the modern Team concept).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-groups"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List iterations (sprints).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-iterations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List labels.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-labels"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List linked (URL-based) files.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-linked-files"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List workspace members.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-members"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List Objectives (called milestones in the Shortcut API).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-milestones"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List projects \u2014 a deprecated, pre-Epics/Groups feature.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Search/list stories with rich filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-stories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List story workflows and their states.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-workflows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an epic.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-epic"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an iteration.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-iteration"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a label.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update an Objective.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-milestone"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update or complete a task on a story.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-story-task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a story.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-story"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync categories (used to group Objectives).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "categories"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync workspace custom field definitions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "custom-fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync epics.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "epics"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync groups.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "groups"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync iterations.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "iterations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync labels.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "labels"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync workspace members.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "members"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Objectives (API resource name is milestone).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "milestones"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync projects (legacy feature).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Sync stories.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "stories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync story workflows and their states.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "workflows"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "shortcut",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/shortcut",
+    "setupInstructions": [
+      "To connect Shortcut, you need an API key from your Shortcut account.",
+      "1. Log in to Shortcut and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/shortcut",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 11,
+    "userFields": "API Key",
+    "whatItDoes": "Shortcut is project management for software teams."
+  }
+}

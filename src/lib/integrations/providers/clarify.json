@@ -1,0 +1,109 @@
+{
+  "api_base_url": "https://api.clarify.ai",
+  "category": "commerce_channel",
+  "code": "clarify",
+  "docs_url": "https://nango.dev/docs/api-integrations/clarify",
+  "is_enabled": true,
+  "name": "Clarify",
+  "notes": {
+    "actionsCount": 3,
+    "apiBaseUrl": "https://api.clarify.ai",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "canRead": "Record native to this service; Teammate / role",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.clarify.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Clarify API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API key"
+        }
+      ],
+      "headers": {
+        "authorization": "api-key ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/workspaces/${connectionConfig.workspaceSlug}/lists?page[limit]=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/clarify.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a single Clarify list by object type and list ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List records that belong to a Clarify list.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-list-resources"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Clarify workspace lists across all object types.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-lists"
+      }
+    ],
+    "keySource": "https://app.clarify.ai",
+    "loginType": "API key",
+    "nango": "clarify",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/clarify",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Clarify, you need:",
+      "1. Workspace slug \u2014 the short name for  workspace (not the full app URL).",
+      "2. API key \u2014 a key from Clarify Settings, then API Keys. Keys are scoped to one workspace.",
+      "Prerequisites",
+      "- You can sign in to the Clarify workspace you want to connect.",
+      "Instructions",
+      "Step 1: Finding  workspace slug",
+      "1. Sign in to Clarify (https://app.clarify.ai).",
+      "2. Open  workspace. The slug is the path segment after /workspaces/ in the browser URL.",
+      "For example, if the URL is https://app.clarify.ai/workspaces/acme/, the workspace slug is acme.",
+      "In the Nango Connect form, enter only the slug (acme). Do not paste the full URL, and do not include /workspaces/ or trailing slashes.",
+      "Clarify also documents this as the {slug} segment of https://api.clarify.ai/v1/workspaces/{slug}.",
+      "Step 2: Creating an API key",
+      "1. In Clarify, open Settings \u2192 Workspace \u2192 API keys.",
+      "2. Click Create API key.",
+      "3. Enter a name, choose Personal or Workspace, and click Create.",
+      "4. Copy the key immediately. Clarify shows it only once. Use a key from the same workspace as the slug in Step 1.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the Nango Connect form for Clarify (or Add test connection in the dashboard).",
+      "2. Enter  workspace slug and API key.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Clarify."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/clarify/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API key, Workspace slug",
+    "whatItDoes": "Clarify is an AI-native CRM."
+  }
+}

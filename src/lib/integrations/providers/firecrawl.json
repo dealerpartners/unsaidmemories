@@ -1,0 +1,131 @@
+{
+  "api_base_url": "https://api.firecrawl.dev",
+  "category": "other",
+  "code": "firecrawl",
+  "docs_url": "https://nango.dev/docs/api-integrations/firecrawl",
+  "is_enabled": true,
+  "name": "Firecrawl",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Data",
+    "apDescription": "The context API to search, scrape, and interact with the web at scale.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-firecrawl",
+    "apPiece": "firecrawl",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/firecrawl",
+    "apVersion": "0.7.3",
+    "appModules": "Any screen (works on input you give it); Website / CMS",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Scrape Website; Extract Structured Data; Crawl; Crawl Results; Map Website",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.firecrawl.dev",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Firecrawl API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/team/queue-status",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/firecrawl.png",
+    "integrationPoints": [
+      {
+        "dataType": "Web page / search data",
+        "description": "Read one web page as Markdown, HTML, links, a screenshot or JSON.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website URL*, Run Browser Actions, Action Properties, Markdown, Output Format*, Extraction Prompt, Schema Mode, Data Definition, Timeout, Use Cache",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Scrape Website"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Pull structured data from one or more pages with AI.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URLs*, Enable Web Search, Extraction Prompt, Data Schema Type*, Data Definition*, Timeout",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Structured Data"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Read many pages of a site by following links from a start URL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start URL*, Pages to Crawl, Max Pages, Timeout, Markdown, Output Format*, Only Main Content, Schema Mode, Data Definition, Send Results to a Webhook, Webhook Properties",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Crawl"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Get the status and pages of a crawl started earlier.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Crawl ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Crawl Results"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "List the links found on a website.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website URL*, Include Subdomains, Max Links",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Map Website"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://www.firecrawl.dev/app/api-keys?utm_source=activepieces&utm_medium=integration",
+    "listPulls": "Crawl; Map Website",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Scrape Website; Extract Structured Data; Crawl Results",
+    "nango": "firecrawl",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Follow these steps to obtain your Firecrawl API Key: 1. Sign in or create an account at [Firecrawl](https://www.firecrawl.dev/app/api-keys?utm_source=activepieces&utm_medium=integration). 2. Copy your API key from the API Keys page."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/firecrawl",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Firecrawl turns any website into clean, AI-ready text and can search and read pages at scale."
+  }
+}

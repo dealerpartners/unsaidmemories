@@ -1,0 +1,169 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "useinbox",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Useinbox",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email marketing and transactional email automation with INBOX (useinbox.com). Manage contacts, lists, campaigns, and react to delivery events.",
+    "apLoginType": "BASIC_AUTH",
+    "apPackage": "@activepieces/piece-useinbox",
+    "apPiece": "useinbox",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/useinbox",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Connect your INBOX account by entering the email and password you use to sign in at https://app.useinbox.com. Each request exchanges these credentials for a short-lived bearer token, so make sure the credentials belong to a user that has access to the API.",
+        "label": "Email"
+      },
+      {
+        "help": "The email address you sign in to INBOX with.",
+        "label": "Password"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Contact to List; Create Contact List; Update Contact; Mark Contact as Unsubscribed; Create Campaign; Send Transactional Email",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Email Bounced; Email Spam Reported; Email Opened; Email Link Clicked",
+    "eventsPolled": "New Contact; New Campaign",
+    "icon": "https://cdn.activepieces.com/pieces/useinbox.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a single contact to an INBOX contact list. Creates the contact if the email is new, otherwise updates the existing contact and ensures it is part of the list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact List*, Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact list in INBOX where you can later add contacts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Name*, Group, Legislation",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing INBOX contact. You can add or replace tags and set custom field values.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Changes a contact status to Unsubscribed so they stop receiving campaigns from INBOX. You can also mark them as Hard Bounce or Spam Reported.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, New Status*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Mark Contact as Unsubscribed"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Schedules an INBOX campaign that sends a saved newsletter to one or more contact lists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sender*, Newsletter ID*, Contact Lists*, Scheduled Send Time, Notify when campaign starts, Notify when campaign ends",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sends a one-off transactional email through INBOX Notify (e.g. password reset, receipt, welcome).",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Name*, From Email*, To Email*, Subject*, HTML Content*, Merge Field Values",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Transactional Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is added to your INBOX account (through a form, manual entry, import, or API).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a new campaign is created in your INBOX account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a transactional email permanently bounces (hard bounce) \u2014 the recipient address does not exist or is blocked.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Bounced"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a recipient marks a transactional email as spam in their inbox.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Spam Reported"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers each time a transactional email is opened by the recipient. Fires on every open (not unique).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Opened"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a recipient clicks a tracked link inside a transactional email.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Link Clicked"
+      }
+    ],
+    "keySource": "https://app.useinbox.com",
+    "loginType": "Username & password",
+    "loginTypes": [
+      "Username & password"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your INBOX account by entering the email and password you use to sign in at https://app.useinbox.com. Each request exchanges these credentials for a short-lived bearer token, so make sure the credentials belong to a user that has access to the API."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "6",
+    "userFields": "Username, Password",
+    "whatItDoes": "INBOX is an email marketing and transactional email platform."
+  }
+}

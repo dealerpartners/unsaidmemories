@@ -1,0 +1,128 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "open-phone",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Open Phone",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Communication",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-open-phone",
+    "apPiece": "open-phone",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/open-phone",
+    "apVersion": "0.1.7",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Enter your OpenPhone API key. You can generate one from the API tab in your workspace settings.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Message; Create Contact; Update Contact",
+    "canRead": "Get Call Summary",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "Call Recording Completed; Outgoing Message Delivered; Outgoing Call Completed; Incoming Call Completed; Incoming Message Received",
+    "icon": "https://cdn.activepieces.com/pieces/open-phone.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send SMS/MMS from your OpenPhone number to a recipient",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message Content*, From Phone Number*, To Phone Numbers*, User ID, Inbox Status",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in your OpenPhone workspace",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name, Company, Role, Email Addresses, Phone Numbers, Custom Fields, Created By User ID, Source, Source URL, External ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing contact in your OpenPhone workspace",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, First Name, Last Name, Company, Role, Email Addresses, Phone Numbers, Custom Fields, Source, Source URL, External ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve an AI-generated summary of a specific call by ID. Call summaries are only available on OpenPhone Business plan.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Phone Number*, Participant Phone Number*, Call*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call Summary"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a call recording finishes. Useful for post-transcription or archival workflows.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Recording Completed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when an outbound message is delivered successfully. Useful for message confirmation workflows.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Outgoing Message Delivered"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when an outbound call ends. Useful for call logging.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Outgoing Call Completed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when an incoming call is completed. Includes voicemail data if available.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Incoming Call Completed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a new SMS/MMS message is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Incoming Message Received"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Call Summary",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your OpenPhone API key. You can generate one from the API tab in your workspace settings."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "OpenPhone (now Quo) is a business phone app for calls and texts."
+  }
+}

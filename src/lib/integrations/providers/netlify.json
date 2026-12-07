@@ -1,0 +1,230 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "netlify",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Netlify",
+  "notes": {
+    "actionsCount": "16",
+    "apAuthorizeUrl": "https://app.netlify.com/authorize",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Netlify is a platform for building and deploying websites and apps.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-netlify",
+    "apPiece": "netlify",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/netlify",
+    "apTokenUrl": "https://api.netlify.com/oauth/token",
+    "apVersion": "0.2.3",
+    "appModules": "Files / My library; Website / CMS",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Start Deploy; Publish Deploy (Rollback); Lock Deploy; Unlock Deploy; Set Environment Variable",
+    "canDelete": "Cancel Deploy; Delete Environment Variable",
+    "canRead": "List Sites; Get Site; List Site Deploys; Get Deploy; List Files; List Forms; List Form Submissions; List Environment Variables",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Deploy Started; New Deploy Succeeded; New Deploy Failed; New Form Submission",
+    "howToGetClient": "User settings > Applications > OAuth applications > New OAuth app; set redirect URI.",
+    "icon": "https://cdn.activepieces.com/pieces/netlify.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List the sites the connected account can access, optionally filtered by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains, Page, Per Page",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Sites"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Get the details of a site, including its URLs, build settings and published deploy.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Site"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Start a new build and deploy of a site from its Git repository.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Clear Build Cache",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Start Deploy"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "List the deploys of a site, newest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Page, Per Page",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "List Site Deploys"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a deploy by its ID, including its state, branch, commit and URLs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Deploy ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Deploy"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Stop a deploy that is still queued or building.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Deploy ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Cancel Deploy"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Publish an earlier deploy so it becomes the live version of its site.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deploy ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Publish Deploy (Rollback)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lock a published deploy so new builds do not replace it (stops auto publishing).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deploy ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Lock Deploy"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Unlock a deploy so new builds are published automatically again.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deploy ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Unlock Deploy"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the files of the published deploy of a site.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Files"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List the forms of a site with their submission counts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Forms"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List the submissions of a form, newest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Form*, Page, Per Page",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Form Submissions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the environment variables of a site.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Deploy Context, Scope",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Environment Variables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an environment variable on a site or change its value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Key*, Value*, Deploy Context, Secret",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Set Environment Variable"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an environment variable from a site.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*, Key*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Environment Variable"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom request to the Netlify API with this connection.",
+        "direction": "Either way (any API request)",
+        "fields": "URL*, Method*, Headers, Query Parameters, Body",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a deploy starts building on your Netlify site.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Deploy Started"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new site version has successfully deployed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Deploy Succeeded"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a deploy fails on your Netlify site.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Deploy Failed"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Fires when a Netlify form submission is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Form Submission"
+      }
+    ],
+    "listPulls": "Sites; Site Deploys; Files; Forms; Form Submissions; Environment Variables",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Site; Deploy",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://app.netlify.com/user/applications",
+    "setupInstructions": [
+      "To authenticate with Netlify: 1. Go to your Netlify user settings 2. Navigate to \"Applications\" \u2192 \"OAuth applications\" 3. Click \"New OAuth application\" 4. Add https://cloud.activepieces.com/redirect to authorized redirect URIs 5. Copy the Client ID and Client Secret 6. Use the OAuth2 flow below **Note:** If your team uses SAML SSO, you must grant access to the team when generating your token."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "whatItDoes": "Netlify hosts and deploys websites and web apps."
+  }
+}

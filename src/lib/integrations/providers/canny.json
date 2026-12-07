@@ -1,0 +1,160 @@
+{
+  "api_base_url": "https://canny.io/api/v1",
+  "category": "other",
+  "code": "canny",
+  "docs_url": "https://nango.dev/docs/integrations/all/canny",
+  "is_enabled": true,
+  "name": "Canny",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Product feedback management platform. Collect, organize, and prioritize feature requests from your users.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-canny",
+    "apPiece": "canny",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/canny",
+    "apVersion": "0.2.2",
+    "appModules": "Marketing & Social; Support",
+    "authFields": [
+      {
+        "help": "Your Canny secret API key. Find it at Settings \u2192 API in your Canny admin dashboard.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Post; Create Vote; Delete Vote",
+    "canRead": "Retrieve Post; List Posts",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://canny.io/api/v1",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Canny account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/boards/list",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Post; Post Status Changed; New Comment; New Vote",
+    "icon": "https://cdn.activepieces.com/pieces/canny.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Creates a new post on a Canny board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Board*, Author ID*, Title*, Details*, By ID, Category ID, Owner ID, ETA, ETA Public, Custom Fields, Created At",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieves the details of an existing post by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Retrieve Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Returns a list of posts for a board, with optional filtering and sorting.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Board, Search, Sort, Status, Limit, Skip",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Posts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Casts a vote on a post on behalf of a user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post ID*, Voter ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Vote"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Removes a vote from a post for a given user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post ID*, Voter ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Delete Vote"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new post is created on a Canny board.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post's status is changed (e.g. open \u2192 in progress \u2192 complete).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Post Status Changed"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new comment is created on a post.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a user votes on a post.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Vote"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/canny/connect",
+    "listPulls": "Posts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Post",
+    "nango": "canny",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Canny secret API key. Find it at Settings \u2192 API in your Canny admin dashboard."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/canny",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Canny collects and organizes customer feature requests and product feedback."
+  }
+}

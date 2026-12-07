@@ -1,0 +1,94 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "strale",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Strale",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apDescription": "Trust layer for AI agents. 271 quality-scored API capabilities: company verification across 27 countries, sanctions screening, IBAN/VAT validation, web intelligence, and more. Every result includes a quality score and audit trail.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-strale",
+    "apPiece": "strale",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/strale",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "Your Strale API key (starts with sk_live_). Get one free at https://strale.dev/signup \u2014 includes 2.00 EUR trial credits. Some actions (Search, Trust Profile) work without a key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Execute Capability; Trust Profile",
+    "canRead": "Search Capabilities; Check Balance",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/strale.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Search 271 API capabilities by keyword, category, or natural language query. Returns matching capabilities with slug, description, price, and quality score. No API key required.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Category",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search Capabilities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run any Strale capability by slug. Performs verifications, validations, lookups, and data extraction. Returns structured output with quality score and data provenance. Five free capabilities work without an API key.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Capability Slug*, Input Parameters*, Max Price (EUR cents)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Execute Capability"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Returns the current wallet balance in EUR cents and formatted EUR. Use this before executing paid capabilities to verify sufficient funds. Requires an API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Check Balance"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns the trust profile for a capability: SQS quality score (0-100), Quality grade (A-F), Reliability grade (A-F), and execution guidance. Use this before relying on a capability for high-stakes decisions. No API key required.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Capability Slug*, Type",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Trust Profile"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://strale.dev/signup",
+    "listPulls": "Capabilities",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Check Balance",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Strale API key (starts with sk_live_). Get one free at https://strale.dev/signup \u2014 includes 2.00 EUR trial credits. Some actions (Search, Trust Profile) work without a key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Strale is a quality-scored marketplace of API capabilities for AI agents."
+  }
+}

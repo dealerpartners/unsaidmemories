@@ -1,0 +1,90 @@
+{
+  "api_base_url": "https://boards-api.greenhouse.io",
+  "category": "other",
+  "code": "greenhouse-job-board",
+  "docs_url": "https://nango.dev/docs/integrations/all/greenhouse-job-board",
+  "is_enabled": true,
+  "name": "Greenhouse (Job Board API)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Greenhouse",
+    "apiBaseUrl": "https://boards-api.greenhouse.io",
+    "appModules": "Workspace > Staff; Website / CMS",
+    "auth_mode": "BASIC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://boards-api.greenhouse.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your Greenhouse account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API key"
+        },
+        {
+          "description": "Password",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/boards/${connectionConfig.boardToken}",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/greenhouse-job-board.png",
+    "iconSource": "mixed",
+    "keySource": "https://app.greenhouse.io/users/sign_in",
+    "loginType": "Username and password / API token",
+    "nango": "greenhouse-job-board",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/greenhouse-job-board",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Greenhouse (Job Board API), you need:",
+      "1. Board Token - A unique identifier for  Greenhouse job board that allows public access to job listings.",
+      "2. API Key -  Greenhouse (Job Board) API Key.",
+      "This guide will walk you through finding or generating these credentials within Greenhouse.",
+      "Prerequisites:",
+      "- You must have an account with Greenhouse.",
+      "Step 1: Finding  Board Token",
+      "1. Log into  Greenhouse (https://app.greenhouse.io/users/sign_in) account and click the Configure \u2699\ufe0f icon on  navigation bar, then click Dev Center.",
+      "2. In the Dev Center, click Configure Job Board.  Board Token will be listed next to the heading  Board Token.",
+      "Step 2: Generating  Greenhouse API Key",
+      "1. From the same Dev Center page, click API Credential Management.",
+      "2. Click Create New API Key.",
+      "3. Make the following selections:",
+      "- API type: Job board.",
+      "- Partner: Select the name of the integration that requested the API Key. If the integration isn't listed, select unlisted vendor. If you're creating a custom integration, select custom.",
+      "- Description: Give  API Key a descriptive name.",
+      "4. When finished, click Manage permissions, or click Create to generate the API Key and automatically assign it the appropriate permissions required by the integration.",
+      "5. After the key is created, click Copy. Paste the API Key in a secure location.",
+      "6. Click I have stored the API Key to finish generating  API Key",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have both  Board Token and API Key:",
+      "1. Open the form where you need to authenticate with Greenhouse (Job Board API).",
+      "2. Enter  Board Token and API Key in the respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Greenhouse (Job Board API)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/greenhouse-job-board/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API key, Board Token",
+    "whatItDoes": "Greenhouse is applicant tracking software (Job Board API)."
+  }
+}

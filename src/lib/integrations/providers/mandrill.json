@@ -1,0 +1,868 @@
+{
+  "api_base_url": "https://mandrillapp.com/api",
+  "category": "commerce_channel",
+  "code": "mandrill",
+  "docs_url": "https://nango.dev/docs/api-integrations/mandrill",
+  "is_enabled": true,
+  "name": "Mandrill",
+  "notes": {
+    "actionsCount": 71,
+    "apiBaseUrl": "https://mandrillapp.com/api",
+    "appModules": "Mailboxes",
+    "auth_mode": "API_KEY",
+    "canCreate": "Contact / company / deal; Design / mockup; Email; Lookup / enrichment / verification; Record native to this service; SMS / call / chat message; Shipment / tracking; Web page / search data",
+    "canDelete": "Calendar event / booking; Campaign / audience / subscriber; Design / mockup; Email; Lookup / enrichment / verification; Record native to this service; SMS / call / chat message; Shipment / tracking",
+    "canRead": "Calendar event / booking; Campaign / audience / subscriber; Contact / company / deal; Design / mockup; Lookup / enrichment / verification; Record native to this service; Report / metric; SMS / call / chat message; Web page / search data",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://mandrillapp.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Mandrill API key for your Mailchimp Transactional account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/1.3/users/ping",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "eventsPolled": "allowlist; dedicated-ips; inbound-domains; inbound-routes; ip-pools; mc-templates; messages; metadata-fields; rejects-sms; rejects; sender-domains; senders; subaccounts; tags; templates; tracking-domains; webhooks",
+    "howItConnects": "API key (user pastes a key)",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Add an email address to the rejection allowlist.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "add-allowlist-entry"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Add an inbound-routing domain to the account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "add-inbound-domain"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Add a new mailbox route to an inbound domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "add-inbound-route"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new custom metadata field definition for the account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "add-metadata-field"
+      },
+      {
+        "dataType": "Email",
+        "description": "Add an email address to the rejection denylist.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "add-reject"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Add a sender domain to the account for SPF/DKIM verification.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "add-sender-domain"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Add a phone number to the SMS rejection denylist.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "add-sms-reject"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Add a click/open-tracking domain to the account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "add-tracking-domain"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Cancel a scheduled email before it sends.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "cancel-scheduled-message"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Check the MX settings for an inbound-routing domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "check-inbound-domain"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Test whether a custom reverse DNS record is correctly configured for a dedicated IP.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "check-ip-custom-dns"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Check the SPF and DKIM settings for a sender domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "check-sender-domain"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Check the CNAME settings for a tracking domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "check-tracking-domain"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Create a new dedicated IP pool.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "create-ip-pool"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new subaccount.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "create-subaccount"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Add a new Mandrill template.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "create-template"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new webhook for account events",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Email",
+        "description": "Remove an email address from the rejection allowlist.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-allowlist-entry"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Delete a dedicated IP.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "delete-dedicated-ip"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Delete an inbound-routing domain from the account.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "delete-inbound-domain"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Delete an existing inbound mailbox route.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "delete-inbound-route"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Delete a dedicated IP pool.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "delete-ip-pool"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing custom metadata field definition.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-metadata-field"
+      },
+      {
+        "dataType": "Email",
+        "description": "Remove an email address from the rejection denylist.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-reject"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Delete an unverified sender domain from the account.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "delete-sender-domain"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Remove a phone number from the SMS rejection denylist.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "delete-sms-reject"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing subaccount.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-subaccount"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Permanently delete a tag and its stats.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-tag"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Delete a template.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "delete-template"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Delete an unverified tracking domain from the account.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "delete-tracking-domain"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing webhook.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Return information about the API-connected Mandrill account/user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account-info"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get recent hourly stats aggregated across all tags",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-all-tags-time-series"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Get the status and (if finished) download URL of an export job.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-export-info"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get information about a single dedicated IP pool.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-ip-pool-info"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get the full content (headers, html, text) of a single recently sent message.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-message-content"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get delivery/tracking information for a single recently sent message.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-message-info"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get detailed sending information about a single sender address.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-sender-info"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get recent hourly stats for a single sender address.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-sender-time-series"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get detailed information about a single subaccount.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-subaccount-info"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get detailed information about a single tag.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-tag-info"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get recent hourly stats for a single tag.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-tag-time-series"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Get information for a single existing template.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-template-info"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Get recent hourly stats for a single template.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-template-time-series"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get data about a single existing webhook.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-webhook-info"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the sender email addresses (verified and unverified) that have been used on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-account-senders"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the account's export jobs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-exports"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List messages that are scheduled to be sent in the future.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-scheduled-messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Parse a raw MIME document into its constituent pieces (headers, text, html, attachments) without sending it.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "parse-mime-message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Pause a subaccount's sending.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "pause-subaccount"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Validate an API key using the JSON parser version of the ping.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "ping-api-v2"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Validate an API key and respond to a ping (legacy parser).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "ping-api"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Publish the draft content of a template so it becomes the live version.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "publish-template"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Inject content and merge variables into a template and return the rendered HTML, without sending it.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "render-template"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Change the send time of a scheduled email.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "reschedule-message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Resume a paused subaccount's sending.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "resume-subaccount"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Search recently sent messages and return hourly send/open/click/bounce stats instead of individual messages.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "search-messages-time-series"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Search recently sent messages by date range, query, tags, senders, or API key.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "search-messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a transactional email rendered from a stored Mandrill template.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "send-message-template"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a new transactional email message.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "send-message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Take a raw MIME document and pass it through Mandrill's inbound webhook pipeline as if it had arrived by email.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "send-raw-inbound-message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a raw MIME document as a transactional message.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "send-raw-message"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Begin an asynchronous export of the account's activity history.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "start-activity-export"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Begin an asynchronous export of the account's rejection allowlist.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "start-allowlist-export"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Begin an asynchronous export of the account's rejection denylist.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "start-rejects-export"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Update the pattern or destination webhook of an existing inbound route.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "update-inbound-route"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing custom metadata field definition.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-metadata-field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing subaccount's name, notes, or custom quota.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-subaccount"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Update the code/content of an existing template.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "update-template"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Update an existing webhook's url, description, or subscribed events.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "update-webhook"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Send a verification email to confirm ownership of a sender domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "verify-sender-domain"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync all entries on the rejection allowlist.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "allowlist"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync all dedicated IPs on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "dedicated-ips"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync all inbound-routing domains configured on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "inbound-domains"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Sync all inbound mailbox routes across all known inbound domains",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "inbound-routes"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Sync all dedicated IP pools on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "ip-pools"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Sync all Mailchimp (not Mandrill) templates available to this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "mc-templates"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync recently sent transactional messages (activity log).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "messages"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync all custom metadata field definitions configured on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "metadata-fields"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync all entries on the SMS rejection denylist.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "rejects-sms"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sync all entries on the email rejection denylist.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "rejects"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync sender domains added to the account for SPF/DKIM verification.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "sender-domains"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync sender addresses that have been used to send from this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "senders"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync all subaccounts on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "subaccounts"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync all user-defined tags and their aggregate stats",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "tags"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Sync all Mandrill templates.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "templates"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Sync all click/open-tracking domains configured on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "tracking-domains"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync all webhooks configured on this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "webhooks"
+      }
+    ],
+    "keySource": "https://mandrillapp.com/settings/index",
+    "loginType": "API key",
+    "nango": "mandrill",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/mandrill",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with the Mandrill (Mailchimp Transactional) API, you will need an API key.",
+      "This guide walks you through generating one.",
+      "Prerequisites",
+      "- A Mailchimp Transactional (Mandrill) account",
+      "Instructions",
+      "Step 1: Generate  API key",
+      "1. Navigate to mandrillapp.com/settings/index (https://mandrillapp.com/settings/index).",
+      "2. Select + Create API Key.",
+      "3. Copy the key generated.",
+      "Step 2: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Mandrill.",
+      "2. Enter  API key in its field.",
+      "3. Submit the form to connect  account.",
+      "You are now connected to the Mandrill API.",
+      "---"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/mandrill/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 17,
+    "userFields": "API Key",
+    "whatItDoes": "Mandrill (Mailchimp Transactional) sends transactional emails."
+  }
+}

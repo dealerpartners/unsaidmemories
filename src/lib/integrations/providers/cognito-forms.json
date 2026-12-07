@@ -1,0 +1,158 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "cognito-forms",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Cognito Forms",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Online form builder for collecting and managing submissions.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-cognito-forms",
+    "apPiece": "cognito-forms",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cognito-forms",
+    "apVersion": "0.3.3",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "1. Sign in to Cognito Forms as an organization owner or admin. 2. Click your organization's name in the top left corner, then click **Settings**. 3. Open **Integrations** and click **+ New API Key**. 4. Give the key the scopes you need (**Read** to look up forms and entries, **Write** to create or update entries, **Delete** to delete entries) and access to the forms you want to use. 5. Copy the key and paste it here. Cognito Forms only shows it once. The Cognito Forms API needs a paid plan.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Entry; Update Entry; Set Form Availability",
+    "canDelete": "Delete Entry",
+    "canRead": "Get Entry; List Forms; Get Form Schema; Get Entry Document; Download File",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Entry; Entry Updated",
+    "icon": "https://cdn.activepieces.com/pieces/cognito-forms.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new entry in a form.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form*, Fields*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Create Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing entry. Fields you leave empty keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form*, Entry ID*, Fields*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Update Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes an entry. Entries that are already gone are reported as already deleted.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Form*, Entry ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Delete Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets an entry by its number or ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form*, Entry ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Entry"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Lists the forms the API key can access.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Forms"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Gets the fields of a form: names, types and which are required or read-only.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Form Schema"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Opens or closes a form's public link for a date range. Leave both dates empty to make the form always available.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form ID*, Available From, Available Until, Not Available Message",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Set Form Availability"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Generates a document (PDF or Word) for an entry from one of the form's document templates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form ID*, Entry ID*, Template Number*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Entry Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Downloads a file uploaded to an entry (from a File Upload or Signature field).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download File"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new form entry is submitted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing form entry is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Entry Updated"
+      }
+    ],
+    "listPulls": "Forms",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Entry; Form Schema; Entry Document; File",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "1. Sign in to Cognito Forms as an organization owner or admin. 2. Click your organization's name in the top left corner, then click **Settings**. 3. Open **Integrations** and click **+ New API Key**. 4. Give the key the scopes you need (**Read** to look up forms and entries, **Write** to create or update entries, **Delete** to delete entries) and access to the forms you want to use. 5. Copy the key and paste it here. Cognito Forms only shows it once. The Cognito Forms API needs a paid plan."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Cognito Forms is an online form builder with calculations and payment collection."
+  }
+}

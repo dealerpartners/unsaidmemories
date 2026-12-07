@@ -1,0 +1,720 @@
+{
+  "api_base_url": "${connectionConfig.api_base_url_for_customer} || https://api.gong.io",
+  "category": "commerce_channel",
+  "code": "gong-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/gong-oauth",
+  "is_enabled": true,
+  "name": "Gong (Oauth)",
+  "notes": {
+    "actionsCount": 66,
+    "apiBaseUrl": "${connectionConfig.api_base_url_for_customer} || https://api.gong.io",
+    "appModules": "Calendar / Mailboxes (meeting notes); CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "OAUTH2",
+    "canCreate": "AI text / analysis; Calendar event / booking; Contact / company / deal; File / document; Record native to this service; SMS / call / chat message; Social post / comment; Task / project; Teammate / role",
+    "canDelete": "Calendar event / booking; Contact / company / deal; Email; Lookup / enrichment / verification; Record native to this service; SMS / call / chat message",
+    "canRead": "AI text / analysis; Calendar event / booking; Contact / company / deal; Email; File / document; Lookup / enrichment / verification; Record native to this service; Report / metric; SMS / call / chat message; Task / project; Teammate / role",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.gong.io/oauth2/authorize",
+      "baseUrl": "${connectionConfig.api_base_url_for_customer} || https://api.gong.io",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.gong.io/oauth2/generate-customer-token",
+      "verify": null
+    },
+    "eventsPolled": "call-outcomes; call-transcripts; calls; library-folders; scorecards; trackers; users; workspaces",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/gong-oauth.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Grant individual users access to specific calls.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "add-call-users-access"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Ask a natural language question about a Gong entity using AI.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "ask-entity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Assign prospects to a Gong Engage flow bypassing the cool-off period restriction.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "assign-prospects-cool-off-override"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a new Gong meeting (Beta).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-meeting"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new permission profile in a Gong workspace",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-permission-profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a registered generic CRM integration from Gong.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "delete-crm-integration"
+      },
+      {
+        "dataType": "Email",
+        "description": "Erase all Gong data associated with an email address (GDPR / data privacy).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-data-for-email"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Erase all Gong data associated with a phone number (GDPR / data privacy)",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "delete-data-for-phone"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete a Gong meeting (Beta).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "delete-meeting"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetch detailed Gong call data including content, interaction, and collaboration fields for specific calls.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "fetch-call-extensive-data"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetch a page of Gong call transcripts, optionally filtered by date range, workspace, or call IDs. Use the returned nextCursor to retrieve subsequent pages.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "fetch-call-transcripts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Poll the results of a bulk prospect-to-flow assignment job.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-bulk-assignment-results"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve the media download URL for a Gong call recording",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-call-media"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve the transcript for a single Gong call.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-call-transcript"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve the list of users that have individual access to a specific call.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-call-users-access"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a single call from Gong.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-call"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve all coaching metrics from Gong.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-coaching-metrics"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve CRM objects (accounts, contacts, deals, leads) from the Gong CRM integration.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-crm-entities"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List CRM entity schema fields registered in Gong",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-crm-entity-schema"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of the registered generic CRM integration",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-crm-integration"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Check the status of an async CRM upload request.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-crm-request-status"
+      },
+      {
+        "dataType": "Email",
+        "description": "Retrieve all Gong references associated with a specific email address.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-data-for-email"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieve all Gong references associated with a specific phone number.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-data-for-phone"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate an AI brief for a CRM entity using Gong's AI briefer",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-entity-brief"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details and steps for one or more Gong Engage flows.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-flow-steps"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve Gong integration settings.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-integration-settings"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve Gong audit logs by type and time range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-logs"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Validate the Gong meeting integration status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-meeting-integration-status"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a specific Gong permission profile by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-permission-profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single scorecard from Gong.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-scorecard"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve aggregated activity statistics for users over a date range, grouped by time period.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-stats-activity-aggregate-by-period"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve aggregated activity statistics for defined users on a specific date.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-stats-activity-aggregate"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve daily activity statistics for applicable users over a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-stats-activity-day-by-day"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve answered scorecard statistics for reviewed users or specific scorecards over a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-stats-activity-scorecards"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve interaction statistics for users on a specific date",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-stats-interaction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single keyword tracker from Gong.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-tracker"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the settings change history for a specific Gong user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-settings-history"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user from Gong.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single Gong workspace by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-workspace"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List all configured call outcomes in Gong.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-call-outcomes"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List call transcripts from Gong using date-range or other filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-call-transcripts"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List calls from Gong with optional date-range filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-calls"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List Gong Engage flow folders",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-flow-folders"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List prospects and their current flow assignment status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-flow-prospects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Gong Engage flows owned by a specific user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-flows"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List calls within a specific Gong library folder",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-library-folder-content"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve all Gong library folders.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-library-folders"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all users attached to a specific Gong permission profile",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-permission-profile-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all permission profiles in a Gong workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-permission-profiles"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List scorecards from Gong",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "list-scorecards"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List tasks for the current Gong user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-tasks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List keyword trackers from Gong.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "list-trackers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users from Gong",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all workspaces in the Gong account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workspaces"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a digital interaction event to Gong (web visits, email opens, content engagement, etc.)",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "post-digital-interaction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Register a generic CRM integration with Gong",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "register-crm-integration"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Remove individual user access from specific calls",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "remove-call-users-access"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Unassign prospects from an Engage flow by their flow instance IDs.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-prospects-from-flow"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Unassign prospects from an Engage flow using their CRM prospect IDs",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "unassign-flow-by-crm-id"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update Gong integration settings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "update-integration-settings"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update an existing Gong meeting (Beta).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-meeting"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update an existing Gong permission profile.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-permission-profile"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a Gong task for the current user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a call record in Gong from an external telephony or recording system (step 1 of the two-step ingestion flow)",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload CRM objects (accounts, contacts, deals, leads) to Gong.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-crm-entities"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload or update the object schema fields for a CRM entity type in Gong.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-crm-entity-schema"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync configured call outcomes from Gong.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "call-outcomes"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync call transcripts from Gong",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "call-transcripts"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync calls from Gong.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "calls"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync Gong library folders",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "library-folders"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync scorecards from Gong",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "scorecards"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync keyword trackers from Gong.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "trackers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users from Gong",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync workspaces from Gong.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "workspaces"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "gong-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/gong-oauth",
+    "registerGuide": "https://nango.dev/docs/api-integrations/gong-oauth/how-to-register--own-gong-oauth-api-oauth-app",
+    "setupInstructions": [
+      "Gong (Oauth) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Gong (Oauth) window opens. Sign in with the Gong (Oauth) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own Gong (Oauth) OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/gong-oauth/how-to-register--own-gong-oauth-api-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/gong-oauth",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 2,
+    "triggersCount": 8,
+    "whatItDoes": "Gong records and analyzes sales calls and deals."
+  }
+}

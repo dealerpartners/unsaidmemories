@@ -1,0 +1,410 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "village",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Village",
+  "notes": {
+    "actionsCount": "40",
+    "apCategory": "Sales & Customers",
+    "apDescription": "The Social Capital API",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-village",
+    "apPiece": "village",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/village",
+    "apVersion": "0.4.6",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Village API token. Generate one from your Village settings and paste it here.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Refresh Companies; Join Group; Create or Update Group; Reset Integration; Update Gmail Integration; Add items to list; Create a list; Remove items from list; Update a list; Refresh People; Join Team; Create or Update Team; Import Relationships",
+    "canDelete": "Leave Group; Delete a list; Leave Team",
+    "canRead": "Get App Information; Check Company Paths; Enrich Company; Enrich Company (Bulk); Get Company Paths; List Companies; Search Companies; Sort Companies; List Groups; List Gmail Integrations; Check list membership; Get a list; List all lists; Enrich Person; Enrich Person (Bulk); Enrich Person Email; Enrich Person Email (Bulk); Get Person Paths; Get Person Paths (Bulk); List People; Search People; Sort People; List Teams; Get Current User",
+    "capability": "Sales & Customers",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/village.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Get information about the partner application associated with your token \u2014 title, description, domain, logo URL, public key, and active flag. Useful for verifying your app configuration.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get App Information"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Quickly check if you have connections to a company without fetching full details. Returns whether paths exist, an overall score, count of reachable people, and avatar thumbnails.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain, LinkedIn URL, URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Check Company Paths"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Refresh/import company data from LinkedIn URLs or domains. Realtime mode returns enriched data synchronously (or times out after 25s); async mode returns job IDs for later status checking. At least one of linkedin_urls or domains must be provided.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job IDs, LinkedIn URLs, Domains, Realtime*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Refresh Companies"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get detailed information about a company by domain, LinkedIn URL, or any URL. Returns name, website, LinkedIn URL, logo, employee count, industry, founded year, and description.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain, LinkedIn URL, URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Company"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get detailed information for up to 10 companies in a single request. Each result contains either company data or an error.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Identifiers*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Company (Bulk)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find introduction paths to people at a specific company. Returns up to 50 employees you can reach through your network, ranked by connection strength.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain, LinkedIn URL, URL, Cursor, Limit, Connection Degrees",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Paths"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get your top-connected companies ranked by network strength. Returns a paginated list with connection score, label, LinkedIn URL, domain, and enrichment data.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Cursor, Limit, Connection Degrees",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for companies using natural language (in the \"prompt\" field) and/or structured filters. Returns matching companies with relevance and connection-strength scores; supports cursor-based pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt, Filters, Limit, Mode, Scope, Cursor, Network Filters, Include Counts",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Rank a list of companies (up to 100 LinkedIn URLs or domains) by how well-connected you are to people there. Each result includes a score, label, LinkedIn URL, and domain.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Companies*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Sort Companies"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Join a group using an invite link. Once joined, you gain access to the shared network of all group members.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group Invite Link*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Join Group"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Leave a group you are a member of. If you are the last member, the group is deleted. Admins must remove all other members before leaving.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Leave Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get all groups (communities) you are a member of. Groups allow members to share network access with each other, expanding everyone's reach.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new group or update an existing one. To create: provide a name (id is auto-generated). To update: provide group_id (requires admin permissions).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Group ID, Logo",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create or Update Group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get all your connected Gmail integrations, including rate limits, timezone, the default sending account, and whether you can add more based on your plan.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "List Gmail Integrations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger a full resync of a Google or LinkedIn integration. Clears sync cursors and re-imports all contacts/calendar data; all graph operations use MERGE so it is fully idempotent.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Integration ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Reset Integration"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update settings for a connected Gmail integration \u2014 adjust rate limits, timezone, status, or set as the default sending account. Provide only the fields you want to change.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Integration ID*, Emails Per Day, Emails Per Hour, Minimum Delay (seconds), Timezone, Status, Set as Default",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Update Gmail Integration"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add people or companies to a list. Each identifier is resolved (LinkedIn URLs, company domains, emails, or graph IDs) and added. Returns detailed results per item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List ID*, Items*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Add items to list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Check which lists contain the given entities. Returns a map of entity_id to the lists that contain it. Entities not in any list are omitted.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity IDs*, Entity Type*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Check list membership"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new list to organize people or companies. The creator becomes the list owner. List creation may be limited based on your subscription plan.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Type, Description, Is Public",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Create a list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a list and all its items. This action cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "List ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Delete a list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list with all its items. Returns the list metadata plus paginated items. For people lists, items are sorted by connection strength (warmth score).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List ID*, Cursor, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get a list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get all your saved lists of people or companies. Supports pagination, filtering by type, and searching by title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Cursor, Limit, Type, Search",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "List all lists"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove items from a list by their item IDs (obtained from get_list). Returns the count of successfully removed items.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List ID*, Item IDs*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Remove items from list"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a list's metadata. Provide at least one of: title or description. The list type cannot be changed after creation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List ID*, Title, Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Update a list"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get detailed profile information (name, headline, current company, location, photo, LinkedIn URL) for a person identified by LinkedIn URL or generic URL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "LinkedIn URL, URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Person"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get detailed profile information for up to 10 people in a single request. Partial results are returned if some lookups fail \u2014 check each result for success or error status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Identifiers*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Person (Bulk)"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find the email address for a person by LinkedIn URL or generic URL. Returns the verified email address if found, or null if unavailable.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "LinkedIn URL, URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Person Email"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find email addresses for up to 10 people in a single request. Returns email addresses where found, with error messages for failed lookups.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Identifiers*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Person Email (Bulk)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find introduction paths to reach a specific person through your professional network. Provide a LinkedIn URL and get back direct connections, mutual contacts, and connection strength scores (0-100).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "LinkedIn URL, URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person Paths"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find introduction paths to multiple people in a single request. Provide up to 100 LinkedIn IDs (the slug after linkedin.com/in/) and get connection paths for each.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "LinkedIn IDs*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person Paths (Bulk)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get your network contacts ranked by connection strength. Returns a paginated list with enrichment data, supporting cursor-based pagination and optional connection-degree filtering.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Cursor, Limit, Connection Degrees, Company Domain",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List People"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Refresh or import people data from LinkedIn URLs. In realtime mode, returns enriched person data immediately (or times out after 25 seconds and converts to async). In async mode, returns job IDs for later status checking.",
+        "direction": "Your app -> service (writes)",
+        "fields": "LinkedIn URLs*, Realtime*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Refresh People"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for people using natural language queries. Pass your search text in \"prompt\" (e.g. \"engineers at Google\"). Supports cursor-based pagination and structured filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt, Filters, Limit, Mode, Scope, Cursor, Network Filters, Include Counts, Specific List Data",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search People"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Rank a list of LinkedIn profile URLs by how well-connected you are to them. Returns each person sorted by connection strength (highest first), with score (0-100) and score_label.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "People*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Sort People"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Join a team using an invite link. Provide the invite link code (the part after /join/ in the URL).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team Invite Link*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Join Team"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Leave a team you are a member of. If you are the last member of a non-paid team, the team is deleted. Admins of paid teams cannot leave \u2014 use Cancel Plan instead.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Team ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Leave Team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get all teams you are a member of. Each team includes id, name, logo, invite_link, and an is_admin flag indicating your admin status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create or update a team. The team ID is derived from the team name; repeated calls with the same name update the same team (requires admin permissions on update).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Logo",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create or Update Team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get profile information for the authenticated user \u2014 id, email, name, account creation date, sync completion status, and active flag. Useful for verifying auth and checking whether the user's network data is ready.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Import manual relationships to expand your network graph \u2014 useful for adding people you know but aren't connected to digitally. Provide email addresses or LinkedIn URLs with optional scores (0-10); higher scores indicate stronger relationships. Max 1000 per request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "People*, Default Score",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Import Relationships"
+      }
+    ],
+    "listPulls": "Company Paths; Companies; Companies; Sort Companies; Groups; Gmail Integrations; Check list membership; a list; lists; Person Paths (Bulk); People; People; Sort People; Teams",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "App Information; Check Company Paths; Enrich Company; Enrich Person; Enrich Person Email; Person Paths; Current User",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Enrich Company (Bulk); Enrich Person (Bulk); Enrich Person Email (Bulk)",
+    "setupInstructions": [
+      "Your Village API token. Generate one from your Village settings and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "Village maps warm introductions through your network's social capital."
+  }
+}

@@ -1,0 +1,1284 @@
+{
+  "api_base_url": "https://api.${connectionConfig.siteParameter}/api",
+  "category": "other",
+  "code": "datadog-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/datadog-oauth",
+  "is_enabled": true,
+  "name": "Datadog (OAuth)",
+  "notes": {
+    "actionsCount": 122,
+    "activepiecesMatch": "Datadog",
+    "apiBaseUrl": "https://api.${connectionConfig.siteParameter}/api",
+    "appModules": "Dashboard & Analytics / Reports; System & Personal > Notifications",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Calendar event / booking; Campaign / audience / subscriber; Contact / company / deal; Lookup / enrichment / verification; Record native to this service; Report / metric; SMS / call / chat message; Social post / comment; Support ticket; Task / project; Teammate / role",
+    "canDelete": "Calendar event / booking; Campaign / audience / subscriber; Contact / company / deal; Record native to this service; Report / metric; Teammate / role",
+    "canRead": "AI text / analysis; Calendar event / booking; Campaign / audience / subscriber; Contact / company / deal; Image / video / audio; Product / inventory; Record native to this service; Report / metric; SMS / call / chat message; Support ticket; Task / project; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.authorizeHost}/oauth2/v1/authorize",
+      "baseUrl": "https://api.${connectionConfig.siteParameter}/api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.${connectionConfig.siteParameter}/oauth2/v1/token",
+      "verify": null
+    },
+    "eventsPolled": "case_projects; dashboards; events; hosts; monitors; notebooks; roles; rum_applications; service_definitions; slos; synthetic_tests; teams; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/datadog-oauth.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add tags to a host",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "add-host-tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a user to a team with a given role",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-team-membership"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Cancel a scheduled or active downtime.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "cancel-downtime"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new API key for this account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-api-key"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new case-management project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-case-project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new case within a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-case"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Create a new dashboard with a widget layout.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-dashboard"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Schedule a downtime (maintenance window) that suppresses monitor notifications for a scope/time range.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-downtime"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new On-Call escalation policy",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-escalation-policy"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create a new incident.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-incident"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new monitor",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new notebook",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-notebook"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Trigger a new On-Call page (alert a specific person or escalation policy immediately, independent of a monitor firing).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-on-call-page"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new On-Call rotation schedule",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-on-call-schedule"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new personal access token.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-personal-access-token"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new role.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-role"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new RUM application (registers a client_token for browser/mobile SDK instrumentation).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-rum-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new scanning group (a named collection of scanning rules with a shared filter)",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-sensitive-data-scanner-group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new scanning rule within a group (a pattern to detect and optionally redact).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-sensitive-data-scanner-rule"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an OAuth-style access token for a service account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-service-account-access-token"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an application key owned by a service account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-service-account-application-key"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new service account (a non-human user identity for machine-to-machine API access).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-service-account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create or update a service definition (also used for updates \u2014 same endpoint upserts by service name).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-service-definition"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new SLO correction window.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-slo-correction"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Create a new metric-based or monitor-based Service Level Objective.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-slo"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new Synthetic API (HTTP) test",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-synthetic-api-test"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a reusable global variable for use across Synthetic tests.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-synthetic-global-variable"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new user (invited by email) in this account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an API key",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-api-key"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Delete a dashboard.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-dashboard"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove all tags from a host",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-host-tags"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a monitor.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a notebook.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-notebook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove the restriction policy from a resource (reverting to default account-wide access rules).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-restriction-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a role.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-role"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a RUM application.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-rum-application"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a scanning rule.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-sensitive-data-scanner-rule"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete an SLO correction.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-slo-correction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an SLO.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-slo"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete one or more Synthetic tests.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-synthetic-tests"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a team.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Revoke/delete all pending invitations for a user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user-invitations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Disable (deactivate) a user, preventing further login.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "disable-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single API key's metadata by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-api-key"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the profile of the user this connection authenticates as, including org/role relationships.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get a single dashboard by id, including its full widget layout.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-dashboard"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get tags assigned to a specific host.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-host-tags"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get hourly usage broken down by product family \u2014 the current recommended usage endpoint (most per-product v1 hourly endpoints are deprecated in favor of this one).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-hourly-usage"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single monitor by id",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single notebook by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-notebook"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get a single On-Call schedule by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-on-call-schedule"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get details of a single organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the restriction policy (fine-grained access bindings) for a specific resource.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-restriction-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a single role by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-role"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single RUM application by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-rum-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the full Sensitive Data Scanner configuration tree (scanning groups and rules).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-sensitive-data-scanner-config"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single SLO correction by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-slo-correction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the historical SLI value for an SLO over a time range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-slo-history"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single SLO by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-slo"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single Synthetic API test's configuration.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-synthetic-api-test"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a single team by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get a summary of billable usage across all Datadog products for a given month range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-usage-summary"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the status/details of a single user invitation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-invitation"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a single user by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List API keys configured for this account (metadata only, not secret values).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-api-keys"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List application keys for this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-application-keys"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List case-management projects (containers for cases, similar in spirit to a Jira project).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-case-projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List or search cases across projects.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-cases"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List Software Catalog entities",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalog-entities"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "List container images observed in this account, optionally enriched with security scan data.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-container-images"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "List containers reported by hosts running the Datadog Agent.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-containers"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "List dashboards in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-dashboards"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List scheduled and active downtimes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-downtimes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List events (deployments, alerts, custom annotations) within a time range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-events"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List hosts reporting into this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-hosts"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List incidents tracked via Datadog Incident Management.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "list-incidents"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "List active metric names reporting in this account since a given time.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-metrics"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List monitors (alerting rules) configured in this Datadog account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-monitors"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List notebooks in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-notebooks"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations manageable by this account (relevant for multi-org/MSP setups).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List personal access tokens",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-personal-access-tokens"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "List processes reported by hosts running the Datadog Agent's live process collection.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-processes"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the permissions granted to a role.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-role-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List roles (permission bundles assignable to users) in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Real User Monitoring (RUM) applications configured in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-rum-applications"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "List custom metrics derived from RUM events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-rum-metrics"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "List Cloud SIEM / Security Monitoring detection rules.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-security-rules"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List access tokens issued to a service account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-service-account-access-tokens"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List application keys owned by a service account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-service-account-application-keys"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List service definitions in the Service Catalog.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-service-definitions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List SLO corrections (time windows excluded from an SLO's error-budget calculation, e.g. for planned maintenance).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-slo-corrections"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List Service Level Objectives.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-slos"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List available public and private Synthetic test locations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-synthetic-locations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List Synthetic API/browser/mobile tests.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-synthetic-tests"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users who are members of a team.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-team-memberships"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams in this organization.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get identity-provider (SSO) overrides configured for a specific user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-identity-providers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the effective permissions a user has (aggregated from their assigned roles).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the teams a specific user belongs to (the inverse view of list-team-memberships, which lists users for a given team).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-team-memberships"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Mute (silence) a monitor's notifications.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "mute-monitor"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a custom event (annotation) on the Datadog event stream.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "post-event"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Query a metric time series data points over a time range.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "query-metrics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search ingested log events within a time range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "search-logs"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "(Re-)send an invitation email to one or more pending users.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "send-user-invitation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Ingest raw log lines.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "submit-logs"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Ingest custom metric data points",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "submit-metrics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Unmute a previously muted monitor.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "unmute-monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rename an API key.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-api-key"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update the profile of the user this connection authenticates as (name/title).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-current-user"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Update a dashboard's title, layout, or widgets.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-dashboard"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Update a monitor's name, query, message, or options.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "update-monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a notebook's name, cells, or time range.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-notebook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update organization settings (name, billing, SAML config).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set or replace the restriction policy (access bindings) for a resource.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-restriction-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a role's name.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-role"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a RUM application's name or settings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-rum-application"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Edit an existing Synthetic API test configuration.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-synthetic-api-test"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a team's name, handle, or description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user's name, email, title, or disabled status.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Validate a monitor definition (type + query) without creating it.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "validate-monitor"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync case-management projects.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "case_projects"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Sync dashboards in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "dashboards"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync events (deployments, alerts, custom annotations) in a time window",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "events"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync hosts reporting into this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "hosts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync monitors (alerting rules) configured in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "monitors"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync notebooks in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "notebooks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync roles (permission bundles) configured in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync Real User Monitoring (RUM) applications configured in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "rum_applications"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync Service Catalog service definitions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "service_definitions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Service Level Objectives.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "slos"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Synthetic API/browser/mobile tests.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "synthetic_tests"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync teams in this organization.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "datadog-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/datadog-oauth",
+    "registerGuide": "https://nango.dev/docs/api-integrations/datadog-oauth/how-to-register--own-datadog-oauth-api-oauth-app",
+    "setupInstructions": [
+      "Overview",
+      "To connect with Datadog OAuth, you need:",
+      "1. Site Parameter - The Datadog site  account lives on.",
+      "2. Authorization Host - The web application host for that same site. This is a separate value because Datadog's API host (api.) and its web application host don't follow the same pattern for every site.",
+      "This guide walks you through finding both values.",
+      "Step 1: Finding  Datadog site",
+      "Match  Datadog URL (in  browser) to the corresponding site, then use the Site parameter and Authorization host columns to fill in the two fields in Nango:",
+      "| Site | Site URL | Site parameter | Authorization host |",
+      "|------|----------|-----------------|---------------------|",
+      "| US1 | app.datadoghq.com | datadoghq.com | app.datadoghq.com |",
+      "| US3 | us3.datadoghq.com | us3.datadoghq.com | us3.datadoghq.com |",
+      "| US5 | us5.datadoghq.com | us5.datadoghq.com | us5.datadoghq.com |",
+      "| EU1 | app.datadoghq.eu | datadoghq.eu | app.datadoghq.eu |",
+      "| US1-FED | app.ddog-gov.com | ddog-gov.com | app.ddog-gov.com |",
+      "| AP1 | ap1.datadoghq.com | ap1.datadoghq.com | ap1.datadoghq.com |",
+      "Step 2: Enter  site parameter and authorization host in Nango",
+      "1. Open the Datadog (OAuth) connection form in Nango.",
+      "2. Select  Site Parameter and matching Authorization Host from the table above.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Datadog (OAuth)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/datadog-oauth/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 13,
+    "userFields": "Site Parameter, Authorization Host",
+    "whatItDoes": "Datadog is a monitoring platform for servers, apps and logs."
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "famulor",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Famulor",
+  "notes": {
+    "actionsCount": "25",
+    "apCategory": "Communication",
+    "apDescription": "AI-powered calling and SMS platform. Automate outbound campaigns, manage leads, and get real-time call analytics.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-famulor",
+    "apPiece": "famulor",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/famulor",
+    "apVersion": "0.2.6",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Marketing & Social / CRM & Contacts Segments; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Create an API key in your Famulor account and paste the value here. Get API key here -> https://app.famulor.de.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Lead to Campaign; Purchase Phone Number; Send SMS; Create Campaign; Start/Stop Campaign; Make Phone Call; Update Lead; Generate AI Reply; Create Conversation; Send Message; Send WhatsApp Template Message; Send WhatsApp Freeform Message",
+    "canDelete": "Delete Lead; Delete Call",
+    "canRead": "List Leads; List Phone Numbers; Search Available Phone Numbers; Get User Information; Get Conversation; Get WhatsApp Senders; Get WhatsApp Templates; Get WhatsApp Session Status; List Conversations; List Calls; Get Call",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "Phone Call Completed; Conversation Ended; Inbound Call Received",
+    "eventsPolled": "New or Updated Assistant",
+    "icon": "https://cdn.activepieces.com/pieces/famulor.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a lead to an outbound campaign to be called by an AI assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Customer Phone Number*, Variables, Allow Duplicates, Number of Secondary Contacts, Secondary Contacts",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Lead to Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all leads in your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Leads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all phone numbers linked to your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Phone Numbers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for phone numbers available to purchase.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Country code*, Contains (digits)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Search Available Phone Numbers"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Purchase a phone number from the available search results.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Phone number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Purchase Phone Number"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an SMS message using one of your purchased phone numbers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, Recipient Phone Number*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send SMS"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new outbound calling campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign name*, Assistant*, Timezone, Max calls in parallel, Allowed hours start, Allowed hours end, Allowed weekdays, Max retries, Retry interval (minutes), Retry on voicemail, Retry on goal incomplete, Goal completion variable, Mark complete when no leads, Outbound phone numbers",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Start or stop an outbound calling campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Action*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Start/Stop Campaign"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Initiate an AI-powered phone call to a customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Assistant*, Customer Phone Number*, Variables",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make Phone Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing lead's details.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead*, Campaign, Phone Number, Status, Variables",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a lead and abort any ongoing calls.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Lead*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Lead"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the authenticated user's profile and account balance.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Information"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate an AI reply from an assistant for a given customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Assistant*, Customer Identifier*, Message*, Variables",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate AI Reply"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Start a new chat conversation with an AI assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Assistant UUID*, Type, Variables",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve the full message history for a conversation.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Conversation UUID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to an existing conversation and receive the assistant's reply.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation UUID*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List WhatsApp Business senders linked to your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status filter",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get WhatsApp Senders"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List approved WhatsApp message templates for a sender.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sender ID*, Template approval status",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get WhatsApp Templates"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an approved WhatsApp template message via a Famulor sender.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sender ID*, Template ID*, Recipient phone*, Recipient name, Template variables",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send WhatsApp Template Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a free-text WhatsApp message within an active 24-hour session.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sender ID*, Recipient phone*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send WhatsApp Freeform Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Check if a 24-hour WhatsApp messaging session is active for a sender and recipient.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sender ID*, Recipient phone*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get WhatsApp Session Status"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List conversations with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Conversation type, Assistant ID, Customer phone, WhatsApp sender phone, External identifier, Per page, Cursor",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Conversations"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List calls with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Call type, Client phone number, Assistant ID, Campaign ID, Date from, Date to, Per page, Page",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Calls"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve details for a call by ID, including transcript and recording.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Permanently delete a call record including its transcript and recording.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a phone call completes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Phone Call Completed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a chat conversation ends.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Conversation Ended"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when AI assistants are created or updated in your Famulor account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New or Updated Assistant"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when an inbound call is received by your AI assistant.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Inbound Call Received"
+      }
+    ],
+    "keySource": "https://app.famulor.de",
+    "listPulls": "Leads; Phone Numbers; Available Phone Numbers; WhatsApp Senders; WhatsApp Templates; Conversations; Calls",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "User Information; Conversation; WhatsApp Session Status; Call",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Create an API key in your Famulor account and paste the value here. Get API key here -> https://app.famulor.de."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Famulor is an AI voice-agent platform for automated phone calls and SMS campaigns."
+  }
+}

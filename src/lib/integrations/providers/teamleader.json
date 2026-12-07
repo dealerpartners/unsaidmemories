@@ -1,0 +1,224 @@
+{
+  "api_base_url": "https://api.focus.teamleader.eu",
+  "category": "banking",
+  "code": "teamleader",
+  "docs_url": "https://nango.dev/docs/integrations/all/teamleader",
+  "is_enabled": true,
+  "name": "Teamleader Focus",
+  "notes": {
+    "actionsCount": "13",
+    "apAuthorizeUrl": "https://focus.teamleader.eu/oauth2/authorize",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-teamleader",
+    "apPiece": "teamleader",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/teamleader",
+    "apTokenUrl": "https://focus.teamleader.eu/oauth2/access_token",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Contact; Update Contact; Create Company; Update Company; Link Contact to Company; Unlink Contact from Company; Create Deal; Update Deal",
+    "canRead": "Search Companies; Search Contacts; Search Deals; Search Invoices",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://focus.teamleader.eu/oauth2/authorize",
+      "baseUrl": "https://api.focus.teamleader.eu",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://focus.teamleader.eu/oauth2/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Contact; New Company; New Deal; Deal Won; New Invoice",
+    "howToGetClient": "Create a free Teamleader developer account from the Marketplace Build page > create integration with redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/teamleader.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact record",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Salutation, Emails, Phone Numbers, Website, Addresses, Language, Gender, Birth Date, IBAN, BIC, National ID Number, Remarks, Tags, Custom Fields, Marketing Consent",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Modify existing contact data",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, First Name, Last Name, Salutation, Emails, Phone Numbers, Website, Addresses, Language, Gender, Birth Date, IBAN, BIC, National ID Number, Remarks, Tags, Custom Fields, Marketing Consent",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new company record",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Name*, Country Code, Business Type, VAT Number, National ID Number, Emails, Phone Numbers, Website, Addresses, IBAN, BIC, Language, Responsible User ID, Remarks, Tags, Custom Fields, Marketing Consent, Preferred Currency",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Modify company information",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Company Name, Country Code, Business Type, VAT Number, National ID Number, Emails, Phone Numbers, Website, Addresses, IBAN, BIC, Language, Responsible User ID, Remarks, Tags, Custom Fields, Marketing Consent, Preferred Currency",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Associate a contact with a company",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Company*, Position, Decision Maker",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Link Contact to Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove the association between contact and company",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Company*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Unlink Contact from Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new deal/opportunity",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal Title*, Customer Type*, Customer*, Contact Person, Summary, Source, Department, Responsible User, Phase, Estimated Value, Value Currency, Estimated Probability, Estimated Closing Date, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Modify deal properties",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal*, Deal Title, Customer Type, Customer, Contact Person, Summary, Source, Department, Responsible User, Estimated Value, Value Currency, Estimated Probability, Estimated Closing Date, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List or filter companies",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term, Email, VAT Number, Status, Tags, Updated Since, Sort Field, Sort Order, Results Per Page, Page Number, Include Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List or filter contacts",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term, Email, Company, Status, Tags, Updated Since, Sort Field, Sort Order, Results Per Page, Page Number, Include Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List or filter deals",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term, Customer Type, Customer, Deal Phase, Status, Responsible User, Exact Closing Date, Closing Date From, Closing Date Until, Updated Since, Created Before, Sort Field, Sort Order, Results Per Page, Page Number, Include Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Deals"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List or filter invoices",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term, Invoice Number, Customer Type, Customer, Department, Deal, Project, Subscription, Status, Purchase Order Number, Payment Reference, Invoice Date After, Invoice Date Before, Updated Since, Sort Field, Sort Order, Results Per Page, Page Number, Include Late Fee Information",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Search Invoices"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new company is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new deal is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal is won/accepted",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Deal Won"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new invoice is drafted",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice"
+      }
+    ],
+    "listPulls": "Companies; Contacts; Deals; Invoices",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "teamleader",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/teamleader/callback",
+    "registerPortal": "https://marketplace.focus.teamleader.eu/build",
+    "setupInstructions": [
+      "To obtain your OAuth2 credentials: 1. Go to the Teamleader Marketplace (https://marketplace.teamleader.eu) 2. Log in or create an account 3. Go to \"Build\" and click \"Create a new Integration\" 4. Fill in the required information 5. On your integration's settings page, configure: - Add \\`https://cloud.activepieces.com/redirect\\` to the allowed redirect URIs - Select all required scopes for your integration 6. Copy the Client ID and Client Secret"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/teamleader",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "whatItDoes": "Teamleader is a Belgian CRM with invoicing and project management."
+  }
+}

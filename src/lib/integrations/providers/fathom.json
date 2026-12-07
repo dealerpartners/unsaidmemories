@@ -1,0 +1,197 @@
+{
+  "api_base_url": "https://api.fathom.ai",
+  "category": "other",
+  "code": "fathom",
+  "docs_url": "https://nango.dev/docs/api-integrations/fathom",
+  "is_enabled": true,
+  "name": "Fathom",
+  "notes": {
+    "actionsCount": "11",
+    "apAuthorizeUrl": "https://fathom.video/external/v1/oauth2/authorize",
+    "apCategory": "Communication",
+    "apDescription": "Fathom is an AI meeting assistant that automatically records, transcribes, highlights, and generates AI summaries and action items from your meetings. Integrate with workflows to react to meeting events and retrieve meeting data.",
+    "apLoginType": "OAUTH2 OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-fathom",
+    "apPiece": "fathom",
+    "apScopes": "public_api",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/fathom",
+    "apTokenUrl": "https://fathom.video/external/v1/oauth2/token",
+    "apVersion": "0.3.0",
+    "appModules": "Calendar; Calendar / Mailboxes (meeting notes); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Connect your Fathom account using OAuth2. Under OAuth, List Meetings cannot embed summaries or transcripts; use Get Recording Summary and Get Recording Transcript instead.",
+        "label": "Sign in with Fathom"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Request Recording Download",
+    "canRead": "Get Recording Summary; Get Recording Transcript; List Meetings; Find Team; Find Team Member; Find Team Member by Email; List Meeting Types; List Users and Permissions; Get Recording Download",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.fathom.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Fathom account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/external/v1/teams",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Recording",
+    "howToGetClient": "Create a Fathom account: Register your application: 1. Navigate to the create app form. 2. Fill in all the required details for your application. 3. For the Redirect URLs field, add: your redirect URI 4. Submit the form to create your application. 5. After creation, note your Client ID and Client Secret for both production and development environments. You'll need these when configuring the integration in Nango. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/fathom.png",
+    "integrationPoints": [
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Get the AI-generated summary of a meeting recording. Works with both OAuth and API key connections.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting Recording*, Destination URL",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Recording Summary"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Get the transcript of a meeting recording. Works with both OAuth and API key connections.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting Recording*, Destination URL",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Recording Transcript"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List meetings with optional filters. Follows every page unless you set Max Pages.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Calendar Invitees, Calendar Invitees Domains, Calendar Invitees Domains Type, Recorded By, Teams, Created After, Created Before, Include Transcript, Include Summary, Include Action Items, Include CRM Matches, Cursor, Max Pages",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Meetings"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the teams in your Fathom account, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the members of your Fathom account, optionally only those of one team. To look up one person, use Find Team Member by Email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Team Member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Look up one Fathom team member by their exact email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*, Team",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Team Member by Email"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List the meeting types defined in your Fathom organization.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Meeting Types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the users of your Fathom account with their status and permissions. Needs an account admin connection.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Status, Admin Level, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Users and Permissions"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Ask Fathom to prepare a video or audio file of a recording. Then use Get Recording Download to get the file link.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Recording ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Request Recording Download"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Check a download started with Request Recording Download and get the file link once it is ready.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Recording ID*, Download ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Recording Download"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Fires when Fathom finishes processing a new meeting recording. Turn on at least one of the Include options.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Recording"
+      }
+    ],
+    "listPulls": "Meetings; Team; Team Member; Meeting Types; Users and Permissions",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0 or API key",
+    "loginTypes": [
+      "OAuth 2.0",
+      "API key"
+    ],
+    "lookupOnly": "Recording Summary; Recording Transcript; Team Member by Email; Recording Download",
+    "nango": "fathom-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/fathom-oauth/callback",
+    "registerPortal": "https://developers.fathom.ai/sdks/oauth",
+    "setupInstructions": [
+      "To get your Fathom API key: 1. Sign in to Fathom and open **Settings**. 2. Go to **API Access**. 3. Click **Generate API Key**, give it a name and copy the key. 4. Paste it here."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/fathom-oauth/how-to-register-your-own-fathom-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Fathom is a free AI meeting recorder that transcribes and summarizes Zoom, Meet, and Teams calls."
+  }
+}

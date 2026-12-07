@@ -1,0 +1,148 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "frill",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Frill",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Collect feedback, manage ideas, and publish announcements with Frill.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-frill",
+    "apPiece": "frill",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/frill",
+    "apVersion": "0.1.4",
+    "appModules": "Marketing & Social; Support",
+    "authFields": [
+      {
+        "help": "To get your Frill API key: 1. Log in to your Frill dashboard at https://app.frill.co 2. Go to **Settings > API** 3. Click **Create API Key** 4. Copy the key and paste it here The key is used in the Authorization header as a Bearer token.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Idea; Update Idea; Create Comment; Create Announcement; Create Follower; Update Follower",
+    "canRead": "Get Ideas; Get Comments",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Idea; New Comment",
+    "icon": "https://cdn.activepieces.com/pieces/frill.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new feedback idea or feature request in Frill.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Description, Topics, Status, Mark as Bug, Show in Roadmap, Cover Image URL",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Idea"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing idea, including status, topics, or archive flag.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Idea*, Title, Description, Status, Topics, Mark as Bug, Archive, Mark Completed, Show in Roadmap",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Idea"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a public comment or internal note to an existing idea.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Idea*, Message*, Internal Note",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Publish a changelog or product update announcement.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Content*, Category, Publish Immediately",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Announcement"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a new user (follower) to Frill, optionally with custom attributes and company data.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Email*, Custom Attributes, Companies",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Follower"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Update an existing user (follower), including custom attributes and company associations.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Follower (User)*, Name, Email, Custom Attributes, Companies",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Follower"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a list of ideas/feedback entries from Frill.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Status",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Ideas"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fetch comments for a specific idea or all recent comments.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Idea, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Comments"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new idea or feedback entry is created in Frill.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Idea"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new public comment or internal note is added in Frill.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      }
+    ],
+    "keySource": "https://app.frill.co",
+    "listPulls": "Ideas; Comments",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Frill API key: 1. Log in to your Frill dashboard at https://app.frill.co 2. Go to **Settings > API** 3. Click **Create API Key** 4. Copy the key and paste it here The key is used in the Authorization header as a Bearer token."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Frill collects user feedback, manages feature ideas, and publishes announcements."
+  }
+}

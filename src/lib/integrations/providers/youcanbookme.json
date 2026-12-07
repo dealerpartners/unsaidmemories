@@ -1,0 +1,127 @@
+{
+  "api_base_url": "https://api.youcanbook.me",
+  "category": "other",
+  "code": "youcanbookme",
+  "docs_url": "https://nango.dev/docs/api-integrations/youcanbook-me",
+  "is_enabled": true,
+  "name": "YouCanBookMe",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Operations",
+    "apDescription": "YouCanBookMe is an online scheduling tool that helps you manage appointments and bookings efficiently.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-youcanbookme",
+    "apPiece": "youcanbookme",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/youcanbookme",
+    "apVersion": "0.2.1",
+    "appModules": "Calendar",
+    "authFields": [
+      {
+        "help": "Go to [app.youcanbookme.com](https://app.youcanbook.me/#/account/security/)",
+        "label": "YouCanBookMe API Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Profile",
+    "canRead": "Retrieve Booking by ID",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.youcanbook.me",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your YouCanBookMe booking page.",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Subdomain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your YouCanBookMe Account ID.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Account ID"
+        },
+        {
+          "description": "Your YouCanBookMe API key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/profiles",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Booking",
+    "icon": "https://cdn.activepieces.com/pieces/youcanbookme.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new profile in YouCanBookMe",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Profile Title*, Description, Subdomain, Time Zone, Locale, Logo URL, Access Code",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Profile"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieve a booking by its ID from YouCanBookMe",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Booking ID*, Display Time Zone, Fields",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Retrieve Booking by ID"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Trigger when a new booking is made",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Booking"
+      }
+    ],
+    "keySource": "https://app.youcanbook.me/#/account/security/",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Booking by ID",
+    "nango": "youcanbook-me",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Go to [app.youcanbookme.com](https://app.youcanbook.me/#/account/security/)"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/youcanbook-me",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "YouCanBookMe API Key",
+    "whatItDoes": "YouCanBookMe is an online scheduling tool."
+  }
+}

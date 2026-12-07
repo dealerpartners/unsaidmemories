@@ -1,0 +1,258 @@
+{
+  "api_base_url": "https://www.docusign.net",
+  "category": "other",
+  "code": "docusign",
+  "docs_url": "https://nango.dev/docs/api-integrations/docusign",
+  "is_enabled": true,
+  "name": "DocuSign",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Documents & Files",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-docusign",
+    "apPiece": "docusign",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/docusign",
+    "apVersion": "0.3.5",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library; Mailboxes",
+    "authFields": [
+      {
+        "help": "This can be obtained in your developer account from the<https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page. See the https://support.docusign.com/guides/ndse-admin-guide-api-and-keys|Docusign eSignature Admin Guide> for more information.",
+        "label": "Integration key / Client ID"
+      },
+      {
+        "help": "This is for the integration key you obtained above and can also be created on the <https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page. You only need the private key, and it can only be copied once. Make sure to retain it for your records.",
+        "label": "RSA private key"
+      },
+      {
+        "help": "This is a GUID identifying the Docusign user that you will be impersonating with the access token. Your own User ID can be found at the top of the<https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page",
+        "label": "Environment"
+      },
+      {
+        "help": "Comma-separated list of scopes. These represent the OAuth scopes (permissions) that are being requested. For eSignature REST API methods, use the signature scope. The impersonation scope is implied by the JWT Grant operation and does not need to be included. If the access token will be used for other Docusign APIs, additional scopes may be required; see each API's <https://developers.docusign.com/docs/esign-rest-api/esign101/auth/|authentication> requirements",
+        "label": "Impersonated user ID"
+      },
+      {
+        "help": null,
+        "label": "scopes"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Add App and Integration Key, Integration Key, Add Secret Key",
+    "canCreate": "Send Document for Signing",
+    "canDelete": "Update Signing Request",
+    "canRead": "Search Signing Requests; Get Signing Request Details; Download Document from Signing Request; Find Templates by Name; Get People on a Signing Request",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://account.docusign.com/oauth/auth",
+      "baseUrl": "https://www.docusign.net",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://account.docusign.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Signing Request Created; Signing Request Sent; Signing Request Opened by All; Document Fully Signed; Signing Refused; Signing Request Cancelled; Signing Email Sent to Person; Person Opened Signing Request; Person Signed Document; Person Refused to Sign; Person Failed Identity Check",
+    "howToGetClient": "1. Click Add Secret Key and copy it right away: DocuSign only shows it in full once. This is your client secret. 2. Under Additional settings  Redirect URIs, click Add URI and enter your redirect URI. Then click Save.",
+    "icon": "https://cdn.activepieces.com/pieces/docusign.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Find and list signing requests with optional filters like status, date range, or keyword.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, From date, To date, Search text, Status, Include (e.g. recipients)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Signing Requests"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Look up the full details of a signing request \u2014 status, recipients, and dates \u2014 using its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Envelope ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Signing Request Details"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download a document (or all documents) from a signing request as a file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Envelope ID*, Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Document from Signing Request"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a document and send it to one or more people to sign via DocuSign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Email Subject*, Email Message, Action*, Documents*, Signers*, Carbon Copies (CC)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send Document for Signing"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a draft, cancel, resend reminders, or edit the subject line on a signing request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Envelope ID*, Operation*, Void Reason, Email Subject, Email Message",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Signing Request"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Search for reusable signing templates by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Template Name*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Find Templates by Name"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the full list of people on a signing request \u2014 signers, viewers, and anyone copied.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Envelope ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get People on a Signing Request"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new signing request (envelope) is created in DocuSign \u2014 whether sent immediately or saved as a draft.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signing Request Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a signing request is emailed out to recipients for the first time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signing Request Sent"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when every recipient has opened and viewed the signing request at least once.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signing Request Opened by All"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when everyone has completed their signature and the document is fully signed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Fully Signed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a recipient refuses to sign, stopping the signing process.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signing Refused"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when the sender cancels an in-progress signing request before everyone has signed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signing Request Cancelled"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when DocuSign sends the signing email to a specific person.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Signing Email Sent to Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a specific person opens and views the signing request.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Opened Signing Request"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a specific person completes their signature on the document.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Signed Document"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a specific person refuses to sign the document.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Refused to Sign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a recipient fails the identity verification step before signing.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Failed Identity Check"
+      }
+    ],
+    "keySource": "https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps",
+    "listPulls": "Signing Requests; Document from Signing Request; People on a Signing Request",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Signing Request Details",
+    "nango": "docusign",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/docusign/callback",
+    "registerPortal": "https://apps-d.docusign.com/admin/apps-and-keys",
+    "searchOnly": "Templates by Name",
+    "setupInstructions": [
+      "Integration key / Client ID: This can be obtained in your developer account from the<https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page. See the https://support.docusign.com/guides/ndse-admin-guide-api-and-keys|Docusign eSignature Admin Guide> for more information. RSA private key: This is for the integration key you obtained above and can also be created on the <https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page. You only need the private key, and it can only be copied once. Make sure to retain it for your records. Environment: Impersonated user ID: This is a GUID identifying the Docusign user that you will be impersonating with the access token. Your own User ID can be found at the top of the<https://admindemo.docusign.com/authenticate?goTo=appsAndKeys|Apps and Keys> page scopes: Comma-separated list of scopes. These represent the OAuth scopes (permissions) that are being requested. For eSignature REST API methods, use the signature scope. The impersonation scope is implied by the JWT Grant operation and does not need to be included. If the access token will be used for other Docusign APIs, additional scopes may be requi"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/docusign/how-to-register-your-own-docusign-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "11",
+    "userFields": "Integration key / Client ID*, RSA private key*, Environment*, Impersonated user ID*, scopes*",
+    "whatItDoes": "DocuSign is the leading electronic-signature service for sending contracts and agreements to be signed online."
+  }
+}

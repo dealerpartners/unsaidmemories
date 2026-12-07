@@ -1,0 +1,93 @@
+{
+  "api_base_url": "https://alttext.ai/api",
+  "category": "ai",
+  "code": "alt-text-ai",
+  "docs_url": "https://nango.dev/docs/api-integrations/alttext-ai",
+  "is_enabled": true,
+  "name": "AltText.ai",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-alt-text-ai",
+    "apPiece": "alt-text-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/alt-text-ai",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "You can obtain your API key from [Account Settings](https://alttext.ai/account/api_keys).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Generate Alt Text",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://alttext.ai/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your AltText.ai API key (site or full-access key).",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/account",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/alt-text-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generates a descriptive alt text for a given image.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Keywords, Negative Keywords, Keyword Source",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Alt Text"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://alttext.ai/account/api_keys",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Generate Alt Text",
+    "nango": "alttext-ai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API key from [Account Settings](https://alttext.ai/account/api_keys)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/alttext-ai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "AltText.ai automatically writes alt-text descriptions for images to improve accessibility and SEO."
+  }
+}

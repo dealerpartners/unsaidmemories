@@ -1,0 +1,270 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-sharepoint",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Sharepoint",
+  "notes": {
+    "actionsCount": "16",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Documents & Files",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-sharepoint",
+    "apPiece": "microsoft-sharepoint",
+    "apScopes": "openid email profile offline_access Sites.Read.All Sites.ReadWrite.All Sites.Manage.All Files.ReadWrite.All",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-sharepoint",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.5.2",
+    "appModules": "Files / My library; Website / CMS",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create Folder; Create List; Create List Item; Update List Item; Upload File; Publish Page; Copy File or Folder (Across Sites); Copy File or Folder (Within Site); Move File",
+    "canDelete": "Delete List Item",
+    "canRead": "Find List Item; Find File; Get Folder Contents; Get Site Information; Find Site",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsInstant": "New File in Folder; New File in Subfolders; Updated List Item",
+    "eventsPolled": "New or Updated File; New or Updated Folder; New List Item; New List; New or Updated List",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-sharepoint.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Creates a new folder at path you specify.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Drive*, Parent Folder*, Folder Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Folder"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, List Name*, List Description*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new item in a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, List*, List Columns*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create List Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing item in a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, List*, List Item*, List Columns*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update List Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an existing item from a list.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*, List*, List Item*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete List Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a item in a list based on name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, List*, Title*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find List Item"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a new file at path you specify.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Drive*, File*, Parent Folder*, File Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Publishes a SharePoint page, making it available to all users. If the page is checked out, it will be automatically checked in. Note: Pages with active approval flows will not publish until approval is complete.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Page*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Publish Page"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Copy a file or folder from one site to another within the same tenant, with overwrite option.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Drive*, Source File or Folder*, Site*, Destination Drive*, Destination Folder, New Name (Optional), Conflict Behavior*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy File or Folder (Across Sites)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Copy a file or folder to another folder within the same site.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Drive*, Source File or Folder*, Destination Folder*, New Name (Optional), Conflict Behavior*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy File or Folder (Within Site)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move a file from one folder to another within the same drive.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Drive*, File to Move*, Destination Folder*, New Name (Optional)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Look up a file by its name or path.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Drive*, Find Method*, File Path, Search Query, Folder to Search In (Optional)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List all files and subfolders in a specified folder, optionally with detailed metadata.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Drive*, Folder*, Include Custom Metadata, Page Size, Select Fields (Optional), Order By (Optional)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Folder Contents"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Fetch metadata of a SharePoint site (site ID, title, URL, description, etc.).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Select Fields (Optional)",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Site Information"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Search for SharePoint sites by name and return matching results.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site Name*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Find Site"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new file is created or added in a specific folder.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New File in Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new file is added anywhere in the first-level subfolders of a folder. Note: This trigger will not monitor subfolders created after the flow is activated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New File in Subfolders"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a file is created or updated in a given folder.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a folder is created or updated (e.g., name change).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated Folder"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new item is created in a SharePoint list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New List Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an existing item in a SharePoint list is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated List Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new list is created in a site.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a list is created or updated in a site.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated List"
+      }
+    ],
+    "listPulls": "List Item; Folder Contents",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "File; Site Information",
+    "nango": "sharepoint-online",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/sharepoint-online/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "searchOnly": "Site",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/sharepoint-online/how-to-register-your-own-sharepoint-online-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "8",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "SharePoint is Microsoft's platform for company intranets, document libraries, and lists."
+  }
+}

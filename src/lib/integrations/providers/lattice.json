@@ -1,0 +1,91 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname} || https://api.latticehq.com",
+  "category": "payroll",
+  "code": "lattice",
+  "docs_url": "https://nango.dev/docs/api-integrations/lattice",
+  "is_enabled": true,
+  "name": "Lattice",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname} || https://api.latticehq.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname} || https://api.latticehq.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Lattice account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "users",
+    "howItConnects": "API key (user pastes a key)",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of users from Lattice",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "keySource": "https://lattice.zendesk.com/auth/v2/login/registration?auth_origin=360005592414%2Ctrue%2Ctrue&brand_id=360005592414&return_to=https%3A%2F%2Fhelp.lattice.com%2Fhc%2Fen-us%2Farticles%2F360059449534-Lattice-s-Public-API&theme=hc",
+    "loginType": "API key",
+    "nango": "lattice",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/lattice",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with both Lattice, you need one key piece of information:",
+      "1. API Key -  Lattice API Key",
+      "This guide will walk you through generating  API key within Lattice.",
+      "Prerequisites:",
+      "- You need to have an admin account to access Lattice API Key. If you don't, you can sign up here (https://lattice.zendesk.com/auth/v2/login/registration?auth_origin=360005592414%2Ctrue%2Ctrue&brand_id=360005592414&return_to=https%3A%2F%2Fhelp.lattice.com%2Fhc%2Fen-us%2Farticles%2F360059449534-Lattice-s-Public-API&theme=hc)",
+      "- If it's  first time accessing the API key, you will need to request API access from Lattice by writting them an [email](mailto:request-api-access@lattice.com) answering this questions:",
+      "- What is  intended use case with the API?",
+      "- Will it be used with a third-party software tool? If yes, please specify the tool.",
+      "- Once approved, you can create or revoke API keys without needing to request additional approval.",
+      "Step 1: How to Generate Lattice API Keys for Public and SCIM APIs",
+      "1. Log in to  Lattice account.",
+      "2. From  dashboard, click on the Admin icon on the left bottom corner.",
+      "3. Select Settings then click on API Keys.",
+      "4. On the API Keys page you can generate the API key by clicking the Generate API Key button in the top right corner.",
+      "5. After the key is generated, click Copy.",
+      "The generated API key will only be shown to you in full once, so be sure to copy it before closing the window.",
+      "The SCIM API can be enabled on the Lattice integrations page by navigating to Admin > Settings > Platform > Integrations > Enable SCIM.",
+      "Step 2: Choosing  data residency",
+      "In the Data residency dropdown, select api.latticehq.com for US-hosted accounts, or api.emea.latticehq.com for EMEA-hosted accounts. If you're unsure of  account's data residency, reach out to [customercare@lattice.com](mailto:customercare@lattice.com).",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Lattice.",
+      "2. Enter the API Key in the field provided.",
+      "3. Select the Data residency you chose in step 2.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Lattice."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/lattice/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "API Key, Data residency",
+    "whatItDoes": "Lattice is performance management and employee engagement software."
+  }
+}

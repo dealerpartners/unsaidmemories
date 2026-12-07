@@ -1,0 +1,102 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "skyvern",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Skyvern",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Data",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-skyvern",
+    "apPiece": "skyvern",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/skyvern",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "You can obtain your API key by navigating to [Settings](https://app.skyvern.com/settings).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Run Agent Task; Run Workflow",
+    "canDelete": "Cancel Run",
+    "canRead": "Get Workflow/Task Run; Find Workflow",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/skyvern.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Runs task with specified prompt.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Prompt*, URL, Engine, Webhook Callback URL, Proxy Location, Max Steps, Data Extraction Schema",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run Agent Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs the workflow.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workflow*, Workflow Run Title, Proxy Location, Webhook Callback URL, Workflow Params",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run Workflow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancels a workflow or or task run by ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workflow/Task Run ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Cancel Run"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves a workflow or task run by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workflow/Task Run ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Workflow/Task Run"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds workflow based on title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workflow Title*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Find Workflow"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.skyvern.com/settings",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Workflow/Task Run; Workflow",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API key by navigating to [Settings](https://app.skyvern.com/settings)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Skyvern uses AI to automate browser tasks on websites."
+  }
+}

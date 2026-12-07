@@ -1,0 +1,704 @@
+{
+  "api_base_url": "https://api.stripe.com",
+  "category": "other",
+  "code": "stripe-app-sandbox",
+  "docs_url": "https://nango.dev/docs/api-integrations/stripe-app-sandbox",
+  "is_enabled": true,
+  "name": "Stripe App (Sandbox)",
+  "notes": {
+    "actionsCount": 59,
+    "apiBaseUrl": "https://api.stripe.com",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Invoice / payment / subscription; Product / inventory; Record native to this service",
+    "canDelete": "Contact / company / deal; Invoice / payment / subscription; Product / inventory; Record native to this service",
+    "canRead": "Contact / company / deal; Invoice / payment / subscription; Product / inventory; Record native to this service",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://marketplace.stripe.com/oauth/v2/${connectionConfig.appDomain}/authorize",
+      "baseUrl": "https://api.stripe.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.stripe.com/v1/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "checkout-sessions; credit-notes; customers; invoice-items; invoices; payment-intents; payment-methods; prices; products; refunds; setup-intents; subscriptions",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/stripe-app-sandbox.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a Stripe PaymentIntent.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "cancel-payment-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Capture an uncaptured Stripe PaymentIntent.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "capture-payment-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a checkout session in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-checkout-session"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a credit note in Stripe to adjust or refund a finalized invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-credit-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an invoice item in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-invoice-item"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an invoice in Stripe",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a payment intent in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-payment-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a payment method in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-payment-method"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a price in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-price"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a product in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a refund in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-refund"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a setup intent in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-setup-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a subscription in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete or archive a customer in Stripe.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete an invoice item from Stripe.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-invoice-item"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete or archive a invoice in Stripe.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a Stripe PaymentIntent.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-payment-intent"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Archive a price in Stripe.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-price"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete or archive a product in Stripe.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete or archive a setup intent in Stripe.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-setup-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete or archive a subscription in Stripe.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Finalize a draft Stripe invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "finalize-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single checkout session from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-checkout-session"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single credit note from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-credit-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single customer from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single invoice item from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-invoice-item"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single invoice from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single payment intent from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-payment-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single payment method from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-payment-method"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single price from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-price"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single product from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single refund from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-refund"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single setup intent from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-setup-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single subscription from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List checkout sessions from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-checkout-sessions"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List credit notes from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-credit-notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customers from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customers"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoice items from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-invoice-items"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoices from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List payment intents from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-payment-intents"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List payment methods from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-payment-methods"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List prices from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-prices"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List products from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-products"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List refunds from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-refunds"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List setup intents from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-setup-intents"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List subscriptions from Stripe.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-subscriptions"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Pay a Stripe invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "pay-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update an invoice item in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-invoice-item"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update an invoice in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a payment intent in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-payment-intent"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a price in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-price"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product in Stripe",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-product"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a refund in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-refund"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a setup intent in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-setup-intent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a subscription in Stripe.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Void a Stripe credit note.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "void-credit-note"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Void a Stripe invoice.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "void-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync checkout sessions from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "checkout-sessions"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync credit notes from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "credit-notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customers from Stripe. Incrementally fetches newly created customers using a creation-time checkpoint. Updates to existing customers are not captured; use a customer-events sync for update tracking.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync invoice items from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoice-items"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync invoices from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync payment intents from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "payment-intents"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync payment methods from Stripe",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "payment-methods"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync prices from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "prices"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync products from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync refunds from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "refunds"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync setup intents from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "setup-intents"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync subscriptions from Stripe.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "subscriptions"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "stripe-app-sandbox",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/stripe-app-sandbox",
+    "registerGuide": "https://nango.dev/docs/api-integrations/stripe-app-sandbox/how-to-register--own-stripe-app-sandbox-api-oauth-app",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Stripe App Sandbox, you may need:",
+      "1. App Domain - only if it hasn't already been configured on the integration.",
+      "This guide walks you through finding  App Domain in Stripe, in case you're asked to provide it.",
+      "Instructions",
+      "Step 1: Finding  App Domain",
+      "The App Domain is the same for every connection made through this integration, so whoever set up Stripe App Sandbox in Nango has usually already preconfigured it. Only fill this in if you're explicitly asked to.",
+      "After creating  Stripe app and setting up OAuth:",
+      "1. Go to  app's External test tab in the Stripe Dashboard.",
+      "2. Under Test OAuth, find the Live mode link or Test mode link (e.g., https://marketplace.stripe.com/oauth/v2/ch_1234abcd/authorize?client_id=ca_1234XYZ&...).",
+      "3.  App Domain is the value between /v2/ and /authorize \u2014 in this example, it's ch_1234abcd.",
+      "Step 2: Enter  connection details",
+      "1. Open the form where you need to authenticate with Stripe App Sandbox.",
+      "2. Only fill in App Domain if the connection form asks you for it.",
+      "3. Submit the form to connect  account.",
+      "You are now connected to Stripe App Sandbox.",
+      "---"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/stripe-app-sandbox/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 12,
+    "userFields": "App Domain",
+    "whatItDoes": "Stripe processes online payments, subscriptions and invoices (test environment)."
+  }
+}

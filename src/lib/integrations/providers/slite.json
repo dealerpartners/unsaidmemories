@@ -1,0 +1,129 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "slite",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Slite",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Documents & Files",
+    "apDescription": "Slite is a modern knowledge base. Create, search, update, and ask questions about your team docs.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-slite",
+    "apPiece": "slite",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/slite",
+    "apVersion": "0.1.1",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Ask Question; Create Doc; Replace Doc; Index AskX Object; Update Doc",
+    "canRead": "Fetch Sub Docs; Fetch Doc; Search Docs",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/slite.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Asks a question in natural language and returns an answer drawn from your Slite docs, with sources.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Question*, Parent Doc",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask Question"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a doc inside a parent doc or your private channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Parent Doc, Content, Content Format, Template ID, Attributes",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Doc"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Returns the list of sub docs nested under a parent doc.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Parent Doc*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Fetch Sub Docs"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Replaces the entire content and/or title of a doc. Fields you leave blank are kept unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc*, Title, Content, Content Format, Attributes",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Replace Doc"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends an object to be indexed by AskX for your custom source. Note: Slite has deprecated this endpoint.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Root ID*, Object ID*, Title*, Content*, Content Format*, Updated At*, URL*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Index AskX Object"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Returns a readable doc by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Doc*, Content Format",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Fetch Doc"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Performs a keyword search across the docs you have access to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*, Parent Doc, Include Archived, Results Per Page, Page",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Docs"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Updates a specific part (tile) of a doc. Fields you leave blank are kept unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Doc*, Tile ID*, Title, Content, URL, Icon URL, Status Label, Status Color",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Doc"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Sub Docs; Docs",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Doc",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Authenticate with your Slite API key.** 1. Open your organization menu at the top-left of the Slite app. 2. Go to **Settings \u2192 API**. 3. Click **Create a new key** and follow the steps. 4. Copy the key (it is shown only once) and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Slite is a team knowledge base with AI search."
+  }
+}

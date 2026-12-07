@@ -1,0 +1,690 @@
+{
+  "api_base_url": "https://api.hubapi.com",
+  "category": "ads",
+  "code": "hubspot",
+  "docs_url": "https://nango.dev/docs/api-integrations/hubspot",
+  "is_enabled": true,
+  "name": "HubSpot",
+  "notes": {
+    "actionsCount": "45",
+    "apAuthorizeUrl": "https://app.hubspot.com/oauth/authorize",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Powerful CRM that offers tools for sales, customer service, and marketing automation.",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-hubspot",
+    "apPiece": "hubspot",
+    "apScopes": "crm.lists.read crm.lists.write crm.objects.companies.read crm.objects.companies.write crm.objects.contacts.read crm.objects.contacts.write crm.objects.custom.read crm.objects.custom.write crm.objects.deals.read crm.objects.deals.write crm.objects.line_items.read crm.objects.owners.read crm.objects.leads.read crm.objects.leads.write crm.schemas.companies.read crm.schemas.contacts.read crm.schemas.custom.read crm.schemas.deals.read crm.schemas.line_items.read automation e-commerce tickets content settings.currencies.read settings.users.read settings.users.teams.read files forms scheduler.meetings.meeting-link.read",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/hubspot",
+    "apTokenUrl": "https://api.hubapi.com/oauth/v1/token",
+    "apVersion": "0.14.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Files / My library; Mailboxes; Support; Tasks (pinned); Website / CMS",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Contact to List; Add Contact to Workflow; Create Associations; Create Company; Create Contact; Create Blog Post; Create Custom Object; Create Deal; Create Line Item; Create Page; Create or Update Contact; Create Product; Create Ticket; Remove Associations; Remove Contact from List; Update Company; Update Contact; Update Custom Object; Update Deal; Update Line Item; Update Product; Update Ticket; Upload File",
+    "canDelete": "Delete Page; Remove Email Subscription",
+    "canRead": "Get Company; Get Contact; Get Custom Object; Get Deal; Get Line Item; Get Product; Get Page; Get Ticket; Find Associations; Find Company; Find Contact; Find Custom Object; Find Deal; Find Line Item; Find Product; Find Ticket; Get Owner by Email; Get Owner by ID; Get Pipeline Stage Details",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.hubspot.com/oauth/authorize",
+      "baseUrl": "https://api.hubapi.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.hubapi.com/oauth/2026-09/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New or Updated Company; New or Updated Contact; New Deal Property Change; New Email Subscription Change; New or Updated Line Item; New Company; New Company Property Change; New Contact; New Contact in List; New Contact Property Change; New Blog Post; New Custom Object; New Custom Object Property Change; New Deal; New Email Event; New Engagement; New Form Submission; New Line Item; New Product; New Ticket; New Ticket Property Change; New or Updated Product; New Task; Updated Deal Stage",
+    "howToGetClient": "Create a developer account: Create & configure a HubSpot app: 1. Click the Create app button 2. Give your app a name and fill in the required information 3. Navigate to the Auth tab 4. Configure the Redirect URL: your redirect URI 5. Copy your Client ID and Client Secret - you will need these when configuring your integration in Nango Set up the OAuth scopes: Create a HubSpot test account:",
+    "icon": "https://cdn.activepieces.com/pieces/hubspot.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a contact to a static list by email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact List*, Contact Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a contact to a specified workflow in your HubSpot account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workflow*, Contact Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Workflow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Links a record to one or more other records.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Object ID*, From Object Type*, To Object Type*, Association Type*, To Records*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Associations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a company in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a contact in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a draft or published post on a HubSpot blog.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Blog URL*, Blog Author*, Status*, Slug*, Title*, Content*, Meta Description*, Featured Image URL*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Blog Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a custom object record in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Custom Object Type*, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Custom Object"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a deal in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal Name*, Deal Pipeline*, Deal Stage*, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a line item in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Line Item"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a landing page or site page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Page Type*, Page Title*, Internal Page Name*, Template Path*, Slug*, Language, Meta Description, Status, Additional Head HTML, Additional Footer HTML",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Page"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates the contact with this email, or creates it if none exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Email*, Object Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a product in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Creates a ticket in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket Name*, Ticket Pipeline*, Ticket Stage*, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets a company by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company ID*, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets a contact by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact ID*, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a custom object record by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Custom Object Type*, Custom Object ID*, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Custom Object"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets a deal by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Deal ID*, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a line item by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Line Item ID*, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Line Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Gets a product by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Gets a landing page or site page by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page Type*, Page ID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Gets a ticket by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Ticket ID*, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Ticket"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Deletes a landing page or site page.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Page Type*, Page ID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete Page"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Unlinks a record from one or more linked records.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Object ID*, From Object Type*, To Object Type*, Association Type*, To Records*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Associations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Removes a contact from a static list by email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact List*, Contact Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Contact from List"
+      },
+      {
+        "dataType": "Email",
+        "description": "Unsubscribes an email address from all HubSpot email subscriptions.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact Email*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Remove Email Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a company in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company ID*, Markdown, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a contact in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Markdown, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a custom object record in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Custom Object Type*, Custom Object ID*, Markdown, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Custom Object"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a deal in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal ID*, Markdown, Deal Name, Deal Pipeline, Deal Stage, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a line item in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Line Item ID*, Markdown, Product, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Line Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates a product in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Markdown, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Updates a ticket in HubSpot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket ID*, Markdown, Ticket Name, Ticket Pipeline, Ticket Stage, Object Properties, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Ticket"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file to HubSpot File Manager.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder*, File Name*, Access Level*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the records of one type linked to a record.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Object ID*, From Object Type*, To Object Type*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Associations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds up to 200 companies matching one or two property values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Property*, Search Value*, Second Search Property, Second Search Value, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds up to 200 contacts matching one or two property values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Property*, Search Value*, Second Search Property, Second Search Value, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds up to 200 custom object records matching one or two values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Custom Object Type*, Search Property*, Search Value*, Second Search Property, Second Search Value, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Custom Object"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds up to 200 deals matching one or two property values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Property*, Search Value*, Second Search Property, Second Search Value, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds up to 200 line items matching one or two property values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Property*, Search Value*, Second Search Property, Second Search Value, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Line Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Finds up to 200 products matching one or two property values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Property*, Search Value*, Second Search Property, Second Search Value, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Product"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Finds up to 200 tickets matching one or two property values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Property*, Search Value*, Second Search Property, Second Search Value, Markdown, Additional Properties to Retrieve",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Find Ticket"
+      },
+      {
+        "dataType": "Email",
+        "description": "Gets an existing owner by email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner Email*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Owner by Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets an existing owner by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Owner by ID"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets the details of a deal or ticket pipeline stage.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object Type*, Pipeline ID*, Stage ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Pipeline Stage Details"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a company is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a specified property is updated on a deal.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal Property Change"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a contact's email subscription status changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email Subscription Change"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a line item is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Line Item"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new company is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a specified property is updated on a company.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Company Property Change"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is added to the specified list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact in List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a specified property is updated on a contact.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Property Change"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when a post is added to your HubSpot blog.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "New Blog Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new custom object record is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Custom Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a specified property is updated on a custom object.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Custom Object Property Change"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new deal is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers on new marketing email events, such as opens or clicks.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new engagement is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Engagement"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when a form is submitted. HubSpot returns submissions newest first, so if thousands arrive between two checks, a check can stop before reaching the oldest of them and those are skipped.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Form Submission"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new line item is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Line Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a new product is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Product"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when a new ticket is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when a specified property is updated on a ticket.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Ticket Property Change"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a product is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New or Updated Product"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal enters a specified stage.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Deal Stage"
+      }
+    ],
+    "listPulls": "Associations",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Company; Contact; Custom Object; Deal; Line Item; Product; Page; Ticket; Owner by Email; Owner by ID; Pipeline Stage Details",
+    "nango": "hubspot",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/hubspot/callback",
+    "registerPortal": "https://app.hubspot.com/signup-hubspot/developers",
+    "searchOnly": "Company; Contact; Custom Object; Deal; Line Item; Product; Ticket",
+    "setupInstructions": [
+      "In HubSpot, go to **Development > Legacy Apps** in the left sidebar, create (or open) a private app, and on the **Scopes** tab grant the scopes for the actions you plan to use. They group roughly as: - **Contacts, companies & deals** \u2014 `crm.objects.contacts.read`, `crm.objects.contacts.write`, `crm.objects.companies.read`, `crm.objects.companies.write`, `crm.objects.deals.read`, `crm.objects.deals.write`, `crm.objects.line_items.read`, `crm.schemas.contacts.read`, `crm.schemas.companies.read`, `crm.schemas.deals.read`, `crm.schemas.line_items.read` - **Lists & custom objects** \u2014 `crm.lists.read`, `crm.lists.write`, `crm.objects.custom.read`, `crm.objects.custom.write`, `crm.schemas.custom.read` - **Leads & owners** \u2014 `crm.objects.leads.read`, `crm.objects.leads.write`, `crm.objects.owners.read` - **Tickets & e-commerce** \u2014 `tickets`, `e-commerce` - **Content, files & forms** \u2014 `content`, `files`, `forms` - **Workflows & meeting links** \u2014 `automation`, `scheduler.meetings.meeting-link.read` - **Account settings** \u2014 `settings.currencies.read`, `settings.users.read`, `settings.users.teams.read` Then copy the **Access Token** from the **Auth** tab and paste it below. Private app tokens"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/hubspot/how-to-register-your-own-hubspot-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "24",
+    "userFields": "Private App Access Token*",
+    "whatItDoes": "HubSpot is one of the most popular CRM and marketing platforms, managing contacts, deals, tickets, and marketing for growing businesses."
+  }
+}

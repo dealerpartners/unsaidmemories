@@ -1,0 +1,90 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.zendesk.com",
+  "category": "other",
+  "code": "zendesk-api-key",
+  "docs_url": "https://nango.dev/docs/api-integrations/zendesk-api-key",
+  "is_enabled": true,
+  "name": "Zendesk (API Token)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Zendesk",
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.zendesk.com",
+    "appModules": "Support",
+    "auth_mode": "BASIC",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.zendesk.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Zendesk account email address.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Email Address"
+        },
+        {
+          "description": "Your Zendesk API token.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Basic ${base64(${credentials.username}/token:${credentials.password})}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/users.json?per_page=1&page=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/zendesk-api-key.svg",
+    "iconSource": "mixed",
+    "loginType": "Username and password / API token",
+    "nango": "zendesk-api-key",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/zendesk-api-key",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Zendesk using an API token, you need:",
+      "1. Subdomain \u2014 the unique name of  Zendesk account",
+      "2. Email address \u2014  Zendesk account email (e.g. user@example.com)",
+      "3. API token \u2014 a token generated in  Zendesk Admin Center",
+      "This guide will walk you through obtaining these credentials.",
+      "Prerequisites:",
+      "- You must have a Zendesk account with API token access enabled.",
+      "Instructions:",
+      "Step 1: Finding  subdomain",
+      "subdomain is the part of  Zendesk URL between https:// and .zendesk.com. For example, if  Zendesk URL is https://acme.zendesk.com,  subdomain is acme.",
+      "Step 2: Enable API token access",
+      "If API token access is already enabled, skip to Step 3 below.",
+      "1. Log in to  Zendesk Admin Center.",
+      "2. Navigate to Apps and integrations > APIs > API configuration.",
+      "3. Toggle Allow API token access to enabled.",
+      "Step 3: Generate an API token",
+      "1. On the same Apps and integrations settings page, navigate to API Tokens, click Add API token.",
+      "2. Give the token a description and click Save.",
+      "3. Copy the token \u2014 it will only be shown once.",
+      "Note  email address (e.g. user@example.com) \u2014 the one you use to log in to Zendesk. You'll need it together with the API token to authenticate.",
+      "Step 4: Enter credentials in the Connect UI",
+      "Once you have  credentials:",
+      "1. Open the form where you need to authenticate with Zendesk.",
+      "2. Enter  Subdomain, Email Address, and API Token in the respective fields.",
+      "3. Submit the form \u2014 you should be successfully authenticated.",
+      "You are now connected to Zendesk."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/zendesk-api-key/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Email Address, API Token, Zendesk Domain",
+    "whatItDoes": "Zendesk is customer support ticketing software (API token login)."
+  }
+}

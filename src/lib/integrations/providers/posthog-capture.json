@@ -1,0 +1,71 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "posthog-capture",
+  "docs_url": "https://nango.dev/docs/api-integrations/posthog-capture",
+  "is_enabled": true,
+  "name": "PostHog (Capture API)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "PostHog",
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your PostHog project token, used to send events via the capture API.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Project Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "posthog-capture",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/posthog-capture",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with PostHog's Capture API, you need two things:",
+      "1. Hostname - The domain  capture API requests are sent to.",
+      "2. Project Token - A public, write-only key (starts with phc_) used to send events. It doesn't grant access to read any of  data.",
+      "This guide will walk you through finding those values within PostHog.",
+      "Prerequisites:",
+      "- You must set up an account with PostHog.",
+      "Step 1: Finding  hostname",
+      "Enter the value matching  PostHog setup:",
+      "| Setup | Hostname |",
+      "| ------ | --------- |",
+      "| US Cloud | us.i.posthog.com |",
+      "| EU Cloud | eu.i.posthog.com |",
+      "| Self-hosted |  own PostHog domain |",
+      "Step 2: Finding  Project Token",
+      "1. Go to  project's Settings, then the Settings - General page.",
+      "2. Copy the value labeled Project token (it starts with phc_).",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Hostname and Project Token:",
+      "1. Open the form where you need to authenticate with PostHog.",
+      "2. Enter  Hostname and Project Token in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to PostHog's Capture API."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/posthog-capture/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Project Token, Hostname",
+    "whatItDoes": "PostHog is product analytics; Capture API sends events."
+  }
+}

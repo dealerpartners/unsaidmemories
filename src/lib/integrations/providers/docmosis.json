@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://${connectionConfig.region}/api",
+  "category": "other",
+  "code": "docmosis",
+  "docs_url": "https://nango.dev/docs/api-integrations/docmosis",
+  "is_enabled": true,
+  "name": "Docmosis",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}/api",
+    "appModules": "Files / My library",
+    "auth_mode": "API_KEY",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Docmosis Cloud access key",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Access Key"
+        }
+      ],
+      "headers": {
+        "accesskey": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/listTemplates",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://www.docmosis.com/free-trial/",
+    "loginType": "API key",
+    "nango": "docmosis",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/docmosis",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Docmosis, you need:",
+      "1. Region \u2014 the Docmosis Cloud processing location where  templates are stored.",
+      "2. Access Key \u2014 an access key of  Docmosis Cloud environment.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- A Docmosis Cloud account. If you don't have one, start a free trial (https://www.docmosis.com/free-trial/).",
+      "Step 1: Find  region",
+      "1. Sign in to the Docmosis Cloud console (https://www.docmosis.com/cloud-console/).",
+      "2. In the top bar and side panel, check that you are in the right account, environment (for example Trial Environment) and processing location (for example US1 (N. Virginia)). Access keys belong to one environment, and each processing location has its own templates.",
+      "3. Click API in the side panel.",
+      "4. The Base URLs tab lists the base URL of each processing location. Pick the region that matches  processing location:",
+      "| Processing location | Region (select in Nango) |",
+      "|---------------------|--------------------------|",
+      "| US1                 | us1.dws4.docmosis.com  |",
+      "| EU1                 | eu1.dws4.docmosis.com  |",
+      "| AU1                 | au1.dws4.docmosis.com  |",
+      "Step 2: Copy  access key",
+      "1. On the API page, open the Access Keys tab. Each environment comes with a default key named key1 and can have up to 3 keys.",
+      "2. To use a new key, click New Key, enter a key name and click Apply. You can also use an existing key.",
+      "3. Click the key's name to reveal it, then click the Copy key to clipboard icon.",
+      "Step 3: Enter  region and access key in the Connect UI",
+      "1. Open the form where you need to authenticate with Docmosis.",
+      "2. Select  Region and enter  access key in the Access Key field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Docmosis."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/docmosis/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Access Key, Region",
+    "whatItDoes": "Docmosis generates documents and PDFs from templates."
+  }
+}

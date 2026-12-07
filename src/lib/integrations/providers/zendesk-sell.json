@@ -1,0 +1,252 @@
+{
+  "api_base_url": "https://api.getbase.com",
+  "category": "other",
+  "code": "zendesk-sell",
+  "docs_url": "https://nango.dev/docs/integrations/all/zendesk-sell",
+  "is_enabled": true,
+  "name": "Zendesk Sell",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Sales CRM for pipeline management, lead tracking, and contact organization.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-zendesk-sell",
+    "apPiece": "zendesk-sell",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zendesk-sell",
+    "apVersion": "0.2.4",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your API token: 1. Log in to your Zendesk Sell account. 2. Go to **Settings > Integrations > APIs**. 3. If no token is active, click **Add API Token**. 4. Copy the **API Token**. You also need your login email.",
+        "label": "Email Address"
+      },
+      {
+        "help": "Your Zendesk login email address.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Contact; Create Lead; Create Deal; Update Contact; Update Deal; Create Note",
+    "canRead": "Find Deal; Find Contact; Find Lead; Find Company; Find User",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://api.getbase.com/oauth2/authorize",
+      "baseUrl": "https://api.getbase.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.getbase.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Contact; New Lead; New Deal; Updated Lead; Updated Contact; Updated Deal; Deal Enters New Stage; New Note",
+    "howToGetClient": "Zendesk Sell: Settings > Integrations > OAuth > Developer apps > Add app; redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/zendesk-sell.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Is Organization*, Organization Name, Last Name, First Name, Email, Phone, Mobile Phone, Tags, Address, Custom Fields, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new lead record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Last Name, Organization Name, First Name, Owner, Lead Source, Status, Title, Email, Phone, Mobile Phone, Tags, Address, Custom Fields, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new deal under an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal Name*, Contact*, Value, Currency, Pipeline, Stage, Owner, Lead Source, Hot Deal?, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields of an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Organization Name, First Name, Last Name, Owner, Customer Status, Email, Phone, Tags, Address, Custom Fields, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields of an existing deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal*, Deal Name, Contact, Value (Amount), Currency, Estimated Close Date, Hot Deal?, Pipeline, Stage, Owner, Lead Source, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a note to a deal, lead, or contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Resource Type*, Resource ID*, Content*, Important, Visibility, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up a deal by ID or name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Deal ID, Deal Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a contact by email, name, or other identifier.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email, Name, First Name, Last Name, Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a lead by one or more fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "First Name, Last Name, Organization Name, Email, Phone, Status, Lead Source, Owner",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a company (organization contact) by name, email, or phone.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Name, Email, Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Company"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user by ID, email, name, or status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID, Name, Email, Role, Status",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new contact is created in Zendesk Sell (polls for new records).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new lead is created (polls for new records).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new deal is created (polls for new records).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when an existing lead record is updated (polls for updates).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when an existing contact is updated (polls for updates).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when an existing deal is modified (polls for updates).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a deal transitions into a specified pipeline stage by polling for updates.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Deal Enters New Stage"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new note is added to a record (lead, contact, deal) (polls for new records).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Note"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Deal; Contact; Lead; Company; User",
+    "nango": "zendesk-sell",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zendesk-sell/callback",
+    "registerPortal": "https://app.futuresimple.com/settings/oauth/apps",
+    "setupInstructions": [
+      "To get your API token: 1. Log in to your Zendesk Sell account. 2. Go to **Settings > Integrations > APIs**. 3. If no token is active, click **Add API Token**. 4. Copy the **API Token**. You also need your login email. Email Address: Your Zendesk login email address. API Token: Your Zendesk Sell API Token."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zendesk-sell",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "8",
+    "userFields": "Email Address*, API Token*",
+    "whatItDoes": "Zendesk Sell is Zendesk's sales CRM."
+  }
+}

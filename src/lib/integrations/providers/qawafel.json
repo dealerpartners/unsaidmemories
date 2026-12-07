@@ -1,0 +1,262 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "qawafel",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Qawafel",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Commerce & Web",
+    "apDescription": "B2B marketplace and ZATCA-compliant document platform \u2014 sync products, orders, merchants and invoices with Saudi Arabia's leading wholesale network.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-qawafel",
+    "apPiece": "qawafel",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/qawafel",
+    "apVersion": "0.1.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Pick the Qawafel environment your API key belongs to.",
+        "label": "Environment"
+      },
+      {
+        "help": "Your Qawafel API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Product; Update Product; Create Completed Order; Update Order Status; Create Merchant (Customer or Supplier); Update Merchant; Create Invoice",
+    "canDelete": "Cancel Order",
+    "canRead": "Get Product; List Products; Get Order; List Orders; Get Invoice; List Invoices",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Order; Order Status Changed; Invoice Paid; New Invoice Generated; New Product Published; Product Updated; New Merchant Registered; Refund / Credit Note Created",
+    "icon": "https://cdn.activepieces.com/pieces/qawafel.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Add a new product to your Qawafel catalog. The workhorse for catalog sync from your ERP or storefront into Qawafel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product Type*, SKU*, Name (English)*, Name (Arabic)*, Unit Price (SAR)*, Supplier, VAT Applies, Description (English), Description (Arabic), Barcode, Active, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Edit a product's price, description, or active state. Only the fields you fill in are updated \u2014 leave the rest blank to keep them unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product to update*, New Unit Price (SAR), New Description (English), New Description (Arabic), Active, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fetch a single product by its Qawafel ID. Returns the full product including price, descriptions, and active status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get products from your catalog, with optional filters by type, supplier, SKU, and active status. Returns up to 500 products (5 pages of 100).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product Type (filter), SKU (filter), Supplier ID (filter), Active only, Created after",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Products"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync a completed (fulfilled) order into Qawafel. Use this to import historical or externally-completed orders from another storefront, ERP, or B2B portal \u2014 the order is created directly in **Fulfilled** state and skips the normal fulfilment workflow. Do **not** use this for new orders that still need to be confirmed, picked, and delivered.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Line Items*, Delivery Address \u2014 Street*, Delivery Address \u2014 City*, Delivery Address \u2014 Postal Code*, Delivery Address \u2014 Country*, Delivery Address \u2014 District, Delivery Address \u2014 Region, Saudi Short Address, Delivery Method, Delivery Fees (SAR), Who Pays Delivery, Notes, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Completed Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Move an order forward in the Qawafel fulfilment workflow. Qawafel enforces a strict state machine \u2014 for example, an order must be **Out for Delivery** before it can be marked **Delivered**. To cancel an order, use the **Cancel Order** action instead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order ID*, New Status*, Reason (only used when marking Not Delivered), Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order Status"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Cancel an open order. Once cancelled, the order cannot be reopened \u2014 the only path forward is to create a new order.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Order ID*, Cancellation Reason, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Cancel Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Fetch a single order by its Qawafel ID. Returns the full order including line items, totals, delivery details, and current state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get orders, optionally filtered by status, customer, or creation date. Returns up to 500 orders (5 pages of 100).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status (filter), Customer (filter), Created After",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Orders"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new customer or supplier to your Qawafel tenant. Use this when onboarding a new B2B partner from your CRM, signup form, or another system.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Merchant Type*, Legal Name*, Trade Name (English)*, Trade Name (Arabic)*, Email*, Phone*, Commercial Registration (CR) Number*, VAT Number*, Unified National Number, VAT Registered, Address \u2014 Street*, Address \u2014 City*, Address \u2014 Postal Code*, Address \u2014 Country*, Address \u2014 District, Address \u2014 Region, Saudi Short Address, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Merchant (Customer or Supplier)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Edit a merchant's trade name or active state. Only the fields you fill in are updated. (Legal name, CR, VAT and other identity fields cannot be changed via the API.)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Merchant to update*, New Trade Name (English), New Trade Name (Arabic), Active, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Merchant"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an invoice in Qawafel for a customer. The invoice starts in `draft` state \u2014 use the **Generate Invoice** action (or call it from your dashboard) to finalize and issue a ZATCA-compliant copy.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Issue Date*, Due Date*, Line Items*, Linked Order ID, Shipping Fees (SAR), Payment Window Start, Final Payment Due Date, Notes, Your Reference ID, Duplicate Protection Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fetch a single invoice by its Qawafel ID. Returns the full invoice including line items, totals, ZATCA PDF URL, and current state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get invoices, optionally filtered by status, customer, or creation date. Returns up to 500 invoices (5 pages of 100).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status (filter), Customer (filter), Created After",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Invoices"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Fires the moment a new sales order is created in Qawafel. Use it to fan out to fulfillment, accounting, Slack alerts, or your CRM.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Fires when an order moves to a specific status (confirmed, out for delivery, delivered, fulfilled, cancelled, etc.). Pick one status per trigger \u2014 add the trigger again for additional statuses.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Status Changed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when an invoice is marked as paid in Qawafel. Useful for posting payment receipts to Slack, releasing fulfilment, or syncing revenue to your books.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Invoice Paid"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a ZATCA-compliant invoice is finalized in Qawafel (the `invoice.generated` event). Use it to email PDFs to customers, archive invoices to Drive, or push to your accounting system.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice Generated"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fires when a new product is created in Qawafel. Use it to mirror your catalog into Shopify, Salla, Zid, or your data warehouse.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Product Published"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fires when a product is updated (price change, description edit, activated/deactivated). Use it to keep external storefronts in sync.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new merchant (customer or supplier) is created in Qawafel. Use it to onboard customers in your CRM or add suppliers to your procurement system.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Merchant Registered"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a credit note is created against an invoice (i.e. a customer return or refund is initiated). Use it to alert your finance team or trigger a return workflow.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Refund / Credit Note Created"
+      }
+    ],
+    "keySource": "https://qawafel.sa",
+    "listPulls": "Products; Orders; Invoices",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Product; Order; Invoice",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**How to get your Qawafel API Key:** 1. Sign in to your [Qawafel dashboard](https://qawafel.sa). 2. Open **Settings \u2192 Developers \u2192 API Keys**. 3. Click **Create API Key**, give it a name (e.g. \"Activepieces\") and copy the key. 4. Paste the key below. Keep it secret \u2014 anyone with the key can read and write your Qawafel data. **Environment:** - **Production** \u2014 live Qawafel tenant at `core.qawafel.sa`. - **Development** \u2014 sandbox tenant at `core.development.qawafel.dev` for testing without touching live data. API keys are scoped to a single environment. Pick the same one the key was created in. Environment: Pick the Qawafel environment your API key belongs to. API Key: Your Qawafel API key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "8",
+    "userFields": "Environment*, API Key*",
+    "whatItDoes": "Qawafel is a Saudi B2B marketplace and ZATCA e-invoicing platform."
+  }
+}

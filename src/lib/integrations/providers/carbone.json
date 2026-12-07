@@ -1,0 +1,152 @@
+{
+  "api_base_url": "https://api.carbone.io",
+  "category": "other",
+  "code": "carbone",
+  "docs_url": "https://nango.dev/docs/api-integrations/carbone",
+  "is_enabled": true,
+  "name": "Carbone",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Documents & Files",
+    "apDescription": "Generate documents (PDF, DOCX, XLSX, ODS, and more) from templates and JSON data using the Carbone report generator.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-carbone",
+    "apPiece": "carbone",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/carbone",
+    "apVersion": "0.1.3",
+    "appModules": "Catalog & Design > Studio / My library; Files / My library; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "To get your Carbone API key: 1. Log in to your [Carbone account](https://account.carbone.io/) 2. Navigate to **API keys** in your account settings. 3. Create or copy your API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Upload Template; Update Template Metadata",
+    "canDelete": "Delete Template",
+    "canRead": "Render Document; List Templates; List Categories; List Tags",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.carbone.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Carbone test or production API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "carbone-version": "5"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/templates?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/carbone.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Render a Carbone template with JSON data and download the generated document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Template ID*, Data (JSON)*, Convert To (optional), Language (optional), PDF Converter (optional), Timezone (optional), Report Name (optional), Complement Data (optional), Currency Source (optional), Currency Target (optional), Currency Rates (optional)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Render Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a template file to Carbone and get a template ID for rendering.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template File*, Filename*, Enable Versioning (optional), Existing Template ID (optional), Template Name (optional), Comment (optional), Category (optional), Tags (optional)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Template"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Delete a Carbone template by its ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Template ID or Version ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Delete Template"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Update the metadata of an existing Carbone template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID or Version ID*, Template Name (optional), Comment (optional), Category (optional), Tags (optional), Deployed At (optional), Expire At (optional)",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Update Template Metadata"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Retrieve a list of deployed Carbone templates with filtering and pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Template ID Filter (optional), Version ID Filter (optional), Category Filter (optional), Search (optional), Include All Versions, Limit (optional), Cursor (optional)",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Templates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all categories used to organize your Carbone templates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Categories"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List all tags used to organize your Carbone templates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://account.carbone.io/",
+    "listPulls": "Templates; Categories; Tags",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Render Document",
+    "nango": "carbone",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Carbone API key: 1. Log in to your [Carbone account](https://account.carbone.io/) 2. Navigate to **API keys** in your account settings. 3. Create or copy your API key."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/carbone",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Carbone generates PDF, Word, and Excel documents from templates filled with data."
+  }
+}

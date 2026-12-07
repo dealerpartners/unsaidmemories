@@ -1,0 +1,148 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "sendy",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Sendy",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Self-hosted email marketing software",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-sendy",
+    "apPiece": "sendy",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sendy",
+    "apVersion": "0.1.7",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "The domain of your Sendy account",
+        "label": "Sendy Domain"
+      },
+      {
+        "help": "The API key for your Sendy account",
+        "label": "API Key"
+      },
+      {
+        "help": "The brand ID that will be associated to this connection. Brand IDs can be found on the main Brands page.",
+        "label": "Brand ID"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Campaign; Subscribe Updated; Subscribe Multiple Lists",
+    "canDelete": "Delete Subscriber; Unsubscribe; Unsubscribe Multiple Lists",
+    "canRead": "Count Active Subscribers; Get Brands; Get Lists for a Brand; Get Subscription Status",
+    "capability": "Marketing & Social",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/sendy.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get the active subscriber count for a list",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Count Active Subscribers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new campaign",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Email*, From Name*, Reply To*, Title*, Subject*, Plain Text, HTML*, Lists, Exclude Lists, Segment IDs, Exclude Segment IDs, Query String, Track Opens*, Track Clicks*, Automatically Send, Schedule the Campaign, Timezone",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a subscriber from a list",
+        "direction": "Your app -> service (deletes)",
+        "fields": "List*, Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Subscriber"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of brands from Sendy",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Brands"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the Lists for a Brand",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Include Hidden Lists",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Lists for a Brand"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get the subscription status of a user",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List*, Email*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Subscription Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new subscriber to a list",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Email*, Name, Country, IP Address, Referrer, GDPR compliant, Silent",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Subscribe Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new subscriber to a multiple lists",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lists*, Email*, Name, Country, IP Address, Referrer, GDPR compliant, Silent",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Subscribe Multiple Lists"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe a subscriber from a list",
+        "direction": "Your app -> service (deletes)",
+        "fields": "List*, Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe a subscriber from multiple lists",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Lists*, Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Multiple Lists"
+      }
+    ],
+    "keySource": "https://sendy.example.com",
+    "listPulls": "Count Active Subscribers; Brands; Lists for a Brand",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Subscription Status",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your sendy domain should be the base URL of your Sendy installation. Example: https://sendy.example.com Follow these instructions to get your Sendy API Key: 1. Visit the Settings page of your Sendy domain: _https://sendy-domain.com_/settings 2. Once on the website, locate and click on the API Key and copy it. Get your Brand ID from the main Brands page. The ID is the first column in the table. Sendy Domain: The domain of your Sendy account API Key: The API key for your Sendy account Brand ID: The brand ID that will be associated to this connection. Brand IDs can be found on the main Brands page."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Sendy Domain*, API Key*, Brand ID*",
+    "whatItDoes": "Sendy is self-hosted email marketing software that sends through Amazon SES."
+  }
+}

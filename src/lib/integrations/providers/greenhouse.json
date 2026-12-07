@@ -1,0 +1,205 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "greenhouse",
+  "docs_url": "https://nango.dev/docs/integrations/all/greenhouse",
+  "is_enabled": true,
+  "name": "Greenhouse",
+  "notes": {
+    "actionsCount": "8",
+    "apAuthorizeUrl": "https://auth.greenhouse.io/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Recruiting and onboarding software",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-greenhouse",
+    "apPiece": "greenhouse",
+    "apScopes": "harvest:candidates:list harvest:candidates:create harvest:candidates:update harvest:applications:list harvest:jobs:list harvest:job_posts:list harvest:interviews:list harvest:scorecards:list harvest:notes:create",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/greenhouse",
+    "apTokenUrl": "https://auth.greenhouse.io/token",
+    "apVersion": "0.1.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "To connect Greenhouse, you need OAuth2 credentials from a registered Greenhouse partner application. **Steps to get credentials:** 1. Contact **partner-support@greenhouse.io** to register your integration. 2. Provide: integration name, required scopes, and your redirect URI. 3. Greenhouse will issue a **Client ID** and **Client Secret**. **Required scopes:** \\`harvest:candidates:list\\`, \\`harvest:candidates:create\\`, \\`harvest:candidates:update\\`, \\`harvest:applications:list\\`, \\`harvest:jobs:list\\`, \\`harvest:job_posts:list\\`, \\`harvest:interviews:list\\`, \\`harvest:scorecards:list\\`, \\`harvest:notes:create\\`",
+        "label": "Greenhouse"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Candidate; Create Candidate Note; Create Prospect; Update Candidate",
+    "canRead": "Find Candidate; Find or Create Candidate; Find Due Scorecard",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://api.greenhouse.io/oauth/authorize",
+      "baseUrl": "https://${connectionConfig.resource}.greenhouse.io",
+      "connectionFields": [
+        {
+          "description": "The Greenhouse API product domain you want to connect to",
+          "name": "resource",
+          "required": true,
+          "secret": false,
+          "title": "Greenhouse API Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.greenhouse.io/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Candidate Application; Candidate Hired; New Job Post; Job Updated; New Scheduled Interview; New Scorecard Due",
+    "howToGetClient": "Partner OAuth requires a signed Greenhouse partnership agreement (integration request form). Customer-built: Configure > Dev Center > API Credentials > Harvest V3 (OAuth).",
+    "icon": "https://cdn.activepieces.com/pieces/greenhouse.png",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a new candidate profile in Greenhouse.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email Address, Email Type, Phone Number, Phone Type, Current Company, Current Job Title, LinkedIn URL, Website URL, Tags",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Candidate"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Adds a note to an existing candidate profile in Greenhouse.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Candidate ID*, Note Type*, Note*, Visibility*, Author User ID",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Candidate Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new prospect in Greenhouse \u2014 a person who has not yet applied to a specific job.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email Address, Email Type, Phone Number, Phone Type, Current Company, Current Job Title, LinkedIn URL, Website URL, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Prospect"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Updates an existing candidate profile in Greenhouse. Only fields you provide will be changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Candidate ID*, First Name, Last Name, Email Address, Email Type, Phone Number, Phone Type, Current Company, Current Job Title, LinkedIn URL, Website URL, Tags",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Candidate"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Searches for a candidate in Greenhouse by email address. Returns the first match.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email Address*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Candidate"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Searches for a candidate by email address. If no match is found, creates a new candidate profile instead.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email Address*, First Name*, Last Name*, Email Type, Phone Number, Phone Type, Current Company, Current Job Title, LinkedIn URL, Website URL, Tags",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find or Create Candidate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the full details of a scorecard by its ID. Use with the New Scorecard Due trigger to look up the scorecard that fired the flow.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Scorecard ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Due Scorecard"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a new application is submitted by a candidate.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Candidate Application"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a candidate is hired.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Candidate Hired"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a new job post is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Job Post"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when an existing job is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Job Updated"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a new scheduled interview is created within the configured time window.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Scheduled Interview"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new scorecard is due \u2014 i.e. created but not yet submitted by the interviewer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Scorecard Due"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Due Scorecard",
+    "nango": "greenhouse",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/greenhouse/callback",
+    "registerPortal": "https://harvestdocs.greenhouse.io/docs/harvest-partner-oauth",
+    "searchOnly": "Candidate; or Create Candidate",
+    "setupInstructions": [
+      "To connect Greenhouse, you need OAuth2 credentials from a registered Greenhouse partner application. **Steps to get credentials:** 1. Contact **partner-support@greenhouse.io** to register your integration. 2. Provide: integration name, required scopes, and your redirect URI. 3. Greenhouse will issue a **Client ID** and **Client Secret**. **Required scopes:** \\`harvest:candidates:list\\`, \\`harvest:candidates:create\\`, \\`harvest:candidates:update\\`, \\`harvest:applications:list\\`, \\`harvest:jobs:list\\`, \\`harvest:job_posts:list\\`, \\`harvest:interviews:list\\`, \\`harvest:scorecards:list\\`, \\`harvest:notes:create\\`"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/greenhouse",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "6",
+    "whatItDoes": "Greenhouse is a leading applicant-tracking and recruiting system."
+  }
+}

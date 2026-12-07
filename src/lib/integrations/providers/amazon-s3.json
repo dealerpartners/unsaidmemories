@@ -1,0 +1,153 @@
+{
+  "api_base_url": null,
+  "category": "storage",
+  "code": "amazon-s3",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Amazon S3",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Documents & Files",
+    "apDescription": "Scalable storage in the cloud",
+    "apLoginType": "CUSTOM_AUTH OR OIDC",
+    "apPackage": "@activepieces/piece-amazon-s3",
+    "apPiece": "amazon-s3",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/amazon-s3",
+    "apVersion": "0.8.2",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": "Your AWS access key ID. Found in AWS IAM Console \u2192 Users \u2192 Security credentials.",
+        "label": "Amazon S3 (Access Key)"
+      },
+      {
+        "help": "Your AWS secret access key. Only shown once when you create the access key.",
+        "label": "Access Key ID"
+      },
+      {
+        "help": "Leave blank for Amazon S3. Only set when using MinIO, DigitalOcean Spaces, Backblaze B2, etc.",
+        "label": "Secret Access Key"
+      },
+      {
+        "help": "The name of your S3 bucket (e.g. \"my-company-files\").",
+        "label": "Endpoint (Optional)"
+      },
+      {
+        "help": null,
+        "label": "Region"
+      },
+      {
+        "help": null,
+        "label": "Bucket Name"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upload File; Move File",
+    "canDelete": "Delete File",
+    "canRead": "Read File; Generate signed URL; Generate Signed Upload URL; List Files; Decrypt PGP File",
+    "capability": "Documents & Files",
+    "customApiCall": "No",
+    "eventsPolled": "New or Updated File",
+    "icon": "https://cdn.activepieces.com/pieces/amazon-s3.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Upload an File to S3",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, File Name (Optional), Access Control (ACL), Content Type",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Read a file from S3 to use it in other steps",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Path*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Read File"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a signed URL for a file in a s3 bucket",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Path*, Expires In (minutes)*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate signed URL"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a pre-signed URL that allows anyone with the link to upload a file directly to S3 without needing AWS credentials.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*, Expires In (minutes)*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Signed Upload URL"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move a File to Another Folder",
+        "direction": "Your app -> service (writes)",
+        "fields": "File Path*, Destination Folder*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Deletes an existing file.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "File Path*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List all files from an S3 bucket folder/prefix.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder Path (Optional), Maximum Files",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Decrypt a PGP encrypted file from S3 using a private key stored in AWS Secrets Manager",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "S3 File Key*, Secret ARN*, Passphrase ARN, Secrets Manager Region, Allow Unauthenticated Messages, Allow Decryption With Signing Keys",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Decrypt PGP File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when you add or update a file in your bucket. The bucket/folder you choose must not contain more than 10,000 files.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated File"
+      }
+    ],
+    "keySource": "https://console.aws.amazon.com/iam/",
+    "listPulls": "Files",
+    "loginType": "Custom credentials or OIDC",
+    "loginTypes": [
+      "Custom credentials",
+      "OIDC"
+    ],
+    "lookupOnly": "File; Generate signed URL; Generate Signed Upload URL; Decrypt PGP File",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your Amazon S3 account using AWS Access Key credentials. **How to get your credentials:** 1. Open the [AWS IAM Console](https://console.aws.amazon.com/iam/) and go to **Users**. 2. Select your user (or create a new one), then go to **Security credentials**. 3. Click **Create access key** \u2014 copy both the Access Key ID and Secret Access Key. 4. Make sure the IAM user has the **AmazonS3FullAccess** policy (or a scoped S3 policy for your bucket). Using a non-AWS S3-compatible service (MinIO, DigitalOcean Spaces, Backblaze B2, etc.)? Set the **Endpoint** field to your service URL. Access Key ID: Your AWS access key ID. Found in AWS IAM Console \u2192 Users \u2192 Security credentials. Secret Access Key: Your AWS secret access key. Only shown once when you create the access key. Endpoint (Optional): Leave blank for Amazon S3. Only set when using MinIO, DigitalOcean Spaces, Backblaze B2, etc. Region: Bucket Name: The name of your S3 bucket (e.g. \"my-company-files\"). Connect your Amazon S3 account using an IAM Role via OIDC \u2014 no permanent keys required. Activepieces acts as an OIDC identity provider. AWS trusts this provider and issues temporary credentials via `AssumeRoleWithWebIdentity`. *"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Access Key ID*, Secret Access Key*, Endpoint (Optional), Region*, Bucket Name*, Role ARN*, Region*, Bucket Name*",
+    "whatItDoes": "Amazon S3 is Amazon's cloud file storage, used by apps and businesses to store files, images, backups, and data at any scale."
+  }
+}

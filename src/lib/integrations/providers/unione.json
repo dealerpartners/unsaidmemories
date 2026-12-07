@@ -1,0 +1,75 @@
+{
+  "api_base_url": "https://${connectionConfig.region}/en/transactional/api",
+  "category": "other",
+  "code": "unione",
+  "docs_url": "https://nango.dev/docs/api-integrations/unione",
+  "is_enabled": true,
+  "name": "UniOne",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}/en/transactional/api",
+    "appModules": "Mailboxes",
+    "auth_mode": "API_KEY",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}/en/transactional/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your UniOne account or project API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/system/ping.json",
+        "headers": {},
+        "method": "POST"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://cp.unione.io/en/user/registration/",
+    "loginType": "API key",
+    "nango": "unione",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/unione",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with UniOne, you need:",
+      "1. Region \u2014 the UniOne host  account was registered at.",
+      "2. API Key \u2014  UniOne account API key or a project API key.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- A UniOne account. The Free plan needs no credit card. If you don't have an account, sign up (https://cp.unione.io/en/user/registration/).",
+      "Step 1: Find  region",
+      "1. Sign in to the UniOne control panel (https://cp.unione.io). You are redirected to the host  account was registered at, for example eu1.unione.io or us1.unione.io.",
+      "2. In the Connect UI, select that host as  Region. api.unione.io is UniOne's preferred host; if the connection fails with it, select eu1.unione.io or us1.unione.io, whichever appears in  browser's address bar.",
+      "Step 2: Copy  API key",
+      "1. In the control panel, click API key in the top bar (or go to Settings -> API key).",
+      "2. Make sure the API access toggle is on.",
+      "3. Copy the account API key from the key field. Only click Generate API key if you want to replace the current key.",
+      "To limit the connection to a single project, use a project API key instead: open the Projects page in the control panel and copy the project's API key. Project methods are disabled by default; contact UniOne support to enable them.",
+      "Step 3: Enter  region and API key in the Connect UI",
+      "1. Open the form where you need to authenticate with UniOne.",
+      "2. Select  Region and enter  API key in the API Key field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to UniOne."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/unione/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Region",
+    "whatItDoes": "UniOne sends transactional and marketing email."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "api_base_url": "https://${connectionConfig.region}.evaluagent.com",
+  "category": "other",
+  "code": "evaluagent",
+  "docs_url": "https://nango.dev/docs/integrations/all/evaluagent",
+  "is_enabled": true,
+  "name": "EvaluAgent",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}.evaluagent.com",
+    "appModules": "Support",
+    "auth_mode": "BASIC",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}.evaluagent.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Access Key ID for your EvaluAgent account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Access Key Id"
+        },
+        {
+          "description": "The Secret Key for your EvaluAgent account",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/ping",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "groups; roles; users",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of groups from evaluagent",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of roles from evaluagent",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of users from evaluagent",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "evaluagent",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/evaluagent",
+    "setupInstructions": [
+      "EvaluAgent connects with the username and password or API token from your account.",
+      "2. Enter the credentials in the connect form \u2014 you'll fill in: Access Key Id, Secret Key, Region.",
+      "3. Click Connect \u2014 the credentials are checked against the API before they're saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/evaluagent",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "userFields": "Access Key Id, Secret Key, Region",
+    "whatItDoes": "EvaluAgent is quality assurance software for contact centers."
+  }
+}

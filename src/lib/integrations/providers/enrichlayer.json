@@ -1,0 +1,312 @@
+{
+  "api_base_url": "https://enrichlayer.com",
+  "category": "ads",
+  "code": "enrichlayer",
+  "docs_url": "https://nango.dev/docs/api-integrations/enrich-layer",
+  "is_enabled": true,
+  "name": "Enrich Layer",
+  "notes": {
+    "actionsCount": "26",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Professional network data enrichment API \u2014 company profiles, person data, work emails, and more.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-enrichlayer",
+    "apPiece": "enrichlayer",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/enrichlayer",
+    "apVersion": "0.1.3",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Mailboxes; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "You can obtain your API key from [Dashboard Settings](https://enrichlayer.com/dashboard/api-key/).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Reverse Email Lookup; Reverse Phone Lookup",
+    "canRead": "Get Company Profile; Get Person Profile; Get School Profile; Look Up Company; Look Up Company by Numeric ID; Look Up Person; Look Up Role at Company; List Company Employees; Get Employee Count; Search Company Employees; List School Students; Look Up Work Email; Look Up Personal Contact Numbers; Look Up Personal Email; Check Disposable Email; Get Company Profile Picture; Get Person Profile Picture; Get Job Profile; Search Company Jobs; Get Job Count; Search Companies; Search People; Get Credit Balance",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://enrichlayer.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Enrich Layer API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/credit-balance",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/enrichlayer.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get structured data of a Company Profile from a professional network URL (1 credit)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company URL*, Include Categories, Include Funding Data, Include Exit Data, Include Acquisitions, Include Extra Data, Cache Strategy, Fallback to Cache",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Profile"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get structured data of a Person Profile from a professional network URL (1 credit)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Profile URL, Twitter/X Profile URL, Facebook Profile URL, Include Extra Data, Include GitHub Profile ID, Include Facebook Profile ID, Include Twitter Profile ID, Include Personal Contact Numbers, Include Personal Emails, Include Skills, Include Inferred Salary (Deprecated), Cache Strategy, Fallback to Cache, Live Fetch",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get structured data of a School Profile from a professional network URL (1 credit)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "School URL*, Cache Strategy, Live Fetch",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get School Profile"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Resolve a Company Profile from company name, domain, or location (2 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Name, Company Domain, Company Location, Enrich Profile",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Look Up Company"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Resolve the vanity ID of a company from its numeric ID (0 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Numeric Company ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Look Up Company by Numeric ID"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Look up a person by name and company information (2 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "First Name*, Company Name or Domain*, Last Name, Title, Location, Enrich Profile, Similarity Checks",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Look Up Person"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find the person who most closely matches a specified role at a company (3 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Name*, Role*, Enrich Profile",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Look Up Role at Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a list of employees of a company (3 credits per employee returned)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company URL*, Page Size, Employment Status, Enrich Profiles, Boolean Role Search, Role Search (Deprecated), Country, Sort By, Company Name Match, Resolve Numeric ID, Cache Strategy",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Company Employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get the total number of employees of a company (1 credit)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company URL*, Employment Status, Company Name Match, Include Estimated Count, At Date, Cache Strategy",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Employee Count"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search employees of a company by job title using boolean or regex keywords (10 credits base + 3 per match)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Profile URL*, Keyword (Boolean)*, Keyword (Regex, Deprecated), Page Size, Country, Enrich Profiles, Resolve Numeric ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Company Employees"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of students at a school (3 credits per student returned)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "School URL*, Page Size, Student Status, Enrich Profiles, Boolean Search Keyword, Country, Sort By, Resolve Numeric ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "List School Students"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get the work email address for a professional network profile. 95%+ deliverability guarantee (3 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Profile URL*, Callback URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Look Up Work Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Find social media profiles from an email address. Works with both personal and work emails (3 credits)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email Address*, Lookup Depth, Enrich Profile",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reverse Email Lookup"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find social media profiles from a phone number (3 credits)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Phone Number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Reverse Phone Lookup"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find personal phone numbers from a social media profile (1 credit per number returned)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Profile URL, Twitter/X Profile URL, Facebook Profile URL, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Look Up Personal Contact Numbers"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find personal email addresses from a social media profile (1 credit per email returned)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Profile URL, Twitter/X Profile URL, Facebook Profile URL, Email Validation, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Look Up Personal Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Check if an email address belongs to a disposable email service (0 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email Address*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Check Disposable Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the profile picture URL of a company from cached profiles (0 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Profile URL*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Profile Picture"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the profile picture URL of a person from cached profiles (0 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Person Profile URL*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person Profile Picture"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get structured data of a job posting (2 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job URL*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Profile"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List jobs posted by a company with optional filters (2 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Search ID, Keyword, Job Type, Experience Level, When Posted, Flexibility, Geo ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Company Jobs"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Count the number of jobs posted by a company (2 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Search ID, Keyword, Job Type, Experience Level, When Posted, Flexibility, Geo ID",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Count"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for companies matching a set of criteria across an exhaustive dataset (3 credits per company URL returned)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Name, Country, Region, City, Industry, Primary Industry, Company Type, Employee Count Category, Employee Count Min, Employee Count Max, Follower Count Min, Follower Count Max, Description, Specialities, Founded After Year, Founded Before Year, Funding Amount Min (USD), Funding Amount Max (USD), Funding Raised After, Funding Raised Before, Domain Name, Public Identifier In List, Public Identifier Not In List, Page Size, Enrich Profiles, Cache Strategy",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for people matching a set of criteria across an exhaustive dataset (3 credits per profile URL returned)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Country, Region, City, First Name, Last Name, Headline, Summary, Current Role Title, Past Role Title, Current Role Before, Current Role After, Current Company Profile URL, Past Company Profile URL, Current Company Name, Past Company Name, Current Job Description, Past Job Description, Current Company Country, Current Company Region, Current Company City, Current Company Type, Current Company Industry, Current Company Primary Industry, Current Company Specialities, Current Company Employee Count Category, Current Company Min Employees, Current Company Max Employees, Current Company Min Followers, Current Company Max Followers, Current Company Description, Current Company Founded After Year, Current Company Founded Before Year, Current Company Funding Min (USD), Current Company Funding Max (USD), Current Company Funding Raised After, Current Company Funding Raised Before, Current Company Domain Name, Education Field of Study, Education Degree Name, Education School Name, Education School Profile URL, Industries, Interests, Skills, Skills (All in List), Languages, Groups, Follower Count Min, Follower Count Max, Public Identifier In List, Public Identifier Not In List, Page Size, Enrich Profiles, Cache Strategy",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search People"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "View your Enrich Layer API credit balance (0 credits)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Credit Balance"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://enrichlayer.com/dashboard/api-key/",
+    "listPulls": "Company Employees; Company Employees; School Students; Personal Contact Numbers; Personal Email; Company Jobs; Companies; People",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Company Profile; Person Profile; School Profile; Company; Company by Numeric ID; Person; Role at Company; Employee Count; Work Email; Check Disposable Email; Company Profile Picture; Person Profile Picture; Job Profile; Job Count; Credit Balance",
+    "nango": "enrich-layer",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API key from [Dashboard Settings](https://enrichlayer.com/dashboard/api-key/)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/enrich-layer",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Enrich Layer provides company and person profile data from professional networks for lead enrichment."
+  }
+}

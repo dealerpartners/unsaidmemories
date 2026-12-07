@@ -1,0 +1,140 @@
+{
+  "api_base_url": "https://api.salesloft.com",
+  "category": "ads",
+  "code": "salesloft",
+  "docs_url": "https://nango.dev/docs/integrations/all/salesloft",
+  "is_enabled": true,
+  "name": "Salesloft",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Sales engagement platform for cadences, people, and revenue workflows.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-salesloft",
+    "apPiece": "salesloft",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/salesloft",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "To obtain your Salesloft API key: 1. Log in to your Salesloft account. 2. Navigate to **Settings \u2192 Integrations \u2192 API**. 3. Click **Generate** to create a new API key. 4. Copy the key and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Application Id, Secret",
+    "canCreate": "Create Person; Update Person; Add Person to Cadence; Create Note",
+    "canRead": "Get Person; List People; List Cadences",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://accounts.salesloft.com/oauth/authorize",
+      "baseUrl": "https://api.salesloft.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://accounts.salesloft.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Salesloft > Your Applications > OAuth Applications > Create New; name, description, redirect URI, scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/salesloft.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new person in Salesloft.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email Address, First Name, Last Name, Phone, Job Title, Company Name, City, State, Country, LinkedIn URL, Account, User (Owner)",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing person in Salesloft.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person*, Email Address, First Name, Last Name, Phone, Job Title, Company Name, City, State, Country, LinkedIn URL, Account, User (Owner)",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetch a single person by ID from Salesloft.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Person*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetch a paginated list of people from Salesloft.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter by Email Address, Results Per Page, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List People"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a person to a cadence. The person and cadence must be visible to the authenticated user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person*, Cadence*, User (Owner)",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Person to Cadence"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a paginated list of cadences from Salesloft.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Results Per Page, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "List Cadences"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a note associated with a person or account in Salesloft.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content*, Associated Record Type*, Associated Record ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "People; Cadences",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Person",
+    "nango": "salesloft",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/salesloft/callback",
+    "registerPortal": "https://accounts.salesloft.com/oauth/applications",
+    "setupInstructions": [
+      "To obtain your Salesloft API key: 1. Log in to your Salesloft account. 2. Navigate to **Settings \u2192 Integrations \u2192 API**. 3. Click **Generate** to create a new API key. 4. Copy the key and paste it here."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/salesloft",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Salesloft is a sales-engagement platform for outreach cadences."
+  }
+}

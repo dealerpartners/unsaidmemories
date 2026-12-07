@@ -1,0 +1,87 @@
+{
+  "api_base_url": "https://sso.grammarly.com",
+  "category": "other",
+  "code": "grammarly-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/grammarly-scim",
+  "is_enabled": true,
+  "name": "Grammarly SCIM",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://sso.grammarly.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://sso.grammarly.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key for your Grammarly account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/scim/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/grammarly-scim.png",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "grammarly-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/grammarly-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Grammarly SCIM, you need:",
+      "1. API Key - A unique key used to authenticate  application with the Grammarly SCIM API.",
+      "This guide will walk you through generating and using this API key within Grammarly.",
+      "Prerequisites:",
+      "- You must have a Grammarly Enterprise or Education account with admin access.",
+      "Instructions:",
+      "Step 1: Finding Grammarly SCIM Credentials",
+      "1. Log in to  Grammarly account.",
+      "2. Go to the Provisioning page and click Configure.",
+      "3. Click the Activate SCIM button.",
+      "4. Generate a SCIM token by clicking the Create token link.",
+      "5. Copy the SCIM token for future use, click Got it, and close the window.",
+      "6. Check the Enable provisioning features box.",
+      "7. Click Configure API Integration.",
+      "8. Check the Enable API integration box.",
+      "9. Enter the API Token provided by Grammarly (from Step 4 above).",
+      "10. Click Test API Credentials\u2014if successful, a verification message appears at the top of the screen.",
+      "11. Click Save.",
+      "12. Select To App in the left panel, then select the Provisioning Features you want to enable.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Grammarly SCIM.",
+      "2. Enter the API Key in its designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Grammarly SCIM.",
+      "The SCIM API supports the following operations:",
+      "- Create, read, update, and delete users",
+      "- Create, read, update, and delete groups",
+      "- Add and remove users from groups"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/grammarly-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Grammarly SCIM provisions Grammarly users."
+  }
+}

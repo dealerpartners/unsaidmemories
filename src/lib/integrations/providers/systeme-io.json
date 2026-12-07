@@ -1,0 +1,239 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "systeme-io",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Systeme Io",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Systeme.io is a CRM platform that allows you to manage your contacts, sales, and marketing campaigns.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-systeme-io",
+    "apPiece": "systeme-io",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/systeme-io",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Your Systeme.io API key. In your Systeme.io dashboard open Profile > **MCP & API keys** (systeme.io/dashboard/profile/public-api-settings), create a key and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Contact; Add Tag to Contact; Remove Tag from Contact; Update Contact; Create Tag; Enroll Contact in Course; Add Contact to Community",
+    "canDelete": "Delete Contact; Delete Tag; Remove Course Access; Remove Contact from Community; Cancel Subscription",
+    "canRead": "Find Contact by Email; Find Contacts; Get Contact",
+    "capability": "Marketing & Social",
+    "customApiCall": "No",
+    "eventsInstant": "New Contact; New Sale; New Tag Added to Contact; Tag Removed from Contact; New Opt-in; Sale Canceled",
+    "icon": "https://cdn.activepieces.com/pieces/systeme-io.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact with email and contact fields from your Systeme.io account, with optional tags",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Language, Contact Fields, Custom Contact Fields, Tag Source, Existing Tags, New Tag Names",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Assign a tag to an existing contact - select an existing tag or create a new one",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Tag Source*, Existing Tag, New Tag Name",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tag to Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a tag that is currently assigned to an existing contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Tag to Remove*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag from Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Locate an existing contact by email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact by Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields (name, phone, custom fields) of an existing contact using fields from your Systeme.io account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Contact Fields, Custom Fields (Manual Entry), Language",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search contacts by email, tags, sign-up date or status",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email, Has All Tags, Registered After, Registered Before, Unsubscribed, Bounced, Needs Confirmation, Max Results, Continue After (cursor)",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a contact with its fields and tags",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a contact. This cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a tag, or return the existing tag with the same name",
+        "direction": "Your app -> service (writes)",
+        "fields": "Tag Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Permanently delete a tag. It is removed from every contact that has it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Tag"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Give a contact access to a course (full, partial, or drip-fed)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Course*, Contact*, Access Type*, Modules",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Enroll Contact in Course"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a contact's enrollment in a course",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Course*, Contact*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Remove Course Access"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Give a contact membership of a community",
+        "direction": "Your app -> service (writes)",
+        "fields": "Community*, Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Community"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a contact's membership of a community",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Community*, Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Contact from Community"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel one of a contact's subscriptions, now or at the end of the billing period",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact*, Subscription*, When*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new contact is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new purchase is made within a funnel",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Sale"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a tag is assigned to a contact (optionally only a chosen tag)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Tag Added to Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a tag is removed from a contact (optionally only a chosen tag)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Removed from Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a contact submits an opt-in form, including contacts that already exist",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Opt-in"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a sale is canceled (a subscription is canceled or a one-off payment is refunded)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Sale Canceled"
+      }
+    ],
+    "listPulls": "Contacts",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Contact by Email; Contact",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Systeme.io API key. In your Systeme.io dashboard open Profile > **MCP & API keys** (systeme.io/dashboard/profile/public-api-settings), create a key and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "6",
+    "userFields": "API Key",
+    "whatItDoes": "Systeme.io is an all-in-one marketing platform for funnels, email, courses, and online sales."
+  }
+}

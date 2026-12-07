@@ -1,0 +1,199 @@
+{
+  "api_base_url": "https://tracify-api.tracify.ai",
+  "category": "commerce_channel",
+  "code": "tracify",
+  "docs_url": "https://nango.dev/docs/api-integrations/tracify",
+  "is_enabled": true,
+  "name": "Tracify",
+  "notes": {
+    "actionsCount": 8,
+    "apiBaseUrl": "https://tracify-api.tracify.ai",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "canRead": "Report / metric; SMS / call / chat message",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://tracify-api.tracify.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Tracify Analytics API token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Analytics API Token"
+        }
+      ],
+      "headers": {
+        "tracify-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/analytics/api/v1/kpis/overview/?csids=${connectionConfig.siteId}&preset_id=${connectionConfig.presetId}&start_date=1970-01-01&end_date=1970-01-01&granularity=none&requested_metrics=customer_revenue",
+        "headers": {
+          "accept": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "kpis-channels; kpis-discount-codes; kpis-nvr; kpis-overview",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/tracify.webp",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Report / metric",
+        "description": "Fetches aggregated Tracify KPI overview data for a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-kpis-overview"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lists Tracify channel KPI data for a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-kpis-channels"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetches KPI data for one Tracify channel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-kpis-channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetches a paginated KPI breakdown for one Tracify channel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-kpis-channel-breakdown"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Gets the status or result of a Tracify KPI export job.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-kpis-channel-export"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetches new-versus-returning customer KPI data for one channel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-kpis-nvr-channel"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Fetches new-versus-returning customer KPI data across channels.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-kpis-nvr"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Fetches KPI data grouped by Tracify discount code.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-kpis-discount-codes"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Keeps the last 30 days of Tracify channel KPI data fresh.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "kpis-channels"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Keeps the last 30 days of Tracify discount-code KPI data fresh.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "kpis-discount-codes"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Keeps the last seven days of Tracify new-versus-returning KPI data fresh.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "kpis-nvr"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Keeps the last 30 days of aggregated Tracify KPI overview data fresh.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "kpis-overview"
+      }
+    ],
+    "keySource": "https://dashboard.tracify.ai/",
+    "loginType": "API key",
+    "nango": "tracify",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/tracify",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Tracify Analytics, you need:",
+      "1. Analytics API token \u2014 a token with access to the Tracify Analytics API.",
+      "2. Site ID \u2014 the Tracify site to query.",
+      "3. Preset ID \u2014 the attribution preset used by the published KPI templates.",
+      "This guide will walk you through obtaining these values.",
+      "Prerequisites",
+      "- You must have a Tracify account with access to the site you want to query.",
+      "- The account must have permission to create Analytics API tokens.",
+      "Instructions",
+      "Step 1: Generating an Analytics API token",
+      "1. Sign in to the Tracify dashboard (https://dashboard.tracify.ai/).",
+      "2. In the left navigation, under Developer, select API Tokens.",
+      "3. Make sure the Analytics access tab is selected and click Create analytics token.",
+      "4. Choose the token's Validity period and click Create analytics token.",
+      "5. Copy the token immediately and store it securely. Tracify will not show the token again after you close this dialog.",
+      "Step 2: Finding  Site ID",
+      "1. In the left navigation, under Store Settings, select General Settings.",
+      "2. In the Store Information card, copy the Store ID for the store that Nango should query. This value is entered as Site ID in the Nango Connect form.",
+      "Step 3: Finding  Preset ID",
+      "1. In the left navigation, under Store Settings, select Presets.",
+      "2. Choose the attribution preset that Nango should use and click the copy icon next to its Preset ID.",
+      "The Preset ID is required by the published KPI templates. It is not required by every Tracify Analytics endpoint, such as export-status queries.",
+      "Step 4: Enter credentials in the Connect UI",
+      "Once you have  credentials:",
+      "1. Open the form where you need to authenticate with Tracify.",
+      "2. Enter  Analytics API token, Site ID, and Preset ID in the respective fields.",
+      "3. Submit the form \u2014 Nango validates the connection with a read-only KPI request.",
+      "You are now connected to Tracify Analytics."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/tracify/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 4,
+    "userFields": "Analytics API Token, Site ID, Preset ID",
+    "whatItDoes": "Tracify measures marketing attribution for online stores."
+  }
+}

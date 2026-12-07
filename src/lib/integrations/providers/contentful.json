@@ -1,0 +1,120 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "contentful",
+  "docs_url": "https://nango.dev/docs/integrations/all/contentful",
+  "is_enabled": true,
+  "name": "Contentful",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Content infrastructure for digital teams",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-contentful",
+    "apPiece": "contentful",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/contentful",
+    "apVersion": "0.2.2",
+    "appModules": "Website / CMS",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Contentful Access Token"
+      },
+      {
+        "help": null,
+        "label": "Space"
+      },
+      {
+        "help": null,
+        "label": "Environment"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Record",
+    "canRead": "Search Records; Get Record",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://be.contentful.com/oauth/authorize",
+      "baseUrl": "https://${connectionConfig.subdomain}.contentful.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Contentful account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Contentful Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://be.contentful.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Contentful account settings > OAuth applications > New Application; set redirect URI and scopes (content_management_manage).",
+    "icon": "https://cdn.activepieces.com/pieces/contentful.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for records of a given Content Model",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Content Model*, Content Locale*, Query Formula*, Limit, Skip, Relationship Include Depth, Return Fields",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Search Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a Contentful record for a given Content Model",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity ID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new Contentful record for a given Content Model",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content Locale*, Content Model*, Publish after Creating*, Fields*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Records",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Record",
+    "nango": "contentful",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/contentful/callback",
+    "registerPortal": "https://www.contentful.com/developers/docs/extensibility/oauth/",
+    "setupInstructions": [
+      "Contentful Access Token: Space: Environment:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/contentful",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Contentful Access Token*, Space*, Environment*",
+    "whatItDoes": "Contentful is a headless content management system used to manage website and app content."
+  }
+}

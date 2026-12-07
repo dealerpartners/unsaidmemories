@@ -1,0 +1,95 @@
+{
+  "api_base_url": "https://api.linkup.so",
+  "category": "other",
+  "code": "linkup",
+  "docs_url": "https://nango.dev/docs/api-integrations/linkup",
+  "is_enabled": true,
+  "name": "Linkup",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Data",
+    "apDescription": "Linkup is a web search engine for AI apps. Connect your AI application to the internet and get grounding data to enrich your AI's output.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-linkup",
+    "apPiece": "linkup",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/linkup",
+    "apVersion": "0.1.7",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "To get your API Key: 1. Go to your Linkup account dashboard 2. Navigate to API settings 3. Copy your API key 4. Paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Search the Web; Fetch Webpage",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.linkup.so",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Linkup API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/credits/balance",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/linkup.png",
+    "integrationPoints": [
+      {
+        "dataType": "Web page / search data",
+        "description": "Search the web for relevant content based on a natural language query. Perfect for grounding LLM responses with factual data.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Search Depth*, Output Type*, Structured Output Schema, Include Sources, Include Images, From Date, To Date, Include Domains, Exclude Domains, Include Inline Citations, Max Results",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search the Web"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a webpage and convert it to markdown format. Optionally render JavaScript, include raw HTML, or extract images.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Render JavaScript, Include Raw HTML, Extract Images",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Fetch Webpage"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/linkup/connect",
+    "listPulls": "the Web",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Webpage",
+    "nango": "linkup",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API Key: 1. Go to your Linkup account dashboard 2. Navigate to API settings 3. Copy your API key 4. Paste it here"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/linkup",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Linkup is a web search engine for AI apps."
+  }
+}

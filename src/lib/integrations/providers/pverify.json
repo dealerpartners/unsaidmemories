@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://${connectionConfig.apiHost}",
+  "category": "other",
+  "code": "pverify",
+  "docs_url": "https://nango.dev/docs/api-integrations/pverify",
+  "is_enabled": true,
+  "name": "pVerify",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.apiHost}",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.apiHost}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your pVerify Client ID.",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your pVerify Client Secret.",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {
+        "client-api-id": "${credentials.clientId}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.apiHost}/Token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://apimgmt.pverify.com",
+    "loginType": "Two-step token exchange",
+    "nango": "pverify",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/pverify",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with pVerify, you will need:",
+      "1. Client ID -  pVerify API Client ID (UUID format).",
+      "2. Client Secret -  pVerify API Client Secret.",
+      "3. API Host - The pVerify API hostname (api.pverify.com for production or testapi.pverify.com for the test environment).",
+      "This guide will walk you through retrieving  credentials from the pVerify API Management portal.",
+      "Prerequisites:",
+      "- You must have a pVerify account with API access.",
+      "Instructions:",
+      "Step 1: Getting  credentials",
+      "1. Navigate to https://apimgmt.pverify.com (https://apimgmt.pverify.com) and sign in with  pVerify account.",
+      "2. Click  profile name in the top-right corner and toggle between Test and Production to select  environment.",
+      "- Use Test for development \u2014 API calls go to testapi.pverify.com.",
+      "- Use Production when going live \u2014 API calls go to api.pverify.com.",
+      "3.  Client ID and Client Secret are displayed on the dashboard. Copy both values. The API Host is the hostname matching  chosen environment (e.g. api.pverify.com).",
+      "Step 2: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with pVerify.",
+      "2. Enter  Client ID, Client Secret, and API Host in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to pVerify."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/pverify/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, API Host",
+    "whatItDoes": "pVerify checks patient insurance eligibility."
+  }
+}

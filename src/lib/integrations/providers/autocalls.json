@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "autocalls",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Autocalls",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Communication",
+    "apDescription": "Automate phone calls using our AI calling platform.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-autocalls",
+    "apPiece": "autocalls",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/autocalls",
+    "apVersion": "0.1.8",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Create an API key in your Autocalls account and paste the value here. Get API key here -> https://app.autocalls.ai.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add lead to a campaign; Send SMS to Customer; Make Phone Call",
+    "canDelete": "Start/Stop Campaign; Delete Lead",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "Phone Call Ended; Inbound Call",
+    "eventsPolled": "Updated Assistant",
+    "icon": "https://cdn.activepieces.com/pieces/autocalls.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add lead to an outbound campaign, to be called by an assistant from our platform.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Customer phone number*, Variables*, Allow duplicates*, Number of Secondary Contacts, Secondary Contacts",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add lead to a campaign"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an SMS to a customer using a phone number from our platform.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From phone number*, Customer phone number*, Text message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send SMS to Customer"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Start or stop an outbound campaign from our platform.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Campaign*, Action*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Start/Stop Campaign"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Call a customer by it's phone number using an assistant from our platform.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Assistant*, Customer phone number*, Variables*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make Phone Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a lead from a campaign.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Lead*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Lead"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a phone call ends, with extracted variables.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Phone Call Ended"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when assistants are fetched or updated in your Autocalls account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Updated Assistant"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers for variables before connecting an inbound call.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Inbound Call"
+      }
+    ],
+    "keySource": "https://app.autocalls.ai",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Create an API key in your Autocalls account and paste the value here. Get API key here -> https://app.autocalls.ai."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Autocalls is an AI phone-calling platform that places and handles automated voice calls."
+  }
+}

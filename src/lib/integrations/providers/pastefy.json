@@ -1,0 +1,167 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "pastefy",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Pastefy",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Sharing code snippets platform",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-pastefy",
+    "apPiece": "pastefy",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pastefy",
+    "apVersion": "0.4.2",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "To connect Pastefy: 1. Sign in at [pastefy.app](https://pastefy.app) (or your own Pastefy instance). 2. Open [API Keys](https://pastefy.app/apikeys) and create a key with the paste and folder permissions you need. 3. Paste the key below (optional: without it you can only create and read pastes anonymously). Leave the instance URL as is unless you run your own Pastefy server.",
+        "label": "Pastefy Connection"
+      },
+      {
+        "help": "Base URL of your Pastefy server, for example https://pastefy.app.",
+        "label": "Pastefy Instance URL"
+      },
+      {
+        "help": "Optional. Without a key you can only create and read pastes anonymously; folders, your own pastes, editing and deleting need a key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Paste; Edit Paste; Create Folder",
+    "canDelete": "Delete Paste; Delete Folder",
+    "canRead": "Get Paste; Get Folder; Get Folder Hierarchy; List My Pastes; Search Public Pastes",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsPolled": "Paste Changed",
+    "icon": "https://cdn.activepieces.com/pieces/pastefy.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new paste.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content*, Title, Encryption Password, Folder, Visibility, Expiry Date, Tags",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Paste"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a paste.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Paste ID*, Encryption Password",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Paste"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Changes a paste you own. Empty fields stay unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Paste ID*, Content, Title, Encryption Password, Folder, Visibility, Expiry Date, Tags, Clear Tags",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Edit Paste"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a paste. Returns deleted: false when it was already gone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Paste ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Paste"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Parent Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieves a folder with its subfolders and pastes.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder*, Include Contents",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieves the tree of all your folders.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Folder Hierarchy"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Deletes a folder.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Folder*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Folder"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists pastes in your account, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Folder ID, Tags, Page, Page Size, Shorten Content",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List My Pastes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches public pastes from everyone on the instance.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, List, Tags, Page, Page Size, Shorten Content",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Search Public Pastes"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when the content (or title) of the paste changes",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "Paste Changed"
+      }
+    ],
+    "keySource": "https://pastefy.app",
+    "listPulls": "Folder Hierarchy; My Pastes; Public Pastes",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Paste; Folder",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To connect Pastefy: 1. Sign in at [pastefy.app](https://pastefy.app) (or your own Pastefy instance). 2. Open [API Keys](https://pastefy.app/apikeys) and create a key with the paste and folder permissions you need. 3. Paste the key below (optional: without it you can only create and read pastes anonymously). Leave the instance URL as is unless you run your own Pastefy server. Pastefy Instance URL: Base URL of your Pastefy server, for example https://pastefy.app. API Key: Optional. Without a key you can only create and read pastes anonymously; folders, your own pastes, editing and deleting need a key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Pastefy Instance URL, API Key",
+    "whatItDoes": "Pastefy is a code-snippet sharing site."
+  }
+}

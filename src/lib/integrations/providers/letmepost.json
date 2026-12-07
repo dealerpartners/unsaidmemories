@@ -1,0 +1,186 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "letmepost",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Letmepost",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Publish and schedule posts to Bluesky, X, LinkedIn, Instagram, Threads, Facebook, Pinterest, and TikTok through one API",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-letmepost",
+    "apPiece": "letmepost",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/letmepost",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar; Files / My library; Mailboxes; Marketing & Social; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "The API base URL. Use `https://api.letmepost.dev` for the hosted service, or your own origin when self-hosting.",
+        "label": "letmepost Connection"
+      },
+      {
+        "help": "Your letmepost API key (\\`lmp_live_\u2026\\` or \\`lmp_test_\u2026\\`). Create one in the dashboard under API keys.",
+        "label": "Base URL"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Publish a Post; Reply to a Post; Reschedule a Post; Upload Media",
+    "canDelete": "Cancel a Scheduled Post",
+    "canRead": "Get a Post; List Posts; List Accounts; Get an Account; List Media; List Pinterest Boards",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Post Event",
+    "eventsPolled": "New Published Post",
+    "icon": "https://cdn.activepieces.com/pieces/letmepost.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Publish or schedule a post to one or more connected accounts",
+        "direction": "Your app -> service (writes)",
+        "fields": "Accounts*, Text, Media, First comment, Publish now, Schedule at, Profile ID, Idempotency key, Pinterest board ID, Pinterest pin title, Pinterest destination URL, Pinterest cover image URL",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Publish a Post"
+      },
+      {
+        "dataType": "Email",
+        "description": "Publish a reply under an existing post on X, Threads or Bluesky",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Text, Media, X tweet ID, Threads post ID, Bluesky parent URI, Bluesky parent CID, Bluesky root URI, Bluesky root CID, Idempotency key",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to a Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieve a single post and its publish attempts",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get a Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Search the post log with filters, newest first",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Platform, Text contains, Created after, Created before, Profile ID, Error code, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Posts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Move a queued scheduled post to a new time",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post ID*, New time*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Reschedule a Post"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Cancel a queued scheduled post before it publishes",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Cancel a Scheduled Post"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the social accounts connected to your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Platform, Profile ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve one connected social account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get an Account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List previously uploaded media assets, newest first",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Profile ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Media"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload an image or video to letmepost to reuse in posts",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, Profile ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Media"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the boards of a connected Pinterest account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Pinterest account*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Pinterest Boards"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is published",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Published Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers instantly when a post changes state (published, failed, rejected, and more), or on account, quota and billing events",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Post Event"
+      }
+    ],
+    "keySource": "https://api.letmepost.dev",
+    "listPulls": "Posts; Accounts; Media; Pinterest Boards",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "a Post; an Account",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Base URL: The API base URL. Use `https://api.letmepost.dev` for the hosted service, or your own origin when self-hosting. API Key: Your letmepost API key (`lmp_live_\u2026` or `lmp_test_\u2026`). Create one in the dashboard under API keys."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Base URL*, API Key*",
+    "whatItDoes": "Letmepost publishes and schedules posts to many social networks."
+  }
+}

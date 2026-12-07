@@ -1,0 +1,132 @@
+{
+  "api_base_url": "https://api.browse.ai",
+  "category": "other",
+  "code": "browse-ai",
+  "docs_url": "https://nango.dev/docs/api-integrations/browseai",
+  "is_enabled": true,
+  "name": "Browse AI",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Data",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-browse-ai",
+    "apPiece": "browse-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/browse-ai",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "You can find your Browse AI API key on the dashboard under Settings \u2192 API Key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Run a Robot",
+    "canRead": "Get Task Details; List Robots",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.browse.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Browse AI API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/robots",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Task Finished with Error; Task Finished Successfully",
+    "icon": "https://cdn.activepieces.com/pieces/browse-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves the details of a specific task executed by a Browse AI robot.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Robot*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves all robots available in your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Robots"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs a robot on-demand with custom input parameters.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Robot*, Record Video, Input Parameters*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run a Robot"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a robot task run fails with an error.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Finished with Error"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a robot finishes a task successfully.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Finished Successfully"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/browseai/connect",
+    "listPulls": "Robots",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Task Details",
+    "nango": "browseai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can find your Browse AI API key on the dashboard under Settings \u2192 API Key."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/browseai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Browse AI lets you train robots to extract and monitor data from websites without code."
+  }
+}

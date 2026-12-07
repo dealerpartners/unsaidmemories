@@ -1,0 +1,135 @@
+{
+  "api_base_url": "https://webexapis.com",
+  "category": "other",
+  "code": "webex",
+  "docs_url": "https://nango.dev/docs/integrations/all/webex",
+  "is_enabled": true,
+  "name": "Webex",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://webexapis.com/v1/authorize",
+    "apCategory": "Communication",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-webex",
+    "apPiece": "webex",
+    "apScopes": "spark:all meeting:schedules_read",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/webex",
+    "apTokenUrl": "https://webexapis.com/v1/access_token",
+    "apVersion": "0.1.3",
+    "appModules": "Calendar; Calendar / Mailboxes (meeting notes); Mailboxes / Messages; Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Message; Create Room; Create Team",
+    "canRead": "Find Message; Find room",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://webexapis.com/v1/authorize",
+      "baseUrl": "https://webexapis.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://webexapis.com/v1/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New room; New meeting",
+    "howToGetClient": "Webex Developer Portal > My Webex Apps > Create a New App > Integration; redirect URI and scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/webex.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Post a plain text or rich text message to a Webex room or send a direct message",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message Type*, Destination*, Message Text*, Message Markdown, Parent Message ID, File URLs",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new Webex room (space). The authenticated user is automatically added as a member.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Room Title*, Description, Team ID, Classification ID, Public Room, Locked/Moderated, Announcement Only",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Create Room"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new Webex team. The authenticated user is automatically added as a member.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team Name*, Description",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Team"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve details for a specific message by message ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details for a specific room by room id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Room Id*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Find room"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new room is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New room"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a new meeting is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New meeting"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Message; room",
+    "nango": "webex",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/webex/callback",
+    "registerPortal": "https://developer.webex.com/my-apps/new/integration",
+    "setupInstructions": [
+      "Connect your Webex account"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/webex",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "whatItDoes": "Cisco Webex is enterprise video conferencing."
+  }
+}

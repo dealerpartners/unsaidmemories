@@ -1,0 +1,219 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "amazon-sqs",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Amazon Sqs",
+  "notes": {
+    "actionsCount": "17",
+    "apCategory": "Technical & Automation",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-amazon-sqs",
+    "apPiece": "amazon-sqs",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/amazon-sqs",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Access Key ID"
+      },
+      {
+        "help": null,
+        "label": "Secret Access Key"
+      },
+      {
+        "help": null,
+        "label": "Region"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Message; Send Message Batch; Receive Messages; Change Message Visibility; Create Queue; Set Queue Attributes; Change Message Visibility Batch; Tag Queue; Untag Queue",
+    "canDelete": "Delete Message; Purge Queue; Delete Queue; Delete Message Batch",
+    "canRead": "List Queues; Get Queue Attributes; Get Queue URL; List Queue Tags",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "eventsPolled": "New Message in Queue",
+    "icon": "https://cdn.activepieces.com/pieces/amazon-sqs.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a message to an Amazon SQS queue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Message Body*, Delay (seconds), Message Attributes, Message Group ID, Message Deduplication ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends up to 10 messages to a queue in one request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Messages*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message Batch"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Receives up to 10 messages from a queue. Received messages are hidden from other consumers until the visibility timeout ends; delete them after processing.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Max Number of Messages, Visibility Timeout (seconds), Wait Time (seconds), Include Attributes",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Receive Messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Deletes a received message from a queue using its receipt handle.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Queue, Queue URL (manual), Receipt Handle*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Extends or shortens how long a received message stays hidden. Set 0 to make it visible again right away.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Receipt Handle*, Visibility Timeout (seconds)*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Change Message Visibility"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists queues in the connection region, optionally filtered by name prefix.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Queue Name Prefix, Max Results",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Queues"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets message counts and settings of a queue.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Queue, Queue URL (manual)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Queue Attributes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes all messages in a queue. This cannot be undone and can run once every 60 seconds per queue.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Queue, Queue URL (manual)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Purge Queue"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Finds the URL of a queue from its exact name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Queue Name*, Queue Owner Account ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Queue URL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a standard or FIFO queue in the connection region.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue Name*, FIFO Queue, Content-Based Deduplication, Visibility Timeout (seconds), Message Retention (seconds), Delivery Delay (seconds), Maximum Message Size (bytes), Receive Wait Time (seconds), Dead-Letter Queue ARN, Max Receive Count, Tags",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates queue settings. Only the fields you fill are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Visibility Timeout (seconds), Message Retention (seconds), Delivery Delay (seconds), Maximum Message Size (bytes), Receive Wait Time (seconds), Dead-Letter Queue ARN, Max Receive Count, Content-Based Deduplication",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Set Queue Attributes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes a queue and every message in it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Queue, Queue URL (manual)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Queue"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Deletes up to 10 received messages from a queue in one request.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Queue, Queue URL (manual), Messages*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Message Batch"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Changes the visibility timeout of up to 10 received messages.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Messages*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Change Message Visibility Batch"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Adds or updates cost allocation tags on a queue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Tags*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Removes tags from a queue by key.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue, Queue URL (manual), Tag Keys*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Untag Queue"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Gets all tags on a queue.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Queue, Queue URL (manual)",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Queue Tags"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers for each new message in a queue. Messages are deleted from the queue once received by this trigger.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message in Queue"
+      }
+    ],
+    "listPulls": "Queues; Queue Tags",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Queue Attributes; Queue URL",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Access Key ID: Secret Access Key: Region:"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Access Key ID*, Secret Access Key*, Region*",
+    "whatItDoes": "Amazon SQS is Amazon's message queue that lets software systems pass jobs to each other reliably."
+  }
+}

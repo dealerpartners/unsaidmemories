@@ -1,0 +1,179 @@
+{
+  "api_base_url": "https://api.parseur.com",
+  "category": "other",
+  "code": "parseur",
+  "docs_url": "https://nango.dev/docs/api-integrations/parseur",
+  "is_enabled": true,
+  "name": "Parseur",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Documents & Files",
+    "apDescription": "Parseur is a document/email parsing tool that extracts structured data from emails, attachments, PDFs, invoices, forms, etc. It supports dynamic templates and table fields, and delivers parsed output to integrations (e.g. via webhook or API). This integration enables reactive workflows based on new processed documents, failed processing, mailbox changes, and more.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-parseur",
+    "apPiece": "parseur",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/parseur",
+    "apVersion": "0.3.1",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "Create a new API key in Account \u2192 API keys in the Parseur app: https://app.parseur.com/account/api-keys",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Document; Create Document from File; Reprocess Document",
+    "canRead": "Get Parsed Document by ID; Find Document",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.parseur.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Parseur API key (standard, restricted or legacy).",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/parser?page_size=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Document Processed; New Table Field Processed; New Document Not Processed; New Document Export Failed",
+    "eventsPolled": "New Mailbox",
+    "icon": "https://cdn.activepieces.com/pieces/parseur.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Fetch parsed JSON / structured output for a given document ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Parser*, Document*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Parsed Document by ID"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, From*, Recipient*, To, CC, BCC, Body HTML, Body Plain, Message Headers",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates new document in mailbox from file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parser*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document from File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Send an existing document back through parsing (e.g. after updating template).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parser*, Document*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Reprocess Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds a document based on search param.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Parser*, Search",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Document"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new document is successfully processed and parsed by Parseur.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Document Processed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a document with table fields is processed, and triggers for each row (table field) separately.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Table Field Processed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when Parseur fails to parse a document (e.g. no matching template).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Document Not Processed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when an automated export endpoint (webhook / integration) fails for a processed document.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Document Export Failed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new mailbox is created in the Parseur account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Mailbox"
+      }
+    ],
+    "keySource": "https://app.parseur.com/account/api-keys",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Parsed Document by ID",
+    "nango": "parseur",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Document",
+    "setupInstructions": [
+      "Create a new API key in Account \u2192 API keys in the Parseur app: https://app.parseur.com/account/api-keys"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/parseur",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "Parseur extracts structured data from emails and documents."
+  }
+}

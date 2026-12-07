@@ -1,0 +1,156 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "oncehub",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Oncehub",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Operations",
+    "apDescription": "Build meaningful on-brand scheduling experiences with OnceHubs online appointment booking software",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-oncehub",
+    "apPiece": "oncehub",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/oncehub",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Oncehub API Key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Contact",
+    "canRead": "Find Contact",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "Booking Canceled Then Rescheduled; Booking Canceled; Booking Completed; Booking No-Show; Booking Rescheduled; Booking Scheduled; Conversation Abandoned; Conversation Closed; Conversation Started",
+    "icon": "https://cdn.activepieces.com/pieces/oncehub.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for contacts in Oncehub by various criteria",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in Oncehub. Either email or mobile_phone is required.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email, Mobile Phone, Phone, Company, Job Title, Street Address, City, State, Postal Code, Country, Company Size, Employees, Salutation, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when Customer cancels a booking and then reschedules on a different booking page.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Canceled Then Rescheduled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when User or Customer cancels a booking",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Canceled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when booking end time has passed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Completed"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when User sets the completed booking to No-show",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking No-Show"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when Customer reschedules a booking on the same booking page and Customer reschedules a booking following a request from the User to reschedule",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Rescheduled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when Customer schedules a booking and when User approves a booking requested by a Customer",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Booking Scheduled"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggered when website visitor stops interacting with a bot for more than 10 minutes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Conversation Abandoned"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggered when: Website visitor reaches the end of the conversation flow and when Website visitor starts a new conversation with a different chatbot",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Conversation Closed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggered when website visitor starts interacting with a chatbot.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Conversation Started"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Contact",
+    "setupInstructions": [
+      "Oncehub API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "9",
+    "userFields": "API Key",
+    "whatItDoes": "OnceHub is a scheduling and booking platform."
+  }
+}

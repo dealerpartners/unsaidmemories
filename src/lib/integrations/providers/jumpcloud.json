@@ -1,0 +1,248 @@
+{
+  "api_base_url": "https://console.jumpcloud.com/api",
+  "category": "other",
+  "code": "jumpcloud",
+  "docs_url": "https://nango.dev/docs/integrations/all/jumpcloud",
+  "is_enabled": true,
+  "name": "JumpCloud",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Manage JumpCloud users, devices, groups and applications.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-jumpcloud",
+    "apPiece": "jumpcloud",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/jumpcloud",
+    "apVersion": "0.0.2",
+    "appModules": "Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Connect with a JumpCloud administrator API key. 1. Sign in to the [JumpCloud Admin Portal](https://console.jumpcloud.com). 2. Click your account initials in the top-right corner and choose **My API Key**. 3. Generate a key if you have none, copy it and paste it below. 4. Pick the region your organization lives in. Use **EU** if you sign in at console.eu.jumpcloud.com, **India** for console.in.jumpcloud.com. The key acts with the permissions of the admin who owns it.",
+        "label": "JumpCloud Connection"
+      },
+      {
+        "help": "The administrator API key from My API Key in the Admin Portal.",
+        "label": "API Key"
+      },
+      {
+        "help": "The data center your JumpCloud organization lives in.",
+        "label": "Region"
+      },
+      {
+        "help": "Only needed if you manage several organizations (multi-tenant admin). Find it in the Admin Portal under Settings > Organization Profile. Leave empty otherwise.",
+        "label": "Organization ID"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Object; Update Object; Create Association; Lock User; Unlock User; Reset User MFA; Update User on System; Run Trigger Command",
+    "canDelete": "Delete Object; Delete Association",
+    "canRead": "Get Object by ID; List Objects (Batch); List Objects by ID (Batch); Search Objects (Batch); Search User by Employee ID",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://console.jumpcloud.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your JumpCloud API Key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/organizations",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Object",
+    "icon": "https://cdn.activepieces.com/pieces/jumpcloud.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a user, group or application. Devices join JumpCloud by installing the agent, so they cannot be created here.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object Type*, Fields*, Additional Fields",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change fields on a user, device, group or application. Fields you leave empty keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object Type*, Object*, Fields to Change*, Additional Fields",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a user, device, group or application.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Object Type*, Object*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a user, device, group or application, with its main fields and the full JumpCloud record.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object Type*, Object*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Object by ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List users, devices, groups or applications, one page at a time or all pages at once.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object Type*, Max Results, Skip, Fetch All Pages, Max Objects",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Objects (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get many users, devices, groups or applications at once from a list of IDs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object Type*, Object IDs*, Max Results, Skip, Fetch All Pages, Max Objects",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Objects by ID (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find users, devices, groups or applications by text or by a field value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object Type*, Search Text, Filter Field, Filter Operator, Filter Value, Max Results, Skip, Fetch All Pages, Max Objects",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Search Objects (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Link two JumpCloud objects, such as adding a user to a group or giving a user group access to an application or device.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object Type*, Object*, Associate With*, Associated Object*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Association"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Unlink two JumpCloud objects, such as removing a user from a group or revoking a user group's access to an application or device.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Object Type*, Object*, Remove Association With*, Associated Object*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Association"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Find the JumpCloud user with an exact employee ID, for example one sent by your HR system.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Employee ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Search User by Employee ID"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lock a user so they cannot sign in to JumpCloud, their devices or connected applications until unlocked.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Lock User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unlock a user who was locked by an admin or by too many failed sign-in attempts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Unlock User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Clear the multi-factor authentication enrollment of a user so they set it up again, for example after losing their phone.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Allow Sign-in Without MFA for a While, Grace Period (days)",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Reset User MFA"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Set a user's administrator (sudo) rights on a device, binding the user to the device first if you choose.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, System (device)*, Administrator (sudo) Rights, Sudo Without Password, Bind If Needed",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User on System"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run the JumpCloud commands launched by a trigger name, and optionally wait for their results.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Trigger Name*, Variables, Wait For Results, Max Wait (seconds)",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Run Trigger Command"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Call any JumpCloud API endpoint with this connection. Use a path such as /systemusers for the v1 API or /v2/usergroups for the v2 API.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new user, device, group or application appears in JumpCloud.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Object"
+      }
+    ],
+    "keySource": "https://console.jumpcloud.com",
+    "listPulls": "Objects (Batch); Objects by ID (Batch); Objects (Batch)",
+    "liveRequirements": "Paid dev account (JumpCloud offers a free trial); Paid test account (Can use trial or production account)",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Object by ID",
+    "nango": "jumpcloud",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "User by Employee ID",
+    "setupInstructions": [
+      "Connect with a JumpCloud administrator API key. 1. Sign in to the [JumpCloud Admin Portal](https://console.jumpcloud.com). 2. Click your account initials in the top-right corner and choose **My API Key**. 3. Generate a key if you have none, copy it and paste it below. 4. Pick the region your organization lives in. Use **EU** if you sign in at console.eu.jumpcloud.com, **India** for console.in.jumpcloud.com. The key acts with the permissions of the admin who owns it. API Key: The administrator API key from My API Key in the Admin Portal. Region: The data center your JumpCloud organization lives in. Organization ID: Only needed if you manage several organizations (multi-tenant admin). Find it in the Admin Portal under Settings > Organization Profile. Leave empty otherwise."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/jumpcloud",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key*, Region*, Organization ID",
+    "whatItDoes": "JumpCloud manages company user identities, devices, and access."
+  }
+}

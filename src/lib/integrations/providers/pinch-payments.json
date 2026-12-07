@@ -1,0 +1,255 @@
+{
+  "api_base_url": null,
+  "category": "payments",
+  "code": "pinch-payments",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Pinch Payments",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Finance",
+    "apDescription": "Australian payment processing platform for direct debits, credit cards, and recurring payments. Create payers, process payments, manage subscriptions, and handle payment sources with comprehensive webhook support.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-pinch-payments",
+    "apPiece": "pinch-payments",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pinch-payments",
+    "apVersion": "0.0.11",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; Calendar",
+    "authFields": [
+      {
+        "help": "Connect your Pinch Payments account This connector requires Pinch Payments API credentials. (Application ID and Secret Key) How to generate API keys: 1. Sign in to your Pinch Payments account at https://web.getpinch.com.au 2. Navigate to API Keys: https://web.getpinch.com.au/api-keys 3. Create an Application to generate API credentials 4. Copy your Application ID and Secret Key (either live or test depending on the environment) Authentication uses Basic Auth where: - Username: Your Application ID - Password: Your Secret Key",
+        "label": "Application ID"
+      },
+      {
+        "help": "Your Application ID",
+        "label": "Secret Key"
+      },
+      {
+        "help": "Your Secret Key",
+        "label": "Environment"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create or Update Payer; Create Realtime Payment; Add Source to Payer; Create or Update Scheduled Payment; Add Subscription",
+    "canRead": "Find Event; Find Payer; Find Subscription",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "eventsInstant": "Bank Results Event; Payer Created; Payer Updated; Realtime Payment; Payment Created; Subscription Created; Subscription Cancelled; Subscription Complete; Refund Created; Refund Updated; Scheduled Process; Transfer Created; Dispute Created; Dispute Updated",
+    "icon": "https://cdn.activepieces.com/pieces/pinch-payments.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new payer or update an existing one",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payer, First Name*, Last Name, Email Address*, Mobile Number, Company Name, Company Registration Number, Street Address, Suburb, State, Postcode, Country, Metadata, Add Payment Source, Source Type, Source Token, IP Address",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create or Update Payer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a real-time payment against a credit card or bank account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payer, Use Existing Payer, Full Name, First Name, Last Name, Email, Mobile Number, Amount (cents)*, Application Fee (cents), Description, Source ID, Payment Token, Surcharge Source Types, Nonce, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Realtime Payment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a payment source (bank account or credit card) to an existing payer",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payer*, Source Type*, Use Token, Payment Token, IP Address, Bank Account Number, BSB, Account Name",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Add Source to Payer"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a new scheduled payment or update an existing one",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID, Payer*, Amount (cents)*, Transaction Date*, Description, Source ID, Surcharge Source Types, Application Fee (cents), Nonce",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create or Update Scheduled Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a subscription between a payer and a plan",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan*, Payer*, Total Amount (cents), Start Date, Source ID, Surcharge Source Types",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Add Subscription"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find an event using the Event ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Event ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a payer by their Payer ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payer ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Payer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Find a subscription using the Subscription ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subscription ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Subscription"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a bank account transaction returns (may result in dishonour status)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Bank Results Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new payer record is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payer Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a payer record is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payer Updated"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a realtime payment is executed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Realtime Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a payment is created (via Save Payment endpoint or Subscription)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Created"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is created for a payer",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Created"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is cancelled",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Cancelled"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is run to completion",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Complete"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a refund is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Refund Created"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a refund is updated (e.g., status change)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Refund Updated"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when scheduled payments are processed (daily on business days)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Scheduled Process"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a transfer is created to settle funds to a merchant",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Transfer Created"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a dispute is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Dispute Created"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a dispute is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Dispute Updated"
+      }
+    ],
+    "keySource": "https://web.getpinch.com.au",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Event; Payer; Subscription",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your Pinch Payments account This connector requires Pinch Payments API credentials. (Application ID and Secret Key) How to generate API keys: 1. Sign in to your Pinch Payments account at https://web.getpinch.com.au 2. Navigate to API Keys: https://web.getpinch.com.au/api-keys 3. Create an Application to generate API credentials 4. Copy your Application ID and Secret Key (either live or test depending on the environment) Authentication uses Basic Auth where: - Username: Your Application ID - Password: Your Secret Key Application ID: Your Application ID Secret Key: Your Secret Key Environment: Pinch API environment to use."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "14",
+    "userFields": "Application ID*, Secret Key*, Environment*",
+    "whatItDoes": "Pinch Payments is an Australian payment processor for direct debits and cards."
+  }
+}

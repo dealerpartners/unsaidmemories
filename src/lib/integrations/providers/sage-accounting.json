@@ -1,0 +1,395 @@
+{
+  "api_base_url": null,
+  "category": "banking",
+  "code": "sage-accounting",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Sage Accounting",
+  "notes": {
+    "actionsCount": "30",
+    "apAuthorizeUrl": "https://www.sageone.com/oauth2/auth/central?filter=apiv3.1",
+    "apCategory": "Finance",
+    "apDescription": "Cloud accounting for small businesses \u2014 manage contacts, sales invoices, purchase invoices, and payments.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-sage-accounting",
+    "apPiece": "sage-accounting",
+    "apScopes": "full_access",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sage-accounting",
+    "apTokenUrl": "https://oauth.accounting.sage.com/token",
+    "apVersion": "0.0.1",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; Accounting & Finance > Expenses & Bills; Accounting & Finance > Receipts; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Customer; Create Vendor; Update Contact; Create Sales Invoice; Update Sales Invoice; Create Purchase Invoice; Update Purchase Invoice; Create Contact Payment; Update Contact Payment; Create Other Payment (Money Out); Create Other Receipt (Money In); Create Product; Update Product; Create Service; Update Service; Create Stock Item; Update Stock Item; Create Sales Quote; Update Sales Quote",
+    "canRead": "Find Contact; Find Vendor; Find Sales Invoice; Find Purchase Invoice; Find Contact Payment; Find Product; Find Service; Find Stock Item; Find Sales Quote; Find Ledger Account",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Customer; New Sales Invoice; New Purchase Invoice; New Contact Payment; New Product; New Service; New Stock Item; New Sales Quote",
+    "howToGetClient": "Sign up for a Sage Developer account > Create App with name and Callback URL.",
+    "icon": "https://cdn.activepieces.com/pieces/sage-accounting.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer contact in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Business Name*, Reference, Notes, Credit Limit, Credit Term Days, Tax Number, Product Sales Price Type, Main Address Name, Main Address Line 1, Main Address Line 2, Main Address City, Main Address Region, Main Address Postal Code, Country, Country Group, Delivery Address Name, Delivery Address Line 1, Delivery Address Line 2, Delivery City, Delivery Region, Delivery Postal Code, Country, Country Group, Main Contact Name, Main Contact Job Title, Main Contact Email, Main Contact Telephone, Main Contact Mobile, Main Contact Fax, Bank Account Name, Bank Account Number, Bank Account Sort Code, Bank Account BIC, Bank Account IBAN, Default Sales Ledger Account",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates a new vendor contact in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Business Name*, Reference, Notes, Credit Limit, Credit Term Days, Tax Number, Product Sales Price Type, Main Address Name, Main Address Line 1, Main Address Line 2, Main Address City, Main Address Region, Main Address Postal Code, Country, Country Group, Delivery Address Name, Delivery Address Line 1, Delivery Address Line 2, Delivery City, Delivery Region, Delivery Postal Code, Country, Country Group, Main Contact Name, Main Contact Job Title, Main Contact Email, Main Contact Telephone, Main Contact Mobile, Main Contact Fax, Bank Account Name, Bank Account Number, Bank Account Sort Code, Bank Account BIC, Bank Account IBAN, Default Purchase Ledger Account",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Vendor"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing customer or vendor contact in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Name, Default Sales Ledger Account, Default Purchase Ledger Account, Reference, Notes, Credit Limit, Credit Term Days, Tax Number, Product Sales Price Type, Main Address Name, Main Address Line 1, Main Address Line 2, Main Address City, Main Address Region, Main Address Postal Code, Country, Country Group, Delivery Address Name, Delivery Address Line 1, Delivery Address Line 2, Delivery City, Delivery Region, Delivery Postal Code, Country, Country Group, Main Contact Name, Main Contact Job Title, Main Contact Email, Main Contact Telephone, Main Contact Mobile, Main Contact Fax, Bank Account Name, Bank Account Number, Bank Account Sort Code, Bank Account BIC, Bank Account IBAN",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for customer or vendor contacts in Sage Accounting by name or reference.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name or Reference contains, Max results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Searches for vendor contacts in Sage Accounting by name or reference.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name or Reference contains, Max results",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Find Vendor"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new sales invoice in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Invoice Date*, Due Date, Reference, Notes, Main Address Line 1, Main Address Line 2, Main Address City, Main Address Postal Code or Zipcode, Country, Main Address Region, Address Type, Delivery Address Line 1, Delivery Address Line 2, Delivery Address City, Delivery Address Postal Code or Zipcode, Country, Delivery Address Region, Address Type, Line Items*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Sales Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates an existing sales invoice in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sales Invoice*, Invoice Date, Due Date, Reference, Notes, Main Address Line 1, Main Address Line 2, Main Address City, Main Address Postal Code or Zipcode, Country, Main Address Region, Address Type, Delivery Address Line 1, Delivery Address Line 2, Delivery Address City, Delivery Address Postal Code or Zipcode, Country, Delivery Address Region, Address Type, Line Items",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Sales Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Searches for sales invoices in Sage Accounting by customer, invoice number, status, or date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer, Invoice Number contains, Status, Invoice Date, Updated or Created Since, Max results",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Sales Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new purchase invoice (bill) in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Vendor*, Invoice Date*, Due Date*, Reference, Vendor Reference, Notes, Line Items*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Purchase Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates an existing purchase invoice (bill) in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Purchase Invoice*, Invoice Date, Due Date, Reference, Vendor Reference, Notes, Line Items",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Purchase Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Searches for purchase invoices (bills) in Sage Accounting by vendor, invoice number, status, or date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vendor, Invoice Number contains, Status, Invoice Date, Updated or Created Since, Max results",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Purchase Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Records a new payment against a contact in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Transaction Type*, Bank Account*, Date*, Total Amount*, Payment Method, Reference, Tax Rate, Allocate to Invoices",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact Payment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing contact payment in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Payment*, Contact, Date, Total Amount, Payment Method, Bank Account, Reference, Tax Rate, Allocate to Invoices",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact Payment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for contact payments in Sage Accounting by contact or date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact, Bank Account, Transaction Type, Updated or Created Since, Payment Date, Max results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Records money leaving the business in Sage Accounting that is not tied to an invoice, e.g. bank charges or drawings.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bank Account*, Contact, Date*, Total Amount*, Payment Method, Reference, Line Items*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Other Payment (Money Out)"
+      },
+      {
+        "dataType": "Receipt",
+        "description": "Records money received by the business in Sage Accounting that is not tied to an invoice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bank Account*, Contact, Date*, Total Amount*, Payment Method, Reference, Line Items*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Receipts",
+        "name": "Create Other Receipt (Money In)"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a new product in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Sales Ledger Account*, Purchase Ledger Account*, Item Code, Sales Tax Rate, Purchase Tax Rate, Usual Supplier, Cost Price, Description on Purchase Forms, Notes, Active, Sales Prices",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates an existing product in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, Description, Item Code, Notes, Sales Ledger Account, Sales Tax Rate, Purchase Ledger Account, Usual Supplier, Purchase Tax Rate, Cost Price, Description on Purchase Forms, Active, Sales Prices",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Searches for products in Sage Accounting by description or item code.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Description or Item Code contains, Active only, Updated or Created Since, Max results",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new service in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Sales Ledger Account*, Purchase Ledger Account*, Item Code, Sales Tax Rate, Purchase Tax Rate, Usual Supplier, Cost Price, Description on Purchase Forms, Notes, Active, Sales Rates",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Create Service"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing service in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Service*, Description, Item Code, Notes, Sales Ledger Account, Sales Tax Rate, Purchase Ledger Account, Usual Supplier, Purchase Tax Rate, Cost Price, Description on Purchase Forms, Active, Sales Rates",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Update Service"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for services in Sage Accounting by description or item code.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Description or Item Code contains, Active only, Updated or Created Since, Max results",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Find Service"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a new stock item in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Description*, Sales Ledger Account*, Purchase Ledger Account*, Item Code*, Sales Tax Rate, Purchase Tax Rate, Usual Supplier, Cost Price, Description on Purchase Forms, Supplier Item Code, Reorder Level, Reorder Quantity, Location, Barcode, Weight, Measurement Unit, Notes, Active, Sales Prices",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Stock Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates an existing stock item in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Stock Item*, Description, Item Code, Notes, Sales Ledger Account, Sales Tax Rate, Purchase Ledger Account, Usual Supplier, Purchase Tax Rate, Cost Price, Description on Purchase Forms, Supplier Item Code, Reorder Level, Reorder Quantity, Location, Barcode, Weight, Measurement Unit, Active, Sales Prices",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Stock Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Searches for stock items in Sage Accounting by description or item code.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Description or Item Code contains, Active only, Updated or Created Since, Max results",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Stock Item"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new sales quote in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Quote Date*, Expiry Date*, Reference, Notes, Main Address Line 1, Main Address Line 2, Main Address City, Main Address Postal Code or Zipcode, Country, Main Address Region, Address Type, Delivery Address Line 1, Delivery Address Line 2, Delivery Address City, Delivery Address Postal Code or Zipcode, Country, Delivery Address Region, Address Type, Line Items*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Sales Quote"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates an existing sales quote in Sage Accounting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sales Quote*, Quote Date, Expiry Date, Reference, Notes, Main Address Line 1, Main Address Line 2, Main Address City, Main Address Postal Code or Zipcode, Country, Main Address Region, Address Type, Delivery Address Line 1, Delivery Address Line 2, Delivery Address City, Delivery Address Postal Code or Zipcode, Country, Delivery Address Region, Address Type, Line Items",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Sales Quote"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Searches for sales quotes in Sage Accounting by customer, quote number, status, or date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer, Quote Number contains, Status, Quote Date, Updated or Created Since, Max results",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Sales Quote"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Searches for ledger accounts (chart of accounts) in Sage Accounting by nominal code or display name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Nominal Code or Display Name contains, Updated or Created Since, Max results",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Find Ledger Account"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new sales invoice is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Sales Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new purchase invoice is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Purchase Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact payment is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Payment"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a new product is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new service is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "New Service"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a new stock item is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "New Stock Item"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new sales quote is created in Sage Accounting.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Sales Quote"
+      }
+    ],
+    "listPulls": "Contact; Vendor; Sales Invoice; Purchase Invoice; Contact Payment; Product; Service; Stock Item; Sales Quote; Ledger Account",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "sage",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/sage/callback",
+    "registerPortal": "https://developerselfservice.sageone.com/",
+    "setupInstructions": [
+      "1. In the [Sage Developer Portal](https://developer.sage.com/console/), create an app for the Sage Accounting API and copy the generated **Client ID** and **Client Secret** below. 2. Click **Connect**, then sign in with the Sage Accounting user you want this connection to act as, and select the business to connect. **Note:** All requests act on the user's lead business. If the connected user has access to more than one business, use a dedicated integration user scoped to the business you want to automate."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/sage",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "8",
+    "whatItDoes": "Sage Accounting is cloud bookkeeping software for small businesses."
+  }
+}

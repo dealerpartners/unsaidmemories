@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.apiSubdomain}.shipbob.com",
+  "category": "other",
+  "code": "shipbob-pat",
+  "docs_url": "https://nango.dev/docs/api-integrations/shipbob-pat",
+  "is_enabled": true,
+  "name": "ShipBob (Personal Access Token)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.apiSubdomain}.shipbob.com",
+    "appModules": "Operations & Orders (shipping); Operations & Orders",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.apiSubdomain}.shipbob.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your ShipBob Personal Access Token",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/2026-01/channel",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://web.shipbob.com/app/merchant/#/Integrations/token-management",
+    "loginType": "API key",
+    "nango": "shipbob-pat",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/shipbob-pat",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with ShipBob using a Personal Access Token, you will need:",
+      "1. Personal Access Token \u2014 A long-lived token granting full access to  ShipBob account.",
+      "2. API Subdomain \u2014 The subdomain for the ShipBob environment you want to connect to.",
+      "This guide will walk you through generating a Personal Access Token and identifying  API subdomain.",
+      "Prerequisites",
+      "- You must be signed in with the root user credentials of  ShipBob account.",
+      "Instructions",
+      "Step 1: Generate  token",
+      "1. Log in to  ShipBob account and navigate to the API Tokens (https://web.shipbob.com/app/merchant//Integrations/token-management) page.",
+      "2. Click Generate New Token.",
+      "3. Enter a token name and description, then click Generate Token.",
+      "4.  Personal Access Token will be generated.",
+      "Step 2: Identify  API subdomain",
+      "ShipBob uses different subdomains depending on the environment:",
+      "| Environment | Subdomain |",
+      "|-------------|-----------|",
+      "| Production  | api |",
+      "| Sandbox     | sandbox-api |",
+      "Step 3: Enter  credentials in the Connect UI",
+      "Once you have  Personal Access Token:",
+      "1. Open the form where you need to authenticate with ShipBob (Personal Access Token).",
+      "2. Enter  Personal Access Token and API Subdomain in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to ShipBob."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/shipbob-pat/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Personal Access Token, API Subdomain",
+    "whatItDoes": "ShipBob is e-commerce fulfillment and warehousing."
+  }
+}

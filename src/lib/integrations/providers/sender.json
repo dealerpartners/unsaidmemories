@@ -1,0 +1,182 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "sender",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Sender",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Marketing & Social",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-sender",
+    "apPiece": "sender",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sender",
+    "apVersion": "0.2.1",
+    "appModules": "Marketing & Social / CRM & Contacts Segments; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your API token: 1. Sign in to [Sender](https://app.sender.net) and open the [API access tokens](https://app.sender.net/settings/tokens) settings. 2. Create a new API token. 3. Copy the token and paste it here. It gives full access to your account, so keep it private.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add / Update Subscriber; Create Campaign; Add Subscriber to Group; Remove Subscriber from Group; Send Campaign; Update Subscriber",
+    "canDelete": "Unsubscribe Subscriber",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Campaign; New Group; New Subscriber; New Subscriber in Group; Updated Subscriber; New Unsubscriber; New Unsubscriber From Group",
+    "icon": "https://cdn.activepieces.com/pieces/sender.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a new subscriber or update existing subscriber's data",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Phone, Groups, Custom Fields, Trigger Automation",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add / Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Creates a draft campaign in Sender",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Name, Email Subject*, From Name*, Reply To*, Content Type*, Groups",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Mark an email address as unsubscribed globally or from a group",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Subscriber*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add an existing or new subscriber into one or more groups",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber*, Groups",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Subscriber to Group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a subscriber from a specific group",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscribers*, Groups",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Subscriber from Group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger sending of a drafted campaign to its recipient list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Send Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update an existing subscriber's data",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber*, Email*, First Name, Last Name, Phone, Custom Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Subscriber"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a new campaign is created in Sender",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a new group/list is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a subscriber is added to any group or to account",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a subscriber is added to a specific group/list",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Subscriber in Group"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a subscriber's data (fields) is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Updated Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when someone unsubscribes globally",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Unsubscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a subscriber is removed/unsubscribed from a specific group",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Unsubscriber From Group"
+      }
+    ],
+    "keySource": "https://app.sender.net",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API token: 1. Sign in to [Sender](https://app.sender.net) and open the [API access tokens](https://app.sender.net/settings/tokens) settings. 2. Create a new API token. 3. Copy the token and paste it here. It gives full access to your account, so keep it private."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "7",
+    "userFields": "API Token",
+    "whatItDoes": "Sender is an affordable email and SMS marketing platform."
+  }
+}

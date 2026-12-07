@@ -1,0 +1,94 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "chatbase",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Chatbase",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apDescription": "Build and manage AI chatbots with custom sources.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-chatbase",
+    "apPiece": "chatbase",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/chatbase",
+    "apVersion": "0.2.1",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Chatbot",
+    "canRead": "Send Prompt to Chatbot; Search Conversations by Query; List All Chatbots",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/chatbase.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new chatbot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chatbot Name*, Source Text",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Chatbot"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Sends a prompt to the chatbot to generate a response.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Chatbot*, Prompt*, Temperature, Conversation ID, Model (Optional)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Send Prompt to Chatbot"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Searches for conversations from a specific chatbot.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Chatbot*, Sources, Start Date, End Date, Page, Page Size",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Search Conversations by Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a list of all chatbots.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List All Chatbots"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://www.chatbase.co/dashboard",
+    "listPulls": "Conversations by Query; Chatbots",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Send Prompt to Chatbot",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can get your API key from your [Chatbase Account](https://www.chatbase.co/dashboard)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Chatbase lets businesses build AI support chatbots trained on their own website and documents."
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "api_base_url": "https://app.timetastic.co.uk/api",
+  "category": "payroll",
+  "code": "timetastic",
+  "docs_url": "https://nango.dev/docs/api-integrations/timetastic",
+  "is_enabled": true,
+  "name": "Timetastic",
+  "notes": {
+    "actionsCount": 40,
+    "apiBaseUrl": "https://app.timetastic.co.uk/api",
+    "appModules": "Workspace > Staff; Calendar",
+    "auth_mode": "API_KEY",
+    "canCreate": "Employee / candidate / time; Record native to this service; Teammate / role",
+    "canDelete": "Employee / candidate / time; Record native to this service; Teammate / role",
+    "canRead": "Contact / company / deal; Employee / candidate / time; Record native to this service; Shipment / tracking; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.timetastic.co.uk/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Timetastic account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/users",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "departments; holidays; leave-types; locked-dates; public-holidays; user-allowances; users",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/timetastic.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Approve, decline, cancel, or delete a leave request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "action-holiday"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new department.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "add-department"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a locked date period that blocks leave requests.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "add-locked-date"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a Time Off In Lieu entry for a user for a year.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-user-toil"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new user, optionally sending a welcome email.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Archive a user, immediately logging them out and blocking further login.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "archive-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Turn on and assign a public holiday set (country/region) to a user",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-user-public-holidays"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a new leave type. Admin only.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-leave-type"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a department.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-department"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a leave type. Admin only.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-leave-type"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a locked date period. Admin/manager only.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-locked-date"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a TOIL entry for a user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user-toil"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a department's settings.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "edit-department"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update fields on an existing user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "edit-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single department.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-department"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single leave request.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-holiday"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single leave type.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-leave-type"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single public holiday.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-public-holiday"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the allowance, TOIL, and carry-forward for one user for one year.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-allowance-for-year"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get allowance, TOIL, and carry-forward records for one user across all years.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-allowances"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user, including their work schedule and per-year allowances.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a chronological, day-by-day list of who is off within a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-absences"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all departments for the organisation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-departments"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Query leave requests for the organisation with rich filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-holidays"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List valid color hex codes for leave types.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-leave-type-colors"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List valid icon names for leave types.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-leave-type-icons"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List leave types for the organisation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-leave-types"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all locked date periods for the organisation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-locked-dates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all countries with public holiday sets available.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-public-holiday-countries"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List public holidays for the organisation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-public-holidays"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List allowances, TOIL, and carry-forwards for every user for a single year",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-allowances-for-year"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List allowances, TOIL, and carry-forwards for every user across all years.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-allowances"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users for the organisation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "List recent webhook delivery events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "list-webhook-events"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Submit a leave request for a user, department, or the whole organisation",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "request-holiday"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Restore an archived user so they can log in again.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "restore-user"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update an existing leave type. Admin only.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-leave-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user's annual leave allowance for a year.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user-allowance"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user's carried-forward allowance for a year.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user-carryforward"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update an existing TOIL entry for a user for a year.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user-toil"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync departments.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "departments"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync leave requests.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "holidays"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync leave types.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "leave-types"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync locked date periods.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "locked-dates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync public holidays.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "public-holidays"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync user allowances, TOIL, and carry-forwards.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "user-allowances"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "keySource": "https://app.timetastic.co.uk",
+    "loginType": "API key",
+    "nango": "timetastic",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/timetastic",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with the Timetastic API, you will need an API key. Only admin users have access to an API key.",
+      "This guide walks you through generating one.",
+      "Prerequisites",
+      "- A Timetastic account with admin access",
+      "Instructions",
+      "Step 1: Generate  API key",
+      "1. Sign in to Timetastic (https://app.timetastic.co.uk) as an admin.",
+      "2. Navigate to the Integrations tab (https://app.timetastic.co.uk/api).",
+      "3. Select Generate new key. This replaces any existing key.",
+      "4. Copy the key.",
+      "Step 2: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Timetastic.",
+      "2. Enter  API key in its field.",
+      "3. Submit the form to connect  account.",
+      "You are now connected to the Timetastic API.",
+      "---"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/timetastic/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 7,
+    "userFields": "API Key",
+    "whatItDoes": "Timetastic manages staff leave and time off."
+  }
+}

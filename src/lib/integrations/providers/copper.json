@@ -1,0 +1,352 @@
+{
+  "api_base_url": "https://api.copper.com/developer_api",
+  "category": "other",
+  "code": "copper",
+  "docs_url": "https://nango.dev/docs/integrations/all/copper",
+  "is_enabled": true,
+  "name": "Copper",
+  "notes": {
+    "actionsCount": "20",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-copper",
+    "apPiece": "copper",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/copper",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Email Address of the Token Owner",
+        "label": "Email Address"
+      },
+      {
+        "help": "Your API Key in settings > integrations",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Person; Update Person; Create Lead; Update Lead; Convert Lead; Create Company; Update Company; Create Opportunity; Update Opportunity; Create Project; Update Project; Create Task; Create Activity",
+    "canRead": "Search for an Activity; Search for a Person; Search for a Lead; Search for a Company; Search for an Opportunity; Search for a Project",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.copper.com/oauth/authorize",
+      "baseUrl": "https://api.copper.com/developer_api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.copper.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Person; New Lead; New Task; Updated Lead; Updated Task; Updated Opportunity; Updated Opportunity Stage; Updated Opportunity Status; Updated Project; Updated Lead Status",
+    "eventsPolled": "New Activity",
+    "howToGetClient": "Not self-serve: email partners@copper.com with app name, purpose and redirect URI to register a Copper OAuth app.",
+    "icon": "https://cdn.activepieces.com/pieces/copper.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new person/contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Full Name*, Emails*, Phone Numbers, Street, City, State/Region, Postal Code, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a person based on matching criteria.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person*, fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Full Name*, Email*, Category of the email address (e.g., work, personal)*, Phone Numbers, Street, City, State/Region, Postal Code, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead*, fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Converts a lead into a person (optionally with company/opportunity).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead*, Company, Opportunity",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Convert Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new company.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Full Name*, Email Domain, Details, Phone Numbers, Street, City, State/Region, Postal Code, Country, Primary Contact",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a company record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, fields, Primary Contact",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Pipeline, Pipeline Stage, Primary Contact",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an opportunity using match criteria.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity*, updateFields, Pipeline, Pipeline Stage, Primary Contact",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds a new project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Details",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates a project record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, updateFields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds a new task under a person, lead, or opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Name*, Details, Activity Type*, Assignee, Related Record Type, Related Record, Due Date/Time, Reminder Date/Time, Priority, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Logs an activity related to CRM entities.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parent Entity*, Parent Entity Resource*, Details, Activity Type*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Activity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find an existing activity by type/criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Parent Entity, Parent Entity Resource, Activity Type, Page Size, Page Number, Minimum Activity Date, Maximum Activity Date, Full Result",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search for an Activity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lookup a person using match criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, Phone Number, Emails, Contact Type, Assignee, Company, Opportunity, City, State, Postal Code, Country, Tags, Socials, Followed, Age, Page Size, Page Number, Sort By, Sort Direction, Minimum Interaction Count, Maximum Interaction Count, Minimum Interaction Date, Maximum Interaction Date, Minimum Created Date, Maximum Created Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search for a Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lookup a lead using match criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, Phone Number, Emails, Assignee, Lead Status, Customer Source, City, State, Postal Code, Country, Tags, Socials, Followed, Age, Page Size, Page Number, Sort By, Sort Direction, Include Converted Leads, Minimum Monetary Value, Maximum Monetary Value, Minimum Interaction Count, Maximum Interaction Count, Minimum Interaction Date, Maximum Interaction Date, Minimum Created Date, Maximum Created Date, Minimum Modified Date, Maximum Modified Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search for a Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lookup a company.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, Phone Number, Email Domain, Contact Type, Assignee, City, State, Postal Code, Country, Tags, Socials, Followed, Age, Page Size, Page Number, Sort By, Sort Direction, Minimum Interaction Count, Maximum Interaction Count, Minimum Interaction Date, Maximum Interaction Date, Minimum Created Date, Maximum Created Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search for a Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lookup an opportunity.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, Assignee, Company, Status, Priority, Pipeline, Pipeline Stage, Primary Contacts, Customer Source, Loss Reason, Tags, Followed, Page Size, Page Number, Sort By, Sort Direction, Minimum Monetary Value, Maximum Monetary Value, Minimum Interaction Count, Maximum Interaction Count, Minimum Interaction Date, Maximum Interaction Date, Minimum Interaction Date, Maximum Interaction Date, Minimum Stage Change Date, Maximum Stage Change Date, Minimum Created Date, Maximum Created Date, Minimum Modified Date, Maximum Modified Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search for an Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lookup a project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, Assignee, Status, Tags, Followed, Page Size, Page Number, Sort By, Sort Direction, Minimum Created Date, Maximum Created Date, Minimum Modified Date, Maximum Modified Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search for a Project"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new activity is logged",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Activity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new person/contact is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a lead is modified.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Lead"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an opportunity changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an opportunity stage changes",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Opportunity Stage"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an opportunity's status changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Opportunity Status"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a project is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Project"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when the status of a lead changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Lead Status"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/copper-api-key/connect",
+    "listPulls": "for an Activity; for a Person; for a Lead; for a Company; for an Opportunity; for a Project",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "copper",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/copper/callback",
+    "registerPortal": "https://developer.copper.com/introduction/oauth/index.html",
+    "setupInstructions": [
+      "Email Address: Email Address of the Token Owner API Key: Your API Key in settings > integrations"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/copper",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "11",
+    "userFields": "Email Address*, API Key*",
+    "whatItDoes": "Copper is a CRM built to work inside Google Workspace and Gmail."
+  }
+}

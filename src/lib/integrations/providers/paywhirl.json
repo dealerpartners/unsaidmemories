@@ -1,0 +1,110 @@
+{
+  "api_base_url": null,
+  "category": "payments",
+  "code": "paywhirl",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Paywhirl",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Finance",
+    "apDescription": "PayWhirls intuitive tools make recurring billing easy. Sell subscriptions, pre-orders, payment plans, or whatever billing arrangements you can dream up.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-paywhirl",
+    "apPiece": "paywhirl",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/paywhirl",
+    "apVersion": "0.1.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Authenticate with your Paywhirl API Key",
+        "label": "API Key"
+      },
+      {
+        "help": "Your Paywhirl API Key",
+        "label": "API Key"
+      },
+      {
+        "help": "Your Paywhirl API Secret",
+        "label": "API Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Customer; Subscribe Customer",
+    "canDelete": "Cancel Subscription",
+    "canRead": "Get Customers; Get Customer Subscriptions",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/paywhirl.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a customer's existing subscription. This will prevent the subscription from making any additional charges and unbind the customer from the plan.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Subscription ID, Customer ID",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new customer. This is required before binding a customer to a plan via a subscription.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email*, Currency*, Password, Phone Number, Street Address, City, State / Region, Zip / Postal Code, Country Code, Payment Gateway ID, UTM Source, UTM Medium, UTM Term, UTM Content, UTM Campaign, UTM Group",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a selection of customers. Useful for keeping track of customers in a local database.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Order Key, Order Direction, Before ID, After ID, Keyword",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a list of subscriptions associated with a given customer. Useful for determining which services a customer is currently expecting.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer Subscriptions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Enroll a customer in an existing plan. The customer must have a valid payment method on file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Plan ID*, Trial End, Promo ID, Quantity",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Subscribe Customer"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Customers; Customer Subscriptions",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Authenticate with your Paywhirl API Key API Key: Your Paywhirl API Key API Secret: Your Paywhirl API Secret"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key*, API Secret*",
+    "whatItDoes": "PayWhirl handles recurring billing and subscriptions."
+  }
+}

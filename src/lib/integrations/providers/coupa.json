@@ -1,0 +1,190 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "coupa",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Coupa",
+  "notes": {
+    "actionsCount": "13",
+    "apCategory": "Finance",
+    "apDescription": "Business spend management \u2014 automate procurement, approvals, purchase orders, and ERP integrations with the Coupa Core API.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-coupa",
+    "apPiece": "coupa",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/coupa",
+    "apVersion": "0.1.3",
+    "appModules": "Accounting & Finance; Accounting & Finance > Expenses & Bills; Files / My library",
+    "authFields": [
+      {
+        "help": "Connect using an OAuth 2.0 OpenID Connect client with the **Client Credentials** grant. In Coupa, go to **Setup \u2192 Integrations \u2192 OAuth2/OpenID Connect Clients**, create a client, and copy the Client ID and Client Secret. Scopes use the form `core.accounting.read` \u2014 list yours at `https://{your-instance}/oauth2/scopes`.",
+        "label": "Coupa Instance URL"
+      },
+      {
+        "help": "Your Coupa hostname only, e.g. `company.coupahost.com` (without `https://`).",
+        "label": "Client ID"
+      },
+      {
+        "help": "Space-separated scopes granted to your OIDC client, e.g. `core.purchase_order.read core.purchase_order.write`.",
+        "label": "Client Secret"
+      },
+      {
+        "help": null,
+        "label": "OAuth Scopes"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Object; Update Object; Close Purchase Order; Add File Attachment to Object; Grant Approval; Reject Approval; Set Integration Run Status; Custom Action",
+    "canDelete": "Cancel Purchase Order",
+    "canRead": "Get Object by ID; Search Objects (Batch); Get Remit-To Addresses by Object ID; Get Supplier Sites by Supplier",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "eventsPolled": "New or Updated Object",
+    "icon": "https://cdn.activepieces.com/pieces/coupa.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a record in the selected Coupa module (Purchase Orders, Suppliers, or Contracts).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Module*, Custom Resource Path, Markdown, Request Body (JSON)*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Create Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a record by ID in the selected Coupa module (Purchase Orders, Suppliers, or Contracts).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Module*, Custom Resource Path, Record*, Markdown, Request Body (JSON)*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Update Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single record by ID from Purchase Orders, Suppliers, or Contracts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Module*, Custom Resource Path, Record*, Query Parameters (JSON)",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Object by ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches records in a Coupa module with pagination (50 per page) and returns standardized fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Module*, Custom Resource Path, Query Parameters (JSON)",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Search Objects (Batch)"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Cancels a purchase order using `PUT /api/purchase_orders/:id/cancel`.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Purchase Order*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Cancel Purchase Order"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Closes a purchase order using `PUT /api/purchase_orders/:id/close`.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Purchase Order*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Close Purchase Order"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds an attachment (an uploaded file or a link) to a Purchase Order, Supplier, or Contract in Coupa.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Module*, Record*, Attachment Type*, Attachment*, Intent",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add File Attachment to Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists remit-to addresses for a Supplier or resolves the supplier from a Purchase Order.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Parent Module*, Record*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Remit-To Addresses by Object ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists supplier sites for a supplier (`GET /api/suppliers/:id/supplier_sites`).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Supplier*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Supplier Sites by Supplier"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Approves a pending approval in Coupa (e.g. a requisition or purchase order awaiting your decision). Pick the approval from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Approval*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Grant Approval"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rejects a pending approval in Coupa (e.g. a requisition or purchase order awaiting your decision). Pick the approval from the dropdown.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Approval*, Rejection Reason",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Reject Approval"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an integration run status (`run`, `success`, `fail`, `pause`, or `pending`).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object ID*, Status*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Set Integration Run Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Make a custom API call to any Coupa endpoint (Purchase Orders, Suppliers, Contracts, or other resources).",
+        "direction": "Your app -> service (writes)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Custom Action"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a Purchase Order, Supplier, or Contract is created or updated in Coupa.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "New or Updated Object"
+      }
+    ],
+    "keySource": "https://{your-instance}/oauth2/scopes",
+    "listPulls": "Remit-To Addresses by Object ID; Supplier Sites by Supplier",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Object by ID",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Objects (Batch)",
+    "setupInstructions": [
+      "Connect using an OAuth 2.0 OpenID Connect client with the **Client Credentials** grant. In Coupa, go to **Setup \u2192 Integrations \u2192 OAuth2/OpenID Connect Clients**, create a client, and copy the Client ID and Client Secret. Scopes use the form `core.accounting.read` \u2014 list yours at `https://{your-instance}/oauth2/scopes`. Coupa Instance URL: Your Coupa hostname only, e.g. `company.coupahost.com` (without `https://`). Client ID: Client Secret: OAuth Scopes: Space-separated scopes granted to your OIDC client, e.g. `core.purchase_order.read core.purchase_order.write`."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Coupa Instance URL*, Client ID*, Client Secret*, OAuth Scopes*",
+    "whatItDoes": "Coupa is enterprise spend-management software for procurement, purchase orders, and invoices."
+  }
+}

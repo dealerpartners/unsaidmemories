@@ -1,0 +1,65 @@
+{
+  "api_base_url": "https://${connectionConfig.handle}.myshopline.com",
+  "category": "other",
+  "code": "shopline",
+  "docs_url": "https://nango.dev/docs/api-integrations/shopline",
+  "is_enabled": true,
+  "name": "SHOPLINE",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.handle}.myshopline.com",
+    "appModules": "Operations & Orders; Catalog & Design > Products / Listings / SKUs; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.handle}.myshopline.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The access token generated when installing a private app to your store.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "shopline",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/shopline",
+    "setupInstructions": [
+      "Overview",
+      "SHOPLINE lets merchants generate a static access token directly from their store admin, without going through an OAuth flow. You need two things to connect:  store's handle and an access token.",
+      "Instructions",
+      "Step 1: Finding  store handle",
+      "store handle is the first part of  SHOPLINE store's domain. For example, if  store is at open001.myshopline.com,  handle is open001.",
+      "Step 2: Generating an access token",
+      "1. In  SHOPLINE admin, go to Apps -> Develop apps and create a new app (name, developer, contact email).",
+      "2. Open the app, click Edit, and assign the Backend API permissions  integration needs.",
+      "3. Go to the API Certificate tab and click Install App.",
+      "4. Once installed, view the Access Token. SHOPLINE emails a verification code to  login email \u2014 enter it to reveal and copy the token.",
+      "The access token is valid for 3 years. Once it expires, you'll need to generate a new one and reauthorize the connection.",
+      "Step 3: Authorize SHOPLINE",
+      "1. Open the form where you need to authenticate with SHOPLINE.",
+      "2. Enter  Store Handle and paste  Access Token.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to SHOPLINE."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/shopline/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Access Token, Store Handle",
+    "whatItDoes": "SHOPLINE is an e-commerce platform for online stores."
+  }
+}

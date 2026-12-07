@@ -1,0 +1,84 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "sitespeakai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Sitespeakai",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "AI & Media",
+    "apDescription": "Integrate with Sitespeakai to leverage AI-powered chatbots and enhance user interactions on your website.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-sitespeakai",
+    "apPiece": "sitespeakai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sitespeakai",
+    "apVersion": "0.1.7",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "**Enter your SiteSpeakAI API Key.** --- ### How to obtain your API key 1. Sign up / log in at [SiteSpeakAI](https://sitespeak.ai/). 2. Go to **Dashboard \u2192 Settings \u2192 API Keys**. 3. Generate or copy an API key. 4. Paste it here.",
+        "label": "SiteSpeakAI API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Query; Create Finetune",
+    "canDelete": "Delete Finetune",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsPolled": "New Lead",
+    "icon": "https://cdn.activepieces.com/pieces/sitespeakai.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a query to the specified chatbot and retrieves a response.",
+        "direction": "Your app -> service (writes)",
+        "fields": "chatbotId, Prompt*, Conversation, Response Format",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Send Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a new fine-tune (question + suggested answer) for the specified chatbot in SiteSpeakAI.",
+        "direction": "Your app -> service (writes)",
+        "fields": "chatbotId, Question*, Suggested Answer*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Finetune"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a fine-tune entry from the selected chatbot.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "chatbotId, Finetune Entry*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete Finetune"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead with an email address is created in SiteSpeakAI.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      }
+    ],
+    "keySource": "https://sitespeak.ai/",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Enter your SiteSpeakAI API Key.** --- ### How to obtain your API key 1. Sign up / log in at [SiteSpeakAI](https://sitespeak.ai/). 2. Go to **Dashboard \u2192 Settings \u2192 API Keys**. 3. Generate or copy an API key. 4. Paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "SiteSpeakAI API Key",
+    "whatItDoes": "SiteSpeakAI builds AI support chatbots for websites."
+  }
+}

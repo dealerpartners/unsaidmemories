@@ -1,0 +1,120 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "telnyx",
+  "docs_url": "https://nango.dev/docs/api-integrations/telnyx",
+  "is_enabled": true,
+  "name": "Telnyx",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Communication",
+    "apDescription": "Telecom API platform for SMS messaging, voice calls, and messaging webhooks.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-telnyx",
+    "apPiece": "telnyx",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/telnyx",
+    "apVersion": "0.1.1",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your Telnyx API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send SMS; Make Call",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The Telnyx regional API host to send requests to.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Telnyx API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/balance",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Message Received",
+    "icon": "https://cdn.activepieces.com/pieces/telnyx.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an SMS message using the Telnyx Messages API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*, Text*, Messaging Profile ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send SMS"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Initiate an outbound call using the Telnyx Call Control API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Connection ID*, From*, To*, Audio URL, Webhook URL, Timeout (seconds)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make Call"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when Telnyx delivers a message.received webhook event.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Message Received"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/telnyx/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "telnyx",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Telnyx API key."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/telnyx",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Telnyx is a telecom platform for SMS and voice calls."
+  }
+}

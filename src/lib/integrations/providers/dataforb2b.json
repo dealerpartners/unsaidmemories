@@ -1,0 +1,111 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "dataforb2b",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Dataforb2b",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Power your sales or recruiting AI agent with live B2B data. DataForB2B is a people and company search API with 70+ filters including job title, skills, company size, LinkedIn URL, funding stage, investor, past employers, certifications, years of experience, GitHub repositories, languages and more.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-dataforb2b",
+    "apPiece": "dataforb2b",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/dataforb2b",
+    "apVersion": "0.1.4",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your DataForB2B API key. Get it from https://app.dataforb2b.ai",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Reasoning Search; Typeahead; Enrich Profile; Enrich Company",
+    "canRead": "Search People; Search Companies",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/dataforb2b.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find professionals using 50+ filters (title, company, LinkedIn URL, skills, location, education, funding...).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter Logic, Filters, Advanced Filters (JSON), Count, Offset, Enrich Live",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search People"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find companies with advanced filters (industry, LinkedIn URL, size, location, growth, funding, investor...).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter Logic, Filters, Advanced Filters (JSON), Count, Offset, Enrich Live",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Companies"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Describe who you are looking for in plain language. An AI agent builds the best filters and runs the search. It may return status \"needs_input\" with questions \u2014 answer by calling again with the returned session_id and an answers object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Query, Category, Max Results, Session ID, Answers (JSON), Enrich Live",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Reasoning Search"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Resolve the exact stored value for a search filter (company, industry, category, location, school, title, skill, investor). Use it before filtering, or when a search returns few/no results.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Type*, Query*, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Typeahead"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieve detailed professional data, work/personal email and phone for a person.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Profile Identifier*, Enrich Profile, Enrich Work Email, Enrich Personal Email, Enrich Phone, Enrich GitHub",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Profile"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieve comprehensive information about a company.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Identifier*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Company"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.dataforb2b.ai",
+    "listPulls": "People; Companies",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your DataForB2B API key. Get it from https://app.dataforb2b.ai"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "DataForB2B provides live B2B company and people data for sales and recruiting."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "meetgeek-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Meetgeek Ai",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Communication",
+    "apDescription": "AI-powered meeting assistant that automates note-taking, summarization, and insights generation for your meetings.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-meetgeek-ai",
+    "apPiece": "meetgeek-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/meetgeek-ai",
+    "apVersion": "0.1.7",
+    "appModules": "Calendar; Calendar / Mailboxes (meeting notes); Files / My library; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Enter your MeetGeek API key to authenticate. ## Acquiring a Token For service accounts and enterprise company-wide integrations, please use [this form](https://meetgeek.ai/contact) to talk to our team and request a custom quote. To access the public API, you will need an API key. Follow these steps to obtain your key: 1. Sign up for an account at [app.meetgeek.ai](https://app.meetgeek.ai) 2. Generate your API key by going to **Integrations \u2192 Public API Card** 3. Copy and paste the API key into the field below.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upload Recording",
+    "canRead": "Get Highlights; Get Meeting Details; Get Meeting Summary & AI Insights; Get Team Meetings; Get Transcript",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "New Meeting",
+    "icon": "https://cdn.activepieces.com/pieces/meetgeek-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves all highlights for a meeting by meeting ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Highlights"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieves meeting details including host, participants, timestamps, and source information",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Meeting Details"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieves the meeting summary and AI-generated insights",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Meeting Summary & AI Insights"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves paginated past meetings of a team",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Team Meetings"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Retrieves all transcript sentences for a meeting with pagination support",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a video or audio file for analysis and receive a notification upon completion via webhook",
+        "direction": "Your app -> service (writes)",
+        "fields": "Download URL*, Language Code, Template Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Recording"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a meeting analysis is completed and highlights are available.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Meeting"
+      }
+    ],
+    "keySource": "https://meetgeek.ai/contact",
+    "listPulls": "Highlights; Transcript",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Meeting Details; Meeting Summary & AI Insights; Team Meetings",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your MeetGeek API key to authenticate. ## Acquiring a Token For service accounts and enterprise company-wide integrations, please use [this form](https://meetgeek.ai/contact) to talk to our team and request a custom quote. To access the public API, you will need an API key. Follow these steps to obtain your key: 1. Sign up for an account at [app.meetgeek.ai](https://app.meetgeek.ai) 2. Generate your API key by going to **Integrations \u2192 Public API Card** 3. Copy and paste the API key into the field below."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "MeetGeek is an AI meeting assistant for automated notes and summaries."
+  }
+}

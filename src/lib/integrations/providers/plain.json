@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://core-api.uk.plain.com/graphql",
+  "category": "other",
+  "code": "plain",
+  "docs_url": "https://nango.dev/docs/integrations/all/plain",
+  "is_enabled": true,
+  "name": "Plain",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://core-api.uk.plain.com/graphql",
+    "appModules": "Support",
+    "auth_mode": "API_KEY",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://core-api.uk.plain.com/graphql",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Plain account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1?query=%7B__schema%7Btypes%7Bname,kind,fields%7Bname%7D%7D%7D%7D",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/plain.png",
+    "iconSource": "mixed",
+    "keySource": "https://app.plain.com/",
+    "loginType": "API key",
+    "nango": "plain",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/plain",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Plain, you will need:",
+      "1. API Key - A key that grants secure access to the API, enabling authorized applications to interact with Plain resources and services.",
+      "This guide will walk you through generating  API Key within Plain.",
+      "Prerequisites:",
+      "- You must have an account with Plain.",
+      "Machine Users can have multiple API Keys to make it easy to rotate keys. Every API key also has fine grained permissions.",
+      "Instructions:",
+      "Step 1: Generating  API Key",
+      "1. Login to  Plain (https://app.plain.com/) account.",
+      "2. Go to Settings \u2192 Machine Users. If you already have a Machine User created, you can skip this step. Otherwise, click Add Machine User.",
+      "A Machine User has two fields:",
+      "- Name: This is just visible to you and could indicate the usage e.g. \u201cAutoresponder\u201d",
+      "- Public name: This is the name visible to customers (if the Machine User interacts with customers) e.g. \u201cMr Robot\u201d",
+      "3. Click Add API Key, select the required permissions, please refer to the documentation for required permissions for each feature, copy the key, and store it safely since it won\u2019t be visible again.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Plain.",
+      "2. Enter the API Key in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Plain."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/plain/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Plain is customer support software for B2B companies."
+  }
+}

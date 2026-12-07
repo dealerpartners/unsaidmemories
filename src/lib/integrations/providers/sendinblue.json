@@ -1,0 +1,187 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "sendinblue",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Sendinblue",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email, SMS and contact marketing platform, formerly Sendinblue.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-sendinblue",
+    "apPiece": "sendinblue",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sendinblue",
+    "apVersion": "0.6.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Mailboxes / Messages; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to Brevo. 2. Open the account menu, go to **SMTP & API** and open the **API Keys** tab. 3. Click **Generate a new API key**, name it and copy the key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create or Update Contact; Unsubscribe Contact; Send Transactional Email; Send Transactional SMS; Create Event",
+    "canRead": "Find Contact",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Contact Added to List; Contact Updated; Contact Deleted; Contact Unsubscribed; Transactional Email Delivered; Transactional Email Opened; Transactional Email Link Clicked; Transactional Email Bounced",
+    "icon": "https://cdn.activepieces.com/pieces/sendinblue.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact, or update it if the email already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Email*, External ID, Attributes, Add to Lists, Unsubscribe From Email, Unsubscribe From SMS, Blocked Sender Addresses",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Check whether a contact exists in Brevo and fetch its details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Look Up By, Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Blacklist a contact so it stops receiving email or SMS.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Unsubscribe From Email, Unsubscribe From SMS, Remove From Lists",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Contact"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send one email, written here or from a saved Brevo template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Cc, Bcc, Reply To, Sender, Sender Name, Markdown, Template, Template Parameters, Subject, HTML Content, Text Content, Attachments, Tags, Send At, Sandbox Mode",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Transactional Email"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a transactional SMS from your Brevo account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sender*, Recipient*, Content*, Message Type, Tag, Webhook URL, Send as Unicode, Brand Name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Transactional SMS"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Track a custom event for a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Date, Details, Email*, Attributes",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is added to one of your lists.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Added to List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when the attributes of a contact are updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Deleted"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact unsubscribes from a campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Unsubscribed"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a transactional email is delivered to the recipient.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Transactional Email Delivered"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a recipient opens a transactional email.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Transactional Email Opened"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a recipient clicks a link in a transactional email.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Transactional Email Link Clicked"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a transactional email hard or soft bounces.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Transactional Email Bounced"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Contact",
+    "nango": "brevo-api-key",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to Brevo. 2. Open the account menu, go to **SMTP & API** and open the **API Keys** tab. 3. Click **Generate a new API key**, name it and copy the key."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/brevo-api-key",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "8",
+    "userFields": "API Key",
+    "whatItDoes": "Brevo (formerly Sendinblue) is an email, SMS, and contact marketing platform popular with small businesses."
+  }
+}

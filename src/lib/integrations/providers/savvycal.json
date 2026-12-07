@@ -1,0 +1,215 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "savvycal",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Savvycal",
+  "notes": {
+    "actionsCount": "15",
+    "apAuthorizeUrl": "https://savvycal.com/oauth/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Scheduling tool that lets invitees overlay their calendar when picking a time.",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-savvycal",
+    "apPiece": "savvycal",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/savvycal",
+    "apTokenUrl": "https://savvycal.com/oauth/token",
+    "apVersion": "0.2.3",
+    "appModules": "Calendar; Mailboxes; Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Event; Toggle Scheduling Link; Duplicate Scheduling Link",
+    "canDelete": "Cancel Event; Delete Scheduling Link",
+    "canRead": "Get Event; List Events; Find Events by Attendee Email; List Scheduling Links; Get Scheduling Link; Get Available Slots; List Workflows; Get Workflow Rules; Get Current User",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Event; New Poll Response; Workflow Action Triggered",
+    "howToGetClient": "SavvyCal: Settings > Developers > Create an app (OAuth applications).",
+    "icon": "https://cdn.activepieces.com/pieces/savvycal.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Books a meeting on a scheduling link at a specific time slot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team, Scheduling Link*, Start Time*, End Time*, Attendee Name*, Attendee Email*, Time Zone*, Phone Number, Custom Fields, Metadata",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancels a scheduled meeting in SavvyCal.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Event ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Cancel Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the details of a specific scheduled meeting by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Event ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns a list of scheduled meetings from your SavvyCal account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "State, Start After, Start Before, Team, Scheduling Links, Maximum Results",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Events"
+      },
+      {
+        "dataType": "Email",
+        "description": "Returns all events where the attendee's email matches the given address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Attendee Email*, Start After, Start Before",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Events by Attendee Email"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Returns all scheduling links configured in your SavvyCal account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Scheduling Links"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieves the details of a specific scheduling link by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Scheduling Link*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Scheduling Link"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Returns available time slots for booking on a scheduling link. Useful for displaying availability or for picking a slot before calling Create Event.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Scheduling Link*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Available Slots"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Switches a scheduling link between active and disabled states.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team, Scheduling Link*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Toggle Scheduling Link"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Creates a copy of an existing scheduling link.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team, Scheduling Link*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Duplicate Scheduling Link"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Permanently deletes a scheduling link from your SavvyCal account.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Team, Scheduling Link*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete Scheduling Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns all workflows configured in your SavvyCal account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Workflows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns the rules configured for a specific workflow.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workflow*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Workflow Rules"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves the profile of the currently authenticated SavvyCal user.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a SavvyCal event occurs. Select one or more event types, or leave empty to trigger on all types.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Event"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when a poll response is created or updated in SavvyCal.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Poll Response"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a workflow action is triggered in SavvyCal.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Workflow Action Triggered"
+      }
+    ],
+    "keySource": "https://savvycal.com",
+    "listPulls": "Events; Events by Attendee Email; Scheduling Links; Workflows",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Event; Scheduling Link; Available Slots; Workflow Rules; Current User",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://docs.savvycal.com/developers/authentication",
+    "setupInstructions": [
+      "To get your SavvyCal API token: 1. Log in to your SavvyCal account at https://savvycal.com 2. Go to **Settings > Developers** 3. Under **Personal Tokens**, click **Create a token** 4. Give it a name, then click the **...** menu next to it to view the token 5. Copy the **Private Key** (starts with `pt_secret_`) \u2014 not the Public Key **Note:** Keep this token secret \u2014 it gives full access to your SavvyCal account. Personal Access Token: Your SavvyCal Personal Access Token (Private Key)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "Personal Access Token*",
+    "whatItDoes": "SavvyCal is a scheduling tool where invitees see their own calendar overlaid while booking."
+  }
+}

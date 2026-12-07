@@ -1,0 +1,72 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "gotify",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Gotify",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Self-hosted push notification service",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-gotify",
+    "apPiece": "gotify",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/gotify",
+    "apVersion": "0.5.3",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "To connect Gotify: 1. Log in to your Gotify web UI. 2. Open **Apps**, create an application (or pick one) and copy its token into **App Token**. It is used to send notifications. 3. Optional: open **Clients**, create a client and copy its token into **Client Token**. It is needed to read and delete messages and to manage applications.",
+        "label": "Server URL"
+      },
+      {
+        "help": "The address of your Gotify server, e.g. https://gotify.example.com",
+        "label": "App Token"
+      },
+      {
+        "help": "Token of a Gotify application. Used to send notifications.",
+        "label": "Client Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Notification",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/gotify.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a push notification through your Gotify server.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Message*, Priority, Render as Markdown, Click URL, Big Image URL",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Send Notification"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a request to any Gotify API endpoint with the Client Token.",
+        "direction": "Either way (any API request)",
+        "fields": "Path*, Method*, Query Parameters, Body",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://gotify.example.com",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To connect Gotify: 1. Log in to your Gotify web UI. 2. Open **Apps**, create an application (or pick one) and copy its token into **App Token**. It is used to send notifications. 3. Optional: open **Clients**, create a client and copy its token into **Client Token**. It is needed to read and delete messages and to manage applications. Server URL: The address of your Gotify server, e.g. https://gotify.example.com App Token: Token of a Gotify application. Used to send notifications. Client Token: Token of a Gotify client. Needed to read or delete messages and manage applications."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Server URL*, App Token*, Client Token",
+    "whatItDoes": "Gotify is a self-hosted push-notification server."
+  }
+}

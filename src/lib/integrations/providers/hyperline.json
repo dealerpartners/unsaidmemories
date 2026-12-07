@@ -1,0 +1,80 @@
+{
+  "api_base_url": "https://${connectionConfig.environment}",
+  "category": "other",
+  "code": "hyperline",
+  "docs_url": "https://nango.dev/docs/api-integrations/hyperline",
+  "is_enabled": true,
+  "name": "Hyperline",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.environment}",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "API_KEY",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environment}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Hyperline API key (prod_ for production, test_ for sandbox).",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/companies",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://app.hyperline.co/app/settings/api",
+    "loginType": "API key",
+    "nango": "hyperline",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/hyperline",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Hyperline, you need:",
+      "1. Environment \u2014 the Hyperline API host: production or sandbox (test mode).",
+      "2. API Key \u2014 a Hyperline API key for that environment.",
+      "This guide will show you how to get them.",
+      "Prerequisites",
+      "- A Hyperline account with admin access. Only Hyperline admins can create API keys.",
+      "Step 1: Choose  environment",
+      "Hyperline has separate production and sandbox environments. Select the one  API key belongs to:",
+      "| Environment | Key prefix | Value to select |",
+      "|-------------|------------|-----------------|",
+      "| Production | prod_ | api.hyperline.co |",
+      "| Sandbox (test mode) | test_ | sandbox.api.hyperline.co |",
+      "A sandbox key only works with sandbox.api.hyperline.co, and a production key only with api.hyperline.co.",
+      "Step 2: Create an API key",
+      "1. Sign in to Hyperline as an admin. For a sandbox key, switch  account to test mode first.",
+      "2. Go to Settings, section API (https://app.hyperline.co/app/settings/api).",
+      "3. Click + New API key.",
+      "4. Enter a name for the key and select its scopes. In most cases you need read/write access.",
+      "5. Copy the key and store it somewhere safe. You won't be able to see it again in Hyperline.",
+      "Production keys start with prod_ and sandbox keys with test_. See Authentication (https://docs.hyperline.co/developers/authentication) for details.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Hyperline.",
+      "2. Select  Environment and enter  API Key in the designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Hyperline."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/hyperline/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Environment",
+    "whatItDoes": "Hyperline is billing and invoicing software for SaaS companies."
+  }
+}

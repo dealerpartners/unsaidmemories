@@ -1,0 +1,288 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "maileroo",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Maileroo",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Communication",
+    "apDescription": "Email Delivery Service with Real-Time Analytics and Reporting",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-maileroo",
+    "apPiece": "maileroo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/maileroo",
+    "apVersion": "0.3.1",
+    "appModules": "CRM & Contacts > Parties (data check); Mailboxes",
+    "authFields": [
+      {
+        "help": "Leave unset to use the account setting.",
+        "label": "Type"
+      },
+      {
+        "help": "Match a specific message ID.",
+        "label": "API Key"
+      },
+      {
+        "help": "Match a reference ID returned by a send action.",
+        "label": "Open/Click Tracking"
+      },
+      {
+        "help": "Match the subject.",
+        "label": "Message ID"
+      },
+      {
+        "help": "Match the sender address.",
+        "label": "Reference ID"
+      },
+      {
+        "help": "Match the recipient address.",
+        "label": "Subject"
+      },
+      {
+        "help": "Filter by event type.",
+        "label": "Sender"
+      },
+      {
+        "help": "Newest first by default.",
+        "label": "Recipient"
+      },
+      {
+        "help": "Only events at or after this Unix timestamp.",
+        "label": "Event Type"
+      },
+      {
+        "help": "Only events at or before this Unix timestamp.",
+        "label": "Sort Order"
+      },
+      {
+        "help": "Page number, starting at 1.",
+        "label": "From (Unix Timestamp)"
+      },
+      {
+        "help": "Sends an email using the Maileroo API.",
+        "label": "To (Unix Timestamp)"
+      },
+      {
+        "help": "Sends a custom email through Maileroo with inline subject and body content (plain text or HTML), optionally with CC/BCC, reply-to, file attachments, and open/click tracking. Choose this to compose and deliver a one-off message; use the template action instead when the body comes from a saved Maileroo template. The sender address must belong to a verified domain, and the content type prop must match whether the content is plain or HTML. Not idempotent: each call dispatches a new email.",
+        "label": "Page"
+      },
+      {
+        "help": "Sender email address. Must be from a verified domain.",
+        "label": "Send Email"
+      },
+      {
+        "help": "Sender display name.",
+        "label": "From Email"
+      },
+      {
+        "help": "Recipient email addresses.",
+        "label": "From Name"
+      },
+      {
+        "help": "Email subject (max 255 characters).",
+        "label": "To"
+      },
+      {
+        "help": "Carbon copy recipients.",
+        "label": "Subject"
+      },
+      {
+        "help": "Blind carbon copy recipients.",
+        "label": "CC"
+      },
+      {
+        "help": "Email address to receive replies.",
+        "label": "BCC"
+      },
+      {
+        "help": "HTML is only allowed if you selected HTML as type",
+        "label": "Reply To"
+      },
+      {
+        "help": "Enable open and click tracking. Defaults to account settings if not specified.",
+        "label": "Content Type"
+      },
+      {
+        "help": "Verifies an email address.",
+        "label": "Content"
+      },
+      {
+        "help": "Checks the validity and deliverability of a single email address via Maileroo verification service. Use it to validate an address before sending or to clean a contact list. Takes one email string as input; it is a read-only lookup that sends no mail, so repeating the call with the same address is safe and idempotent.",
+        "label": "Attachments"
+      },
+      {
+        "help": "Email to verify",
+        "label": "File"
+      },
+      {
+        "help": "Gets a domain with its DNS records, settings and statistics.",
+        "label": "Enable Tracking"
+      },
+      {
+        "help": "Returns one domain with the DKIM, SPF, DMARC, MX and tracking DNS records to configure, verification status, tracking settings and sending statistics. Get the domain_id from maileroo_list_domains. Requires an Account Key connection.",
+        "label": "Verify Email"
+      },
+      {
+        "help": "Numeric domain ID. Get it from maileroo_list_domains.",
+        "label": "Email"
+      },
+      {
+        "help": "Sends or schedules a single email with HTML and/or plain text content.",
+        "label": "Get Domain"
+      },
+      {
+        "help": "Sends one email, or schedules it with Scheduled At, and returns its reference ID. Supports HTML and plain text, CC, BCC, reply-to, tags, custom headers and tracking. Use maileroo_send_bulk_emails for many personalized recipients. The From address must be on a verified domain; needs a Sending Key connection. Cancel a scheduled send with maileroo_delete_scheduled_email. Not idempotent: each call sends a new email.",
+        "label": "Domain ID"
+      },
+      {
+        "help": "Sender address on a verified domain.",
+        "label": "Send Email"
+      },
+      {
+        "help": "Sender display name.",
+        "label": "From Email"
+      },
+      {
+        "help": "Recipient email addresses.",
+        "label": "From Name"
+      },
+      {
+        "help": "Subject, at most 255 characters.",
+        "label": "To"
+      },
+      {
+        "help": "HTML content. Provide HTML, plain text, or both.",
+        "label": "Subject"
+      },
+      {
+        "help": "Plain text content. Generated from the HTML when omitted.",
+        "label": "HTML Body"
+      },
+      {
+        "help": "Carbon copy addresses.",
+        "label": "Plain Text Body"
+      },
+      {
+        "help": "Blind carbon copy addresses.",
+        "label": "CC"
+      },
+      {
+        "help": "Address that receives replies.",
+        "label": "BCC"
+      },
+      {
+        "help": "Key-value tags for categorizing the email, as a JSON object.",
+        "label": "Reply To"
+      },
+      {
+        "help": "Custom email headers as a JSON object.",
+        "label": "Tags"
+      },
+      {
+        "help": "RFC 3339 timestamp such as 2026-12-01T09:00:00Z, or natural language such as \"in 2 hours\".",
+        "label": "Custom Headers"
+      },
+      {
+        "help": "Optional 24-character hexadecimal ID for tracking. Generated when omitted.",
+        "label": "Scheduled At"
+      },
+      {
+        "help": "Gets a template with its HTML and plain text.",
+        "label": "Reference ID"
+      },
+      {
+        "help": "Returns one template including its HTML and plain-text content. Get the template ID from maileroo_list_templates. Requires an Account Key connection.",
+        "label": "Get Template"
+      },
+      {
+        "help": "Template ID from maileroo_list_templates.",
+        "label": "Template ID"
+      },
+      {
+        "help": "Lists the account's domains with basic statistics.",
+        "label": "List Domains"
+      },
+      {
+        "help": "Lists domains with their ID, name, DNS verification status and delivered, bounced, opened and clicked counts; this is the source of the domain_id used by every domain action. Supports search by name, sorting and paging. Requires an Account Key connection.",
+        "label": "Search"
+      },
+      {
+        "help": "Filter domains by name.",
+        "label": "Page"
+      },
+      {
+        "help": "Page number, starting at 1.",
+        "label": "Per Page"
+      },
+      {
+        "help": "Items per page (10 to 100).",
+        "label": "Sort By"
+      },
+      {
+        "help": "Field to sort by.",
+        "label": "Sort Direction"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Email; Send Email using Template",
+    "canRead": "Verify Email",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/maileroo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Sends an email using the Maileroo API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Email*, From Name, To*, Subject*, CC, BCC, Reply To, Content Type*, Content*, Attachments, Enable Tracking",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sends an email from an existing template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Email*, From Name, To*, Subject*, Template ID*, Template Data, CC, BCC, Reply To, Attachments, Enable Tracking",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email using Template"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verifies an email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Verify Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.maileroo.com/domains",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Verify Email",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "For Sending API key, follow these steps: 1. Navigate to [Domains](https://app.maileroo.com/domains). 2. Click on the domain you want to use. 3. Click on the **Create sending key** under the API section. 4. Click **New Sending Key**. 5. Copy the key under the **Sending Key** column. For Account API key (used by the actions that manage domains, templates, suppressions, logs and statistics), create a key with the scopes you need in your Maileroo account settings. For Verification API key, follow these steps: 1. Navigate to [Verification API](https://app.maileroo.com/verifications). 2. Copy the key under the **Verification API** section. Type: API Key:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Type*, API Key*",
+    "whatItDoes": "Maileroo is a transactional email-delivery service with analytics."
+  }
+}

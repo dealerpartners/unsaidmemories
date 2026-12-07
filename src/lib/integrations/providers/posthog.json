@@ -1,0 +1,153 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "posthog",
+  "docs_url": "https://nango.dev/docs/api-integrations/posthog",
+  "is_enabled": true,
+  "name": "PostHog",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Data",
+    "apDescription": "Open-source product analytics",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-posthog",
+    "apPiece": "posthog",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/posthog",
+    "apVersion": "0.7.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Connect your PostHog account. **Personal API Key**: Go to PostHog \u2192 Settings \u2192 Personal API Keys \u2192 Create personal API key. **Project ID**: Found in the URL when viewing your project: \\`/project/{id}/\\` **API Host**: The base URL for private API calls. - US Cloud (default): \\`https://us.posthog.com\\` - EU Cloud: \\`https://eu.posthog.com\\` - Self-hosted: your instance URL (e.g. \\`https://posthog.mycompany.com\\`) **Ingestion Host**: The base URL for event capture. - US Cloud (default): \\`https://us.i.posthog.com\\` - EU Cloud: \\`https://eu.i.posthog.com\\` - Self-hosted: same as your API Host",
+        "label": "Personal API Key"
+      },
+      {
+        "help": "Your PostHog personal API key",
+        "label": "Project ID"
+      },
+      {
+        "help": "Your PostHog project ID (found in project settings URL)",
+        "label": "API Host"
+      },
+      {
+        "help": "Base URL for private API calls (default: https://us.posthog.com)",
+        "label": "Ingestion Host"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Capture Event; Create Project",
+    "canRead": "Get Feature Flags; List Persons",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.posthog.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your PostHog cloud account.",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Subdomain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your PostHog account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Event",
+    "howToGetClient": "Follow the Nango setup guide; PostHog OAuth app registration is via PostHog (see guide).",
+    "icon": "https://cdn.activepieces.com/pieces/posthog.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Capture a custom event in PostHog",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event Name*, Distinct ID*, Properties, Timestamp, Event UUID",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Capture Event"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new PostHog project in your organization",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Project Name*, Anonymize IPs",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all feature flags in your PostHog project",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Feature Flags"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a list of identified users in your PostHog project",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Search",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Persons"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new event is captured in PostHog",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Event"
+      }
+    ],
+    "keySource": "https://us.posthog.com",
+    "listPulls": "Feature Flags; Persons",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "posthog-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/posthog-oauth/callback",
+    "registerPortal": "https://posthog.com/docs/api",
+    "setupInstructions": [
+      "Connect your PostHog account. **Personal API Key**: Go to PostHog \u2192 Settings \u2192 Personal API Keys \u2192 Create personal API key. **Project ID**: Found in the URL when viewing your project: `/project/{id}/` **API Host**: The base URL for private API calls. - US Cloud (default): `https://us.posthog.com` - EU Cloud: `https://eu.posthog.com` - Self-hosted: your instance URL (e.g. `https://posthog.mycompany.com`) **Ingestion Host**: The base URL for event capture. - US Cloud (default): `https://us.i.posthog.com` - EU Cloud: `https://eu.i.posthog.com` - Self-hosted: same as your API Host Personal API Key: Your PostHog personal API key Project ID: Your PostHog project ID (found in project settings URL) API Host: Base URL for private API calls (default: https://us.posthog.com) Ingestion Host: Base URL for event capture (default: https://us.i.posthog.com)"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/posthog-oauth/how-to-register-your-own-posthog-oauth-api-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Personal API Key*, Project ID*, API Host, Ingestion Host",
+    "whatItDoes": "PostHog is open-source product analytics with session recording and feature flags."
+  }
+}

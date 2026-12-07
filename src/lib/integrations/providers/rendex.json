@@ -1,0 +1,185 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "rendex",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Rendex",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Documents & Files",
+    "apDescription": "Render HTML, a URL or Markdown to an image or PDF, extract page content, create render links and branded documents, and watch web pages for changes.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-rendex",
+    "apPiece": "rendex",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/rendex",
+    "apVersion": "0.2.0",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library",
+    "authFields": [
+      {
+        "help": "Your Rendex API key (it starts with rdx_). Sign in at rendex.dev, open the dashboard and copy a key under API Keys. The free plan includes 100 renders per month.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Render Link; Create Branded Document; Create Watch; Update Watch; Run Watch Check Now",
+    "canDelete": "Delete Watch",
+    "canRead": "Render to Image; Extract Page Content; Get Account Usage; List Watches; Get Watch; Test Watch Settings; List Watch Runs",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "Watch Detected a Change",
+    "icon": "https://cdn.activepieces.com/pieces/rendex.png",
+    "integrationPoints": [
+      {
+        "dataType": "Image / video / audio",
+        "description": "Render raw HTML, a URL, or Markdown to an image (PNG, JPEG, WebP) or a PDF.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source*, Content*, Format, Full Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Render to Image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a signed, cached image URL that renders a URL, HTML or Markdown when it is opened, for emails, og:image tags or embeds.",
+        "direction": "Your app -> service (writes)",
+        "fields": "URL, HTML, Markdown, Template Data, Format, Width, Height, Full Page, Element Selector, Device, Wait Until, Timeout (seconds), Hide Cookie Banners, Hide Elements, Expires In (seconds)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Render Link"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Load a web page in a real browser and return its main content as Markdown, JSON or HTML, with title and excerpt.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Format, Device, Wait Until, Timeout (seconds), Hide Cookie Banners, Hide Elements",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Page Content"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Turn Markdown or HTML into a branded PDF and/or PNG with your logo, colour, header and footer, and get hosted links. Rendex offers no wait option here, so this call can fail with HTTP 408 TIMEOUT on the vendor side; if it does, use Render Screenshot with Format PDF and Wait Until Load event instead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content*, Content Format, Output Formats, Logo URL, Accent Colour, Font, Header, Footer, Page Size, Orientation, Template Data, Expires In (seconds)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Branded Document"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get your Rendex plan, credits used and remaining this month, and your per-minute rate limit.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Usage"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List your website change watches, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Watches"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get one website change watch with its settings, status and last check.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Watch*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Watch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Start monitoring a web page for visual or text changes on a schedule.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Page URL*, Name, Check Interval (minutes), Alert Email, Webhook URL, Create Paused, AI Summary, Change Detection, Threshold, Full Page, Element Selector, Device, Dark Mode, Hide Elements, Ignore Text, Wait Until, Delay (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Watch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Dry-run watch settings on a page to see whether it can be captured, without creating a watch.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page URL*, Change Detection, Threshold, Full Page, Element Selector, Device, Dark Mode, Hide Elements, Ignore Text, Wait Until, Delay (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Test Watch Settings"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change, pause or resume a website change watch. Fields you leave empty stay as they are.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Watch*, Paused, Page URL, Name, Clear Name, Check Interval (minutes), Alert Email, Clear Alert Email, Webhook URL, Clear Webhook URL, AI Summary, Change Detection, Threshold, Full Page, Element Selector, Device, Dark Mode, Hide Elements, Ignore Text, Wait Until, Delay (ms), Clear Element Selector, Clear Hide Elements, Clear Ignore Text",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Watch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a website change watch and its check history.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Watch*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Watch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Queue an immediate check of a website change watch, outside its schedule.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Watch*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Run Watch Check Now"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the checks of a website change watch, newest first, with what changed.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Watch*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Watch Runs"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a Rendex watch finishes a check that found a change (or, optionally, any finished or failed check).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Watch Detected a Change"
+      }
+    ],
+    "listPulls": "Watches; Watch Runs",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Render to Image; Extract Page Content; Account Usage; Watch; Test Watch Settings",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Rendex API key (it starts with rdx_). Sign in at rendex.dev, open the dashboard and copy a key under API Keys. The free plan includes 100 renders per month."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Rendex renders HTML, URLs, or Markdown into images and PDFs."
+  }
+}

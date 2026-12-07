@@ -1,0 +1,297 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "whatsapp",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "WhatsApp",
+  "notes": {
+    "actionsCount": "22",
+    "apCategory": "Communication",
+    "apDescription": "Send text, media and template messages from your WhatsApp Business number.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-whatsapp",
+    "apPiece": "whatsapp",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/whatsapp",
+    "apVersion": "1.0.1",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Permanent token of a System User with access to the app.",
+        "label": "System User Access Token"
+      },
+      {
+        "help": "Found under WhatsApp > API Setup in your Meta app.",
+        "label": "Business Account ID"
+      },
+      {
+        "help": "Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored.",
+        "label": "App Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Message; Send Media; Send Template Message; Send Interactive Buttons; Send Interactive List; Send Interactive CTA URL; Send Location; Send Contact; Send Reaction; Mark Message As Read; Upload Media; Create Message Template; Edit Message Template; Update Business Profile",
+    "canDelete": "Delete Media; Delete Message Template",
+    "canRead": "Get Media URL; Download Media; List Message Templates; List Phone Numbers; Get Phone Number; Get Business Profile",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "New Incoming Message; New Message Reaction; Message Status Updated; Template Status Updated",
+    "icon": "https://cdn.activepieces.com/pieces/whatsapp.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a text message through WhatsApp",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send an image, video, audio, document or sticker by URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Media Type*, Media URL*, Caption, Filename",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Media"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Send an approved template, filling in its placeholders.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Template*, Template Fields*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send Template Message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a message with up to three quick-reply buttons.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Body*, Buttons*, Header Type, Header Text, Header Media URL, Footer, Reply To Message ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Interactive Buttons"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a message that opens a menu of up to ten selectable rows.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Body*, Button Text*, Section Title*, Rows*, Header Text, Footer, Reply To Message ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Interactive List"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Sends a message with a single button that opens a web link.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Body*, Button Text*, Button URL*, Header Type, Header Text, Header Media URL, Footer, Reply To Message ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Send Interactive CTA URL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a map pin for a latitude and longitude.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Latitude*, Longitude*, Location Name, Address, Reply To Message ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Location"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sends a contact card the recipient can save.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Full Name*, First Name, Last Name, Phone Numbers, Emails, Company, Job Title, Website, Reply To Message ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Send Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Reacts to a message with an emoji, or removes an existing reaction.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, To*, Message ID*, Emoji",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Reaction"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Shows the sender blue ticks for a received message, optionally with a typing indicator.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, Message ID*, Show Typing Indicator",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Mark Message As Read"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file to WhatsApp and returns a media ID you can send.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, File*, File Type*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Media"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Looks up a media ID and returns its download URL and metadata.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Media ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Media URL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Downloads a received media file so later steps can use it.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Media ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Download Media"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an uploaded media file from WhatsApp.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Media ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Media"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lists the message templates on the business account, optionally filtered by status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Limit",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Message Templates"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Submits a new message template for Meta review.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Language*, Category*, Components*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message Template"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Replaces the components of an existing template and resubmits it for review.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template*, Components*, Category",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Edit Message Template"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Deletes a message template from the business account.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Template*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Message Template"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the phone numbers registered on the business account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Phone Numbers"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Returns the details and health of one business phone number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Phone Number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Phone Number"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns the public business profile shown for a phone number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Phone Number*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Business Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates the public business profile for a phone number. Empty fields are left unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Phone Number*, About, Address, Description, Email, Websites, Vertical",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Update Business Profile"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a customer sends your business number a message.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Incoming Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a customer reacts to one of your messages with an emoji, or removes a reaction.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message Reaction"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a message you sent is delivered, read, or fails.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Message Status Updated"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Fires when Meta approves, rejects, pauses or otherwise changes a message template.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Template Status Updated"
+      }
+    ],
+    "keySource": "https://developers.facebook.com/",
+    "listPulls": "Message Templates; Phone Numbers",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Media URL; Media; Phone Number; Business Profile",
+    "nango": "whatsapp-business",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You need the WhatsApp Business Account ID and a permanent System User access token from Meta. 1. Open [Meta for Developers](https://developers.facebook.com/) and create a **Business** app (use case **Other**). 2. Add the **WhatsApp** product to the app. 3. Go to **WhatsApp > API Setup** and copy the **WhatsApp Business Account ID**. 4. In [Meta Business Manager](https://business.facebook.com/) open **Settings > System Users**, add a system user with access to the app, and generate a permanent token with the **whatsapp_business_messaging** and **whatsapp_business_management** permissions. Optional: to have Activepieces verify that webhook deliveries really come from Meta, also paste your **App Secret** (App settings > Basic > App Secret). Triggers then reject any request that is not signed with it. System User Access Token: Permanent token of a System User with access to the app. Business Account ID: Found under WhatsApp > API Setup in your Meta app. App Secret: Optional. Your Meta app secret (App settings > Basic). When set, every webhook delivery must carry a valid X-Hub-Signature-256 or it is ignored."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/whatsapp-business/how-to-register-your-own-whatsapp-business-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "System User Access Token*, Business Account ID*, App Secret",
+    "whatItDoes": "WhatsApp Business is Meta's messaging app for businesses to message customers on WhatsApp."
+  }
+}

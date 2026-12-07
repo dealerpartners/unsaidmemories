@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "apitemplate-io",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Apitemplate Io",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Documents & Files",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-apitemplate-io",
+    "apPiece": "apitemplate-io",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/apitemplate-io",
+    "apVersion": "0.3.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Files / My library",
+    "authFields": [
+      {
+        "help": "To obtain your API key: 1. Go to https://app.apitemplate.io/. 2. Navigate to API Integration section. 3. Copy your API key. Select the region closest to your location for better performance.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Image; Create PDF From HTML; Create PDF From URL; Create PDF",
+    "canDelete": "Delete Object",
+    "canRead": "Get Account Information; List Objects",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/apitemplate-io.png",
+    "integrationPoints": [
+      {
+        "dataType": "Image / video / audio",
+        "description": "Creates an image from a template with provided data.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID*, Template Data*, Generation Delay (ms), External Reference ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Image"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a PDF from HTML.",
+        "direction": "Your app -> service (writes)",
+        "fields": "HTML Content*, CSS Styles, Data for Templating, Expiration (minutes), Page Size, Page Orientation, Margin Top (mm), Margin Bottom (mm), Margin Left (mm), Margin Right (mm), Print Background, Header Font Size, Display Header/Footer, Custom Header HTML, Custom Footer HTML, Scale, Wait Timeout (ms), External Reference ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create PDF From HTML"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a PDF from a webpage URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "URL*, Expiration (minutes), Page Size, Page Orientation, Margin Top (mm), Margin Bottom (mm), Margin Left (mm), Margin Right (mm), Print Background, Header Font Size, Display Header/Footer, Custom Header HTML, Custom Footer HTML, Scale, Wait Timeout (ms), Wait for Selector, Viewport Width, Viewport Height, Full Page, External Reference ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create PDF From URL"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a PDF from a template with provided data.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template ID*, Template Data*, Expiration (minutes), Generation Delay (ms), External Reference ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create PDF"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a generated PDF or image by its transaction reference or object ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Transaction Reference",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Object"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves account information including usage statistics and account details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Information"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a list of generated PDFs and images with optional filtering",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset, Template ID, Transaction Reference, Date From, Date To, Meta Filter",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Objects"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.apitemplate.io/",
+    "listPulls": "Objects",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Account Information",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your API key: 1. Go to https://app.apitemplate.io/. 2. Navigate to API Integration section. 3. Copy your API key. Select the region closest to your location for better performance. Region: Select your preferred API region for better performance API Key: Your APITemplate.io API key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Region*, API Key*",
+    "whatItDoes": "APITemplate.io generates PDFs and images (invoices, certificates, social graphics) from reusable templates."
+  }
+}

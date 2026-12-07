@@ -1,0 +1,226 @@
+{
+  "api_base_url": "https://app.dynamicmockups.com/api",
+  "category": "other",
+  "code": "dynamic-mockups",
+  "docs_url": "https://nango.dev/docs/api-integrations/dynamic-mockups",
+  "is_enabled": true,
+  "name": "Dynamic Mockups",
+  "notes": {
+    "actionsCount": 13,
+    "apiBaseUrl": "https://app.dynamicmockups.com/api",
+    "appModules": "Catalog & Design > Studio / My library; Catalog & Design > Products / Listings / SKUs",
+    "auth_mode": "API_KEY",
+    "canCreate": "File / document; Product / inventory",
+    "canDelete": "File / document",
+    "canRead": "Design / mockup; Product / inventory; Record native to this service",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.dynamicmockups.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key from your Dynamic Mockups account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/mockups",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "catalogs; collections; mockups",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/dynamic-mockups.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new collection to group mockups for bulk/collection-based rendering.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-collection"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a previously-uploaded PSD file, optionally cascading to delete any mockup(s) that were created from it.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-psd"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get full details (including available decoration locations) for one POD product, for use with create-mock-anything's product.decorations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-mock-anything-product"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Poll the status of an async MockAnything AI mockup-creation task.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-mock-anything-status"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Get a single mockup template by uuid.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-mockup"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Poll the status of an async MotionMockups video-generation request.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-motion-mockup-status"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List catalogs (top-level containers that scope mockups/collections; every workspace has at least a Default catalog).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-catalogs"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List collections (named groupings of mockups, e.g. for bulk/collection rendering) in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-collections"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List available AI generation styles for MockAnything, optionally filtered by model.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-mock-anything-styles"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List mockup templates (both classic PSD-based and MockAnything AI-generated) in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-mockups"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List available image-to-video AI models with their supported durations, aspect ratios, and credit costs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-motion-mockup-models"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Search the built-in print-on-demand (POD) product catalog usable with MockAnything AI generation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "search-mock-anything-products"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a Photoshop (.psd) file by URL, optionally creating a usable mockup template from it in the same call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-psd"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync catalogs (top-level containers scoping mockups/collections) in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "catalogs"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync collections (named groupings of mockups) in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "collections"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Sync mockup templates (both classic PSD-based and MockAnything AI-generated) in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "mockups"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "dynamic-mockups",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/dynamic-mockups",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Dynamic Mockups, you need:",
+      "1. API Key \u2014 A key that grants Nango permission to interact with the Dynamic Mockups API.",
+      "This guide will walk you through generating  API key in Dynamic Mockups.",
+      "Prerequisites",
+      "- A Dynamic Mockups account. You can create one for free.",
+      "Step 1: Generating  API key",
+      "1. Log in to Dynamic Mockups, then go to https://app.dynamicmockups.com/?settings=api-integration.",
+      "2. Click + Create API Key.",
+      "3. Enter a name for the key and confirm.",
+      "4. Copy the generated key, formatted as : (e.g. 375e11d6-b18f-40eb-b4ab-bc6c85abfb48:...).",
+      "Treat this key as a password: never put it in source code, URLs, logs, or client-side applications.",
+      "Step 2: Enter  API key in the Connect UI",
+      "Once you have  API key:",
+      "1. Open the form where you need to authenticate with Dynamic Mockups.",
+      "2. Enter  API Key in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Dynamic Mockups."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/dynamic-mockups/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "userFields": "API Key",
+    "whatItDoes": "Dynamic Mockups generates product mockup images."
+  }
+}

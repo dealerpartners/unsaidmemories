@@ -1,0 +1,149 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "postiz",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Postiz",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Open-source social media scheduling tool supporting 30+ platforms",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-postiz",
+    "apPiece": "postiz",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/postiz",
+    "apVersion": "0.1.3",
+    "appModules": "Calendar; Dashboard & Analytics / Reports; Files / My library; Mailboxes / Messages; Marketing & Social",
+    "authFields": [
+      {
+        "help": "The API base URL. Use `https://api.postiz.com/public/v1` for Postiz Cloud, or `https://your-domain.com/api/public/v1` for self-hosted instances.",
+        "label": "Postiz Connection"
+      },
+      {
+        "help": "To get your API key: 1. Log in to your Postiz dashboard 2. Go to **Settings > Developers > Public API** 3. Generate a new API key and copy it",
+        "label": "Base URL"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Post; Upload File from URL",
+    "canDelete": "Delete Post",
+    "canRead": "List Posts; List Channels; Find Available Slot; Get Platform Analytics; Get Post Analytics",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Published Post",
+    "icon": "https://cdn.activepieces.com/pieces/postiz.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Create or schedule a post on one or more connected channels",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post Type*, Publish Date, Channel*, Content*, Media Paths, Shorten Links, Settings",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieve posts within a date range",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date*, End Date*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Posts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a post and all other posts in the same group",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Post"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List all connected social media channels in your organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Channels"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Find the next available posting time slot for a connected channel",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Channel*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Available Slot"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve analytics (followers, impressions, engagement) for a connected channel",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Channel*, Lookback Days*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Platform Analytics"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieve analytics (likes, comments, shares, impressions) for a specific published post",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*, Lookback Days*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Analytics"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a media file from a URL to Postiz. Returns the file path to use when creating posts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File URL*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File from URL"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is published in Postiz",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Published Post"
+      }
+    ],
+    "keySource": "https://api.postiz.com/public/v1",
+    "listPulls": "Posts; Channels",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Available Slot; Platform Analytics; Post Analytics",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Base URL: The API base URL. Use `https://api.postiz.com/public/v1` for Postiz Cloud, or `https://your-domain.com/api/public/v1` for self-hosted instances. API Key: To get your API key: 1. Log in to your Postiz dashboard 2. Go to **Settings > Developers > Public API** 3. Generate a new API key and copy it"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Base URL*, API Key*",
+    "whatItDoes": "Postiz is an open-source social media scheduler for 30+ platforms."
+  }
+}

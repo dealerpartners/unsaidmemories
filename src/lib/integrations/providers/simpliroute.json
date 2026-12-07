@@ -1,0 +1,364 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "simpliroute",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Simpliroute",
+  "notes": {
+    "actionsCount": "35",
+    "apCategory": "Operations",
+    "apDescription": "Connect with SimpliRoute, the last-mile delivery optimization platform. Manage clients, vehicles, visits, routes, and optimize your delivery operations.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-simpliroute",
+    "apPiece": "simpliroute",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/simpliroute",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Marketing & Social / CRM & Contacts Segments; Operations & Orders (shipping); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your SimpliRoute API token. You can find this in your SimpliRoute account settings under API section.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Clients; Bulk Delete Clients; Create Client Custom Property; Create Vehicle; Create Visits; Update Visit (Partial); Update Visit (Complete); Add Visit Items; Create Route; Create an empty plan; Create User; Update User",
+    "canDelete": "Delete Vehicle; Delete Visit; Delete Route",
+    "canRead": "Get Account Details; Get Clients; Get Vehicles; Get Vehicle; Get Visits; Get Visit; Get Routes; Get Route; Get Plans; Get vehicles with routes on date; Get Visit Detail; Get Drivers; Get User; Get Skills; Get Observations; Get Tags; Get Zones; Get Fleets; Get Sellers",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/simpliroute.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Returns account information of the authenticated user via API token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Details"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves the list of clients associated with the account. Can filter by client key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Key*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Clients"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create one or multiple new clients in the account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Clients*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Clients"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete multiple clients in a single call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "IDs*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Bulk Delete Clients"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new custom attribute for clients.",
+        "direction": "Your app -> service (writes)",
+        "fields": "label*, type*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Client Custom Property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of vehicles registered in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Vehicles"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Register a new vehicle in the account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "name*, capacity*, default_driver, location_start_address*, location_start_latitude*, location_start_longitude*, location_end_address*, location_end_latitude*, location_end_longitude*, skills, capacity2, capacity3, cost, shift_start, shift_end, reference_id, license_plate, min_load, min_load_2, min_load_3, max_visit, max_time, rest_time_start, rest_time_end, rest_time_duration",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Vehicle"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve information of a specific vehicle.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "vehicle_id*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Vehicle"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a vehicle by its ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "vehicle_id*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Delete Vehicle"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve all registered visits. Can be filtered by planned visit date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "planned_date*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Visits"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Create visits. Multiple visits can be created in a single request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "visits*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Visits"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Retrieve details of a specific visit by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "visit_id*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Visit"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Partially update fields of an existing visit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "visit_id*, title, address, load, load_2, load_3, duration, contact_name, contact_phone, notes, planned_date",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Update Visit (Partial)"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Completely update an existing visit with all fields.",
+        "direction": "Your app -> service (writes)",
+        "fields": "visit_id*, title*, address*, latitude, longitude, load, load_2, load_3, duration, contact_name, contact_phone, notes, planned_date*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Update Visit (Complete)"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Delete a visit by its ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "visit_id*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Delete Visit"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Add items to an existing visit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "visit_id*, items*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Add Visit Items"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Retrieve the list of existing routes.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "planned_date*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Routes"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Create a new route manually by assigning vehicle, driver and date.",
+        "direction": "Your app -> service (writes)",
+        "fields": "vehicle*, driver*, planned_date*, estimated_time_start*, estimated_time_end*, location_start_address*, location_start_latitude*, location_start_longitude*, location_end_address*, location_end_latitude*, location_end_longitude*, plan*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create Route"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Retrieve details of a specific route.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "route_id*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Route"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Delete a route by its ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "route_id*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Delete Route"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of saved routing plans (executions).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "date*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Plans"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an empty plan (execution) without routes (reserve a planning day).",
+        "direction": "Your app -> service (writes)",
+        "fields": "name*, start_date*, end_date*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Create an empty plan"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Returns the vehicles that have planned routes on the indicated date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "planned_date*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get vehicles with routes on date"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get detailed information about a specific visit.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "visit_id*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Visit Detail"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Retrieve the list of drivers registered in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Drivers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create new user/driver in the account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "username*, name, phone, email, is_admin, password*, is_driver*, is_router_jr, is_router, is_monitor, is_coordinator",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve information of a specific user by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "user_id*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update information of an existing user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "user_id*, username*, name*, phone, email, is_admin, password, is_driver, is_router_jr, is_router, is_monitor, is_coordinator",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of skills available in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Skills"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of observations available in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Observations"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve the list of tags available in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Tags"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of zones available in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Zones"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of fleets available in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Fleets"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the list of sellers available in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Sellers"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Clients; Vehicles; Visits; Routes; Plans; Drivers; Skills; Observations; Tags; Zones; Fleets; Sellers",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Account Details; Vehicle; Visit; Route; vehicles with routes on date; Visit Detail; User",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your SimpliRoute API token. You can find this in your SimpliRoute account settings under API section."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "SimpliRoute optimizes last-mile delivery routes."
+  }
+}

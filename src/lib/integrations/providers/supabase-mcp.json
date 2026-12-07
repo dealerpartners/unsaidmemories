@@ -1,0 +1,84 @@
+{
+  "api_base_url": "https://mcp.supabase.com",
+  "category": "other",
+  "code": "supabase-mcp",
+  "docs_url": "https://nango.dev/docs/api-integrations/supabase-mcp",
+  "is_enabled": true,
+  "name": "Supabase (MCP)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Supabase",
+    "apiBaseUrl": "https://mcp.supabase.com",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://mcp.supabase.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Supabase account personal access token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/mcp?project_ref=${connectionConfig.projectRef}",
+        "headers": {
+          "accept": "application/json,text/event-stream",
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/supabase-mcp.png",
+    "iconSource": "mixed",
+    "keySource": "https://supabase.com/dashboard",
+    "loginType": "API key",
+    "nango": "supabase-mcp",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/supabase-mcp",
+    "setupInstructions": [
+      "Overview",
+      "To connect Supabase (MCP) with Nango you need:",
+      "1. Project reference \u2014 The 20-character ID of  Supabase project.",
+      "2. Personal Access Token \u2014 A token from  Supabase account used to authenticate with the MCP server.",
+      "This guide walks you through finding  project reference and creating a Personal Access Token in Supabase.",
+      "Prerequisites",
+      "- A Supabase account and at least one project",
+      "Instructions:",
+      "Step 1: Finding  project reference",
+      "project reference is the 20-character ID that identifies  Supabase project:",
+      "1. Open the Supabase Dashboard (https://supabase.com/dashboard) and select  project.",
+      "2. Obtain the ID from the project URL: https://supabase.com/dashboard/project//... in  browser address bar.",
+      "Step 2: Obtaining  Personal Access Token",
+      "1. In the Supabase dashboard, open  Account preferences.",
+      "2. Go to Access tokens (https://supabase.com/dashboard/account/tokens).",
+      "3. Click Generate new token.",
+      "4. Give the token a name, and select the Expires in time and submit the form to create it.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Project reference and Personal Access Token:",
+      "1. Open the form where you need to authenticate with Supabase (MCP).",
+      "2. Enter both Project reference and Personal Access Token in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Supabase (MCP)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/supabase-mcp/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Personal Access Token, Project reference",
+    "whatItDoes": "Supabase is a hosted Postgres backend (MCP server)."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}/v4_6_release/apis/3.0 || https://${connectionConfig.subdomain}.myconnectwise.net/v4_6_release/apis/3.0",
+  "category": "other",
+  "code": "connectwise-psa",
+  "docs_url": "https://nango.dev/docs/api-integrations/connectwise-psa",
+  "is_enabled": true,
+  "name": "ConnectWise PSA",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}/v4_6_release/apis/3.0 || https://${connectionConfig.subdomain}.myconnectwise.net/v4_6_release/apis/3.0",
+    "appModules": "Support; Tasks (pinned); Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "BASIC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/v4_6_release/apis/3.0 || https://${connectionConfig.subdomain}.myconnectwise.net/v4_6_release/apis/3.0",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The ConnectWise PSA CompanyId followed by either the Public Key, Integrator Username, or MemberId",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your ConnectWise PSA private key, integrator password, or member hash",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {
+        "accept": "application/vnd.connectwise.com+json; version=${connectionConfig.apiVersion}",
+        "clientid": "${connectionConfig.clientId}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "keySource": "https://developer.connectwise.com/Products/ConnectWise_PSA/Developer_Guide#Versioning",
+    "loginType": "Username and password / API token",
+    "nango": "connectwise-psa",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/connectwise-psa",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with ConnectWise PSA, you need:",
+      "1. Hostname - The full ConnectWise PSA hostname for  tenant.",
+      "2. API Version - The API version to include in the ConnectWise PSA Accept header.",
+      "3. Client ID - The Client ID assigned to  integration.",
+      "4. Username -  Company ID followed by  public key, integrator username, or member ID.",
+      "5. Password -  private key, integrator password, or member hash.",
+      "Prerequisites",
+      "- Access to  ConnectWise PSA tenant.",
+      "- ConnectWise PSA API credentials and a Client ID.",
+      "Instructions",
+      "Step 1: Find  hostname and API version",
+      "For standard cloud tenants, use one of the full ConnectWise PSA hostnames below:",
+      "- api-na.myconnectwise.net",
+      "- api-eu.myconnectwise.net",
+      "- api-au.myconnectwise.net",
+      "If  tenant uses a custom domain, enter that hostname instead, for example cw.example.com.",
+      "Enter the hostname only, without the protocol or API path. For API version details, see Versioning (https://developer.connectwise.com/Products/ConnectWise_PSA/Developer_GuideVersioning).",
+      "Step 2: Get  Client ID and API credentials",
+      "Use the Client ID (https://developer.connectwise.com/ClientID) page to obtain  Client ID.",
+      "Then follow How to obtain  keys (https://developer.connectwise.com/Products/ConnectWise_PSA/Developer_GuideObtaining__Keys) to generate  API credentials.",
+      "ConnectWise PSA uses BASIC authentication:",
+      "- Username starts with  Company ID, followed by  public key, integrator username, or member ID.",
+      "- Password is  private key, integrator password, or member hash.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with ConnectWise PSA.",
+      "2. Enter  Hostname, API Version, Client ID, Username, and Password.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to ConnectWise PSA."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/connectwise-psa/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Username, Password, Hostname, Api version, Client ID",
+    "whatItDoes": "ConnectWise PSA is ticketing, project and billing software for IT service providers."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "billplz",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Billplz",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Finance",
+    "apDescription": "Create and manage bills and collections with Billplz API",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-billplz",
+    "apPiece": "billplz",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/billplz",
+    "apVersion": "0.0.9",
+    "appModules": "Accounting & Finance > Expenses & Bills; Catalog & Design > Products / Listings / SKUs",
+    "authFields": [
+      {
+        "help": "Enter your Billplz API Secret Key. You can find this in your Billplz account settings.",
+        "label": "API Secret Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Bill",
+    "canRead": "Get Bill",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "eventsPolled": "Get Collections",
+    "icon": "https://cdn.activepieces.com/pieces/billplz.png",
+    "integrationPoints": [
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Create a new bill within a collection",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection*, Email, Mobile Number, Recipient Name*, Amount (RM)*, Description*, Callback URL*, Due Date, Redirect URL, Send Email/SMS, Reference 1 Label, Reference 1 Value, Reference 2 Label, Reference 2 Value",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Bill"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Retrieve information about a specific bill",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bill ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Get Bill"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when there are new collections",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Collections"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Bill",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Billplz API Secret Key. You can find this in your Billplz account settings."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Secret Key",
+    "whatItDoes": "Billplz is a Malaysian online payment and billing service."
+  }
+}

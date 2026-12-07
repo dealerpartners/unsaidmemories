@@ -1,0 +1,181 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "okta",
+  "docs_url": "https://nango.dev/docs/integrations/all/okta",
+  "is_enabled": true,
+  "name": "Okta",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Technical & Automation",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-okta",
+    "apPiece": "okta",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/okta",
+    "apVersion": "0.2.1",
+    "appModules": "Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Okta organization domain (e.g., https://dev-12345.okta.com or dev-12345.okta.com)",
+        "label": "Okta Domain"
+      },
+      {
+        "help": "Your Okta API token (from Admin \u2192 Security \u2192 API \u2192 Tokens)",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create User; Activate User; Deactivate User; Suspend User; Add User to Group; Update User",
+    "canDelete": "Remove User from Group",
+    "canRead": "Find User by Email; Find Group by Name",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.subdomain}.okta.com/oauth2/v1/authorize",
+      "baseUrl": "https://${connectionConfig.subdomain}.okta.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Okta account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Okta Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.okta.com/oauth2/v1/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Event",
+    "howToGetClient": "Per-tenant: Okta Admin Console > Applications > Create App Integration > OIDC Web app; grant Okta API scopes. Multi-tenant requires Okta Integration Network (OIN) submission.",
+    "icon": "https://cdn.activepieces.com/pieces/okta.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a user without credentials and sends account creation prompt via email",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email*, Login, Mobile Phone, Send Email",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Activate a previously deactivated or pending user",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Send Email",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Activate User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deactivate (disable) a user in Okta",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Send Email",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Deactivate User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Temporarily suspend a user in Okta",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Suspend User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a user to a specific Okta group",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Group*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add User to Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove a user from an Okta group",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group*, User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove User from Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update user profile information",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, First Name, Last Name, Email, Mobile Phone, Custom Attributes",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Look up an Okta user by their email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User by Email"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search for an Okta group by name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group Name*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Group by Name"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new Okta event is generated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Event"
+      }
+    ],
+    "keySource": "https://dev-12345.okta.com",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "User by Email",
+    "nango": "okta",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/okta/callback",
+    "registerPortal": "https://developer.okta.com/docs/guides/implement-oauth-for-okta/main/",
+    "searchOnly": "Group by Name",
+    "setupInstructions": [
+      "Okta Domain: Your Okta organization domain (e.g., https://dev-12345.okta.com or dev-12345.okta.com) API Token: Your Okta API token (from Admin \u2192 Security \u2192 API \u2192 Tokens)"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/okta",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Okta Domain*, API Token*",
+    "whatItDoes": "Okta is a leading identity platform for company logins and single sign-on."
+  }
+}

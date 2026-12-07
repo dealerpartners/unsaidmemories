@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://${connectionConfig.domain}",
+  "category": "other",
+  "code": "builder-io-private",
+  "docs_url": "https://nango.dev/docs/api-integrations/builder-io-private",
+  "is_enabled": true,
+  "name": "Builder.io (Private)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.domain}",
+    "appModules": "Website / CMS",
+    "auth_mode": "API_KEY",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.domain}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The private key for your Builder.io account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v1/write/page",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://www.builder.io/c/docs/api-intro",
+    "loginType": "API key",
+    "nango": "builder-io-private",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/builder-io-private",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Builder.io (Private), you will need:",
+      "1. API Key \u2013 A private key that grants Nango permission to use Builder.io's Write API.",
+      "2. Domain \u2013 The API domain (e.g. builder.io) of the API you want to connect to.",
+      "This guide walks you through finding or creating  Private API Key and Domain in Builder.io.",
+      "Prerequisites",
+      "- You must have a registered account with Builder.io.",
+      "Instructions",
+      "Step 1: Finding  API domain",
+      "Different APIs within Builder.io use different domains. The Write API uses builder.io. For more details and the correct domain for each API, see the API Intro (https://www.builder.io/c/docs/api-intro).",
+      "Step 2: Finding  API key",
+      "1. Log in to  Builder.io (https://builder.io) dashboard.",
+      "2. Select  space and go to Space settings in the sidebar.",
+      "3. Under Space Settings, find Private Keys and click Edit.",
+      "4. In the modal, view  existing private API key or create a new one if needed.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have the API Key and Domain:",
+      "1. Open the form where you need to authenticate with Builder.io (Private).",
+      "2. Enter the API Key and Domain in the designated fields.",
+      "3. Submit the form to complete authentication.",
+      "You are now connected to Builder.io (Private)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/builder-io-private/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Domain",
+    "whatItDoes": "Builder.io is a visual headless CMS for building website pages."
+  }
+}

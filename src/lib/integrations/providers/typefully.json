@@ -1,0 +1,171 @@
+{
+  "api_base_url": "https://api.typefully.com",
+  "category": "other",
+  "code": "typefully",
+  "docs_url": "https://nango.dev/docs/integrations/all/typefully",
+  "is_enabled": true,
+  "name": "Typefully",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Write, schedule, and publish social media content.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-typefully",
+    "apPiece": "typefully",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/typefully",
+    "apVersion": "0.3.4",
+    "appModules": "Calendar; Files / My library; Mailboxes; Marketing & Social",
+    "authFields": [
+      {
+        "help": "You can obtain your API key from **Typefully Settings \u2192 API**.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Draft Simple; Create Draft Advanced; Publish Draft Now; Schedule Draft; Upload Media",
+    "canDelete": "Delete Draft",
+    "canRead": "Get Draft; List Drafts",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.typefully.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Typefully account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/notifications/",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Event",
+    "icon": "https://cdn.activepieces.com/pieces/typefully.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Create cross-platform, single-post drafts with text and optional media URLs. For threads (multiple posts) or advanced control, use \"Create Draft Advanced\" instead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Social Set*, Post Text*, Platforms*, Draft Title, Tags, Generate Share URL, Publish At, X Reply To URL",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Draft Simple"
+      },
+      {
+        "dataType": "Email",
+        "description": "Create multi-post threads with full control. Supports threads (multiple posts), different content and media per post with pre-uploaded media IDs using JSON format. For single posts with simple text and media URLs, use \"Create Draft Simple\" instead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Social Set*, Platforms (JSON)*, Draft Title, Tags, Generate Share URL, Publish At",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Draft Advanced"
+      },
+      {
+        "dataType": "Email",
+        "description": "Immediately publishes an existing draft to all configured platforms.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Social Set*, Draft ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Publish Draft Now"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Schedules an existing draft to be published at a specific time.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Social Set*, Draft ID*, Schedule At*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Schedule Draft"
+      },
+      {
+        "dataType": "Email",
+        "description": "Retrieve a specific draft by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Social Set*, Draft ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Draft"
+      },
+      {
+        "dataType": "Email",
+        "description": "List drafts with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Social Set*, Status, Order By, Limit",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Drafts"
+      },
+      {
+        "dataType": "Email",
+        "description": "Delete an existing draft.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Social Set*, Draft ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Delete Draft"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a media file (image, video, GIF, or PDF) to Typefully. Returns a media ID that can be used when creating drafts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Social Set*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Media"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a webhook event is received from Typefully.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Event"
+      }
+    ],
+    "listPulls": "Drafts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Draft",
+    "nango": "typefully",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API key from **Typefully Settings \u2192 API**."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/typefully",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Typefully writes and schedules posts for X, LinkedIn, and Threads."
+  }
+}

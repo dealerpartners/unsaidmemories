@@ -1,0 +1,100 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "magical-api",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Magical Api",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Operations",
+    "apDescription": "Automate resume parsing, review, scoring, and LinkedIn profile/company data retrieval with Magical API.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-magical-api",
+    "apPiece": "magical-api",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/magical-api",
+    "apVersion": "0.3.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Enter your Magical API key from your MagicalAPI dashboard.",
+        "label": "Magical API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Parse Resume; Review Resume; Get Profile Data; Get Company Data; Score Resume",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/magical-api.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Extract structured data (name, email, experience, skills, etc.) from a resume file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Resume URL, Request ID (for retries)",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Parse Resume"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Analyze parsed resume using predefined criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Resume URL, Request ID (for retries)",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Review Resume"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Given a LinkedIn profile username, retrieve comprehensive profile data.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "LinkedIn Profile Username, Request ID (for retries)",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Profile Data"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Given a company name, LinkedIn username, or website, fetch comprehensive company info.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Name, Company LinkedIn Username, Company Website, Request ID (for retries)",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Data"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Scores a resume against a job description and provides a reason.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Resume URL, Job Description, Request ID (for retries)",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Score Resume"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Parse Resume; Review Resume; Profile Data; Company Data; Score Resume",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Magical API key from your MagicalAPI dashboard."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Magical API Key",
+    "whatItDoes": "Magical API parses, scores, and reviews resumes and LinkedIn profiles."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "api_base_url": "https://discord.com",
+  "category": "social",
+  "code": "discord-bot",
+  "docs_url": "https://nango.dev/docs/api-integrations/discord-bot",
+  "is_enabled": true,
+  "name": "Discord Bot",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://discord.com",
+    "appModules": "Mailboxes / Messages",
+    "auth_mode": "API_KEY",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://discord.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Discord bot token from the Discord Developer Portal.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Bot Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bot ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v10/applications/@me",
+        "headers": {
+          "accept": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/discord-bot.png",
+    "iconSource": "mixed",
+    "keySource": "https://discord.com/developers/applications",
+    "loginType": "API key",
+    "nango": "discord-bot",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/discord-bot",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with the Discord API via Nango, you will need:",
+      "1. Bot Token \u2013  Discord bot's token from the Discord Developer Portal.",
+      "This guide walks you through creating a Discord application with a bot and getting  Bot Token.",
+      "Prerequisites",
+      "- A Discord account.",
+      "Instructions",
+      "Step 1: Creating a Discord application and bot",
+      "1. Go to the Discord Developer Portal (https://discord.com/developers/applications) and sign in.",
+      "2. Click New Application, give it a name, and click Create.",
+      "3. In the left sidebar, go to the Bot tab.",
+      "4. Click Reset Token, then confirm. Discord displays  Bot Token once.",
+      "5. Copy the token and store it securely. If you lose it, you can reset it again, which invalidates the previous token.",
+      "If  bot needs privileged gateway intents (Presence, Server Members, or Message Content), enable them in the Bot tab under Privileged Gateway Intents.",
+      "Step 2: Inviting the bot to a server",
+      "To call API endpoints that operate on a server (guild), the bot must be a member of it:",
+      "1. In the left sidebar, go to OAuth2.",
+      "2. Under OAuth2 URL Generator, select the bot scope and the permissions  bot needs.",
+      "3. Open the generated URL in  browser and select the server to add the bot to.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Bot Token:",
+      "1. Open the form where you need to authenticate with Discord Bot.",
+      "2. Enter  Bot Token in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Discord."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/discord-bot/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Bot Token",
+    "whatItDoes": "Discord is a chat and community platform; this connects a Discord bot."
+  }
+}

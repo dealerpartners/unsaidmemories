@@ -1,0 +1,202 @@
+{
+  "api_base_url": "https://api.crmworkspace.com",
+  "category": "other",
+  "code": "wealthbox",
+  "docs_url": "https://nango.dev/docs/integrations/all/wealthbox",
+  "is_enabled": true,
+  "name": "Wealthbox",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-wealthbox",
+    "apPiece": "wealthbox",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/wealthbox",
+    "apVersion": "0.1.7",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Enter your Wealthbox API access token. Get it from Settings \u2192 API Access Tokens in your Wealthbox account.",
+        "label": "API Access Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Contact; Create Note; Create Project; Add Member to Household; Create Household; Create Event; Create Opportunity; Create Task; Start Workflow",
+    "canRead": "Find Contact; Find Task",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.crmworkspace.com/oauth/authorize",
+      "baseUrl": "https://api.crmworkspace.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.crmworkspace.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsPolled": "New Task; New Contact; New Event; New Opportunity",
+    "howToGetClient": "Register with Wealthbox (developer request form) to be issued a client ID and secret.",
+    "icon": "https://cdn.activepieces.com/pieces/wealthbox.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new contact with rich details (name, address, email, tags, etc.)",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Prefix, Middle Name, Suffix, Nickname, Job Title, Company Name, Contact Type, Contact Classification, Status, Gender, Birth Date, Marital Status, Email Address, Phone Number, Street Address Line 1, Street Address Line 2, City, State, ZIP Code, Country, Twitter Handle, LinkedIn URL, Background Information, Important Information, Personal Interests, Contact Source, Tags, External Unique ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a note linked to a contact. Log call summaries against client records.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note Content*, Contact*, Visible To, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Starts a new project with description and organizer. Launch project-based onboarding when new clients sign up.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project Name*, Project Description*, Organizer, Visible To, Custom Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Adds a member to an existing household. Link multiple contacts under one family unit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Household*, Contact*, Household Title*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Member to Household"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a household record with emails, tags. Group family member contacts into one household.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Household Name*, Head of Household, Spouse/Partner (Optional), Primary Email Address, Street Address Line 1, Street Address Line 2, City, State, ZIP Code, Country, Primary Phone Number, Household Type, Status, Background Information, Important Information, Tags, Visible To, External Unique ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Household"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a calendar event linked to contact. Schedule advisory meetings on behalf of clients.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event Title*, Start Date & Time*, End Date & Time*, Location, Description, All Day Event, Repeating Event, Event Status, Linked Contact, Invitees, Event Category, Email Invitees, Visible To, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Logs an opportunity including stage, close date, amount. Automate opportunity tracking after meetings.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity Name*, Target Close Date*, Probability (%)*, Amount*, Currency, Amount Type, Stage*, Linked Contact*, Description, Opportunity Manager, Visible To, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates tasks tied to contacts with due dates and assignment types. Assign follow-up actions when opportunities are created.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Name*, Due Date*, Assigned To, Description, Priority, Mark as Complete, Link To, Linked Record, Category, Visible To, Due Later, Custom Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers a workflow template on a contact/project/opportunity. Automate multi-step sequences based on CRM events.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workflow Template*, Link To*, Linked Record*, Workflow Label, Start Date & Time, Visible To, Workflow Milestones",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Start Workflow"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Locate a contact by name, email, phone, or advanced filters. Comprehensive contact search with dynamic filtering options.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name, Email Address, Phone Number, Contact ID, External Unique ID, Contact Type, Contact Entity Type, Household Title, Tags Filter, Active Status, Include Deleted Contacts, Updated Since, Updated Before, Sort Order, Result Limit, Return Single Result Only",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds existing tasks using comprehensive search filters. Search by assignment, resource, completion status, and date ranges.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID (Optional), Linked Resource Type, Linked Resource, Assigned To, Assigned to Team ID, Created By, Completion Status, Task Type, Updated Since, Updated Before, Result Limit, Return Single Result Only",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a new task is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new contact is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new event is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Event"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new opportunity is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Opportunity"
+      }
+    ],
+    "listPulls": "Contact; Task",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "wealthbox",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/wealthbox/callback",
+    "registerPortal": "https://dev.wealthbox.com/",
+    "setupInstructions": [
+      "Enter your Wealthbox API access token. Get it from Settings \u2192 API Access Tokens in your Wealthbox account."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/wealthbox",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "4",
+    "userFields": "API Access Token",
+    "whatItDoes": "Wealthbox is a CRM for financial advisors."
+  }
+}

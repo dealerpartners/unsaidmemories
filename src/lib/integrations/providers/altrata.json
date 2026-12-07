@@ -1,0 +1,92 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "altrata",
+  "docs_url": "https://nango.dev/docs/api-integrations/altrata",
+  "is_enabled": true,
+  "name": "Altrata",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "TWO_STEP",
+    "capability": "Data",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Altrata API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        },
+        {
+          "description": "Your Altrata account username.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your Altrata account password.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${credentials.apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://api-auth.altrata.com/oauth2/token?grant_type=client_credentials",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/altrata.png",
+    "iconSource": "mixed",
+    "loginType": "Two-step token exchange",
+    "nango": "altrata",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/altrata",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Altrata, you will need:",
+      "1. Service Hostname \u2014 The Altrata service hostname to connect to.",
+      "2. API Key \u2014  Altrata API key.",
+      "3. Username \u2014  Altrata Service User username.",
+      "4. Password \u2014  Altrata Service User password.",
+      "Nango uses the API Key, Username, and Password to exchange for a JWT (8-hour TTL) via the Altrata auth endpoint and handles token refresh automatically.",
+      "Prerequisites",
+      "- An active Altrata subscription with API access.",
+      "Step 1: Obtain  credentials",
+      "Service User credentials and API key are sent to you by email during subscription setup. You will receive:",
+      "- API Key \u2014 provided as part of  Altrata Salesforce app access.",
+      "- Username and Password \u2014  Service User account details.",
+      "If you have not received these, contact  Client Success representative or email [client-success@altrata.com](mailto:client-success@altrata.com).",
+      "Step 2: Choose a service hostname",
+      "Altrata exposes four GraphQL services. Choose the hostname that matches  use case and enter it in the Service Hostname field:",
+      "| Service | Hostname |",
+      "|---|---|",
+      "| Matching | matching.altrata.com |",
+      "| Profile | profile.altrata.com |",
+      "| Events | events.altrata.com |",
+      "| Relationships | relationships.altrata.com |",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Altrata.",
+      "2. Enter  Service Hostname, API Key, Username, and Password in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Altrata."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/altrata/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Username, Password, Service Hostname",
+    "whatItDoes": "Altrata provides data on wealthy individuals and executives for prospecting."
+  }
+}

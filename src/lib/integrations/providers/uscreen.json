@@ -1,0 +1,118 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "uscreen",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Uscreen",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "AI & Media",
+    "apDescription": "All-in-one video monetization platform for creating, hosting, and selling online courses, memberships, and video content.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-uscreen",
+    "apPiece": "uscreen",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/uscreen",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Catalog & Design > Studio / My library; Operations & Orders; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your Uscreen account 2. Contact your Customer Success Manager to have an API key (X-Store-Token) issued.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create User; Assign User Access",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "eventsInstant": "Paid Order; New User; Began to Play Video; Canceled Subscription; User Updated",
+    "icon": "https://cdn.activepieces.com/pieces/uscreen.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a new user and optionally sends them a welcome email to your storefront.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email Address*, First Name*, Last Name*, Password, Opted in for News and Updates, Custom Fields",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assigns a bundle or subscription to a customer. Creates a new customer if one doesn't exist.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID or Email*, Product Type*, Product*, Schedule Access (Optional), Manual Billing (for Offers)",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Assign User Access"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a payment is processed for subscriptions, bundles, or content.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Paid Order"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new user is added to your storefront.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Triggers when a user plays a video for the first time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Began to Play Video"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is canceled for a user.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Canceled Subscription"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a user\u2019s profile or information is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "User Updated"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your Uscreen account 2. Contact your Customer Success Manager to have an API key (X-Store-Token) issued."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "Uscreen is a platform for selling video subscriptions and courses."
+  }
+}

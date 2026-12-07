@@ -1,0 +1,104 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "getresponse",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Getresponse",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://app.getresponse.com/oauth2_authorize.html",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email marketing and automation platform for contacts, campaigns, and newsletters.",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-getresponse",
+    "apPiece": "getresponse",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/getresponse",
+    "apTokenUrl": "https://api.getresponse.com/v3/token",
+    "apVersion": "0.1.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social / CRM & Contacts Segments",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Contact; Create or Update Contact; Create Newsletter",
+    "canRead": "Find Contact; Find Campaign List",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "howToGetClient": "Register app at app.getresponse.com/authorizations: name, description, redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/getresponse.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact in a GetResponse campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Email Address*, Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a contact or updates the existing contact with the same email in the selected campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Email Address*, Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a contact by email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email Address*, Campaign",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Creates a newsletter and queues it to send to the selected campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, From Address*, Reply-to Address, Subject*, Newsletter Name, HTML Content, Plain Text Content",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Newsletter"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Finds campaign lists by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign Name, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Campaign List"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Campaign List",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Contact",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://app.getresponse.com/authorizations",
+    "setupInstructions": [
+      "Authenticate using a GetResponse API key. To get your API key: 1. Sign in to your GetResponse account. 2. Go to **Tools > Integrations and API > API**. 3. Create or copy an API key. 4. Paste it below. API Key: Your GetResponse API key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key*",
+    "whatItDoes": "GetResponse is an email-marketing and automation platform."
+  }
+}

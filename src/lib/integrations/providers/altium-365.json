@@ -1,0 +1,97 @@
+{
+  "api_base_url": "https://${connectionConfig.region}/api",
+  "category": "other",
+  "code": "altium-365",
+  "docs_url": "https://nango.dev/docs/api-integrations/altium-365",
+  "is_enabled": true,
+  "name": "Altium 365",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}/api",
+    "appModules": "Files / My library; Tasks (pinned)",
+    "auth_mode": "TWO_STEP",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The client ID of your Altium 365 refresh token credentials.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The client secret of your Altium 365 refresh token credentials.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        },
+        {
+          "description": "The refresh token of your Altium 365 refresh token credentials.",
+          "name": "refresh_token",
+          "required": true,
+          "secret": true,
+          "title": "Refresh Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.authHost}/connect/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://www.altium.com/documentation/altium-developer-center/quick-starts/365-api",
+    "loginType": "Two-step token exchange",
+    "nango": "altium-365",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/altium-365",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Altium 365, you need:",
+      "1. Region \u2014 the Altium 365 region  Workspace is hosted in.",
+      "2. Realm \u2014 the Altium Identity server for  Workspace: Altium 365 or Altium 365 GovCloud.",
+      "3. Client ID, Client Secret and Refresh Token \u2014 refresh token credentials created in  Workspace.",
+      "This guide will show you how to find them.",
+      "Prerequisites",
+      "- An Altium 365 Workspace with access to the Altium 365 API. The API is in Closed Beta (https://www.altium.com/documentation/altium-developer-center/quick-starts/365-api) and available only to selected early-access customers.",
+      "- A Workspace administrator account. Only Workspace administrators can create tokens.",
+      "Step 1: Select  region and realm",
+      "Select the Region  Workspace is hosted in. If you're not sure, ask  Altium 365 administrator.",
+      "| Region | Value |",
+      "| - | - |",
+      "| Europe | eur.365.altium.com |",
+      "| US West | usw.365.altium.com |",
+      "| US East | use.365.altium.com |",
+      "| Asia Pacific | asp.365.altium.com |",
+      "| GovCloud | use.365-gov.altium.com |",
+      "Then select the Realm that matches it:",
+      "| Realm | Value |",
+      "| - | - |",
+      "| Altium 365 (Europe, US West, US East, Asia Pacific) | auth.altium.com |",
+      "| Altium 365 GovCloud | auth.365-gov.altium.com |",
+      "Step 2: Create a refresh token",
+      "1. In  Workspace, go to Admin \u2192 Developer.",
+      "2. Create a token and select the refresh token option. Set its lifetime (up to 1 year).",
+      "3. Copy the Client ID, Client Secret and Refresh Token. They are shown only once, and Altium can't show them again after you leave the page.",
+      "Nango exchanges the refresh token for short-lived access tokens and gets a new one when each expires. When the refresh token itself expires, create new credentials in Admin \u2192 Developer and update  connection. See Using a Refresh Token (https://www.altium.com/documentation/altium-developer-center/altium-365/key-concepts/tokens/refresh) for details.",
+      "Step 3: Enter  details in the Connect UI",
+      "1. Open the form where you need to authenticate with Altium 365.",
+      "2. Select  Region and Realm, then enter  Client ID, Client Secret and Refresh Token.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Altium 365."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/altium-365/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Refresh Token, Realm, Region",
+    "whatItDoes": "Altium 365 is a cloud platform for electronics (PCB) design and collaboration."
+  }
+}

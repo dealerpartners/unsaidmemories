@@ -1,0 +1,88 @@
+{
+  "api_base_url": "https://api.linkedin.com",
+  "category": "other",
+  "code": "linkedin",
+  "docs_url": "https://nango.dev/docs/api-integrations/linkedin",
+  "is_enabled": true,
+  "name": "LinkedIn",
+  "notes": {
+    "actionsCount": "3",
+    "apAuthorizeUrl": "https://www.linkedin.com/oauth/v2/authorization",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Post to LinkedIn profiles and Company Pages",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-linkedin",
+    "apPiece": "linkedin",
+    "apScopes": "w_member_social w_organization_social rw_organization_admin openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/linkedin",
+    "apTokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+    "apVersion": "0.6.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Primary Client Secret",
+    "canCreate": "Create Share Update; Create Company Update",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.linkedin.com/oauth/v2/authorization",
+      "baseUrl": "https://api.linkedin.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "LinkedIn Developers > Create app (needs a LinkedIn Page); Auth tab: redirect URL; Products tab: request Sign In / Share / Community Management products.",
+    "icon": "https://cdn.activepieces.com/pieces/linkedin.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Post on your personal LinkedIn profile",
+        "direction": "Your app -> service (writes)",
+        "fields": "Text*, Visibility*, Image, Markdown, Link URL, Link Title, Link Description",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Share Update"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Post on a LinkedIn Company Page you manage",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Page*, Markdown, Text*, Image, Markdown, Link URL, Link Title, Link Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company Update"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "linkedin",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/linkedin/callback",
+    "registerPortal": "https://www.linkedin.com/developers/apps/new",
+    "setupInstructions": [
+      "Sign in with the LinkedIn account that should publish the posts. To post on a Company Page, that account must be one of its admins."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/linkedin/how-to-register-your-own-linkedin-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "whatItDoes": "LinkedIn is the professional social network; this connector posts to profiles and company pages."
+  }
+}

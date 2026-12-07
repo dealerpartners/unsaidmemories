@@ -1,0 +1,105 @@
+{
+  "api_base_url": "https://api.airparser.com",
+  "category": "other",
+  "code": "airparser",
+  "docs_url": "https://nango.dev/docs/api-integrations/airparser",
+  "is_enabled": true,
+  "name": "Airparser",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Documents & Files",
+    "apDescription": "Extract structured data from emails, PDFs, or documents with Airparser.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-airparser",
+    "apPiece": "airparser",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/airparser",
+    "apVersion": "0.1.7",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "You can find your API key in the Airparser dashboard under Account Settings.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Upload Document",
+    "canRead": "Get Data from Document",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.airparser.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Airparser API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/inboxes",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsInstant": "Document Parsed",
+    "icon": "https://cdn.activepieces.com/pieces/airparser.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Retrieves parsed JSON data from a specific document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Inbox*, Document*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Data from Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a document to an Airparser inbox for parsing.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Inbox*, File*, File Name, Metadata",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a new document is parsed in a specific inbox.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Document Parsed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/airparser/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Data from Document",
+    "nango": "airparser",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can find your API key in the Airparser dashboard under Account Settings."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/airparser",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Airparser uses AI to pull structured data (names, totals, line items) out of emails, PDFs, and documents."
+  }
+}

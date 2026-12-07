@@ -1,0 +1,90 @@
+{
+  "api_base_url": null,
+  "category": "storage",
+  "code": "google-document-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Google Document Ai",
+  "notes": {
+    "actionsCount": "2",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Documents & Files",
+    "apDescription": "Extract text, entities, form fields and tables from documents with Google Document AI processors.",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-google-document-ai",
+    "apPiece": "google-document-ai",
+    "apScopes": "https://www.googleapis.com/auth/cloud-platform email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-document-ai",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.0.2",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "The full content of the key file downloaded from Google Cloud (starts with `{ \"type\": \"service_account\", \u2026`).",
+        "label": "Service Account (Recommended)"
+      },
+      {
+        "help": "Only if your processors are in a different project than the key file's.",
+        "label": "Service Account Key (JSON)"
+      },
+      {
+        "help": null,
+        "label": "Location"
+      },
+      {
+        "help": null,
+        "label": "Project ID (Override)"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canRead": "Process Document",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-document-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Run a document through a Document AI processor and get its text, entities, form fields and tables",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Processor*, Processor Version, Document Source*, File, Cloud Storage URI, MIME Type, Pages, Imageless Mode, Include Full Document, Field Mask (Advanced)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Process Document"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Call any Document AI endpoint. Paths start with the version, for example `/v1/projects/{project}/locations/{location}/processors`.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Process Document",
+    "nango": "google",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Connect with a **service account** from **your own** Google Cloud project (recommended: flows run without anyone signing in): 1. In [Google Cloud Console](https://console.cloud.google.com/), select or create a project with **billing enabled** (Document AI charges per page). **APIs & Services \u2192 Library**: enable **Cloud Document AI API**. 2. **Document AI \u2192 Processors**: create the processors you need (e.g. Enterprise Document OCR, Form Parser, Invoice Parser) and note their **location** (`us` or `eu`). 3. **IAM & Admin \u2192 Service Accounts \u2192 Create**. Grant it the role **Document AI API User** (`roles/documentai.apiUser`) on the project. Open the account, **Keys \u2192 Add key \u2192 JSON** and download the key file. 4. Paste the **whole JSON key file** below and fill in the processors' location. The project is read from the key file unless you override it. Service Account Key (JSON): The full content of the key file downloaded from Google Cloud (starts with `{ \"type\": \"service_account\", \u2026`). Location: Where your processors live, usually `us` or `eu`. Project ID (Override): Only if your processors are in a different project than the key file's."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google/how-to-register-your-own-google-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Service Account Key (JSON)*, Location*, Project ID (Override), Project ID (user enters at connect), Location (user enters at connect)",
+    "whatItDoes": "Google Document AI reads documents and extracts text, fields, and tables."
+  }
+}

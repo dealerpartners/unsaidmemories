@@ -1,0 +1,271 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "snowflake",
+  "docs_url": "https://nango.dev/docs/api-integrations/snowflake",
+  "is_enabled": true,
+  "name": "Snowflake",
+  "notes": {
+    "actionsCount": "14",
+    "apAuthorizeUrl": "https://{account}.snowflakecomputing.com/oauth/authorize",
+    "apCategory": "Data",
+    "apDescription": "Data warehouse built for the cloud",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-snowflake",
+    "apPiece": "snowflake",
+    "apScopes": "refresh_token",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/snowflake",
+    "apTokenUrl": "https://{account}.snowflakecomputing.com/oauth/token-request",
+    "apVersion": "0.4.1",
+    "appModules": "Dashboard & Analytics / Reports",
+    "authFields": [
+      {
+        "help": "Connect via Snowflake OAuth using a custom security integration. > **Prerequisite:** You need the \\`ACCOUNTADMIN\\` role (or a role with the \\`CREATE INTEGRATION\\` privilege). --- ### Step 1 \u2014 Create a security integration Open a **SQL Worksheet** in your Snowflake console and run: \\`\\`\\`sql CREATE SECURITY INTEGRATION \"activepieces\" TYPE = OAUTH OAUTH_CLIENT = CUSTOM OAUTH_CLIENT_TYPE = 'CONFIDENTIAL' OAUTH_REDIRECT_URI = 'https://cloud.activepieces.com/redirect' ENABLED = TRUE OAUTH_ISSUE_REFRESH_TOKENS = TRUE OAUTH_USE_SECONDARY_ROLES = IMPLICIT; \\`\\`\\` > Replace the redirect URI with the one shown on your Activepieces OAuth connection page. > > \\`OAUTH_USE_SECONDARY_ROLES = IMPLICIT\\` lets the access token use any role granted to the user. Without it, the token is bound to the user's default Snowflake role and the **Default Role** field below will be ignored. --- ### Step 2 \u2014 Retrieve client credentials Run the following query to get your **Client ID** and **Client Secret**: \\`\\`\\`sql SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS('activepieces'); \\`\\`\\` Copy \\`OAUTH_CLIENT_ID\\` and \\`OAUTH_CLIENT_SECRET\\` from the JSON result. --- ### Step 3 \u2014 Find your Account Identifier Click the **account icon** at the bottom-left of the Snowflake console \u2192 **View account details**. Copy the **Account Identifier** (e.g. \\`xy12345.us-east-1\\` or \\`orgname-accountname\\`). --- ### Step 4 \u2014 Connect Enter the **Client ID** and **Client Secret** in the Activepieces OAuth2 settings for this connection, fill in the **Account Identifier** below, then click **Connect**.",
+        "label": "OAuth"
+      },
+      {
+        "help": "Account icon (bottom-left) \u2192 **View account details** \u2192 copy the **Account Identifier**. Examples: `xy12345.us-east-1`, `orgname-accountname`.",
+        "label": "Account Identifier"
+      },
+      {
+        "help": "Optional. Default database for queries. Find names under **Data \u2192 Databases**.",
+        "label": "Default Database"
+      },
+      {
+        "help": "Optional. Default virtual warehouse. Find names under **Admin \u2192 Warehouses**.",
+        "label": "Default Warehouse"
+      },
+      {
+        "help": "Optional. Default security role. Find names under **Admin \u2192 Users & Roles \u2192 Roles**.",
+        "label": "Default Role"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Run Query; Run Multiple Queries; Insert Row; Update Row; Upsert Row; Insert Multiple Rows; Execute Stored Procedure; Create / Refresh Dynamic Table; Load Data from Stage",
+    "canDelete": "Delete Row",
+    "canRead": "Get Row by ID; Search Rows; Get Table Schema; List Tables",
+    "capability": "Data",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.snowflake_account_url}/oauth/authorize",
+      "baseUrl": "https://${connectionConfig.snowflake_account_url}",
+      "connectionFields": [
+        {
+          "description": "The domain of your Snowflake account.",
+          "name": "snowflake_account_url",
+          "required": true,
+          "secret": false,
+          "title": "Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.snowflake_account_url}/oauth/token-request",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsPolled": "New Row; New or Updated Row; New Column; New Table; New View",
+    "howToGetClient": "Per account: customer runs CREATE SECURITY INTEGRATION (TYPE=OAUTH, OAUTH_CLIENT=CUSTOM) and returns client ID/secret via SYSTEM$SHOW_OAUTH_CLIENT_SECRETS. No single platform app.",
+    "icon": "https://cdn.activepieces.com/pieces/snowflake.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Execute a SQL query against your Snowflake database and return the results as rows.",
+        "direction": "Your app -> service (writes)",
+        "fields": "SQL Query*, Parameters, Query Timeout (ms), Application Name",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Run Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Execute multiple SQL statements in sequence against your Snowflake database. Optionally wrap them in a transaction so all changes are rolled back if any statement fails.",
+        "direction": "Your app -> service (writes)",
+        "fields": "SQL Queries*, Parameters, Use Transaction, Query Timeout (ms), Application Name",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Run Multiple Queries"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Insert a row into a table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Schema*, Table*, Row Data*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Insert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update one or more rows in a Snowflake table that match a WHERE condition.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Schema*, Table*, Columns to Update*, WHERE Condition, Update All Rows",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Update Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete one or more rows from a Snowflake table that match a WHERE condition.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Database*, Schema*, Table*, WHERE Condition*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Delete Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Insert a new row or update an existing one if a row with the same match column value already exists (MERGE INTO).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Schema*, Table*, Match Column*, Row Data*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Upsert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Insert multiple rows into a Snowflake table in a single operation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Schema*, Table*, Rows*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Insert Multiple Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single row from a Snowflake table by matching a column value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database*, Schema*, Table*, ID Column*, ID Value*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Row by ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for rows in a Snowflake table using an optional WHERE condition, ordering, and row limit.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database*, Schema*, Table*, Filter Condition, Sort By, Row Limit",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Search Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the column definitions (name, data type, nullability, default) for a Snowflake table.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database*, Schema*, Table*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Table Schema"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all tables in a Snowflake schema.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database*, Schema*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Tables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Call a stored procedure in Snowflake and return its result.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Schema*, Stored Procedure*, Arguments",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Execute Stored Procedure"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create or replace a Snowflake Dynamic Table that automatically refreshes based on a query. Dynamic Tables are a declarative way to define a table whose content is derived from a query, updated on a schedule.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Schema*, Dynamic Table Name*, Refresh Interval*, Warehouse, Source Query*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create / Refresh Dynamic Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Load data into a Snowflake table from a named internal or external stage using COPY INTO.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Schema*, Table*, Stage Path*, File Format*, File Pattern, Skip Header Rows, Fail on Column Count Mismatch, On Error",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Load Data from Stage"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is inserted into the selected table. Uses a timestamp column you choose to detect rows added since the last check.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a row is inserted or updated in the selected table. Uses an \"updated at\" timestamp column you choose \u2014 any row whose timestamp is newer than the last check will fire the trigger.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New or Updated Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new column is added to the selected table. Checked by polling every few minutes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Column"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new table is created in the selected schema. Checked by polling every few minutes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new view is created in the selected schema. Checked by polling every few minutes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New View"
+      }
+    ],
+    "keySource": "https://app.snowflake.com",
+    "listPulls": "Rows; Tables",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Table Schema",
+    "nango": "snowflake",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/snowflake/callback",
+    "registerPortal": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+    "searchOnly": "Row by ID",
+    "setupInstructions": [
+      "Connect using your Snowflake username with either a **password** or an **RSA private key**. ### Finding your Account Identifier Click the **account icon** at the bottom-left of the Snowflake console \u2192 **View account details**. Copy the **Account Identifier** (e.g. `xy12345.us-east-1` or `orgname-accountname`). --- ### Option A \u2014 Password Use your Snowflake username and the password you use to log in at [app.snowflake.com](https://app.snowflake.com). Your username is shown in the profile section at the top-left of the console, or under **Admin \u2192 Users & Roles \u2192 Users**. --- ### Option B \u2014 Key Pair *(recommended for automation)* **1. Generate a key pair** (run in your terminal): ```bash # Unencrypted (no passphrase needed) openssl genrsa 2048 | openssl pkcs8 -topk8 -nocrypt -out rsa_key.p8 openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub # Encrypted (you will be prompted for a passphrase) openssl genrsa 2048 | openssl pkcs8 -topk8 -out rsa_key_encrypted.p8 openssl rsa -in rsa_key_encrypted.p8 -pubout -out rsa_key.pub ``` **2. Register the public key** with your Snowflake user (run in a SQL Worksheet): ```sql ALTER USER <your_username> SET RSA_PUBLIC_KEY='<contents of rsa_key.pub,"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/snowflake",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "5",
+    "userFields": "Account Identifier (user enters at connect), Default Database (user enters at connect), Default Warehouse (user enters at connect), Default Role (user enters at connect), Account Identifier*, Username*, Password, Private Key, Private Key Passphrase, Default Database, Default Role, Default Warehouse",
+    "whatItDoes": "Snowflake is a leading cloud data warehouse for analytics."
+  }
+}

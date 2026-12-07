@@ -1,0 +1,265 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "oracle-fusion-cloud-erp",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Oracle Fusion Cloud Erp",
+  "notes": {
+    "actionsCount": "23",
+    "apCategory": "Finance",
+    "apDescription": "Enterprise resource planning suite covering financials, procurement, project accounting, supply chain, and more.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-oracle-fusion-cloud-erp",
+    "apPiece": "oracle-fusion-cloud-erp",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/oracle-fusion-cloud-erp",
+    "apVersion": "0.1.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; CRM & Contacts > Parties (data check)",
+    "authFields": [
+      {
+        "help": "Your Oracle Fusion Cloud instance URL (e.g., https://your-instance.fa.us2.oraclecloud.com)",
+        "label": "Server URL"
+      },
+      {
+        "help": "Your Oracle Cloud username",
+        "label": "Username"
+      },
+      {
+        "help": "Your Oracle Cloud password",
+        "label": "Password"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Invoice; Update Invoice; Validate Invoice; Create Receivables Invoice; Update Receivables Invoice; Create Payment; Update Payment; Update Journal Batch",
+    "canDelete": "Delete Invoice; Cancel Invoice; Delete Receivables Invoice; Stop Payment; Void Payment; Delete Journal Batch",
+    "canRead": "Get Invoice; Find Invoices; Get Receivables Invoice; Find Receivables Invoices; Get Payment; Find Payments; Get Journal Batch; Find Journal Batches",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/oracle-fusion-cloud-erp.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new payables invoice in Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice Number*, Business Unit*, Supplier*, Supplier Site*, Invoice Amount*, Invoice Currency*, Payment Currency*, Invoice Date*, Accounting Date*, Terms Date*, Payment Method Code*, Payment Terms, Description, Invoice Group, Invoice Type, Requester",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieves details of a specific payables invoice by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Search for payables invoices with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice Number, Supplier, Business Unit, Validation Status, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates an existing payables invoice. Note: Only certain attributes can be updated and cascade defaulting does not apply.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice ID*, Description, Payment Terms, Pay Group, Invoice Group, Payment Method Code, Remittance Message 1, Remittance Message 2, Remittance Message 3",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Deletes a payables invoice from Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Delete Invoice"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Validates a payables invoice in Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Validate Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancels a payables invoice in Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new receivables (AR) invoice in Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Business Unit*, Transaction Type*, Transaction Source, Transaction Number, Transaction Date, Accounting Date, Bill-to Customer Account Number*, Bill-to Customer Name, Bill-to Site, Invoice Currency, Payment Terms, Due Date, PO Number, Comments, Invoice Status, Ship-to Customer, Ship-to Customer Name, Legal Entity Identifier, Reference",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Receivables Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieves details of a specific receivables invoice by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer Transaction ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Receivables Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Search for receivables invoices with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transaction Number, Bill-to Customer Account Number, Invoice Status, Billing Date From, Billing Date To, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Receivables Invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates an existing receivables invoice. Note: Only InvoiceStatus, PaymentTerms, and TransactionDate can be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Transaction ID*, Invoice Status, Payment Terms, Transaction Date",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Receivables Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Deletes a receivables invoice from Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Customer Transaction ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Delete Receivables Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new manual payment in Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Business Unit*, Payment Number*, Payment Date*, Payment Currency*, Payment Method Code*, Payee, Payee Site, Payment Process Profile, Payment Document, Payment Description, Disbursement Bank Account, Remit-to Account Number, Conversion Rate Type, Conversion Rate, Address Line 1, City, State, Country, Postal Code",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieves details of a specific payment by Check ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Check ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Search for payments with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment Number, Payee, Business Unit, Payment Status, Payment Date From, Payment Date To, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates descriptive and global flexfields for a payment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Check ID*, Payment Description, Void Date, Void Accounting Date",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Initiates a stop payment request for a payment.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Check ID*, Stop Reason, Stop Reference",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Stop Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Voids a payment by setting the void date.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Check ID*, Void Date, Void Accounting Date",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Void Payment"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieves details of a specific journal batch by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Journal Batch ID*, Expand Child Resources",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Get Journal Batch"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Search for journal batches with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Batch Name, Status, Period Name, Journal Source, Created By, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Find Journal Batches"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Updates batch completion status and reversal attributes. Note: Only status and reversal attributes can be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Journal Batch ID*, Batch Status, Reverse Journals, Reversal Date, Reversal Period, Reversal Method",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Update Journal Batch"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Deletes a journal batch from Oracle Fusion Cloud ERP.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Journal Batch ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Delete Journal Batch"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://your-instance.fa.us2.oraclecloud.com",
+    "listPulls": "Invoices; Receivables Invoices; Payments; Journal Batches",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Invoice; Receivables Invoice; Payment; Journal Batch",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your Oracle Fusion Cloud ERP instance using Basic Authentication. **Required:** - **Server URL**: Your Oracle Fusion instance URL (e.g., https://your-instance.fa.us2.oraclecloud.com) - **Username**: Your Oracle Cloud username with API access - **Password**: Your Oracle Cloud password Contact your Oracle administrator if you need REST API access enabled. Server URL: Your Oracle Fusion Cloud instance URL (e.g., https://your-instance.fa.us2.oraclecloud.com) Username: Your Oracle Cloud username Password: Your Oracle Cloud password"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Server URL*, Username*, Password*",
+    "whatItDoes": "Oracle Fusion Cloud ERP is Oracle's enterprise finance and operations suite."
+  }
+}

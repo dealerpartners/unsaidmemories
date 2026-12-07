@@ -1,0 +1,401 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "truelayer",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Truelayer",
+  "notes": {
+    "actionsCount": "39",
+    "apAuthorizeUrl": "https://auth.truelayer.com",
+    "apCategory": "Finance",
+    "apDescription": "Connect with TrueLayer to leverage secure open banking services. This integration allows seamless interaction with TrueLayer's API to manage various financial processes.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-truelayer",
+    "apPiece": "truelayer",
+    "apScopes": "info accounts balance cards transactions direct_debits standing_orders offline_access signupplus verification",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/truelayer",
+    "apTokenUrl": "https://auth.truelayer.com/connect/token",
+    "apVersion": "0.2.4",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create payout; Start authorization flow; Submit payments return parameters; Create Mandate; Start Authorization Flow; Submit consent; Submit provider selection; Set Up or Update Sweeping; Create Payment Link; Create Payment; Start Payment Authorization Flow; Submit Provider Selection; Submit Scheme Selection; Submit Form; Submit Consent; Submit User Account Selection; Save Payment Account",
+    "canDelete": "Revoke Mandate; Disable Sweeping; Cancel Payment; Create Payment Refund",
+    "canRead": "Get payout; List Mandates; Get Mandate; Confirm Mandate Funds; Get Mandate Constraints; List Merchant Accounts; Get Merchant Account; Get Transactions; Get Sweeping Settings; Get Payment Sources; Get Payment Link; Get Payments; Get Payment; Get Payment Refunds; Get Payment Refund; Search Payment Providers; Get Payment Provider",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "howToGetClient": "TrueLayer Console > create application; Settings > Application settings for client ID/secret and allowed redirect URIs. Production needs TrueLayer approval.",
+    "icon": "https://cdn.activepieces.com/pieces/truelayer.png",
+    "integrationPoints": [
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Pay out from one of your merchant accounts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Used to ensure idempotent requests*, Used for request signature verification*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create payout"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Returns payout details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "ID of the payout*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Get payout"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Start the authorization flow for a payout. This API can be called using the `resource_token` associated with the payout you are trying to fetch.",
+        "direction": "Your app -> service (writes)",
+        "fields": "ID of the payout*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Start authorization flow"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Submit direct return query and fragment parameters returned from the provider.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Idempotency Key Header",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Submit payments return parameters"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new mandate. This API must be called using a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Idempotency Key Header, Signature Header",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Mandate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all the mandates associated with the client. This API must be called using a backend bearer token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID, Cursor, Limit",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Mandates"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns a mandate with the stated ID. This endpoint can be called either by the regular `backend token` or the `mandate token` for that mandate.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Mandate ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Mandate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Start the authorization flow for a mandate. This API can be called using either the mandate_token associated with the mandate or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mandate ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Start Authorization Flow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submit the consent given by the user. This API can be called using either the mandate_token associated with the mandate or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mandate ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Submit consent"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submit the provider details selected by the PSU. This API can be called using either the mandate_token associated with the mandate or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mandate ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Submit provider selection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Revoke a mandate. This API must be called using a backend bearer token.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Mandate ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Revoke Mandate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Confirm that the PSU has the given funds. This API can be called using the mandate_token associated with the mandate or using a backend bearer token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Mandate ID*, Amount in Minor Units*, Currency*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Confirm Mandate Funds"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the constraints defined on the mandate, as well as the current utilization of those constraints within the periods.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Mandate ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Mandate Constraints"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all your TrueLayer merchant accounts. There might be more than one account per currency.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Merchant Accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the details of a single merchant account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Merchant Account ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Merchant Account"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Get the transactions of a single merchant account. If pagination is missing, add a header `tl-enable-pagination: true` to enable pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Merchant Account ID*, Start Timestamp*, End Timestamp*, Cursor, Transaction Type",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Get Transactions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set the automatic sweeping settings for a merchant account. At regular intervals, any available balance in excess of the configured `max_amount_in_minor` is withdrawn to a pre-configured IBAN.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Merchant Account ID*, Max Amount in Minor Units*, Sweeping Frequency*, IBAN*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Set Up or Update Sweeping"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Disable automatic sweeping for a merchant account.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Merchant Account ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Disable Sweeping"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the automatic sweeping settings for a merchant account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Merchant Account ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Sweeping Settings"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get the payment sources from which the merchant account has received payments.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Merchant Account ID*, User ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment Sources"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new payment link. This API must be called using a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Idempotency Key Header, Signature Header",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieves payment link details. This API must be called using a backend bearer token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment Link ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment Link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List all the payments associated with the payment link. This API must be called using a backend bearer token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment Link ID*, Cursor, Limit",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new payment. This API must be called using a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Idempotency Key*, Signature Header*, PSU IP Address, Device User Agent",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Start the authorization flow for a payment. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Start Payment Authorization Flow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submit the provider details selected by the PSU. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Submit Provider Selection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submit the scheme details selected by the PSU. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Submit Scheme Selection"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Submit form details filled by the PSU. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Submit Form"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submit the consent given by the user. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Submit Consent"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Submit the user account selection option given by the user. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Submit User Account Selection"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a payment. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Save the account details associated with a payment for subsequent re-use. This API can be called using the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Save Payment Account"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Returns payment details. This API can be called using either the `resource_token` associated with the payment or a backend bearer token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Refund a merchant account payment, either fully or partially.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment ID*, Amount in Minor Units",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Returns all refunds of a payment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment Refunds"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Returns refund details for a specific payment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment ID*, Refund ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment Refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Returns a list of payment providers.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Search Payment Providers"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Returns payment provider details. This API can be called without the need for authentication.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment Provider ID*, Client ID, Icon Type",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment Provider"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Mandates; Merchant Accounts; Transactions; Payments; Payment Refunds; Payment Providers",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "payout; Mandate; Confirm Mandate Funds; Mandate Constraints; Merchant Account; Sweeping Settings; Payment Sources; Payment Link; Payment; Payment Refund; Payment Provider",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://console.truelayer.com/",
+    "setupInstructions": [
+      "Authentication for TrueLayer API"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "whatItDoes": "TrueLayer is a European open-banking platform for bank payments and account data."
+  }
+}

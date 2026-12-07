@@ -1,0 +1,75 @@
+{
+  "api_base_url": "https://api.botpress.cloud",
+  "category": "other",
+  "code": "botpress",
+  "docs_url": "https://nango.dev/docs/api-integrations/botpress",
+  "is_enabled": true,
+  "name": "Botpress",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.botpress.cloud",
+    "appModules": "Support; Mailboxes / Messages",
+    "auth_mode": "API_KEY",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.botpress.cloud",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "A personal access token from Account Settings > Access Tokens, or a bot or integration access key",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/admin/account/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/botpress.svg",
+    "iconSource": "mixed",
+    "keySource": "https://sso.botpress.cloud/registration",
+    "loginType": "API key",
+    "nango": "botpress",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/botpress",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Botpress, you need:",
+      "1. Personal Access Token \u2014 a token from  Botpress account settings.",
+      "This guide will show you how to generate it.",
+      "Botpress also gives a Bot Access Key to each deployed bot and an Integration Access Key to each deployed integration. They are sent the same way, but neither can pass this integration's connection check, which reads  account from the Admin API. Use a personal access token with this integration.",
+      "Prerequisites",
+      "- A Botpress account. If you don't have one, sign up (https://sso.botpress.cloud/registration).",
+      "Step 1: Generate a personal access token",
+      "1. Sign in to Botpress (https://app.botpress.cloud).",
+      "2. Click  profile picture in the upper-right corner, then select Account Settings.",
+      "3. Open the Access Tokens tab and click Generate new token.",
+      "4. In the Note field, describe what the token is for (for example, nango), then click Generate Token.",
+      "5. Copy the token (it starts with bp_pat_). Botpress won't show it again after you leave the page.",
+      "The token has the same access as  Botpress user.",
+      "Step 2: Enter  personal access token in the Connect UI",
+      "1. Open the form where you need to authenticate with Botpress.",
+      "2. Enter  token in the Personal Access Token field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Botpress."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/botpress/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Personal Access Token",
+    "whatItDoes": "Botpress is a platform for building AI chatbots."
+  }
+}

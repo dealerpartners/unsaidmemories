@@ -1,0 +1,76 @@
+{
+  "api_base_url": "https://${connectionConfig.apiHost}",
+  "category": "payroll",
+  "code": "breathehr",
+  "docs_url": "https://nango.dev/docs/api-integrations/breathehr",
+  "is_enabled": true,
+  "name": "Breathe HR",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.apiHost}",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.apiHost}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Breathe HR API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/account",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "breathehr",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/breathehr",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Breathe HR, you need:",
+      "1. Environment \u2014 whether you're connecting to production or the sandbox.",
+      "2. API Key \u2014 a key that grants Nango access to the Breathe HR API on  behalf.",
+      "This guide will show you how to find these values.",
+      "Prerequisites",
+      "- A Breathe HR account with access to its API settings.",
+      "Step 1: Choose  environment",
+      "Breathe HR has separate production and sandbox environments, each with its own API key:",
+      "| Environment | Host | API keys start with |",
+      "| - | - | - |",
+      "| Production | api.breathehr.com | prod- |",
+      "| Sandbox | api.sandbox.breathehr.info | sandbox- |",
+      "Pick the environment that matches the key you'll use.",
+      "Step 2: Find  API key",
+      "1. Log in to Breathe HR and go to /account/api_setup (the API setup page in  account settings).",
+      "2. If the API isn't enabled yet, enable it.",
+      "3. Copy the API key for the environment you chose in Step 1.",
+      "Step 3: Enter  details in the Connect UI",
+      "1. Open the form where you need to authenticate with Breathe HR.",
+      "2. Select  Environment and enter  API Key.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Breathe HR."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/breathehr/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Environment",
+    "whatItDoes": "Breathe HR is HR software for small businesses."
+  }
+}

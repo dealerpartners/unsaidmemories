@@ -1,0 +1,168 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "send-it",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Send It",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Multi-platform social media publishing. Schedule and publish content to LinkedIn, Instagram, Threads, TikTok, X, and 30+ more platforms.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-send-it",
+    "apPiece": "send-it",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/send-it",
+    "apVersion": "0.3.3",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Calendar; Marketing & Social",
+    "authFields": [
+      {
+        "help": "To get your SendIt API key: 1. Log in to your [SendIt dashboard](https://sendit.infiniteappsai.com/dashboard) 2. Go to **Settings > API Keys** 3. Click **Create API Key** \u2014 the key is only shown once, so copy it immediately 4. Paste the key below (it starts with \\`sk_live_\\`)",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Publish Post; Schedule Post; Trigger Scheduled Post Now",
+    "canDelete": "Cancel Scheduled Post",
+    "canRead": "Validate Content; List Connected Accounts; List Scheduled Posts; Get Post Analytics; List Failed Posts",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Post Published; Post Scheduled; Post Failed",
+    "icon": "https://cdn.activepieces.com/pieces/send-it.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Publish content to social media platforms immediately",
+        "direction": "Your app -> service (writes)",
+        "fields": "Platforms*, Post Text*, Media URL, Media URLs (Carousel), Media Type, Title, First Comment, Platform Settings, Idempotency Key",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Publish Post"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Schedule content to be published at a future time",
+        "direction": "Your app -> service (writes)",
+        "fields": "Platforms*, Post Text*, Media URL, Media URLs (Carousel), Media Type, Title, First Comment, Platform Settings, Scheduled Time*, Idempotency Key",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Schedule Post"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Cancel a scheduled post before it is published",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Scheduled Post*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Cancel Scheduled Post"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Immediately publish a scheduled post",
+        "direction": "Your app -> service (writes)",
+        "fields": "Scheduled Post*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Trigger Scheduled Post Now"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Check if content meets platform requirements before publishing",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Platforms*, Post Text*, Media URL, Media URLs (Carousel), Media Type",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Validate Content"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a list of connected social media accounts",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Connected Accounts"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get a list of pending scheduled posts",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Platform Filter",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List Scheduled Posts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Get engagement metrics for posts published on one platform",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Platform*, Start Date, End Date, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Analytics"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List posts that exhausted their retries (dead letter queue)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Failed Posts"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is successfully published to a platform",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Post Published"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is scheduled for future publishing",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Post Scheduled"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post fails to publish to a platform",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Post Failed"
+      }
+    ],
+    "keySource": "https://sendit.infiniteappsai.com/dashboard",
+    "listPulls": "Connected Accounts; Scheduled Posts; Post Analytics; Failed Posts",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Validate Content",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your SendIt API key: 1. Log in to your [SendIt dashboard](https://sendit.infiniteappsai.com/dashboard) 2. Go to **Settings > API Keys** 3. Click **Create API Key** \u2014 the key is only shown once, so copy it immediately 4. Paste the key below (it starts with `sk_live_`)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "SendIt schedules and publishes content across multiple social platforms."
+  }
+}

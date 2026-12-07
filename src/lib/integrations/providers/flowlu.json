@@ -1,0 +1,307 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "flowlu",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Flowlu",
+  "notes": {
+    "actionsCount": "24",
+    "apCategory": "Operations",
+    "apDescription": "Business management software",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-flowlu",
+    "apPiece": "flowlu",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/flowlu",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "1. Log in to your flowlu account. 2. Click on your profile-pic(top-right) and navigate to **Portal Settings->API Settings**. 3. Create new API key with any name and appropriate scope. 4. Copy API Key to your clipboard and paste it in **API Key** field 5. In the Domain field, enter your company from your account URL address. For example, if your account URL address is https://example.flowlu.com, then your domain is **example**.",
+        "label": "Domain"
+      },
+      {
+        "help": "Your portal name only, for example \"example\" for https://example.flowlu.com. A pasted portal URL such as https://example.flowlu.com is also accepted.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create CRM Account(Contact); Update CRM Account(Contact); Create CRM Account(Organization); Update CRM Account(Organization); Create Opportunity; Update Opportunity; Link Account to Opportunity; Create Task; Update Task; Create Project; Update Project",
+    "canDelete": "Delete CRM Account(Contact); Delete Opportunity; Delete Task",
+    "canRead": "Get CRM Account; Find CRM Accounts; Get Opportunity; Find Opportunities; Get Task; Find Tasks; Get Project; Find Projects; List Users; List Reference Values",
+    "capability": "Operations",
+    "customApiCall": "No",
+    "eventsPolled": "New Task; New Opportunity; New CRM Account; New Project",
+    "icon": "https://cdn.activepieces.com/pieces/flowlu.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact in CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title, First Name*, Middle Name, Last Name, Assignee ID, Account Category, Account Industry, Website, Email, Primary Phone Number, Description, VAT or TAX ID, Bank Details, Telegram, Skype Account ID, Link to Google+, Link to Facebook, Link to Linkedin, Link to Instagram, Billing Country, Billing State, Billing City, Billing Postal code, Billing Address Line 1, Billing Address Line 2, Billing Address Line 3, Shipping Country, Shipping State, Shipping City, Shipping Postal code, Shipping Address Line 1, Shipping Address Line 2, Shipping Address Line 3",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create CRM Account(Contact)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing contact in CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Title, First Name, Middle Name, Last Name, Assignee ID, Account Category, Account Industry, Website, Email, Primary Phone Number, Description, VAT or TAX ID, Bank Details, Telegram, Skype Account ID, Link to Google+, Link to Facebook, Link to Linkedin, Link to Instagram, Billing Country, Billing State, Billing City, Billing Postal code, Billing Address Line 1, Billing Address Line 2, Billing Address Line 3, Shipping Country, Shipping State, Shipping City, Shipping Postal code, Shipping Address Line 1, Shipping Address Line 2, Shipping Address Line 3",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update CRM Account(Contact)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deletes an existing contact in CRM.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete CRM Account(Contact)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new organization in CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization Name*, Full legal name for Organization, Assignee ID, Account Category, Account Industry, Website, Email, Primary Phone Number, Description, VAT or TAX ID, Bank Details, Telegram, Skype Account ID, Link to Google+, Link to Facebook, Link to Linkedin, Link to Instagram, Billing Country, Billing State, Billing City, Billing Postal code, Billing Address Line 1, Billing Address Line 2, Billing Address Line 3, Shipping Country, Shipping State, Shipping City, Shipping Postal code, Shipping Address Line 1, Shipping Address Line 2, Shipping Address Line 3",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create CRM Account(Organization)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing organization in CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Organization Name, Full legal name for Organization, Assignee ID, Account Category, Account Industry, Website, Email, Primary Phone Number, Description, VAT or TAX ID, Bank Details, Telegram, Skype Account ID, Link to Google+, Link to Facebook, Link to Linkedin, Link to Instagram, Billing Country, Billing State, Billing City, Billing Postal code, Billing Address Line 1, Billing Address Line 2, Billing Address Line 3, Shipping Country, Shipping State, Shipping City, Shipping Postal code, Shipping Address Line 1, Shipping Address Line 2, Shipping Address Line 3",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update CRM Account(Organization)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets a CRM contact or organization by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get CRM Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches CRM contacts and organizations.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Account Type, Owner User ID, Include Inactive, Order, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find CRM Accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Opportunity Amount, Description, Opportunity Source, Start Date, End Date, Assignee ID, Customer ID, Contact ID, Sales Pipeline ID, Sales Pipeline Stage ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity ID*, Title, Opportunity Amount, Description, Opportunity Source, Start Date, End Date, Assignee ID, Customer ID, Contact ID, Sales Pipeline ID, Sales Pipeline Stage ID, Status, Loss Reason, Closing Comment",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deletes an existing opportunity.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Opportunity ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets a CRM opportunity by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opportunity ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches CRM opportunities (deals).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Pipeline ID, Pipeline Stage ID, Status, Assignee User ID, Order, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Opportunities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Links a CRM contact or organization to an opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity ID*, Account ID*, Account Type*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Link Account to Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Priority, Start Date, End Date, The assignee can change the end date for this task?, This task needs approval from the owner?, Assignee ID, Owner ID, Task Type, Task Workflow ID, Task Workflow Status ID, Project, CRM Account",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates an existing task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Name, Description, Priority, Start Date, End Date, The assignee can change the end date for this task?, This task needs approval from the owner?, Assignee ID, Owner ID, Task Type, Task Workflow ID, Task Workflow Status ID, Project, CRM Account, Status",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves an existing task.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes an existing task.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Searches tasks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Status, Assignee User ID, Project ID, Order, Page, Limit",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Tasks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Project Template, Description, Project Manager, Customer (Organization), Customer Contact, Opportunity ID, Start Date, End Date, Priority, Portfolio, Task Workflow ID, Contract Amount, Planned Expenses",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates an existing project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Name, Description, Project Manager, Customer (Organization), Customer Contact, Opportunity ID, Start Date, End Date, Priority, Portfolio, Task Workflow ID, Contract Amount, Planned Expenses, Archived",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets a project by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Searches projects.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Manager User ID, Customer Organization ID, Include Archived, Order, Page, Limit",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Projects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists the users in your Flowlu portal.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Include Users Without Login, Page, Limit",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists pipelines, stages, sources, categories, workflows and other reference values with their IDs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Values*, Parent ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Reference Values"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new opportunity (deal) is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new CRM contact or organization is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New CRM Account"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new project is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      }
+    ],
+    "keySource": "https://example.flowlu.com",
+    "listPulls": "CRM Accounts; Opportunities; Tasks; Projects; Users; Reference Values",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "CRM Account; Opportunity; Task; Project",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "1. Log in to your flowlu account. 2. Click on your profile-pic(top-right) and navigate to **Portal Settings->API Settings**. 3. Create new API key with any name and appropriate scope. 4. Copy API Key to your clipboard and paste it in **API Key** field 5. In the Domain field, enter your company from your account URL address. For example, if your account URL address is https://example.flowlu.com, then your domain is **example**. Domain: Your portal name only, for example \"example\" for https://example.flowlu.com. A pasted portal URL such as https://example.flowlu.com is also accepted. API Key:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "Domain*, API Key*",
+    "whatItDoes": "Flowlu is all-in-one business management software (CRM, projects, invoicing)."
+  }
+}

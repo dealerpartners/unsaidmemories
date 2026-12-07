@@ -1,0 +1,110 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "insighto-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Insighto Ai",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "AI & Media",
+    "apDescription": "AI-powered platform for capturing forms, conversations, and data sources with automated processing and outbound communications",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-insighto-ai",
+    "apPiece": "insighto-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/insighto-ai",
+    "apVersion": "0.1.8",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Your Insighto.ai API key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Text Blob Into Data Source; Upsert Contact; Make Outbound Call; Create Campaign",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsInstant": "New Captured Form; New Conversation",
+    "eventsPolled": "New Contact",
+    "icon": "https://cdn.activepieces.com/pieces/insighto-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Inserts a large text blob into an existing data source",
+        "direction": "Your app -> service (writes)",
+        "fields": "Data Source*, Name, Description, Organization ID, Text Content*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Add Text Blob Into Data Source"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create or update a contact using email or phone number",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Email, Phone Number",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Upsert Contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Initiate an outbound call to a phone number using a configured widget",
+        "direction": "Your app -> service (writes)",
+        "fields": "Widget*, Phone Number*, Dynamic Variables",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make Outbound Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new outbound call campaign",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Name*, Campaign Type*, Start Time*, Interval (minutes)*, Widget, Attributes, Status, Execution Weekdays, Time Window Start, Time Window End, Time Zone, Enabled",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Fires when a new form submission is captured in Insighto.ai",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Captured Form"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when an existing conversation is updated with a new message",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Conversation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Insighto.ai API key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Insighto.ai builds AI chat and voice agents that capture leads and data."
+  }
+}

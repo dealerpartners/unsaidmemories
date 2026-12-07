@@ -1,0 +1,123 @@
+{
+  "api_base_url": "https://api.lever.co",
+  "category": "other",
+  "code": "lever",
+  "docs_url": "https://nango.dev/docs/integrations/all/lever",
+  "is_enabled": true,
+  "name": "Lever",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Operations",
+    "apDescription": "Lever is a modern, collaborative recruiting platform that powers a more human approach to hiring.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-lever",
+    "apPiece": "lever",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/lever",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Update opportunity stage; Add feedback to opportunity",
+    "canRead": "Get opportunity; List opportunity forms; List opportunity feedback",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://auth.lever.co/authorize",
+      "baseUrl": "https://api.lever.co",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://auth.lever.co/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Partner program: register via Lever partner form for an OAuth sandbox, build, then submit to move to production.",
+    "icon": "https://cdn.activepieces.com/pieces/lever.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single opportunity, i.e. an individual's unique candidacy or journey for a given job position",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opportunity ID*, Expand",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Change an Opportunity's current stage",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity ID*, Stage*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update opportunity stage"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get all forms for a given opportunity, optionally for a given form template",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opportunity ID*, Form template",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List opportunity forms"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get all feedback for a given opportunity, optionally for a given template",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opportunity ID*, Feedback template",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List opportunity feedback"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Provide feedback to a candidate after an interview",
+        "direction": "Your app -> service (writes)",
+        "fields": "Feedback author*, Opportunity ID*, Interview panel, Interview, Feedback template, Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add feedback to opportunity"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/lever-basic/connect",
+    "listPulls": "opportunity forms; opportunity feedback",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "opportunity",
+    "nango": "lever",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/lever/callback",
+    "registerPortal": "https://hire.lever.co/developer/oauth",
+    "setupInstructions": [
+      "API key:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/lever",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API key*",
+    "whatItDoes": "Lever is a collaborative recruiting and applicant-tracking platform."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "uptimerobot",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Uptimerobot",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Monitor your websites, APIs, and servers. Get alerted when things go down.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-uptimerobot",
+    "apPiece": "uptimerobot",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/uptimerobot",
+    "apVersion": "0.0.5",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your [UptimeRobot Dashboard](https://dashboard.uptimerobot.com/) 2. Click **Integrations & API** in the left sidebar 3. Scroll to the **API** section 4. Click **Show** next to your Main API Key 5. Copy the key and paste it here The key starts with \\`u\\` followed by a long string of numbers and letters. **Note:** Free plans are limited to 10 API requests per minute. Paid plans support up to 5,000 req/min.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create HTTP Monitor; Edit Monitor; Pause or Resume Monitor",
+    "canDelete": "Delete Monitor",
+    "canRead": "Get Monitors",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/uptimerobot.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List and search your UptimeRobot monitors with optional filters. Leave the Monitors / Monitor IDs fields empty to return all monitors.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Monitors, Or Enter Monitor IDs (comma-separated), Monitor Type, Status",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Monitors"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new HTTP uptime monitor in UptimeRobot",
+        "direction": "Your app -> service (writes)",
+        "fields": "Monitor Name*, URL*, Check Interval (seconds)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create HTTP Monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the settings of an existing UptimeRobot monitor",
+        "direction": "Your app -> service (writes)",
+        "fields": "Monitor (optional), Or Enter Monitor ID, New Monitor Name, New URL or IP Address, New Check Interval (seconds)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Edit Monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a monitor from UptimeRobot. This cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Monitor (optional), Or Enter Monitor ID",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Monitor"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Temporarily pause or resume monitoring for a specific monitor.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Monitor (optional), Or Enter Monitor ID, Action*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Pause or Resume Monitor"
+      }
+    ],
+    "keySource": "https://dashboard.uptimerobot.com/",
+    "listPulls": "Monitors",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your [UptimeRobot Dashboard](https://dashboard.uptimerobot.com/) 2. Click **Integrations & API** in the left sidebar 3. Scroll to the **API** section 4. Click **Show** next to your Main API Key 5. Copy the key and paste it here The key starts with `u` followed by a long string of numbers and letters. **Note:** Free plans are limited to 10 API requests per minute. Paid plans support up to 5,000 req/min."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "UptimeRobot monitors websites and alerts you when they go down."
+  }
+}

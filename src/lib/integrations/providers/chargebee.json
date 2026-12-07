@@ -1,0 +1,219 @@
+{
+  "api_base_url": null,
+  "category": "payments",
+  "code": "chargebee",
+  "docs_url": "https://nango.dev/docs/integrations/all/chargebee",
+  "is_enabled": true,
+  "name": "Chargebee",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Finance",
+    "apDescription": "Subscription billing and revenue operations platform for managing customers and subscriptions.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-chargebee",
+    "apPiece": "chargebee",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/chargebee",
+    "apVersion": "0.1.3",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Go to Settings > Configure Chargebee > API Keys and Webhooks > API Keys tab. Click Add an API Key, select Full-Access Key, and copy the generated key.",
+        "label": "Chargebee"
+      },
+      {
+        "help": "Your Chargebee site subdomain. For acme.chargebee.com, enter acme.",
+        "label": "Site"
+      },
+      {
+        "help": "Go to Settings > Configure Chargebee > API Keys and Webhooks > API Keys tab. Click Add an API Key, select Full-Access Key, and copy the generated key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Subscription; Create Customer",
+    "canDelete": "Cancel Subscription",
+    "canRead": "Get Customer",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.chargebee.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Chargebee account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Chargebee Domain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Chargebee account",
+          "name": "username",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        },
+        {
+          "description": "Password",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/business_entities",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Subscription Created; Subscription Cancelled; Subscription Renewed; Subscription Changed; Payment Succeeded; Payment Failed; Invoice Generated; Customer Created",
+    "icon": "https://cdn.activepieces.com/pieces/chargebee.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a subscription for an existing customer using a Chargebee item price.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Item Price ID*, Quantity, Auto Collection, Billing Cycles, Trial End (Unix Seconds), Start Date (Unix Seconds), Coupon ID, PO Number, Invoice Notes, Payment Source ID, Invoice Immediately, Net Term Days, Metadata",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel a Chargebee subscription immediately, at end of term, or on a specific date.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Subscription ID*, Cancel Option, Cancel At (Unix Seconds), Cancel Reason Code, Credit Option for Current Term Charges, Unbilled Charges Option, Contract Term Cancel Option, Account Receivables Handling, Refundable Credits Handling, Invoice Date (Unix Seconds), Decommission, Termination Fee Item Price ID, Termination Fee Quantity, Termination Fee Unit Price (cents), Termination Fee Service Period (Days)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer in Chargebee.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID, First Name, Last Name, Email, Company, Phone, Locale, Preferred Currency Code, Auto Collection, Net Term Days, Allow Direct Debit, VAT Number, Taxability, Invoice Notes, Metadata, Billing Address: First Name, Billing Address: Last Name, Billing Address: Line 1, Billing Address: Line 2, Billing Address: City, Billing Address: State, Billing Address: ZIP / Postal Code, Billing Address: Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer from Chargebee by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new subscription is created for a customer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Created"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is cancelled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Cancelled"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is successfully renewed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Renewed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is updated \u2014 plan change, quantity, or add-ons.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Changed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a payment is successfully collected.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Succeeded"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a payment attempt fails. Useful for dunning and retry workflows.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Failed"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new invoice is generated for a subscription.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Invoice Generated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer is created in Chargebee.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Created"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/chargebee/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Customer",
+    "nango": "chargebee",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Go to Settings > Configure Chargebee > API Keys and Webhooks > API Keys tab. Click Add an API Key, select Full-Access Key, and copy the generated key. Site: Your Chargebee site subdomain. For acme.chargebee.com, enter acme. API Key: Go to Settings > Configure Chargebee > API Keys and Webhooks > API Keys tab. Click Add an API Key, select Full-Access Key, and copy the generated key."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/chargebee",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "8",
+    "userFields": "Site*, API Key*",
+    "whatItDoes": "Chargebee is subscription-billing software that handles recurring payments, invoices, and plan changes for SaaS businesses."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "api_base_url": "https://api.extracta.ai",
+  "category": "ai",
+  "code": "extracta-ai",
+  "docs_url": "https://nango.dev/docs/api-integrations/extracta-ai",
+  "is_enabled": true,
+  "name": "Extracta.ai",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Documents & Files",
+    "apDescription": "An AI document extraction & content analysis platform that transforms unstructured files (PDFs, images, URLs, etc.) into structured data.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-extracta-ai",
+    "apPiece": "extracta-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/extracta-ai",
+    "apVersion": "0.1.7",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": "Enter your Extracta-ai API key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Upload File",
+    "canRead": "Extract File Data; Get Extraction Results",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.extracta.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Extracta.ai API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v1/credits",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Document Processed; Extraction Failed",
+    "icon": "https://cdn.activepieces.com/pieces/extracta-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Upload a file and immediately receive extracted content",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File*, Extraction Name*, Language*, Fields to Extract*, Description, Has Table, Has Visuals, Handwritten Text Recognition, Checkbox Recognition, Long Document, Split PDF Pages, Specific Page Processing, Page From, Page To",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract File Data"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads document for extraction",
+        "direction": "Your app -> service (writes)",
+        "fields": "Extraction ID*, File*, Batch ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Fetches successful data from extraction. Note: The API recommends a 2-second delay between requests to avoid rate-limiting.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Extraction ID*, Batch ID*, File ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Extraction Results"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a document extraction is successfully processed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Document Processed"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a document extraction fails.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extraction Failed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/extracta-ai/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Extract File Data; Extraction Results",
+    "nango": "extracta-ai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Extracta-ai API key"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/extracta-ai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Extracta.ai uses AI to extract data from documents like invoices and resumes."
+  }
+}

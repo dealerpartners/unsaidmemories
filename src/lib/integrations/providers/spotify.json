@@ -1,0 +1,469 @@
+{
+  "api_base_url": "https://api.spotify.com",
+  "category": "other",
+  "code": "spotify",
+  "docs_url": "https://nango.dev/docs/integrations/all/spotify",
+  "is_enabled": true,
+  "name": "Spotify",
+  "notes": {
+    "actionsCount": "41",
+    "apAuthorizeUrl": "https://accounts.spotify.com/authorize",
+    "apCategory": "AI & Media",
+    "apDescription": "Music for everyone",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-spotify",
+    "apPiece": "spotify",
+    "apScopes": "user-read-playback-state user-modify-playback-state user-read-currently-playing user-read-playback-position user-read-recently-played playlist-read-private playlist-read-collaborative playlist-modify-private playlist-modify-public user-library-read user-library-modify user-follow-read user-follow-modify",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/spotify",
+    "apTokenUrl": "https://accounts.spotify.com/api/token",
+    "apVersion": "0.7.0",
+    "appModules": "Accounting & Finance > Bank transactions / Journal entries; Any screen (works on input you give it); Catalog & Design > Studio / My library; Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Play / Resume; Pause; Set Volume; Create Playlist; Update Playlist; Add items to playlist; Reorder playlist; Add items to library; Add to Queue; Skip to Next; Skip to Previous; Seek to Position; Set Repeat Mode; Set Shuffle; Transfer Playback",
+    "canDelete": "Remove items from playlist; Replace Playlist Items; Remove items from your library",
+    "canRead": "Search; Get Playback State; Get Playlists; Get Playlist Info; Get Playlist Items; Get Saved Tracks; Get Playlist Cover Image; Check Library Items; Get Saved Items; Get Followed Artists; Get Current User; Get Track; Get Album; Get Album Tracks; Get Artist; Get Artist Albums; Get Show; Get Show Episodes; Get Episode; Get Devices; Get Queue; Get Recently Played Tracks",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://accounts.spotify.com/authorize",
+      "baseUrl": "https://api.spotify.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://accounts.spotify.com/api/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "Playlist Items Changed; New Saved Track; New Playlist Item; New Recently Played Track",
+    "howToGetClient": "Spotify Developer Dashboard > Create app; add redirect URI; select Web API. Extended quota mode needed beyond 25 users.",
+    "icon": "https://cdn.activepieces.com/pieces/spotify.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for tracks, artists, albums, playlists, shows and episodes",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Text*, Object Types*, Limit, Offset, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the current playback state of the player",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Playback State"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Resumes or starts playback",
+        "direction": "Your app -> service (writes)",
+        "fields": "Device, Context URI, Tracks, Position, Start At Position, Start At Item",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Play / Resume"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Pauses the playback",
+        "direction": "Your app -> service (writes)",
+        "fields": "Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Pause"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sets the volume of the player",
+        "direction": "Your app -> service (writes)",
+        "fields": "Volume*, Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Set Volume"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the list of playlists that you created or followed",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Offset, Limit, All",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Playlists"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves details of a playlist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Playlist*, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Playlist Info"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the list of items in the playlist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Playlist*, Offset, Limit, All, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Playlist Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the list of saved tracks for the current user",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Offset, Limit, All, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Saved Tracks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new playlist for the current user",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Public, Collaborative",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Playlist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates details of the playlist",
+        "direction": "Your app -> service (writes)",
+        "fields": "Playlist*, Name, Description, Public, Collaborative",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Update Playlist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds tracks or episodes to the playlist",
+        "direction": "Your app -> service (writes)",
+        "fields": "Playlist*, Items*, Position",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Add items to playlist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Removes tracks or episodes from the playlist",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Playlist*, Items*, Snapshot ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Remove items from playlist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Reorders items in the playlist",
+        "direction": "Your app -> service (writes)",
+        "fields": "Playlist*, From Position*, To Position*, Amount of Items, Snapshot ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Reorder playlist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replaces everything in a playlist with the given tracks or episodes, or empties it",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Playlist*, Items, Empty The Playlist",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Replace Playlist Items"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Gets the cover image URLs of a playlist",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Playlist*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Playlist Cover Image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add tracks, episodes, albums, shows, audiobooks, users or playlists to your library",
+        "direction": "Your app -> service (writes)",
+        "fields": "Items*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Add items to library"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove tracks, episodes, albums, shows, audiobooks, users or playlists from your library",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Items*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Remove items from your library"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Checks whether tracks, albums, episodes, shows, artists, users or playlists are saved or followed",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Items*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Check Library Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the albums, shows (podcasts) or episodes saved in your library",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Type*, Offset, Limit, All, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Saved Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the artists you follow",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, After, All",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Followed Artists"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets the profile of the connected Spotify account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a track by its ID, URI or link",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Track ID*, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Track"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets an album and its first tracks by its ID, URI or link",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Album ID*, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Album"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the tracks of an album",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Album ID*, Offset, Limit, All, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Album Tracks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets an artist by ID, URI or link",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Artist ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Artist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists an artist's albums, singles, compilations and appearances",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Artist ID*, Album Types, Offset, Limit, All, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Artist Albums"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a podcast show by its ID, URI or link",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Show ID*, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Show"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the episodes of a podcast show",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Show ID*, Offset, Limit, All, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Show Episodes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a podcast episode by its ID, URI or link",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Episode ID*, Market",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Episode"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the Spotify devices available for playback",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Devices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets the currently playing item and the playback queue",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the tracks you played most recently",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Played After, Played Before",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Recently Played Tracks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a track or episode to the end of the playback queue",
+        "direction": "Your app -> service (writes)",
+        "fields": "Track or Episode*, Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Add to Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Skips to the next item in the queue",
+        "direction": "Your app -> service (writes)",
+        "fields": "Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Skip to Next"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Skips to the previous item",
+        "direction": "Your app -> service (writes)",
+        "fields": "Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Skip to Previous"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Jumps to a position in the currently playing item",
+        "direction": "Your app -> service (writes)",
+        "fields": "Position (ms)*, Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Seek to Position"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Repeats the current track, the current context, or turns repeat off",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repeat Mode*, Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Set Repeat Mode"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Turns shuffle on or off",
+        "direction": "Your app -> service (writes)",
+        "fields": "Shuffle*, Device",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Set Shuffle"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Moves playback to another device",
+        "direction": "Your app -> service (writes)",
+        "fields": "Device*, Start Playing",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Transfer Playback"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when the items of a playlist change. Watches playlists of up to 10,000 items (Spotify's maximum). Development-mode Spotify apps can only watch playlists you own or collaborate on.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Playlist Items Changed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when you save (like) a track to Liked Songs",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Saved Track"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a track or episode is added to a playlist. On playlists over 10,000 items only the last 10,000 are watched, so items inserted near the top are missed. Development-mode Spotify apps can only watch playlists you own or collaborate on.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Playlist Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when you finish playing a track (podcast episodes are not reported by Spotify)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Recently Played Track"
+      }
+    ],
+    "listPulls": "Search; Playlists; Playlist Items; Saved Tracks; Saved Items; Followed Artists; Album Tracks; Artist Albums; Show Episodes; Devices; Recently Played Tracks",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Playback State; Playlist Info; Playlist Cover Image; Check Library Items; Current User; Track; Album; Artist; Show; Episode; Queue",
+    "nango": "spotify",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/spotify/callback",
+    "registerPortal": "https://developer.spotify.com/dashboard",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/spotify",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "whatItDoes": "Spotify is the music-streaming service; this connector manages playlists and playback."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "api_base_url": "https://api.cometapi.com",
+  "category": "other",
+  "code": "cometapi",
+  "docs_url": "https://nango.dev/docs/api-integrations/cometapi",
+  "is_enabled": true,
+  "name": "CometAPI",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "AI & Media",
+    "apDescription": "Access multiple AI models through CometAPI - unified interface for GPT, Claude, Gemini, and more.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-cometapi",
+    "apPiece": "cometapi",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cometapi",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Ask CometAPI",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.cometapi.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your CometAPI API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/usage/token",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/cometapi.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Sends a prompt to any AI model supported by CometAPI.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Prompt*, System Message, Temperature, Max Tokens, Top P",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask CometAPI"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://api.cometapi.com/console/token",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Ask CometAPI",
+    "nango": "cometapi",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Follow these instructions to get your CometAPI Key: 1. Visit the CometAPI Dashboard: https://api.cometapi.com/console/token 2. Go to the API settings page to get your key. 3. Copy the key and paste it below."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/cometapi",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "CometAPI is a single gateway to many AI models from different providers."
+  }
+}

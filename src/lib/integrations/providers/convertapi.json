@@ -1,0 +1,115 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "convertapi",
+  "docs_url": "https://nango.dev/docs/api-integrations/convertapi",
+  "is_enabled": true,
+  "name": "ConvertAPI",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Documents & Files",
+    "apDescription": "Convert, merge and split documents, images and PDFs with 300+ file converters.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-convertapi",
+    "apPiece": "convertapi",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/convertapi",
+    "apVersion": "0.0.3",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "To get your API token: 1. Sign in to [ConvertAPI](https://www.convertapi.com/a). 2. Open **Authentication** (https://www.convertapi.com/a/authentication). 3. Copy an existing **API Token**, or create a new one, and paste it here.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Merge PDF Files; Split PDF File; Convert File",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The ConvertAPI server location your requests go to.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your ConvertAPI API Token, JWT token or Master Token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/convertapi.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Combine several PDF files into one PDF, in the order you list them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "PDF Files*, Output File Name, Password, Bookmark Each File, Page Size, Page Orientation",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Merge PDF Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Split a PDF into several PDFs by page count, page ranges, single pages, matching text or bookmarks.",
+        "direction": "Your app -> service (writes)",
+        "fields": "PDF File*, Split By*, Markdown, Split Value, Merge Parts Into One PDF, Password, Output File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Split PDF File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert a file to another format with any of ConvertAPI's converters, such as Word to PDF or PDF to JPG. Extra file inputs (like a template or overlay file) are not supported here; use Custom API Call for those.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Format*, To Format*, File*, Additional Files, Conversion Options",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert File"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://www.convertapi.com/a",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "convertapi",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API token: 1. Sign in to [ConvertAPI](https://www.convertapi.com/a). 2. Open **Authentication** (https://www.convertapi.com/a/authentication). 3. Copy an existing **API Token**, or create a new one, and paste it here."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/convertapi",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "ConvertAPI converts, merges, and splits documents, images, and PDFs."
+  }
+}

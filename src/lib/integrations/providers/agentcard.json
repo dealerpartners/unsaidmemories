@@ -1,0 +1,227 @@
+{
+  "api_base_url": "https://api.agentcard.sh",
+  "category": "other",
+  "code": "agentcard",
+  "docs_url": "https://nango.dev/docs/api-integrations/agentcard",
+  "is_enabled": true,
+  "name": "Agentcard",
+  "notes": {
+    "actionsCount": 16,
+    "apiBaseUrl": "https://api.agentcard.sh",
+    "appModules": "Accounting & Finance > Expenses & Bills",
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "Bank / ledger transaction; Contact / company / deal; File / document; Lookup / enrichment / verification; Task / project; Teammate / role",
+    "canDelete": "Bank / ledger transaction",
+    "canRead": "File / document; Teammate / role",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.agentcard.sh",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The OAuth client ID from the Credentials page of your Agentcard dashboard",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The OAuth client secret from the Credentials page of your Agentcard dashboard",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.agentcard.sh/api/v2/oauth/token",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "/logos/agentcard.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Save a bank account a connected user can withdraw funds to.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-withdrawal-recipient"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Soft-remove a saved bank destination.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "delete-withdrawal-recipient"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Poll a connected user's card attachment status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-attachment-status"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a connected user's current identity verification status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-kyc-status"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Check which organization and mode (sandbox/live) the current platform token acts as.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "introspect-credential"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List a connected user's saved, active withdrawal bank destinations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-withdrawal-recipients"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List a connected user's most recent withdrawals across every rail.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-withdrawals"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Record that a connected user authorized  platform to act on their behalf.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "record-consent"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Exchange a connected user's refresh token for a new access/refresh token pair before the access token expires.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "refresh-connection"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Test-mode only: force a connected user's identity verification to a chosen terminal outcome instantly.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "simulate-kyc-outcome"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Start attaching a connected user's own existing Visa/Mastercard so their agent's purchases charge it directly (no KYC, no balance funding required).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "start-card-attachment"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Send a one-time code to a user by email or phone to begin connecting them to  platform.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "start-connect"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Send a connected user a one-time code to their phone, required before wallet funding.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "start-phone-verification"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Submit the extra identity fields Agentcard requests after document upload.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "submit-kyc-information"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verify the one-time code and complete connecting the user, returning their connection token pair.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "verify-connect"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verify the one-time phone code, unlocking wallet funding for 60 days.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "verify-phone-code"
+      }
+    ],
+    "keySource": "https://agentcard.sh",
+    "loginType": "Client credentials",
+    "nango": "agentcard",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/agentcard",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with the Agentcard API, you need:",
+      "1. Client ID - The OAuth client ID for  Agentcard organization",
+      "2. Client Secret - The OAuth client secret paired with that ID",
+      "This guide walks you through finding both in the Agentcard dashboard and connecting them to Nango. There is no user redirect: Agentcard uses OAuth 2.0 client credentials, and the credential decides whether you reach sandbox or production. The API base URL is always https://api.agentcard.sh.",
+      "Prerequisites",
+      "- An Agentcard account with an organization (sign up (https://agentcard.sh))",
+      "Instructions",
+      "Step 1: Open the Credentials page",
+      "1. Sign in to the Agentcard dashboard.",
+      "2. Select  organization.",
+      "3. Go to Settings -> Developers -> Credentials.",
+      "Step 2: Copy  Client ID and Client Secret",
+      "1.  Client ID is shown on the Credentials page.",
+      "2. Reveal and copy the secret for the environment you want: sandbox to test without moving money, or production for live cards (production requires an active subscription). Secrets start with acs_.",
+      "Prefer the terminal? Install the CLI with npm i -g agent-cards, then run agent-cards companies login and agent-cards companies credentials create. It prints a Client ID and Client Secret; the secret is shown once.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Agentcard.",
+      "2. Enter  Client ID and Client Secret in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Agentcard."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/agentcard/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret",
+    "whatItDoes": "Agentcard issues virtual payment cards that AI agents can use to make purchases."
+  }
+}

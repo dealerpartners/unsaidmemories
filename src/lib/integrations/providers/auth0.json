@@ -1,0 +1,799 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.auth0.com",
+  "category": "other",
+  "code": "auth0",
+  "docs_url": "https://nango.dev/docs/integrations/all/auth0",
+  "is_enabled": true,
+  "name": "Auth0",
+  "notes": {
+    "actionsCount": 72,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.auth0.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Email; Lookup / enrichment / verification; Record native to this service; Support ticket; Teammate / role",
+    "canDelete": "Contact / company / deal; Record native to this service; Teammate / role",
+    "canRead": "Contact / company / deal; Employee / candidate / time; Record native to this service; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.subdomain}.auth0.com/authorize",
+      "baseUrl": "https://${connectionConfig.subdomain}.auth0.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.auth0.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "clients; connections; grants; log-entries; organization-members; organizations; resource-servers; role-permissions; roles; user-blocks; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/auth0",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add members to an organization in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "add-organization-members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Assign roles to an organization member in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "assign-organization-member-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assign permissions to a role in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-permissions-to-role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assign permissions directly to a user in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-permissions-to-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assign Auth0 roles to a user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-roles-to-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a client in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-client"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a connection in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-connection"
+      },
+      {
+        "dataType": "Email",
+        "description": "Create an Auth0 email verification ticket.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "create-email-verification-ticket"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Start a bulk user export job in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-export-users-job"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Enable a connection for an organization in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization-connection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a organization in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create an Auth0 password change ticket.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "create-password-change-ticket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an API resource server in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-resource-server"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a role in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a client in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-client"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a connection in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-connection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove an enabled connection from an organization in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization-connection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a pending invitation to an organization in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization-invitation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete or archive an organization in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an API resource server in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-resource-server"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete or archive a role in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete all MFA authenticators enrolled by a user in Auth0",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user-authenticators"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Revoke all refresh tokens for a user in Auth0",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user-refresh-tokens"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Revoke all active sessions for a user in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user-sessions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete or archive a user in Auth0",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single client from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-client"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single connection from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-connection"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve the error details for a completed import job in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-job-errors"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve the status and result of a background job in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-job"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single log entry from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-log-entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve an organization by its name from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-by-name"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single organization from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single API resource server from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-resource-server"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single role from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get blocked-for IPs for a user in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-blocks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the grants associated with a user in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-grants"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the permissions assigned to a user in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the roles assigned to a user in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an invitation to join an organization in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "invite-organization-member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Link a secondary user account to a primary account in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "link-user-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List clients from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-clients"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List connections from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-connections"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List log entries from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-log-entries"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the enabled connections for an organization in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-connections"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List pending invitations for an organization in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-invitations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the roles assigned to an organization member in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-member-roles"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List members of an organization in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List API resource servers in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-resource-servers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the permissions associated with a role in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-role-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List roles from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the MFA authenticators enrolled by a user in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-authenticators"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List refresh tokens issued to a user in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-refresh-tokens"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List active sessions for a user in Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-sessions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users from Auth0.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove roles from an organization member in Auth0",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-organization-member-roles"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove members from an organization in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-organization-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove permissions from a role in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-permissions-from-role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove permissions from a user in Auth0.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-permissions-from-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove Auth0 roles from a user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-roles-from-user"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Send a verification email to a user in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "send-verification-email"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unblock a user that was blocked due to anomaly detection in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "unblock-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unlink a secondary user identity from a primary account in Auth0",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "unlink-user-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a client in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-client"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a connection in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-connection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an enabled connection for an organization in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization-connection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an organization in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an API resource server in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-resource-server"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a role in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user in Auth0.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync clients from Auth0",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "clients"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync connections from Auth0.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "connections"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync OAuth grants from Auth0.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "grants"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync log entries from Auth0",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "log-entries"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync members across all organizations from Auth0",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organization-members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync organizations from Auth0.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organizations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync API resource servers from Auth0",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "resource-servers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync permissions associated with each role from Auth0.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "role-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync roles from Auth0.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync blocked-IP records for users from Auth0.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "user-blocks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users from Auth0.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "auth0",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/auth0",
+    "setupInstructions": [
+      "Auth0 connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Auth0 window opens. Sign in with the Auth0 account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/auth0",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 11,
+    "userFields": "Auth0 Domain",
+    "whatItDoes": "Auth0 is a login and identity service for apps."
+  }
+}

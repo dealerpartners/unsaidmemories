@@ -1,0 +1,99 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}/api",
+  "category": "payroll",
+  "code": "ukg-pro-wfm-ropc",
+  "docs_url": "https://nango.dev/docs/api-integrations/ukg-pro-wfm-ropc",
+  "is_enabled": true,
+  "name": "UKG Pro (Workforce Management ROPC)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}/api",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Client ID for a client configured for the ROPC flow.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Client Secret for that client.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        },
+        {
+          "description": "Username of the WFM user to authenticate as.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Password for that WFM user.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://welcome-us.ukg.net/oauth/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "loginType": "Two-step token exchange",
+    "nango": "ukg-pro-wfm-ropc",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/ukg-pro-wfm-ropc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with UKG Pro (Workforce Management) using the Resource Owner Password Credentials (ROPC) flow, you will need:",
+      "1. Client ID \u2014 The Client ID configured for an interactive authentication flow in UKG Pro Workforce Management.",
+      "2. Client Secret \u2014 The Client Secret associated with that Client ID.",
+      "3. Tenant URL \u2014 The base URL for  UKG WFM API instance (e.g. wfm.us1.ukg.com).",
+      "4. Tenant Name \u2014 The unique identifier for  UKG WFM instance, also used as the realm.",
+      "5. Username \u2014 The username of the UKG Pro Workforce Management user to authenticate as.",
+      "6. Password \u2014 That user's password.",
+      "This guide walks you through obtaining each of these values.",
+      "Prerequisites",
+      "- A UKG Pro Workforce Management tenant configured for UKG Authentication. Only tenants configured for UKG Authentication expose the Client Management page \u2014 if  tenant uses a different authentication type, this page is not available.",
+      "Instructions",
+      "Step 1: Finding  Client ID and Client Secret",
+      "1. In UKG Pro Workforce Management, go to Administration \u2192 Application Setup \u2192 Common Setup \u2192 Client Management.",
+      "2. Create (or select) a client and set its application flow to ROPC. This is the default flow for existing clients.",
+      "3. Copy the Client ID and Client Secret.",
+      "The Client Secret cannot be recovered once you leave this page. Copy it and store it securely before continuing.",
+      "Use ROPC when actions need to run on behalf of a specific user, such as submitting time records or approving leave requests. If you don't need to impersonate a user, use the [UKG Pro (Workforce Management Client Credentials)](/api-integrations/ukg-pro-wfm-cc/connect) integration instead \u2014 it's built for system-to-system calls.",
+      "Step 2: Finding  Tenant URL and Tenant Name",
+      "When  tenant is provisioned, a password-protected Excel worksheet is attached to  company's Salesforce account. This worksheet contains both  Tenant URL and Tenant Name.",
+      "Step 3: Getting the WFM user credentials",
+      "Identify the UKG Pro Workforce Management user (e.g. an employee or manager) you want to authenticate as, and collect their Username and Password. Any API calls made through this connection will be performed with that user's permissions.",
+      "Step 4: Enter credentials in the Connect UI",
+      "Once you have  Client ID, Client Secret, Tenant URL, Tenant Name, Username, and Password:",
+      "1. Open the form where you need to authenticate with UKG Pro (Workforce Management).",
+      "2. Enter  Tenant URL and Tenant Name in their respective fields.",
+      "3. Enter  Client ID and Client Secret.",
+      "4. Enter the Username and Password of the WFM user.",
+      "5. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to UKG Pro (Workforce Management) via the ROPC flow.",
+      "---"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/ukg-pro-wfm-ropc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Username, Password, Tenant URL, Tenant Name",
+    "whatItDoes": "UKG Pro Workforce Management handles scheduling and timekeeping."
+  }
+}

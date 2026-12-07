@@ -1,0 +1,147 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "quickbooks-desktop-conductor",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "QuickBooks Desktop Conductor",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Finance",
+    "apDescription": "Sync invoices, bills, customers, vendors and payments with QuickBooks Desktop through the Conductor API bridge.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-quickbooks-desktop-conductor",
+    "apPiece": "quickbooks-desktop-conductor",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/quickbooks-desktop-conductor",
+    "apVersion": "0.1.3",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Bank transactions / Journal entries; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "From your Conductor dashboard, Settings \u2192 API Keys.",
+        "label": "Connection"
+      },
+      {
+        "help": "The end-user ID for this QuickBooks Desktop company file (starts with end_usr_).",
+        "label": "Conductor Secret Key"
+      },
+      {
+        "help": null,
+        "label": "Conductor End-User ID"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upsert Customer; Upsert Vendor; Create Invoice; Create Bill; Record Payment",
+    "canRead": "Query Transactions; List Items",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsPolled": "New or Updated Invoice; New Payment",
+    "icon": "https://cdn.simpleicons.org/quickbooks",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a customer in QuickBooks Desktop, or updates it if one with the same name already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Name*, Company Name, Email, Phone, Note, Address Line 1, City, State, Postal Code, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Upsert Customer"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates a vendor in QuickBooks Desktop, or updates it if one with the same name already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Vendor Name*, Company Name, Email, Phone, Note, Address Line 1, City, State, Postal Code, Country",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Upsert Vendor"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates an invoice for a customer in QuickBooks Desktop.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Invoice Date*, Due Date, Invoice Number, Memo, Line Items*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Creates a vendor bill (accounts payable) in QuickBooks Desktop, expensed against one or more accounts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Vendor*, Bill Date*, Due Date, Bill Number, Memo, Expense Lines*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Bill"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Records a customer payment against open invoices, or a vendor bill payment by check or credit card, in QuickBooks Desktop.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment Type*, Payment Date*, Amount*, Reference / Check Number, Memo, Customer, Apply to a specific invoice, Invoice, Vendor, Bill, Bank Account, Credit Card Account",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Record Payment"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Searches across all transaction types in QuickBooks Desktop (invoices, bills, payments, and more) with date and type filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transaction Date From, Transaction Date To, Transaction Types, Payment Status, Entity ID, Max Results, Page Cursor",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Query Transactions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists Service and Non-Inventory items from QuickBooks Desktop, for finding the exact item name to use in Create Invoice's line items.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains, Status, Max Results (per item type)",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "List Items"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when an invoice is created or updated (e.g. line items, balance, or payment status changed) in QuickBooks Desktop. One event per invoice change, not create-only.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New or Updated Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires once when a new customer payment is recorded (Accounts Receivable) in QuickBooks Desktop \u2014 a \"Receive Payment\" transaction, e.g. from the Record Payment action's Customer Payment mode. Create-only: editing an existing payment does not re-fire it. Vendor bill payments (Accounts Payable) do not fire this trigger.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment"
+      }
+    ],
+    "keySource": "https://conductor.is",
+    "listPulls": "Transactions; Items",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "This piece connects to QuickBooks Desktop through [Conductor](https://conductor.is) \u2014 Activepieces cannot talk to QuickBooks Desktop directly, since it has no cloud API of its own. 1. In your Conductor dashboard, go to **Settings \u2192 API Keys** and copy your **Secret Key**. 2. Under **End-Users**, select (or create) the end-user connected to this QuickBooks Desktop company file and copy their **End-User ID** (starts with `end_usr_`). 3. The end-user must have already completed Conductor's auth flow and installed the QuickBooks Web Connector \u2014 Conductor's dashboard shows the connection as \"Connected\" once QuickBooks Desktop is reachable. If it shows \"Not connected,\" fix that in Conductor before connecting here. 4. **Top setup mistake \u2014 read before finishing step 3:** when QuickBooks Desktop first asks to authorize the Web Connector, **choose the option that keeps access even when QuickBooks Desktop isn't running** (not \"ask every time\"). Picking the wrong option doesn't error \u2014 it just makes every sync silently do nothing until someone is sitting at the QuickBooks Desktop machine to approve it, which usually isn't noticed until a customer asks why nothing has synced in days. See this"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Conductor Secret Key*, Conductor End-User ID*",
+    "whatItDoes": "Connects to QuickBooks Desktop (the installed version) through the Conductor service."
+  }
+}

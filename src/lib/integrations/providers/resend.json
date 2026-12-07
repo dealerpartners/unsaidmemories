@@ -1,0 +1,287 @@
+{
+  "api_base_url": "https://api.resend.com",
+  "category": "email",
+  "code": "resend",
+  "docs_url": "https://nango.dev/docs/api-integrations/resend",
+  "is_enabled": true,
+  "name": "Resend",
+  "notes": {
+    "actionsCount": "22",
+    "apCategory": "Communication",
+    "apDescription": "The email API for developers",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-resend",
+    "apPiece": "resend",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/resend",
+    "apVersion": "0.6.2",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Calendar; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your [Resend dashboard](https://resend.com/overview) 2. Go to **API Keys** in the left sidebar 3. Click **Create API Key**, give it a name, and copy the key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send Email; Send Batch Emails; Reschedule Email; Create Contact; Update Contact; Create Domain; Verify Domain; Create Audience; Create Broadcast; Send Broadcast",
+    "canDelete": "Cancel Scheduled Email; Delete Contact; Delete Domain; Delete Audience; Delete Broadcast",
+    "canRead": "Get Email Status; List Sent Emails; List Contacts; List Domains; List Audiences; List Broadcasts",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.resend.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Resend API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/domains?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Event",
+    "icon": "https://cdn.activepieces.com/pieces/resend.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send a plain-text or HTML email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sender Name, Sender Email*, To*, Cc, Bcc, Reply To, Subject*, Body Type*, Body*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send up to 100 emails in a single API call",
+        "direction": "Your app -> service (writes)",
+        "fields": "Emails*, Deduplication Key",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Batch Emails"
+      },
+      {
+        "dataType": "Email",
+        "description": "Retrieve the delivery status of a sent email",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email Status"
+      },
+      {
+        "dataType": "Email",
+        "description": "Retrieve a list of emails sent from your Resend account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Sent Emails"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Cancel a scheduled email before it is sent",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Email ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Cancel Scheduled Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Update the send time of a scheduled email",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Email ID*, New Send Time*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reschedule Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a contact to a Resend audience",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email*, First Name, Last Name, Unsubscribed",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the name or subscription status of a contact in an audience",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Contact*, Markdown, First Name, Last Name, Subscription Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a contact from an audience",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Audience*, Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve all contacts in an audience",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audience*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contacts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve all domains added to your Resend account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Domains"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Add a sending domain and get the DNS records to verify it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain Name*, Region, Markdown",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Create Domain"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Remove a domain from your Resend account",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Delete Domain"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Trigger a DNS verification check for a domain",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Verify Domain"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve all contact audiences in your Resend account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Audiences"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new contact audience in Resend",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Permanently delete an audience and all its contacts",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Audience*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve all broadcasts in your Resend account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Broadcasts"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new broadcast email to send to an audience",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Audience*, From*, Reply To, Subject*, Preview Text, Body Type*, Body*, Broadcast Name",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Broadcast"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Send or schedule a broadcast email to its audience",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Broadcast*, Send Time",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Send Broadcast"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Permanently delete a broadcast from your Resend account",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Broadcast*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Broadcast"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a selected email, domain or contact event happens.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Event"
+      }
+    ],
+    "keySource": "https://resend.com/overview",
+    "listPulls": "Sent Emails; Contacts; Domains; Audiences; Broadcasts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Email Status",
+    "nango": "resend",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your [Resend dashboard](https://resend.com/overview) 2. Go to **API Keys** in the left sidebar 3. Click **Create API Key**, give it a name, and copy the key"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/resend",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Resend is a modern developer email API for transactional email."
+  }
+}

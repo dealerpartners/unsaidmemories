@@ -1,0 +1,131 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "typeform",
+  "docs_url": "https://nango.dev/docs/api-integrations/typeform",
+  "is_enabled": true,
+  "name": "Typeform",
+  "notes": {
+    "actionsCount": "5",
+    "apAuthorizeUrl": "https://admin.typeform.com/oauth/authorize",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Create beautiful online forms and surveys",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-typeform",
+    "apPiece": "typeform",
+    "apScopes": "webhooks:write forms:read forms:write accounts:read responses:read responses:write workspaces:read workspaces:write themes:read themes:write images:read images:write offline",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/typeform",
+    "apTokenUrl": "https://api.typeform.com/oauth/token",
+    "apVersion": "0.7.1",
+    "appModules": "Files / My library; Website / CMS",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Form; Duplicate Form; Update Choice Options",
+    "canRead": "Find Responses",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.authHost}/oauth/authorize || https://api.typeform.com/oauth/authorize",
+      "baseUrl": "https://${connectionConfig.apiHost} || https://api.typeform.com",
+      "connectionFields": [
+        {
+          "description": "The Typeform host that issues authorization codes for your data center.",
+          "name": "authHost",
+          "required": true,
+          "secret": false,
+          "title": "Authorization host"
+        },
+        {
+          "description": "The Typeform host that serves the API for your data center.",
+          "name": "apiHost",
+          "required": true,
+          "secret": false,
+          "title": "API host"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.authHost}/oauth/token || https://api.typeform.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Submission",
+    "howToGetClient": "Typeform > Account > Developer apps > Register a new app; set redirect URI.",
+    "icon": "https://cdn.activepieces.com/pieces/typeform.png",
+    "integrationPoints": [
+      {
+        "dataType": "Form / survey response",
+        "description": "Creates a new form, empty or with questions.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Workspace, Theme, Markdown, Questions",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Create Form"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Creates a copy of an existing form.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form*, Title, Workspace, Markdown",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Duplicate Form"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replaces the options of a choice question in a form.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form*, Question*, Markdown, Options*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Update Choice Options"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Looks up responses to a form.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form*, Markdown, Search, Submitted After, Submitted Before, Response Type, Response IDs, Sort, Max Responses, Before Response, After Response",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Find Responses"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when someone submits the form.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Submission"
+      }
+    ],
+    "listPulls": "Responses",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "typeform",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/typeform/callback",
+    "registerPortal": "https://admin.typeform.com/account#/section/apps",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/typeform/how-to-register-your-own-typeform-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "Typeform builds conversational, good-looking online forms and surveys."
+  }
+}

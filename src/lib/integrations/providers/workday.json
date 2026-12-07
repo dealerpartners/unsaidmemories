@@ -1,0 +1,471 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "workday",
+  "docs_url": "https://nango.dev/docs/integrations/all/workday",
+  "is_enabled": true,
+  "name": "Workday",
+  "notes": {
+    "actionsCount": "25",
+    "apAuthorizeUrl": "https://{authHost}/{tenant}/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Cloud-based enterprise platform for human resources, finance, and planning.",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-workday",
+    "apPiece": "workday",
+    "apScopes": "staffing expenses timeTracking resourceManagement",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/workday",
+    "apTokenUrl": "https://{apiHost}/ccx/oauth2/{tenant}/token",
+    "apVersion": "0.3.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; Calendar; Dashboard & Analytics / Reports; Mailboxes; Mailboxes / Messages; Tasks (pinned); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "The Authorization Endpoint from **View API Clients**, without https:// and without `/<tenant>/authorize`, e.g. `wd2-impl.workday.com` or `impl.wd5.myworkday.com/wday/authgwy`.",
+        "label": "Authorization Host"
+      },
+      {
+        "help": "Integration System User username for SOAP API write operations (create, update, hire). Format: username@tenant",
+        "label": "API Host"
+      },
+      {
+        "help": "Integration System User password for SOAP API write operations.",
+        "label": "Tenant"
+      },
+      {
+        "help": "Authenticate with Workday",
+        "label": "ISU Username (for write operations)"
+      },
+      {
+        "help": null,
+        "label": "ISU Password (for write operations)"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Approve Task; Change Job; Create Job Requisition; Create Pre-Hire; Create Supplier Credit Memo; Create Time Off Request; Create Worker Time Block; Hire Employee; Update Supplier; Update Supplier Invoice; Update Business Object; Call Operation; Create/Update Custom Object",
+    "canRead": "Find Purchase Order; Find Records (WQL); Find Supplier; Find Supplier Invoice; Find Supplier Payment; Get Business Object Details (Batch); Search Business Object (Batch); Get Custom Objects; Get Report; Get Report using WQL (Batch); List Custom Object Definitions (Batch)",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/ccx/service/${connectionConfig.tenant}",
+      "connectionFields": [
+        {
+          "description": "The hostname of your Workday account",
+          "name": "hostname",
+          "required": true,
+          "secret": false,
+          "title": "Hostname"
+        },
+        {
+          "description": "The tenant of your Workday account",
+          "name": "tenant",
+          "required": true,
+          "secret": false,
+          "title": "Tenant"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Workday API Username",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Workday API Password",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "Business Process Event Completed; Employee Terminated; Expense Report Submitted; Leave Request Submitted; New Hire Created; New Inbox Task; New Supplier; New Supplier Invoice; Run WQL Query; Updated Supplier; New/Updated Business Object; New/Updated Business Object (Batch); Scheduled Report Fetch (Batch); Scheduled Report Fetch using WQL (Batch)",
+    "howToGetClient": "Per tenant: customer registers an API client in their Workday tenant (Register API Client task). No single platform app.",
+    "icon": "https://cdn.activepieces.com/pieces/workday.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Approves an inbox task in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Comment",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Approve Task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Changes the job for a worker in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Worker ID*, Effective Date*, Reason ID*, Job Profile ID, Supervisory Organization ID, Position ID",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Change Job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a new job requisition in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Supervisory Organization ID*, Reason ID*, Job Posting Title*, Number of Openings, Job Profile ID, Worker Type ID, Worker Sub-Type ID, Primary Location ID, Recruiting Start Date*, Target Hire Date*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Job Requisition"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a new pre-hire record in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email*, Phone, Country*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Pre-Hire"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new supplier credit memo in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Supplier ID*, Memo Date*, Amount*, Description",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Supplier Credit Memo"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a new time off request in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Worker ID*, Time Off Type ID*, Start Date*, End Date*, Comment, Hours per Day",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Time Off Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new worker time block in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Worker ID*, Date*, Hours*, Time Type ID, Comment",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Worker Time Block"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Finds a purchase order by ID in Workday using WQL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Purchase Order ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Find Purchase Order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Executes a Workday Query Language (WQL) query and returns the results.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "WQL Query*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Records (WQL)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a supplier by ID in Workday using WQL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Supplier ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Supplier"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Finds a supplier invoice by its Workday ID or Supplier Invoice ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Supplier Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Finds supplier payments in Workday using WQL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Supplier ID, Payment ID",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Supplier Payment"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a new worker (hire) in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Applicant / Pre-Hire ID*, Hire Date*, Job Profile ID, Supervisory Organization ID, Position ID, Hire Reason ID, Employee Type ID",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Hire Employee"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing supplier in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Supplier ID*, Supplier Name, Tax ID, Tax ID Type, Payment Terms ID",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Supplier"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Updates an existing supplier invoice in Workday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice ID*, Invoice Date, Invoice Number, Total Amount",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Supplier Invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves details for one or more business objects by ID in a single step.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source, Module, Business Object*, Object IDs*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Business Object Details (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches business objects with pagination and returns all matching records.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source, Module, Business Object*, Limit, Query Parameters (JSON)",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Search Business Object (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing business object by ID using the REST API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Module*, Business Object*, Object ID*, Request Body (JSON)*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Business Object"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Calls a Workday REST sub-resource or SOAP operation (e.g. approve, close, submit).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Module*, Business Object*, Operation Type*, Operation Name*, SOAP Service, SOAP Version, HTTP Method, Request Body (JSON), SOAP Body (XML)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Call Operation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a custom object record by its record ID or, for single-instance objects, by the parent record ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Custom Object Definition*, Record ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Custom Objects"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Runs a Workday custom report through Reports-as-a-Service (RaaS).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Report*, Report Prompts (JSON), Format",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Report"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Executes a WQL query and returns all rows (use for report-style datasets).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "WQL Query*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Report using WQL (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all custom object definitions available in your Workday tenant.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Custom Object Definitions (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates or updates a Workday custom object record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Custom Object Definition*, Record ID, Request Body (JSON)*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create/Update Custom Object"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a business process event is completed in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Business Process Event Completed"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when an employee is terminated in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Employee Terminated"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Triggers when an expense report is submitted in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Expense Report Submitted"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a leave request is submitted in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Leave Request Submitted"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a new employee is hired in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Hire Created"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a new inbox task is assigned in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Inbox Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new supplier is created in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Supplier"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new supplier invoice is created in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Supplier Invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when new records are returned by a Workday Query Language (WQL) query.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Run WQL Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a supplier is updated in Workday.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Updated Supplier"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a Workday business object is created or updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New/Updated Business Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers with a batch of new or updated business objects in a single poll cycle.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New/Updated Business Object (Batch)"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Polls a Workday report on a schedule and returns all rows as a batch.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Scheduled Report Fetch (Batch)"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Polls a WQL query on a schedule and returns matching rows as a batch.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Scheduled Report Fetch using WQL (Batch)"
+      }
+    ],
+    "keySource": "https://",
+    "listPulls": "Business Object (Batch); Report using WQL (Batch); Custom Object Definitions (Batch)",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Purchase Order; Records (WQL); Supplier; Supplier Invoice; Supplier Payment; Business Object Details (Batch); Custom Objects; Report",
+    "nango": "workday-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/workday-oauth/callback",
+    "registerPortal": "https://developer.workday.com/doc/zwx1518028675482.md",
+    "setupInstructions": [
+      "Connect with a Workday Integration System User (ISU) instead of OAuth 2.0. This connection runs SOAP actions (hire, job changes, time off, suppliers, invoices, Call Operation in SOAP mode) and Get Report / Scheduled Report Fetch. Actions that use Workday's REST API or WQL need the OAuth 2.0 connection. The ISU needs a security group with access to the domains and business processes your flows use. For reports, share the report with the ISU. API Host: Your Workday services host, without https://, e.g. `wd2-impl-services1.workday.com`. It is the host of the Token Endpoint or Workday REST API Endpoint shown in **View API Clients**. Tenant: Your Workday tenant name, e.g. `acme_impl`. It is the part after the host in your Workday URL (`https://<host>/<tenant>/...`). Username: The ISU username, e.g. `isu_activepieces` (`@<tenant>` is added for SOAP when missing). Password: WWS Version: Workday Web Services (SOAP) version, e.g. `v47.0`. Leave empty for v47.0."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/workday-oauth",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "14",
+    "userFields": "Authorization Host (user enters at connect), API Host (user enters at connect), Tenant (user enters at connect), ISU Username (for write operations) (user enters at connect), ISU Password (for write operations) (user enters at connect), WWS Version (user enters at connect), API Host*, Tenant*, Username*, Password*, WWS Version",
+    "whatItDoes": "Workday is enterprise HR, payroll, and finance software for large companies."
+  }
+}

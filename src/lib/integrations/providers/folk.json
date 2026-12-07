@@ -1,0 +1,232 @@
+{
+  "api_base_url": "https://api.folk.app",
+  "category": "other",
+  "code": "folk",
+  "docs_url": "https://nango.dev/docs/api-integrations/folk",
+  "is_enabled": true,
+  "name": "Folk",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Folk is a CRM for building relationships at scale. Manage your contacts, companies, and relationships in one place.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-folk",
+    "apPiece": "folk",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/folk",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your Folk API key. You can view and manage your API keys in your workspace settings under the \"API\" section at https://app.folk.app/apps/contacts/network/settings/api-keys",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Company; Update Company; Create Person; Update Person",
+    "canRead": "Find Company; Get Company; List People; Get Person",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.folk.app",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key for your Folk account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/users/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Company Added; Company Removed; Company Updated; Company Groups Updated; Person Added; Person Removed; Person Updated; Person Groups Updated",
+    "icon": "https://cdn.activepieces.com/pieces/folk.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new company in your Folk workspace. You can add emails, links, phone numbers, and assign it to a group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Name*, Description, Industry, Addresses, Emails, Phone Numbers, URLs, Group ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing company in your Folk workspace. Select the company from the dropdown to update its details.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company*, Company Name, Description, Industry, Addresses, Emails, Phone Numbers, URLs, Group ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new person in your Folk workspace. You can link them to a company, add contact details, and assign to a group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Full Name, Description, Birthday, Job Title, Company Names, Companies, Addresses, Emails, Phone Numbers, URLs, Group ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing person in your Folk workspace with new information.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person*, First Name, Last Name, Full Name, Description, Birthday, Job Title, Companies, Company Names, Addresses, Emails, Phone Numbers, URLs, Group ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for companies in your Folk workspace whose name contains the search text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Cursor",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve detailed information about a company from your Folk workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a page of people in your Folk workspace, optionally filtered by name or email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Cursor, Filter Combinator, Name Filter, Email Filter",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List People"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve detailed information about a person from your Folk workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Person*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Person"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a request to any Folk API endpoint, e.g. /v1/users/me. The API key is added for you.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new company is added to your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Company Added"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a company is removed from your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Company Removed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a company is updated in your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Company Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a company's group assignments are updated in your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Company Groups Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new person is added to your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Added"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a person is removed from your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Removed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a person is updated in your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a person's group assignments are updated in your Folk workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Person Groups Updated"
+      }
+    ],
+    "keySource": "https://app.folk.app/apps/contacts/network/settings/api-keys",
+    "listPulls": "Company; People",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Company; Person",
+    "nango": "folk",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Folk API key. You can view and manage your API keys in your workspace settings under the \"API\" section at https://app.folk.app/apps/contacts/network/settings/api-keys"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/folk",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "8",
+    "userFields": "API Key",
+    "whatItDoes": "Folk is a lightweight relationship-focused CRM for managing contacts and pipelines."
+  }
+}

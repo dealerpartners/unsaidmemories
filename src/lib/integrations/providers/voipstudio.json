@@ -1,0 +1,164 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "voipstudio",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Voipstudio",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Communication",
+    "apDescription": "VoIPstudio is a complete business phone system and scalable call center",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-voipstudio",
+    "apPiece": "voipstudio",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/voipstudio",
+    "apVersion": "0.2.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "VoIPstudio API Key **Web Dashboard - Add API Key** Follow steps below to add API Key for a user: 1. In Administration panel edit user for whom API Keys needs to be added. 2. Go to API Keys section. 3. Enter a name for your API Key, this can be anything you like. For example a name of your application that will use this API Key. 4. Click \"Add\" button. 5. Click \"Eye\" icon to retrieve the actual API Key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Contact; Make a Call to Lead; Make a Call; Make a Webcall; Send SMS",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsInstant": "Call Connected; Call Ended; DTMF Received; Missed Call; New Call Recording; SMS Received",
+    "eventsPolled": "Call Tracking",
+    "icon": "https://cdn.activepieces.com/pieces/voipstudio.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new Contact resource",
+        "direction": "Your app -> service (writes)",
+        "fields": "Type, Dialler Source ID, Outcome ID, Group Name, First Name, Last Name, Email, Company, Telephone, Telephone 1, Telephone 2, Speed Dial Phone, Speed Dial Phone 1, Speed Dial Phone 2, Mobile, Mobile 1, Mobile 2, Speed Dial Mobile, Speed Dial Mobile 1, Speed Dial Mobile 2, Notes, Labels, Groups, Transfer List, User ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Make a leadcall from user to e164 number",
+        "direction": "Your app -> service (writes)",
+        "fields": "Caller ID*, To*, Text to Speech*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make a Call to Lead"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Make a call to a number in e164 format",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, From, Caller ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make a Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Make a webcall from e164 number to other e164 number or extension",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make a Webcall"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send new SMS resource",
+        "direction": "Your app -> service (writes)",
+        "fields": "From, To*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send SMS"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggered when a call is connected",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Connected"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggered when a call ends or is terminated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Ended"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when call associated with Call Tracking campaign visits is finished.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Tracking"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a DTMF (Dual-Tone Multi-Frequency) tone is received during a call",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "DTMF Received"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggered when an incoming call is not answered (missed call)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Missed Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new call recording is ready for a completed call.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Call Recording"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when an SMS message is received in VoipStudio.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "SMS Received"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "VoIPstudio API Key **Web Dashboard - Add API Key** Follow steps below to add API Key for a user: 1. In Administration panel edit user for whom API Keys needs to be added. 2. Go to API Keys section. 3. Enter a name for your API Key, this can be anything you like. For example a name of your application that will use this API Key. 4. Click \"Add\" button. 5. Click \"Eye\" icon to retrieve the actual API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "7",
+    "userFields": "API Key",
+    "whatItDoes": "VoIPstudio is a cloud business phone system and call center."
+  }
+}

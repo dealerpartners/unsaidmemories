@@ -1,0 +1,118 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "dust",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Dust",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "AI & Media",
+    "apDescription": "Secure messaging and collaboration",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-dust",
+    "apPiece": "dust",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/dust",
+    "apVersion": "0.3.1",
+    "appModules": "Files / My library; Mailboxes; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Dust authentication requires an API key.",
+        "label": "API key"
+      },
+      {
+        "help": "Can be found in any of the workspace's URL",
+        "label": "Dust workspace ID"
+      },
+      {
+        "help": null,
+        "label": "Region"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create conversation; Reply to conversation; Add fragment to conversation; Add or update document; Upload file",
+    "canRead": "Get existing conversation",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/dust.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new conversation with a specific Dust assistant",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Username*, Time zone*, Title, Query, Fragment, File ID, Fragment/file name, Timeout (seconds)*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get an existing conversation",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Conversation sID*, Timeout (seconds)*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get existing conversation"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send reply to existing conversation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation ID*, Agent*, Query*, Username*, Time zone*, Timeout (seconds)*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new content fragment in a conversation. Content fragments are pieces of information that can be inserted in conversations and are passed as context to assistants to when they generate an answer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation ID*, Fragment*, Fragment name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Add fragment to conversation"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Insert a new document to a Data Source (or update an existing one)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Data Source name*, Document ID*, Document content*, Source URL, Document title, Tags",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add or update document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload file to be used in conversation",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload file"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "existing conversation",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Dust authentication requires an API key. API key: Dust workspace ID: Can be found in any of the workspace's URL Region:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API key*, Dust workspace ID*, Region",
+    "whatItDoes": "Dust is a platform for building company AI assistants connected to internal knowledge."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "api_base_url": "https://api.buffer.com",
+  "category": "ads",
+  "code": "buffer",
+  "docs_url": "https://nango.dev/docs/api-integrations/buffer",
+  "is_enabled": true,
+  "name": "Buffer",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Schedule, publish and analyze social media posts across multiple channels with Buffer.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-buffer",
+    "apPiece": "buffer",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/buffer",
+    "apVersion": "0.2.0",
+    "appModules": "Mailboxes / Messages; Marketing & Social",
+    "authFields": [
+      {
+        "help": "**How to get your Buffer API key:** 1. Sign in to Buffer and open **Settings \u2192 API** (https://publish.buffer.com/settings/api). 2. Click **Create key**, give it a name, and copy the key. Buffer shows it only once. 3. Paste it below. The key acts as you: it reaches every organization and channel on your Buffer account. All your keys and MCP connections share one request limit (Free plan: 150 requests per 15 minutes and 600 per day).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Post; Create Idea",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "baseUrl": "https://api.buffer.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Bring your own Buffer key: in Buffer, open Settings \u2192 API and create an API key. Unleashe uses it to route your posts to the social channels connected in your Buffer account.",
+          "label": "Buffer API key",
+          "name": "apiKey",
+          "secret": true
+        }
+      ],
+      "headers": {
+        "Authorization": "Bearer ${apiKey}"
+      },
+      "source": "hand-config",
+      "verify": {
+        "body": "{\"query\":\"query { account { id email } }\"}",
+        "endpoint": "/",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "customApiCall": "Yes",
+    "docsUrl": "https://developers.buffer.com",
+    "eventsPolled": "New Channel; New Queue Item; New Sent Post",
+    "howToGetClient": "Create a Buffer account: Register your OAuth app: 1. Log in to Buffer and go to Settings \u2192 API. 2. Click App Clients. 3. Fill in this form. 4. Set the Redirect URI to: your redirect URI 6. Save the app and copy your Client ID and Client Secret. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/buffer.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a post in Buffer and add it to the queue, share it next, share it now, or schedule it for a custom time. Each run also loads your channel list (one extra Buffer API request, counted against your plan limit; Free: 600 a day).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Channels*, Text*, Share Mode*, Scheduled Time, Scheduling Type*, Save as Draft, Image URLs, Link URL, YouTube Title, YouTube Category",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Save a new idea to your Buffer Idea Bank.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Idea Group, Title, Text, Image URLs, AI Assisted",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Idea"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new channel is connected to your Buffer organization. Each check uses one Buffer API request, which counts against your plan limit (Free: 600 a day).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Channel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new post is queued in Buffer. Each check usually uses one Buffer API request (one more per 100 matching posts, at most 10 per check; any left over are picked up on the next check), which counts against your plan limit (Free: 600 a day).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Queue Item"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a Buffer post is successfully published. Each check usually uses one Buffer API request (one more per 100 posts sent in the last 24 hours, at most 10 per check), which counts against your plan limit (Free: 600 a day). If more than 1,000 posts are sent in one day, only the 1,000 with the latest scheduled times are checked.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Sent Post"
+      }
+    ],
+    "keySource": "https://publish.buffer.com/settings/api",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "buffer",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/buffer/callback",
+    "registerPortal": "https://buffer.com/developers/apps",
+    "setupInstructions": [
+      "**How to get your Buffer API key:** 1. Sign in to Buffer and open **Settings \u2192 API** (https://publish.buffer.com/settings/api). 2. Click **Create key**, give it a name, and copy the key. Buffer shows it only once. 3. Paste it below. The key acts as you: it reaches every organization and channel on your Buffer account. All your keys and MCP connections share one request limit (Free plan: 150 requests per 15 minutes and 600 per day)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/buffer/how-to-register-your-own-buffer-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Buffer schedules and publishes posts across social networks and reports on performance."
+  }
+}

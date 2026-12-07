@@ -1,0 +1,294 @@
+{
+  "api_base_url": null,
+  "category": "social",
+  "code": "instagram-business",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Instagram Business",
+  "notes": {
+    "actionsCount": "27",
+    "apAuthorizeUrl": "https://graph.facebook.com/oauth/authorize",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Grow your business on Instagram",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-instagram-business",
+    "apPiece": "instagram-business",
+    "apScopes": "instagram_basic instagram_content_publish instagram_manage_comments instagram_manage_insights instagram_manage_contents instagram_manage_messages business_management pages_show_list pages_read_engagement pages_manage_metadata pages_messaging",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/instagram-business",
+    "apTokenUrl": "https://graph.facebook.com/oauth/access_token",
+    "apVersion": "1.1.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Files / My library; Mailboxes; Mailboxes / Messages; Marketing & Social",
+    "auth_mode": null,
+    "bringBack": "App ID, App Secret",
+    "canCreate": "Upload Photo; Upload Reel; Publish Story; Publish Carousel; Enable or Disable Comments; Create Comment; Reply to Comment; Hide or Unhide Comment; Send Message; Send Media Message; Send Private Reply",
+    "canDelete": "Delete Media; Delete Comment",
+    "canRead": "Get Profile; Get Account Insights; Get Content Publishing Limit; List Media; Get Media; Get Media Insights; List Carousel Children; List Stories; List Tagged Media; List Comments; Get Comment; List Comment Replies; List Conversations; List Messages",
+    "capability": "Marketing & Social",
+    "customApiCall": "No",
+    "howToGetClient": "One Meta app covers Facebook Pages, Facebook Lead Ads and Instagram. Create App > Business type > add Facebook Login for Business > Valid OAuth Redirect URIs > App settings > Basic. Advanced access to page/lead/Instagram permissions requires Meta App Review and Business Verification.",
+    "icon": "https://cdn.simpleicons.org/instagram",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Publish a JPG photo to your Instagram feed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Photo URL*, Caption",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Photo"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Publish a video to your Instagram account as a reel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Video URL*, Caption",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Reel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Publish a photo or video story that disappears after 24 hours.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Markdown, Photo URL, Video URL",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Publish Story"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Publish a carousel album of up to 10 photos or videos.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Items*, Caption",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Publish Carousel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read the profile of the connected Instagram professional account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Profile"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Read reach, views and interaction metrics for the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Metrics, Period",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Insights"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Check how many posts the account has published in the last 24 hours.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Content Publishing Limit"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List posts published by the connected Instagram account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Max Results, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Media"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read a single Instagram post by its id.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Media ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Media"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Read reach, likes and comments metrics for one post.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Media ID*, Metrics",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Media Insights"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the individual items inside a carousel album post.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Media ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Carousel Children"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the stories currently live on the connected Instagram account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Stories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List posts by other accounts that tagged this account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Max Results, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Tagged Media"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete one of your Instagram posts.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Facebook Page*, Media ID*, Markdown",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Media"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Turn commenting on or off for one post.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Media ID*, Allow Comments",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Enable or Disable Comments"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the top-level comments on one Instagram post.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Media ID*, Max Results, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Comments"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Read a single comment by its id.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Comment ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the replies to one comment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Comment ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Comment Replies"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a comment on one of your Instagram posts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Media ID*, Text*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Email",
+        "description": "Reply to a comment on one of your Instagram posts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Comment ID*, Text*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Hide a comment from public view, or unhide it again.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Comment ID*, Hide Comment",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Hide or Unhide Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Permanently delete a comment.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Facebook Page*, Comment ID*, Markdown",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Comment"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List Instagram direct message threads for the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Max Results, Cursor",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Conversations"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Read the messages inside one direct message thread.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Facebook Page*, Conversation ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a direct message to an Instagram user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Markdown, Recipient ID*, Text*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an image, video or audio file as a direct message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Markdown, Recipient ID*, Media Type*, Media URL*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Media Message"
+      },
+      {
+        "dataType": "Email",
+        "description": "Reply privately by direct message to someone who commented.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Facebook Page*, Markdown, Comment ID*, Text*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Private Reply"
+      }
+    ],
+    "listPulls": "Profile; Account Insights; Content Publishing Limit; Media; Media; Media Insights; Carousel Children; Stories; Tagged Media; Comments; Comment; Comment Replies; Conversations; Messages",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "instagram",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/instagram/callback",
+    "registerPortal": "https://developers.facebook.com/apps",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/instagram/how-to-register-your-own-instagram-api-oauth-app",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "whatItDoes": "Instagram for Business lets brands publish posts, reels, and stories and manage comments on Instagram."
+  }
+}

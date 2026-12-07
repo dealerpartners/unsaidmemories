@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.agilecrm.com/dev",
+  "category": "commerce_channel",
+  "code": "agile-crm",
+  "docs_url": "https://nango.dev/docs/api-integrations/agile-crm",
+  "is_enabled": true,
+  "name": "Agile CRM",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.agilecrm.com/dev",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social",
+    "auth_mode": "BASIC",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.agilecrm.com/dev",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The email address you sign in to Agile CRM with",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Email"
+        },
+        {
+          "description": "The API Key for REST client from Admin Settings",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "REST API Key"
+        }
+      ],
+      "headers": {
+        "accept": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/milestone/pipelines",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "keySource": "https://www.agilecrm.com/signup",
+    "loginType": "Username and password / API token",
+    "nango": "agile-crm",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/agile-crm",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Agile CRM, you need:",
+      "1. Agile CRM Domain \u2014 the domain of  Agile CRM account.",
+      "2. Email \u2014 the email address you sign in to Agile CRM with.",
+      "3. REST API Key \u2014 the API key Agile CRM uses for REST API calls.",
+      "This guide will show you where to find each of them.",
+      "Prerequisites",
+      "- An Agile CRM account. Sign up (https://www.agilecrm.com/signup) for free, no credit card required. The free plan allows 500 API calls per day.",
+      "Step 1: Find  Agile CRM domain",
+      "domain is the name you chose at signup. It is the part of  Agile CRM URL before .agilecrm.com: for https://acme.agilecrm.com, enter acme.",
+      "Step 2: Copy  REST API key",
+      "1. Sign in to  Agile CRM account with the email address you will enter in the Email field.",
+      "2. Open Admin Settings, then go to API & Analytics.",
+      "3. Copy the first key, API Key (for REST client). Agile CRM uses this key for all REST API calls.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Agile CRM.",
+      "2. In Agile CRM Domain, enter  domain from Step 1 (for example, acme).",
+      "3. In Email, enter the email address you sign in to Agile CRM with.",
+      "4. In REST API Key, paste the API key from Step 2.",
+      "5. Submit the form. Nango checks the credentials with Agile CRM before saving the connection.",
+      "You are now connected to Agile CRM."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/agile-crm/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Email, REST API Key, Agile CRM Domain",
+    "whatItDoes": "Agile CRM is a small-business CRM with contacts, deals, marketing automation and helpdesk."
+  }
+}

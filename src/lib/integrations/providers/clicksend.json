@@ -1,0 +1,190 @@
+{
+  "api_base_url": "https://rest.clicksend.com",
+  "category": "other",
+  "code": "clicksend",
+  "docs_url": "https://nango.dev/docs/integrations/all/clicksend",
+  "is_enabled": true,
+  "name": "ClickSend",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Communication",
+    "apDescription": "Cloud-based messaging platform for sending SMS, MMS, voice, email, and more.",
+    "apLoginType": "BASIC_AUTH",
+    "apPackage": "@activepieces/piece-clicksend",
+    "apPiece": "clicksend",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/clicksend",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "You can get your API credentials by clicking 'API Credentials' on the top right of the dashboard.",
+        "label": "Username"
+      },
+      {
+        "help": "Your ClickSend username",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Send SMS; Send MMS; Create Contact; Update Contact; Create Contact List",
+    "canDelete": "Delete Contact",
+    "canRead": "Find Contact by Email; Find Contact by Phone; Find Contact List",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://rest.clicksend.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your ClickSend account username",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your ClickSend API Key",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/account",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Incoming SMS",
+    "icon": "https://cdn.activepieces.com/pieces/clicksend.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send one or more SMS messages.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Messages*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send SMS"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send one or more MMS messages.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Message Body*, Subject*, From*, Media URL*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send MMS"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact in a contact list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact List ID*, Phone Number*, Email Address, First Name, Last Name, Company Name, Address Line 1, Address Line 2, City, State/Province, Postal Code, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing contact in a contact list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact List ID*, Contact ID*, Phone Number, Email Address, First Name, Last Name, Company Name, Address Line 1, Address Line 2, City, State/Province, Postal Code, Country",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deletes a contact from a contact list.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact List ID*, Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds contact by email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact List ID*, Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact by Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds contact by phone number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact List ID*, Phone Number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact by Phone"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds for contact list based on name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact List"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new SMS message is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Incoming SMS"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/clicksend/connect",
+    "listPulls": "Contact List",
+    "liveRequirements": "None listed",
+    "loginType": "Username & password",
+    "loginTypes": [
+      "Username & password"
+    ],
+    "lookupOnly": "Contact by Email; Contact by Phone",
+    "nango": "clicksend",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can get your API credentials by clicking 'API Credentials' on the top right of the dashboard."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/clicksend",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Username, Password",
+    "whatItDoes": "ClickSend sends business SMS, MMS, voice messages, and even letters."
+  }
+}

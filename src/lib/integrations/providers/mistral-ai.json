@@ -1,0 +1,132 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "mistral-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Mistral Ai",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "AI & Media",
+    "apDescription": "Mistral AI provides state-of-the-art open-weight and hosted language models for text generation, embeddings, and reasoning tasks.",
+    "apLoginType": "CUSTOM_AUTH OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-mistral-ai",
+    "apPiece": "mistral-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mistral-ai",
+    "apVersion": "0.5.2",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": "You can obtain your API key from the Mistral AI dashboard. Go to https://console.mistral.ai, generate an API key, and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upload File",
+    "canRead": "Ask Mistral; Create Embeddings; Run OCR; List Models",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.mistral.ai/v1",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Mistral API key (console.mistral.ai).",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "hand-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/models",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/mistral-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Ask a Mistral model a question and get its answer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Question*, Temperature, Top P, Max Tokens, Random Seed, Timeout",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask Mistral"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Turn a list of texts into vectors with the mistral-embed model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Texts*, Timeout",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Embeddings"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to Mistral for OCR, batch jobs or fine-tuning.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, Purpose*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Extract the text of a PDF or image as Markdown.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Document Source*, Document*, Pages, Include Images, Timeout",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run OCR"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a list of available Mistral AI models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Models"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://console.mistral.ai",
+    "listPulls": "Create Embeddings; Models",
+    "loginType": "Custom credentials or API key",
+    "loginTypes": [
+      "Custom credentials",
+      "API key"
+    ],
+    "lookupOnly": "Ask Mistral; Run OCR",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API key from the Mistral AI dashboard. Go to https://console.mistral.ai, generate an API key, and paste it here. Route Mistral calls through your Cloudflare AI Gateway. Provide a Mistral API key (key-in-request mode) or leave it blank if your gateway has Mistral configured as a stored key (BYOK). Cloudflare Account ID: Your Cloudflare account ID (visible on the AI Gateway dashboard). Gateway ID: The slug of your AI Gateway (visible on the gateway settings page). Gateway Auth Token: Optional. Required only if your gateway has authentication enabled. Sent as cf-aig-authorization. Mistral API Key: Optional. Provide your Mistral key for key-in-request mode. Leave blank if Cloudflare injects the key via stored credentials (BYOK)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key, Cloudflare Account ID*, Gateway ID*, Gateway Auth Token, Mistral API Key",
+    "whatItDoes": "Mistral AI is a French AI lab offering open and hosted language models."
+  }
+}

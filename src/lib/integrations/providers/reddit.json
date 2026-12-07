@@ -1,0 +1,153 @@
+{
+  "api_base_url": "https://oauth.reddit.com",
+  "category": "social",
+  "code": "reddit",
+  "docs_url": "https://nango.dev/docs/integrations/all/reddit",
+  "is_enabled": true,
+  "name": "Reddit",
+  "notes": {
+    "actionsCount": "10",
+    "apAuthorizeUrl": "https://www.reddit.com/api/v1/authorize",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Interact with Reddit - fetch and submit posts.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-reddit",
+    "apPiece": "reddit",
+    "apScopes": "identity read submit edit history flair save report subscribe privatemessages mysubreddits wikiread",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/reddit",
+    "apTokenUrl": "https://www.reddit.com/api/v1/access_token",
+    "apVersion": "0.4.2",
+    "appModules": "Marketing & Social",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID (under app name), Secret",
+    "canCreate": "Create Post; Create Comment; Edit Post; Edit Comment",
+    "canDelete": "Delete Post; Delete Comment",
+    "canRead": "Retrieve Post; Get Post Details; Fetch Post Comments",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.reddit.com/api/v1/authorize",
+      "baseUrl": "https://oauth.reddit.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://www.reddit.com/api/v1/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Reddit App Preferences > Create another app > type web app; set redirect URI. Commercial use needs Reddit Data API approval.",
+    "icon": "https://cdn.activepieces.com/pieces/reddit.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Fetch top posts in a subreddit with optional size limit.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post Category*, Subreddit*, Number of Posts",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Retrieve Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fetch detailed information about a specific Reddit post using its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Details"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Submit a new self (text) post to a subreddit.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subreddit*, Title*, Content*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Comment on a Reddit post or reply to a comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parent ID*, Comment Text*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fetch comments from a specific Reddit post.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*, Sort By, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Fetch Post Comments"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Edits the content of an existing Reddit post.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post ID*, New Post Content*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Edit Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Edits the content of an existing Reddit comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Comment ID*, New Comment Content*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Edit Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a specific Reddit post by ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a specific Reddit comment by ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Comment ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Comment"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Post Comments",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Post; Post Details",
+    "nango": "reddit",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/reddit/callback",
+    "registerPortal": "https://www.reddit.com/prefs/apps",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/reddit",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "whatItDoes": "Reddit is a large community discussion site; this connector reads and submits posts."
+  }
+}

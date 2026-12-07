@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://miro.com/api",
+  "category": "other",
+  "code": "miro-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/miro-scim",
+  "is_enabled": true,
+  "name": "Miro (SCIM API)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://miro.com/api",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://miro.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Miro scim account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/scim/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/miro-scim.png",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "miro-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/miro-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Miro, you need one key piece of information:",
+      "1. API Key -  Miro API Key",
+      "This guide will walk you through finding or creating those credentials within Miro.",
+      "Prerequisites:",
+      "- You must set up an Enterprise account with Miro.",
+      "Step 1: Finding Miro API Key",
+      "1. Log in to  Enterprise Miro account. Once logged in, navigate to Company settings > Enterprise integrations, enable the SCIM Provisioning feature.",
+      "2.  Configure  Identity Provider",
+      "The setup will depend on the Identity Provider you use.",
+      "Miro supports preconfigured Okta and Entra ID however you can use any Identity Provider of  choice for as long as it allows setting up SCIM.",
+      "- OKTA setup https://help.miro.com/hc/en-us/articles/360036768134-Setting-up-automated-provisioning-with-OKTA",
+      "- Entra ID setup https://help.miro.com/hc/articles/360036777814",
+      "3. If you already have an existing API Key you can skip this step and copy the existing key. To generate a new API Key (Token), navigate to Company settings > Enterprise integrations and click the \"Generate new token\"",
+      "The Generate new SCIM token modal will appear, click Generate",
+      "4. After generating a new token, and copy  API Key.",
+      "Note: you must configure the new token in  Identity provider.",
+      "Step 2: Connect  Miro Account",
+      "To authenticate using  API credentials, navigate to the Miro authentication form.",
+      "Enter  credentials as follows:",
+      "- API Key:  API key",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/miro-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Miro SCIM provisions Miro users."
+  }
+}

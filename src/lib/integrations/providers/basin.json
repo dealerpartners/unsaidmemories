@@ -1,0 +1,314 @@
+{
+  "api_base_url": "https://usebasin.com/api/",
+  "category": "other",
+  "code": "basin",
+  "docs_url": "https://nango.dev/docs/api-integrations/basin",
+  "is_enabled": true,
+  "name": "Basin",
+  "notes": {
+    "actionsCount": 22,
+    "apiBaseUrl": "https://usebasin.com/api/",
+    "appModules": "Marketing & Social",
+    "auth_mode": "API_KEY",
+    "canCreate": "Form / survey response; Task / project",
+    "canDelete": "Form / survey response; Task / project",
+    "canRead": "Contact / company / deal; Form / survey response; Task / project",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://usebasin.com/api/",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Basin API Key",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/forms",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "form_webhooks; forms; projects; submissions",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/basin.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Form / survey response",
+        "description": "Create a new webhook on a form.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-form-webhook"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Create a new form.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-form"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Delete a form webhook.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-form-webhook"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Delete a form.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-form"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a project.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Permanently delete a submission.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-submission"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Get a single form webhook by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-form-webhook"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Get a single form by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-form"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a single project by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Get a single submission by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-submission"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List custom domains configured on this account for branded form/redirect URLs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-domains"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List Form Views configured on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-form-views"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List webhooks configured across forms in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-form-webhooks"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List forms in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-forms"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List projects in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List submissions for a form",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-submissions"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Re-trigger the configured form webhooks for a single submission (useful for retrying a failed delivery).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "refire-submission-webhooks"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Update an existing form webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-form-webhook"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Update fields on an existing form.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-form"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project's name.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Mark a submission as read, spam, and/or trash.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-submission"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Sync webhooks configured across forms in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "form_webhooks"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Sync forms across all projects in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "forms"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync projects in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Sync submissions across all forms in this account",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "submissions"
+      }
+    ],
+    "keySource": "https://usebasin.com/app/api_settings",
+    "loginType": "API key",
+    "nango": "basin",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/basin",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Basin, you need an API Key.",
+      "Basin has two types of API keys:",
+      "- Account API Key - scoped to  entire account, provides access to all forms and projects.",
+      "- Form API Key - scoped to a single form, mainly meant for Zapier-style integrations.",
+      "Use the Account API Key unless you specifically only need access to one form.",
+      "Prerequisites:",
+      "- A Basin account on the Growth, Pro, or Agency plan (API access isn't available on other plans).",
+      "Instructions:",
+      "Step 1: Finding  API Key",
+      "1. Log in to  account and navigate to the Account API Key page: https://usebasin.com/app/api_settings (https://usebasin.com/app/api_settings).",
+      "2. For a Form API Key instead: open the form's dashboard, navigate to the form and go to Integrations -> API.",
+      "3. Copy the key.",
+      "Step 2: Enter  API Key in the Connect UI",
+      "1. Open the form where you need to authenticate with Basin.",
+      "2. Enter  API Key.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Basin."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/basin/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 4,
+    "userFields": "API Key",
+    "whatItDoes": "Basin is a form backend that collects website form submissions."
+  }
+}

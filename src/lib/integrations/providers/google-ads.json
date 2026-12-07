@@ -1,0 +1,141 @@
+{
+  "api_base_url": "https://googleads.googleapis.com",
+  "category": "ads",
+  "code": "google-ads",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-ads",
+  "is_enabled": true,
+  "name": "Google Ads",
+  "notes": {
+    "actionsCount": "8",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Manage campaigns, ad groups, ads, keywords, audiences and performance reports in Google Ads.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-google-ads",
+    "apPiece": "google-ads",
+    "apScopes": "https://www.googleapis.com/auth/adwords https://www.googleapis.com/auth/datamanager email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-ads",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.0.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Marketing & Social",
+    "authFields": [
+      {
+        "help": "Only when you access client accounts through a manager (MCC) account: the manager's 10-digit customer ID, with or without dashes. Leave empty when connecting directly as the advertiser.",
+        "label": "Login Customer ID (Manager Account)"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Record; Update Record; Add Customer Match Data",
+    "canDelete": "Delete Record; Remove Customer Match Data",
+    "canRead": "Search Records; Retrieve Advertising Report",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Record",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-ads.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a campaign, ad group, ad, keyword or audience list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Resource Type*, Record*, Validate Only",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change fields of an existing campaign, ad group, ad, keyword or audience list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Resource Type*, Record ID or Resource Name*, Fields to Update*, Validate Only",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a campaign, ad group, ad, keyword or audience list (Google marks it REMOVED; it cannot be restored)",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Customer*, Resource Type*, Record ID or Resource Name*, Validate Only",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run a GAQL query (campaigns, ad groups, ads, keywords, audiences, reports) with pagination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer*, GAQL Query*, Fetch All Pages, Max Rows, Page Token",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Search Records"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Performance metrics per campaign, ad group, ad, keyword, search term or account, over a date range",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer*, Report On*, Date Range*, Start Date, End Date, One Row per Day, Metrics, Entity Fields, Filter, Order By, Max Rows, Advanced: Full GAQL Query",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Retrieve Advertising Report"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Upload e-mails, phones or addresses to a Customer Match audience list (Data Manager API)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Audience List*, Members*, Consent: Ad User Data*, Consent: Ad Personalization*, Customer Match Terms Accepted*, Wait for Processing",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Customer Match Data"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove members (by e-mail, phone or address) from a Customer Match audience list (Data Manager API)",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Customer*, Audience List*, Members*, Wait for Processing",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Customer Match Data"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Call any Google Ads API endpoint. The path must start with the API version: /v25/customers/{customerId}/... (e.g. /v25/customers/1234567890/campaignBudgets:mutate). Data Manager API endpoints take a full URL on https://datamanager.googleapis.com (e.g. GET https://datamanager.googleapis.com/v1/requestStatus:retrieve?requestId=... to check a Customer Match upload).",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a campaign, ad group, ad, keyword or audience list is created in the selected account (removed records are ignored)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Record"
+      }
+    ],
+    "listPulls": "Records; Advertising Report",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "google-ads",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-ads/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Only when you access client accounts through a manager (MCC) account: the manager's 10-digit customer ID, with or without dashes. Leave empty when connecting directly as the advertiser."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-ads/how-to-register-your-own-google-ads-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Login Customer ID (Manager Account) (user enters at connect)",
+    "whatItDoes": "Google Ads is Google's advertising platform for search, YouTube, and display ads."
+  }
+}

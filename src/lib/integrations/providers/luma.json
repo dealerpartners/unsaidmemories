@@ -1,0 +1,75 @@
+{
+  "api_base_url": "https://api.lu.ma",
+  "category": "other",
+  "code": "luma",
+  "docs_url": "https://nango.dev/docs/integrations/all/luma",
+  "is_enabled": true,
+  "name": "Luma",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.lu.ma",
+    "appModules": "Calendar; Marketing & Social",
+    "auth_mode": "API_KEY",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.lu.ma",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Luma account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-luma-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/public/v1/user/get-self",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "list-events",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/luma.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "This sync will be used to sync all of the events managed by  Calendar. See https://docs.luma.com/reference/get_v1-calendars-events-list for more details.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "list-events"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "luma",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/luma",
+    "setupInstructions": [
+      "To connect Luma, you need an API key from your Luma account.",
+      "1. Log in to Luma and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/luma",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "API Key",
+    "whatItDoes": "Luma creates event pages and manages registrations."
+  }
+}

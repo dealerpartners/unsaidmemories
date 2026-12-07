@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://api.jobvite.com/api",
+  "category": "other",
+  "code": "jobvite",
+  "docs_url": "https://nango.dev/docs/integrations/all/jobvite",
+  "is_enabled": true,
+  "name": "Jobvite",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.jobvite.com/api",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.jobvite.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Jobvite account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-jvi-api": "${apiKey}",
+        "x-jvi-sc": "${connectionConfig.secretKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/candidate",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/jobvite.png",
+    "iconSource": "mixed",
+    "keySource": "http://www.jobvite.com/support/submit-a-case/",
+    "loginType": "API key",
+    "nango": "jobvite",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/jobvite",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Jobvite, you need:",
+      "1. API Key - A key that grants Nango permission to interact with Jobvite's APIs resources and services.",
+      "2. Secret Key - A key that validates the API key and grants access to Jobvite's services.",
+      "This guide will walk you through obtaining these credentials within Jobvite.",
+      "Prerequisites:",
+      "- You must have a valid Jobvite account login",
+      "Instructions:",
+      "Step 1: Getting  API Key and Secret Key",
+      "- In order to access the Jobvite webservices you will need to be issued an API key and secret",
+      "both provided by Jobvite's Customer Success team.",
+      "- To request API credentials, file a support ticket at: Jobvite Support (http://www.jobvite.com/support/submit-a-case/)",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key and Secret Key:",
+      "1. Open the form where you need to authenticate with Jobvite.",
+      "2. Enter  API Key and Secret Key in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Jobvite."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/jobvite/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Secret Key",
+    "whatItDoes": "Jobvite is recruiting and applicant tracking software."
+  }
+}

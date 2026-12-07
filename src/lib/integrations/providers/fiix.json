@@ -1,0 +1,78 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.macmms.com",
+  "category": "other",
+  "code": "fiix",
+  "docs_url": "https://nango.dev/docs/api-integrations/fiix",
+  "is_enabled": true,
+  "name": "Fiix",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.macmms.com",
+    "appModules": "Operations & Orders; Tasks (pinned)",
+    "auth_mode": "BASIC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.macmms.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Fiix API access key.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Access Key"
+        },
+        {
+          "description": "Your Fiix API secret key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${hmacSha256Hex(${host}${path}?${query}, ${credentials.password})}",
+        "content-type": "text/plain"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "loginType": "Username and password / API token",
+    "nango": "fiix",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/fiix",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Fiix, you need:",
+      "1. Subdomain \u2014 the subdomain of  Fiix URL.",
+      "2. App Key, Access Key, and Secret Key \u2014 the keys of a Fiix API application.",
+      "This guide will show you how to get them.",
+      "Prerequisites",
+      "- A Fiix administrator account.",
+      "Step 1: Find  subdomain",
+      "subdomain is the first part of the URL you use to log in to Fiix. For example, if  Fiix URL is https://acme.macmms.com,  subdomain is acme.",
+      "Step 2: Create an API application",
+      "1. Log in to Fiix as an administrator.",
+      "2. Go to Settings > Connect Management > MA Connect API Application Settings.",
+      "3. Click New Api Application.",
+      "4. Enter a description for the application, leave the other fields empty, and click OK.",
+      "5. Copy the Application Key, Access Key, and Secret Key.",
+      "Fiix only shows the Secret Key once. Save it somewhere secure before leaving the page.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Fiix.",
+      "2. Enter  Subdomain, App Key, Access Key, and Secret Key in the designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Fiix."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/fiix/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Access Key, Secret Key, Subdomain, App Key",
+    "whatItDoes": "Fiix is maintenance management software (CMMS)."
+  }
+}

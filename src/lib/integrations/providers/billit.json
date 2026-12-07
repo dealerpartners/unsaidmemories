@@ -1,0 +1,85 @@
+{
+  "api_base_url": "https://${connectionConfig.apiHost}",
+  "category": "tax",
+  "code": "billit",
+  "docs_url": "https://nango.dev/docs/api-integrations/billit",
+  "is_enabled": true,
+  "name": "Billit",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.apiHost}",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "API_KEY",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.apiHost}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for a user with access to your Billit master account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "apikey": "${apiKey}",
+        "partyid": "${connectionConfig.partyId}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/einvoices/registrations",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://my.sandbox.billit.be/Account/Register",
+    "loginType": "API key",
+    "nango": "billit",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/billit",
+    "setupInstructions": [
+      "Overview",
+      "To connect the Billit Access Point API in Nango, provide:",
+      "1. Environment \u2014 The Billit sandbox or production API host.",
+      "2. Master Account Party ID \u2014 The Registration ID of  Billit master account.",
+      "3. API Key \u2014 An API key belonging to a user with access to the master account.",
+      "Prerequisites",
+      "- A Billit Access Point master account.",
+      "- A user with access to the master account.",
+      "Step 1: Choose  environment",
+      "Billit keeps sandbox and production completely separate:",
+      "- Sandbox \u2014 api.sandbox.billit.be",
+      "- Production \u2014 api.billit.be",
+      "Create a sandbox account (https://my.sandbox.billit.be/Account/Register) for testing. Credentials created in one environment do not work in the other.",
+      "Step 2: Get  API key",
+      "1. Sign in to Billit Sandbox (https://my.sandbox.billit.be) or Billit Production (https://my.billit.be), matching the environment selected above.",
+      "2. Open My profile using the profile icon in the top-right corner, then find the API section.",
+      "3. Copy the API key for a user with access to the master account.",
+      "Keep the API key secret. If it is exposed, renew it in Billit and update the Nango connection.",
+      "Step 3: Find  master account Party ID",
+      "1. In MyBillit, select  master account company.",
+      "2. Open My company.",
+      "3. Copy the number between /Manage/ and /CompanyEdit in the browser address bar. For example, in https://my.sandbox.billit.be/Manage/123456/CompanyEdit, the Party ID is 123456. Use  own account's value, not this example.",
+      "This is the master account's Registration ID, sent as the Party ID in API request headers. The screenshot above is from Billit's Party ID guide (https://docs.billit.be/docs/partyid-and-key).",
+      "Use the master account Registration ID, not the Registration ID of an entity or subaccount referenced in an API path. Billit requires the master account Party ID for every production API call and for KYC identification calls in both environments.",
+      "Step 4: Connect Billit in Nango",
+      "1. Open the Nango Connect form.",
+      "2. Select the Environment matching  credentials.",
+      "3. Enter the Master Account Party ID.",
+      "4. Enter the API Key.",
+      "5. Submit the form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/billit/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Environment, Master Account Party ID",
+    "whatItDoes": "Billit is invoicing and e-invoicing software for Belgian and Dutch businesses."
+  }
+}

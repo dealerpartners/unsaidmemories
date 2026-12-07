@@ -1,0 +1,866 @@
+{
+  "api_base_url": "https://${connectionConfig.handle}.myshopline.com",
+  "category": "other",
+  "code": "shopline-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/shopline-oauth",
+  "is_enabled": true,
+  "name": "SHOPLINE (OAuth)",
+  "notes": {
+    "actionsCount": 82,
+    "apiBaseUrl": "https://${connectionConfig.handle}.myshopline.com",
+    "appModules": "Operations & Orders; Catalog & Design > Products / Listings / SKUs; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Order / fulfillment; Product / inventory; Record native to this service",
+    "canDelete": "Contact / company / deal; Order / fulfillment; Product / inventory; Record native to this service",
+    "canRead": "Contact / company / deal; Lookup / enrichment / verification; Order / fulfillment; Product / inventory; Record native to this service",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.handle}.myshopline.com/admin/oauth-web/",
+      "baseUrl": "https://${connectionConfig.handle}.myshopline.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.handle}.myshopline.com/admin/oauth/token/create",
+      "verify": null
+    },
+    "eventsPolled": "customers; discount-codes; locations; manual-collections; orders; price-rules; products; smart-collections",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Add a fraud risk flag to an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "add-order-risk"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Link one product to one collection (creates a single \"collect\" relationship row).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "add-product-to-collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Adjust an inventory item's available quantity at a location by a relative delta.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "adjust-inventory-level"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Add multiple products to a manual collection in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "bulk-add-products-to-collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Remove multiple products from a manual collection in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "bulk-remove-products-from-collection"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Cancel a fulfillment.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "cancel-fulfillment"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Cancel an order.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "cancel-order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new address to a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a redeemable discount code under a price rule",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-discount-code"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create a fulfillment for an order's line items, with optional tracking info.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-fulfillment"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a manual (custom) collection.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-manual-collection"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create an order directly (not a draft/checkout flow).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a discount price rule.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-price-rule"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Add an image to a product from a URL",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-product-image"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new variant on a product.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-product-variant"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a product.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a smart collection with membership rules.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-smart-collection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a customer address.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a customer.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a discount code.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "delete-discount-code"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a manual collection.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-manual-collection"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Permanently delete an order.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "delete-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a price rule.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "delete-price-rule"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a product image",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-product-image"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a product variant.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-product-variant"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a product.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a smart collection.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-smart-collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single product-collection relationship (\"collect\") by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-collection-product-link"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single customer address by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the total count of customers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer-count"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single customer by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Look up a discount code by the code string itself (not its ID or price rule).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-discount-code-by-code"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single discount code by its ID (scoped to its price rule).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-discount-code"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single inventory item by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-inventory-item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get available inventory quantities for inventory items, optionally scoped to locations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-inventory-levels"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single location by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-location"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single manual collection by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-manual-collection"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Get the total count of orders, optionally filtered.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-order-count"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List fraud risk assessments for an order.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-order-fraud-risks"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Query payment transactions for an order.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-order-transactions"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve a single order (via list-orders scoped by the ids param - no dedicated single-order endpoint exists).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single price rule by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-price-rule"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get the total count of products, optionally filtered.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product-count"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single product image by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product-image"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single product variant by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product-variant"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single product by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a single smart collection by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-smart-collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List product-collection relationships (\"collects\"), filterable by product or collection.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-collection-product-links"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Batch-fetch addresses for one or more customers by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-addresses"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customers with filtering and pagination.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all discount codes attached to a given price rule.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-discount-codes-for-price-rule"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve inventory items by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-inventory-items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all store locations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-locations"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List manual (custom) collections.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-manual-collections"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List all fulfillments for an order.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-order-fulfillments"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List refunds associated with an order",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-order-refunds"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List orders with filtering and pagination.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-orders"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List discount price rules with filtering and pagination.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-price-rules"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List images for a product by image IDs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-product-images"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List variants for a product.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-product-variants"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List products belonging to a collection (manual or smart).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-products-in-collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List products with filtering and pagination.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-products"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List smart (intelligent, rule-based) collections.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-smart-collections"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Remove a fraud risk assessment from an order.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "remove-order-risk"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Remove a single product-collection relationship (\"collect\") by its ID",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "remove-product-from-collection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fuzzy/structured search for customers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "search-customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark an address as a customer's default.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "set-default-customer-address"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Set an inventory item's available quantity at a location to an absolute value.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "set-inventory-level"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing customer address.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer-address"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer's fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a discount code.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-discount-code"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update (overwrite) tracking info on an existing fulfillment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-fulfillment-tracking"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update an inventory item (e.g. enable tracking, set cost).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-inventory-item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a manual collection's fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-manual-collection"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update an existing fraud risk assessment on an order.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-order-risk"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update an order's fields (notes, tags, contact info, shipping address).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a price rule's fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-price-rule"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product image's metadata (alt text, position, variant association).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-product-image"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product variant's fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-product-variant"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product's fields, including adding options, variants, and media.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a smart collection's fields or rules.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-smart-collection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customers, including embedded addresses and marketing consent",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync discount codes (the redeemable code strings), scoped per price rule.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "discount-codes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync store locations.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "locations"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync manual (custom) collections from SHOPLINE",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "manual-collections"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync orders, including embedded line items, fulfillments, refunds, and payment details.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "orders"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync discount price rules (the rule/scope/value definitions backing discount codes).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "price-rules"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync products, including their embedded variants, options, and images/media.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync smart (intelligent, rule-based) collections.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "smart-collections"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "shopline-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/shopline-oauth",
+    "registerGuide": "https://nango.dev/docs/api-integrations/shopline-oauth/how-to-register--own-shopline-oauth-app",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with SHOPLINE, you need  store's handle \u2014 the first part of its domain (e.g. open001 for open001.myshopline.com).",
+      "Instructions:",
+      "Step 1: Finding  store handle",
+      "Ask the merchant for their SHOPLINE store URL, or check it self if you're connecting  own store. The handle is the subdomain before .myshopline.com.",
+      "Step 2: Enter  store handle in the Connect UI",
+      "1. Open the form where you need to authenticate with SHOPLINE.",
+      "2. Enter the Store Handle.",
+      "3. Submit the form \u2014 you'll be redirected to SHOPLINE to authorize the app, then back to complete the connection.",
+      "You are now connected to SHOPLINE."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/shopline-oauth/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 8,
+    "userFields": "Store Handle",
+    "whatItDoes": "SHOPLINE is an e-commerce platform for online stores."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "sentinelone",
+  "docs_url": "https://nango.dev/docs/api-integrations/sentinelone",
+  "is_enabled": true,
+  "name": "SentinelOne",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "System & Personal > Audit log",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API token for your SentinelOne service user",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "ApiToken ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/web/api/v2.1/sites?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/sentinelone.svg",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "sentinelone",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/sentinelone",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with SentinelOne, you will need:",
+      "1. API Token \u2014 An API token created for a dedicated SentinelOne service user.",
+      "2. Hostname \u2014 The hostname of  SentinelOne management console, for example -tenant.sentinelone.net.",
+      "This guide will walk you through generating an API token and finding  SentinelOne management console hostname.",
+      "Prerequisites",
+      "- Create a dedicated service user with scoped access to the resources you want to query through Nango.",
+      "- Record the token scope, role, and expiry if one is set when you create the token.",
+      "Instructions",
+      "Step 1: Generate  API token",
+      "1. In  SentinelOne admin console, open Settings.",
+      "2. Select Users -> Service Users, open Actions, and click Create New Service User.",
+      "3. Enter a name and optional description for  dedicated Nango service user. Set an expiration date if  security policy requires one, or leave it unset if you want a non-expiring service-user token.",
+      "4. Select the smallest account or site scope and role that still allow  verification request and API reads to succeed.",
+      "5. Copy the API token shown after creating the service user and record its expiry if one is set. You won't be able to view that same token again after creation.",
+      "SentinelOne's official docs say the API docs are tenant-specific and available from Help -> API Doc inside the management console. Use that page to confirm the latest API version  tenant exposes.",
+      "Step 2: Find  hostname",
+      "1. Sign in to  SentinelOne tenant.",
+      "2. Copy the hostname from  browser URL.",
+      "The exact SentinelOne admin menus can vary by tenant version and cloud region. The hostname you need is the same hostname you use to open the management console.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "Once you have  Hostname and API Token:",
+      "1. Open the SentinelOne connection form in Nango.",
+      "2. Enter the Hostname without https://.",
+      "3. Enter the API Token.",
+      "4. Submit the form to create the connection.",
+      "You are now connected to SentinelOne."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/sentinelone/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Token, Hostname",
+    "whatItDoes": "SentinelOne is AI endpoint security."
+  }
+}

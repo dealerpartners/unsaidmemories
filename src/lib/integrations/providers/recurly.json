@@ -1,0 +1,94 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "recurly",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Recurly",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Finance",
+    "apDescription": "Manage subscriptions, billing accounts, and recurring revenue with Recurly.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-recurly",
+    "apPiece": "recurly",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/recurly",
+    "apVersion": "0.1.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "You can obtain API key from [Developer Settings](https://app.recurly.com/go/developer/api_keys).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Account; Create Subscription",
+    "canRead": "Get Account; List Subscriptions",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/recurly.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a billing account in Recurly.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Code*, Email*, First Name, Last Name, Company",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Account"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Start a new subscription for an existing Recurly account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Plan*, Currency*, Quantity",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details for a billing account in Recurly.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Browse subscriptions in Recurly, with an option to filter by account and state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account, Subscription State, Limit",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Subscriptions"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.recurly.com/go/developer/api_keys",
+    "listPulls": "Subscriptions",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Account",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain API key from [Developer Settings](https://app.recurly.com/go/developer/api_keys)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Recurly is subscription-billing management software."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "openmic-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Openmic Ai",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Communication",
+    "apDescription": "An AI-powered platform that automates phone calls using advanced language models.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-openmic-ai",
+    "apPiece": "openmic-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/openmic-ai",
+    "apVersion": "0.2.2",
+    "appModules": "Mailboxes / Messages; Marketing & Social",
+    "authFields": [
+      {
+        "help": "To get your Openmic AI API key: 1. Log in to your Openmic dashboard at https://app.openmic.ai 2. Navigate to API Keys section in the left Navigation 3. Generate a new API key 4. Copy and paste the key here",
+        "label": "Openmic AI API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Phone Call",
+    "canRead": "Find Bot; Find Call; Get Bots; Get Calls",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Post-call Summary",
+    "icon": "https://cdn.activepieces.com/pieces/openmic-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new outbound phone call using OpenMic AI",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Number*, To Number*, Agent ID, Customer ID, Dynamic Variables, Callback URL",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Phone Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a specific bot by its UID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bot UID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Bot"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve details of a specific call by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve all bots with optional filtering and pagination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bot Name, Created After, Created Before, Limit, Offset",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Bots"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve all calls with optional filtering and pagination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID, From Number, To Number, Bot ID, From Date, To Date, Call Status, Call Type, Limit, Offset",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Calls"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Trigger when a new call completes with comprehensive call data and analysis",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Post-call Summary"
+      }
+    ],
+    "keySource": "https://app.openmic.ai",
+    "listPulls": "Bots; Calls",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Bot; Call",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Openmic AI API key: 1. Log in to your Openmic dashboard at https://app.openmic.ai 2. Navigate to API Keys section in the left Navigation 3. Generate a new API key 4. Copy and paste the key here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Openmic AI API Key",
+    "whatItDoes": "OpenMic AI automates phone calls with AI voice agents."
+  }
+}

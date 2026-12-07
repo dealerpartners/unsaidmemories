@@ -1,0 +1,124 @@
+{
+  "api_base_url": "https://business-api.tiktok.com/open_api/v1.3/",
+  "category": "social",
+  "code": "tiktok-accounts",
+  "docs_url": "https://nango.dev/docs/integrations/all/tiktok-accounts",
+  "is_enabled": true,
+  "name": "TikTok Accounts",
+  "notes": {
+    "actionsCount": 6,
+    "apiBaseUrl": "https://business-api.tiktok.com/open_api/v1.3/",
+    "appModules": "Marketing & Social",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Social post / comment; Teammate / role",
+    "canDelete": "Record native to this service; Social post / comment",
+    "canRead": "Social post / comment; Teammate / role",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.tiktok.com/v2/auth/authorize/",
+      "baseUrl": "https://business-api.tiktok.com/open_api/v1.3/",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://business-api.tiktok.com/open_api/v1.3/tt_user/oauth2/token/",
+      "verify": null
+    },
+    "eventsPolled": "comments; identities",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/tiktok-accounts.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Add words to the blocked word list for automatic comment moderation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-blocked-words"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a TikTok user identity (TT_USER) to authorize an account for use in Spark Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-identity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove words from the blocked word list.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-blocked-words"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a comment from a TikTok video",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-comment"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a TikTok user identity by identity ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-identity"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieve the blocked word list for automatic comment moderation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-blocked-words"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Sync comments on business-owned TikTok videos for moderation and analytics.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "comments"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync TikTok user identities (TT_USER) connected to the Business Center or ad account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "identities"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "tiktok-accounts",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/tiktok-accounts",
+    "setupInstructions": [
+      "TikTok Accounts connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A TikTok Accounts window opens. Sign in with the TikTok Accounts account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/tiktok-accounts",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "whatItDoes": "TikTok business accounts (posting and insights)."
+  }
+}

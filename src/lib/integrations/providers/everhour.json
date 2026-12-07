@@ -1,0 +1,111 @@
+{
+  "api_base_url": "https://api.everhour.com",
+  "category": "other",
+  "code": "everhour",
+  "docs_url": "https://nango.dev/docs/api-integrations/everhour",
+  "is_enabled": true,
+  "name": "Everhour",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Operations",
+    "apDescription": "Time tracking software that integrates into project management tools to track billable hours, set budgets, and monitor spending.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-everhour",
+    "apPiece": "everhour",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/everhour",
+    "apVersion": "0.2.3",
+    "appModules": "Tasks (pinned); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "You can find your API key by going to **Settings -> API** in Everhour.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Task; Start Timer; Stop Timer",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.everhour.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Everhour API token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/users/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/everhour.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task in a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Starts a timer for a specific task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Start Timer"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Stops the currently running timer. Fails if no timer is currently active.",
+        "direction": "Your app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Stop Timer"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/everhour/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "everhour",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can find your API key by going to **Settings -> API** in Everhour."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/everhour",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Everhour is time-tracking software that plugs into project tools like Asana and ClickUp."
+  }
+}

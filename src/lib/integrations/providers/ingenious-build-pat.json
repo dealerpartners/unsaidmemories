@@ -1,0 +1,678 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.ingenious.build",
+  "category": "tax",
+  "code": "ingenious-build-pat",
+  "docs_url": "https://nango.dev/docs/api-integrations/ingenious-build-pat",
+  "is_enabled": true,
+  "name": "INGENIOUS.BUILD (Personal Access Token)",
+  "notes": {
+    "actionsCount": 54,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.ingenious.build",
+    "appModules": "Tasks (pinned); Accounting & Finance",
+    "auth_mode": "API_KEY",
+    "canCreate": "Contact / company / deal; Employee / candidate / time; File / document; Form / survey response; Invoice / payment / subscription; Lookup / enrichment / verification; Record native to this service; Shipment / tracking; Task / project",
+    "canDelete": "Employee / candidate / time; Record native to this service",
+    "canRead": "AI text / analysis; Contact / company / deal; Employee / candidate / time; File / document; Invoice / payment / subscription; Record native to this service; Shipment / tracking; Task / project; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.ingenious.build",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Access Token for your INGENIOUS.BUILD account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Access Token"
+        }
+      ],
+      "headers": {
+        "accesstoken": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/pub/contacts?page=1&limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "budgets; buildings; companies; contacts; contracted_invoices; contracts; daily_logs; employees; projects; punch_items; rfis; submittals",
+    "howItConnects": "API key (user pastes a key)",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Archive an employee (soft-retire, reversible).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "archive-employee"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a cost code category within a budget",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-budget-cost-code-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a cost code within a budget cost code category.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-budget-cost-code"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new budget for a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-budget"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Register a new building/address in the workspace.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "create-building"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create (or find, if matching an existing company by name) a contact and its associated company in one call",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a new contract for a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-contract"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new AP invoice against a contract",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-contracted-invoice"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new daily log for a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-daily-log"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a new employee record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-employee"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a file record by providing a URL for the platform to download from.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-file"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new punch item on a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-punch-item"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Add a proposed solution/answer to an RFI.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-rfi-solution"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new RFI on a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-rfi"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Create a new submittal package for a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "create-submittal-package"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new submittal type for a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-submittal-type"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Create a new submittal within a package.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "create-submittal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a budget cost code",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-budget-cost-code"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single budget by id, including its cost code items, categories, and phases.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-budget"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single building by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-building"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single company by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single contact by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-contact"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get a single contract by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-contract"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get a single contracted invoice by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-contracted-invoice"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single daily log by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-daily-log"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a single employee by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-employee"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a single project by id",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single punch item by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-punch-item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single RFI by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-rfi"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single submittal by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-submittal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the workspace's account types (permission role templates assigned to employees, e.g. Administrator, Standard).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-account-types"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List budgets across projects in this workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-budgets"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List buildings/addresses registered in this workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-buildings"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List companies (vendors, subcontractors, clients, etc) in this workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List contacts in this workspace",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contacts"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List AP invoices tied to contracts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-contracted-invoices"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List contracts",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-contracts"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List daily field logs for a project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-daily-logs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List resources that have been deleted, optionally filtered by resource type and deletion date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-deleted-resources"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List employees (internal workspace users) in this workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employees"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List construction/real-estate projects in this workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "List punch-list items (deficiency/completion tracking items) for a project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "list-punch-items"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List Requests for Information (RFIs) across projects.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-rfis"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "List submittal packages (groupings of related submittals) for a project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "list-submittal-packages"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List submittal types configured for a project",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-submittal-types"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List submittals for a project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-submittals"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List schedule tasks for a project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-tasks"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Restore a previously archived employee.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "unarchive-employee"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing budget cost code.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-budget-cost-code"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields on an existing company",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-company"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update fields on an existing contracted invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-contracted-invoice"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update fields on an existing employee.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-employee"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update fields on an existing project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync budgets across projects in this workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "budgets"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync buildings/addresses registered in this workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "buildings"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync companies (this API's equivalent of vendors/subcontractors/clients) in this workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync contacts (individual people) across companies in this workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync AP invoices tied to contracts",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "contracted_invoices"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync contracts across projects",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "contracts"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync daily field logs across projects.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "daily_logs"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync employee (internal user) records in this workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employees"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync construction/real-estate projects in this workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Sync punch-list items (deficiency/completion tracking) across projects.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "punch_items"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Requests for Information (RFIs) across projects.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "rfis"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync submittals across projects",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "submittals"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "ingenious-build-pat",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/ingenious-build-pat",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with INGENIOUS.BUILD, you need:",
+      "1. Subdomain - The subdomain of  INGENIOUS.BUILD workspace.",
+      "2. Access Token - A personal Access Token for  INGENIOUS.BUILD account.",
+      "This guide walks you through creating an Access Token in INGENIOUS.BUILD and obtaining these credentials. Any user can create an Access Token.",
+      "Prerequisites:",
+      "- You must have an INGENIOUS.BUILD account.",
+      "Instructions:",
+      "Step 1: Finding  subdomain",
+      "1. Log in to  INGENIOUS.BUILD workspace.",
+      "2. Look at the URL in  browser's address bar: https://.ingenious.build.",
+      "3. The Subdomain is the part of the URL before .ingenious.build.",
+      "Step 2: Creating an Access Token",
+      "1. Go to Company Settings > Access Tokens.",
+      "2. Click Add Token.",
+      "3. Enter a name for the token and save.",
+      "The Access Token is assigned to the user who created it. That user is recorded as the creator for all objects created using this token.",
+      "Access Tokens do not expire. You can revoke a token at any time by deleting it from Company Settings > Access Tokens \u2014 this immediately invalidates it.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Subdomain and Access Token:",
+      "1. Open the form where you need to authenticate with INGENIOUS.BUILD.",
+      "2. Enter  Subdomain in its designated field.",
+      "3. Enter  Access Token in its designated field.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to INGENIOUS.BUILD."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/ingenious-build-pat/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 12,
+    "userFields": "Access Token, INGENIOUS.BUILD Domain",
+    "whatItDoes": "INGENIOUS.BUILD is project and financial management for construction and real estate."
+  }
+}

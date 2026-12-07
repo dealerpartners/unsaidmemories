@@ -1,0 +1,173 @@
+{
+  "api_base_url": "https://api.retellai.com",
+  "category": "other",
+  "code": "retell-ai",
+  "docs_url": "https://nango.dev/docs/integrations/all/retell-ai",
+  "is_enabled": true,
+  "name": "Retell AI",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Communication",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-retell-ai",
+    "apPiece": "retell-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/retell-ai",
+    "apVersion": "0.3.1",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties (data check); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To get your Retell AI API key: 1. Log in to your Retell AI dashboard. 2. Open **Settings > API Keys**. 3. Copy an existing key or create a new one. 4. To use the webhook triggers, use the key marked with the **webhook** badge: Retell signs webhooks with that key only.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Make Phone Call; Create Phone Number; Create Batch Call",
+    "canRead": "Get Call; Get Phone Number; Get Voice; Get Agent",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.retellai.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for Retell AI",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Call; Call Ended; Call Analyzed",
+    "icon": "https://cdn.activepieces.com/pieces/retell-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Initiate a new outbound phone call using Retell AI agents.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Number*, To Number*, Agent, Override Agent Version, Metadata, Dynamic Variables, Custom SIP Headers",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Make Phone Call"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Buys a new phone number and binds agents.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Inbound Agent, Outbound Agent, Inbound Agent Version, Outbound Agent Version, Area Code, Nickname*, Inbound Webhook URL, Number Provider, Country Code, Toll Free, Phone Number",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Create Phone Number"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve detailed data of a specific call (e.g., transcript), given a Call ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieve full details for an existing phone number in Retell AI.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Phone Number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Phone Number"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details for a specific voice model or configuration by ID in Retell AI.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Voice*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Voice"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Fetch details of a Retell AI agent by Agent ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent ID*, Version",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Agent"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Schedules outbound calls to a list of numbers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Number*, Calls*, Batch Name, Agent ID, Scheduled Time",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Batch Call"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when an inbound or outbound call starts (call_started event).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a call ends (call_ended event), with transcript and recording.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Ended"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when post-call analysis is ready (call_analyzed event).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Call Analyzed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/retell-ai/connect",
+    "liveRequirements": "Paid dev account (Required for API access); Paid test account (Available for testing purposes)",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Call; Phone Number; Voice; Agent",
+    "nango": "retell-ai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Retell AI API key: 1. Log in to your Retell AI dashboard. 2. Open **Settings > API Keys**. 3. Copy an existing key or create a new one. 4. To use the webhook triggers, use the key marked with the **webhook** badge: Retell signs webhooks with that key only. API Key: Your Retell AI API Key."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/retell-ai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "API Key*",
+    "whatItDoes": "Retell AI builds AI voice agents that handle phone calls."
+  }
+}

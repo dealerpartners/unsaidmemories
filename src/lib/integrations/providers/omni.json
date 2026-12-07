@@ -1,0 +1,87 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.omniapp.co/api",
+  "category": "other",
+  "code": "omni",
+  "docs_url": "https://nango.dev/docs/api-integrations/omni",
+  "is_enabled": true,
+  "name": "Omni Analytics",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Omni",
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.omniapp.co/api",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.omniapp.co/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "An Omni Organization API key or Personal Access Token (PAT).",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/whoami",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "omni",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/omni",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Omni, you will need:",
+      "1. Instance Subdomain \u2013 the subdomain of  Omni instance, e.g. acme if  Omni URL is https://acme.omniapp.co.",
+      "2. API Key \u2013 an Organization API key or a Personal Access Token (PAT).",
+      "This guide will walk you through finding  Instance Subdomain and creating  API Key.",
+      "Prerequisites:",
+      "- An Omni account. Creating an Organization API key requires Organization Admin permissions; creating a PAT requires the Restricted Querier role or higher.",
+      "- To create a PAT, an Organization Admin must first enable Settings > API access > Personal tokens for the instance \u2014 until that's enabled, individual users can't generate their own PATs.",
+      "Instructions:",
+      "Step 1: Finding  instance subdomain",
+      "instance subdomain is the first part of the URL you use to access Omni, before .omniapp.co. For example, if you access Omni at https://acme.omniapp.co,  subdomain is acme.",
+      "Step 2: Creating an API key",
+      "To create an Organization API key (requires Organization Admin permissions):",
+      "1. Navigate to Settings \u2192 API access \u2192 Organization keys.",
+      "2. Click Generate new key.",
+      "3. Enter a descriptive name for the key \u2014 Omni recommends including something that identifies you as the creator (e.g.  initials), since the key inherits  user attributes and this helps with troubleshooting later.",
+      "4. Click Generate.",
+      "5. Copy the key immediately \u2014 Organization API keys are only displayed once.",
+      "To create a Personal Access Token instead:",
+      "1. Go to  Profile \u2192 Manage account.",
+      "2. Click Generate token.",
+      "3. Copy the token immediately \u2014 it's only displayed once.",
+      "A Personal Access Token inherits the creating user's own permissions and can't be used with the document export, document import, mail-only user creation, bulk mail-only user creation, or SCIM endpoints. If you need those endpoints, use an Organization API key instead.",
+      "Neither token type expires automatically. Organization API keys can be disabled, re-enabled, or revoked from Settings > API access > Organization keys. For a PAT, the token owner can rotate or revoke their own token from Profile > Manage account; an Organization Admin can separately disable or re-enable any individual PAT from Settings > API access > Personal tokens.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Instance Subdomain and API Key:",
+      "1. Open the form where you need to authenticate with Omni",
+      "2. Enter  Instance Subdomain and API Key in their respective fields",
+      "3. Submit the form, and you should be successfully authenticated",
+      "You are now connected to Omni.",
+      "---"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/omni/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Instance Subdomain",
+    "whatItDoes": "Omni is a business intelligence and analytics platform."
+  }
+}

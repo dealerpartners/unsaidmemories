@@ -1,0 +1,122 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "fireflies-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Fireflies Ai",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Communication",
+    "apDescription": "Meeting assistant that automatically records, transcribes, and analyzes conversations",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-fireflies-ai",
+    "apPiece": "fireflies-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/fireflies-ai",
+    "apVersion": "0.2.0",
+    "appModules": "Calendar; Calendar / Mailboxes (meeting notes); Files / My library; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upload Audio",
+    "canRead": "Find Meeting by ID; Find Recent Meeting; Find Meeting by Call Details; Get User Details",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Transcription Completed; Meeting Summarized",
+    "icon": "https://cdn.activepieces.com/pieces/fireflies-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Finds a specific meeting by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Meeting by ID"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieves the latest meeting for a user.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Recent Meeting"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Searches meetings based on provided parameters. Returns up to 1,000 meetings; narrow the filters if more match.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting Title, Host Email, Participant Email, Date",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Meeting by Call Details"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a new meeting in Fireflies for transcription (requires a publicly accessible URL).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audio URL*, Title*, Client Reference ID, Language Code, Meeting Date, Allow Small Files",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Audio"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves profile information by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Details"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a request to the Fireflies API, e.g. POST /graphql with a GraphQL query. The API key is added for you.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Triggered when a new meeting is transcribed. The summary may still be processing at this point; use Meeting Summarized if you need it. A resend from Fireflies after notes change fires again, and in rare cases a delivery may fire twice.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Transcription Completed"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when Fireflies finishes the AI summary of a meeting. A resend from Fireflies after notes change fires again, and in rare cases a delivery may fire twice.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Meeting Summarized"
+      }
+    ],
+    "keySource": "https://app.fireflies.ai",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Meeting by ID; Recent Meeting; User Details",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Meeting by Call Details",
+    "setupInstructions": [
+      "To use Fireflies.ai, you need an API key: 1. Log in to your account at https://app.fireflies.ai. 2. Open **Integrations** and click **Fireflies API**. 3. Copy your API key and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Fireflies.ai is an AI notetaker that records, transcribes, and analyzes meetings."
+  }
+}

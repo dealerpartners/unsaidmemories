@@ -1,0 +1,301 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "supabase",
+  "docs_url": "https://nango.dev/docs/api-integrations/supabase",
+  "is_enabled": true,
+  "name": "Supabase",
+  "notes": {
+    "actionsCount": "22",
+    "apCategory": "Data",
+    "apDescription": "The open-source Firebase alternative",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-supabase",
+    "apPiece": "supabase",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/supabase",
+    "apVersion": "0.4.2",
+    "appModules": "Files / My library; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Supabase project URL (e.g., https://your-project-ref.supabase.co)",
+        "label": "Project URL"
+      },
+      {
+        "help": "Service Role Key (for actions) or Anonymous Key (for basic triggers)",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Upload File; Create Row; Update Row; Upsert Row; Create Storage Bucket; Create User; Update User; Invite User by Email",
+    "canDelete": "Delete Rows; Delete Storage Bucket; Delete Files; Delete User",
+    "canRead": "Search Rows; List Tables; Get Table Schema; List Storage Buckets; List Files in Bucket; Download File; Create Temporary File Link; List Users; Get User",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.projectUrl}",
+      "connectionFields": [
+        {
+          "description": "The Supabase project url you want to connect to.",
+          "name": "projectUrl",
+          "required": true,
+          "secret": false,
+          "title": "Project URL"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The secret key from your Supabase project.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {
+        "apikey": "${apiKey}",
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Row",
+    "howToGetClient": "Create a Supabase account: Create an OAuth app: 1. In your organization's settings, open the OAuth Apps tab. 2. Click Publish OAuth app. 3. Enter an Application name and your Website URL. 4. Under Authorization callback URLs, add your redirect URI (or your own custom callback URL). 5. Under Application permissions, set each area your integration needs to Read or Write (see scopes): for example Organizations and Projects to Read to list organizations and projects. 6. Click Confirm, then copy the Client ID and Client Secret. The client secret is shown only once. Add the credentials in Nango: Next:",
+    "icon": "https://cdn.activepieces.com/pieces/supabase.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file to a Storage bucket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bucket*, File Path*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new row in a table",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Row Data*, Return Created Row",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update rows in a table based on filter criteria",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Column*, Condition*, Value, Values, Markdown, New Values*, Count Updated Rows, Return Updated Rows",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Insert or update a row in a table",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Match Column*, Markdown, Row Data*, Count Upserted Rows, Return Upserted Rows",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upsert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove rows matching filter criteria from a table",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Markdown, Column*, Condition*, Value, Values, Count Deleted Rows, Return Deleted Rows",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for rows in a table with filters and pagination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Columns, Filters, Page, Rows Per Page, Total Count",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns a list of all public tables and views in the database",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Tables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns the column definitions for a specific table",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Table Schema"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new Storage bucket, public or private.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bucket Name*, Public, Max File Size",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Storage Bucket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes a Storage bucket. The bucket must be empty first.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Bucket*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Storage Bucket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all Storage buckets in the project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Storage Buckets"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists files and folders inside a Storage bucket, optionally under a specific folder path.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bucket*, Folder Path",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Files in Bucket"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Downloads a file from a Storage bucket and returns its content as base64.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bucket*, File Path*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Permanently deletes one or more files from a Storage bucket.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Bucket*, File Paths*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Generates a time-limited URL that grants temporary access to a file in a private Storage bucket.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bucket*, File Path*, Expires In",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Temporary File Link"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists the users registered in the project's Auth system. Requires the Service Role Key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Users Per Page",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets a single user's Auth record by ID. Requires the Service Role Key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a user in Supabase Auth. Requires the Service Role Key.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Email, Phone, Password, Mark Email as Confirmed, User Metadata",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Updates a user's email, phone, password, or metadata. Requires the Service Role Key.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, Markdown, Email, Phone, Password, User Metadata",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Permanently deletes a user from the project's Auth system. Requires the Service Role Key.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sends an invite email to a new user, who sets their own password when accepting. Requires the Service Role Key.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, User Metadata, Redirect URL",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Invite User by Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new row is created in a table",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Row"
+      }
+    ],
+    "keySource": "https://supabase.com/dashboard",
+    "listPulls": "Rows; Tables; Storage Buckets; Files in Bucket; Users",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Table Schema; File; Create Temporary File Link; User",
+    "nango": "supabase-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/supabase-oauth/callback",
+    "registerPortal": "https://supabase.com/dashboard/org/_/apps",
+    "setupInstructions": [
+      "## Supabase Connection Setup ### 1. Get Your Project URL - Go to your [Supabase Dashboard](https://supabase.com/dashboard) - Select your project - Go to **Settings** \u2192 **API** - Copy the **Project URL** (format: `https://your-project-ref.supabase.co`) ### 2. Get Your API Key Choose the appropriate key based on your use case: **For Actions (Database Operations):** - Use **Service Role Key** (secret) for server-side operations - Has full access to bypass Row Level Security (RLS) **For Triggers (Webhooks):** - Use **Anonymous Key** (public) if your webhooks don't need elevated permissions - Use **Service Role Key** for elevated permissions **Security Note:** Keep your Service Role Key secret - it bypasses all RLS policies. Find your keys in **Settings** \u2192 **API** \u2192 **Project API keys** Project URL: Your Supabase project URL (e.g., https://your-project-ref.supabase.co) API Key: Service Role Key (for actions) or Anonymous Key (for basic triggers)"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/supabase-oauth/how-to-register-your-own-supabase-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Project URL*, API Key*",
+    "whatItDoes": "Supabase is an open-source backend (database, auth, storage) popular with app developers."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "athenahealth-jwks",
+  "docs_url": "https://nango.dev/docs/api-integrations/athenahealth-jwks",
+  "is_enabled": true,
+  "name": "athenahealth (JWKS)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "",
+          "name": "assertion",
+          "required": true,
+          "secret": false,
+          "title": "assertion"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/oauth2/v1/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "loginType": "Two-step token exchange",
+    "nango": "athenahealth-jwks",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/athenahealth-jwks",
+    "setupInstructions": [
+      "Overview",
+      "To connect a practice to athenahealth, you need:",
+      "1. Hostname - the athenahealth API hostname for the practice's environment: api.platform.athenahealth.com for production or api.preview.platform.athenahealth.com for preview.",
+      "2. Practice ID - the ID of the athenahealth practice you're connecting to.",
+      "app's Client ID, key, and scope are set once on the integration, so you won't be asked for them here.",
+      "Prerequisites",
+      "-  app is registered with athenahealth and configured in Nango. See the [setup guide](/api-integrations/athenahealth-jwks/how-to-register--own-athenahealth-jwks-app).",
+      "- The practice has granted  app access.",
+      "Step 1: Choose  environment",
+      "Select api.platform.athenahealth.com for production or api.preview.platform.athenahealth.com for preview. It must match the environment  app is registered in, since athenahealth issues separate apps for each environment.",
+      "Step 2: Find  Practice ID",
+      "Nearly every athenahealth API endpoint is scoped to a practice. To find the Practice ID:",
+      "1. Log in to athenaNet and click  username in the top-right corner.",
+      "2.  practice name is shown with a number in parentheses next to it. That number is  Practice ID.",
+      "Step 3: Enter  details in the Connect UI",
+      "1. Open the form where you need to authenticate with athenahealth.",
+      "2. Select the Hostname and enter the Practice ID.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to athenahealth."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/athenahealth-jwks/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Hostname, Practice ID",
+    "whatItDoes": "athenahealth is medical practice software for health records, scheduling and billing."
+  }
+}

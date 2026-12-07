@@ -1,0 +1,196 @@
+{
+  "api_base_url": "https://api.emailoctopus.com",
+  "category": "ads",
+  "code": "emailoctopus",
+  "docs_url": "https://nango.dev/docs/api-integrations/emailoctopus",
+  "is_enabled": true,
+  "name": "EmailOctopus",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email marketing platform for list management, campaign sending, tagging & unsubscribes. Automate contact management and campaign engagement tracking.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-emailoctopus",
+    "apPiece": "emailoctopus",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/emailoctopus",
+    "apVersion": "0.3.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your EmailOctopus account. 2. Go to your **account settings**. 3. Generate a new API key. **Note:** If you have a 'legacy' key, you must generate a new one for API v2.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Add / Update Contact; Update Contact's Email Address; Add Tag to Contact; Remove Tag from Contact; Create List",
+    "canDelete": "Unsubscribe Contact",
+    "canRead": "Find Contact",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.emailoctopus.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your EmailOctopus API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/lists?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Email Bounced; Email Opened; Email Clicked; New Contact; Contact Unsubscribes",
+    "icon": "https://cdn.activepieces.com/pieces/emailoctopus.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new contact to a list or updates an existing contact if one exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Email Address*, Fields*, Tags, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add / Update Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sets a contact's status to \"Unsubscribed\" in a specific list.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "List*, Email Address*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Change the email address of a contact in a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Current Email Address*, New Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact's Email Address"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add one or more tags to a contact in a specified list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Email Address*, Tags*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tag to Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove one or more tags from a contact in a specified list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List*, Email Address*, Tags*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag from Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new mailing list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Name*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a contact by email address within a given list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List*, Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when an email to a recipient bounces from a specific campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Bounced"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a recipient opens an email from a specified campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Opened"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a link inside a specific campaign email is clicked.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Clicked"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is added to a particular list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact unsubscribes from a list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Unsubscribes"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/emailoctopus/connect",
+    "listPulls": "Contact",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "emailoctopus",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your EmailOctopus account. 2. Go to your **account settings**. 3. Generate a new API key. **Note:** If you have a 'legacy' key, you must generate a new one for API v2."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/emailoctopus",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "EmailOctopus is an affordable email-marketing tool for lists and campaigns."
+  }
+}

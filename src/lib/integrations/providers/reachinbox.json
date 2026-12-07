@@ -1,0 +1,228 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "reachinbox",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Reachinbox",
+  "notes": {
+    "actionsCount": "13",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-reachinbox",
+    "apPiece": "reachinbox",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/reachinbox",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Calendar; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Enter your ReachInbox API key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Leads; Add Blocklist; Add Email; Enable Warmup; Pause Campaign; Pause Warmup; Set Schedule; Start Campaign; Update Lead",
+    "canDelete": "Remove Email",
+    "canRead": "Get Campaign Analytics; Get Summary",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsInstant": "Campaign Completed; Email Bounced; Email Opened; Email Sent; Lead Interested; Lead Not Interested; Reply Received",
+    "icon": "https://cdn.activepieces.com/pieces/reachinbox.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add leads to campaigns dynamically by selecting a campaign, entering lead details, and including custom variables.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Campaign*, Email Address*, First Name*, Last Name, Custom Variables",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Leads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add email addresses, domains, and keywords to the blocklist.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email Addresses, Domains, Keywords",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Add Blocklist"
+      },
+      {
+        "dataType": "Email",
+        "description": "Add an email to a specific account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Campaign*, Email*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Add Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Enable warmup for specific email accounts where it is currently disabled.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Email Accounts to Enable Warmup*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enable Warmup"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fetch analytics data for a selected campaign based on a date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Select Campaign*, Start Date*, End Date*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Campaign Analytics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a summary of campaign analytics within a date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date*, End Date*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Summary"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Pause a selected campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Pause Campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Pause warmup for selected email accounts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Email Accounts to Pause Warmup*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Pause Warmup"
+      },
+      {
+        "dataType": "Email",
+        "description": "Remove an email account from the system.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Select Email Account to Remove*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Remove Email"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update the schedule for a specific Campaign",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Campaign*, Schedule Name*, Start Date*, End Date*, Start Time*, End Time*, Timezone*, Sunday*, Monday*, Tuesday*, Wednesday*, Thursday*, Friday*, Saturday*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Set Schedule"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Starts a Campaign",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Start Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a Lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Select Campaign*, Select Lead*, Email*, First Name, Last Name, Custom Variables",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a campaign is completed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Campaign Completed"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when an email is bounced.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Bounced"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when an email is opened.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Opened"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when an email is successfully sent.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Sent"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a lead is set to interested.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Lead Interested"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a lead is set to not interested.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Lead Not Interested"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a reply to an email is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Reply Received"
+      }
+    ],
+    "listPulls": "Campaign Analytics; Summary",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your ReachInbox API key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "7",
+    "userFields": "API Key",
+    "whatItDoes": "ReachInbox is a cold-email outreach platform."
+  }
+}

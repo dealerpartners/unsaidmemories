@@ -1,0 +1,195 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "quickzu",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Quickzu",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Streamline ordering from whatsapp",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-quickzu",
+    "apPiece": "quickzu",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/quickzu",
+    "apVersion": "0.2.0",
+    "appModules": "Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Product; Update Product; Create Category; Update Category; Create Product Discount; Create Promo/Coupon Code; Update Business Time",
+    "canDelete": "Delete Product; Delete Category; Update Order Status",
+    "canRead": "List Products; List Categories; Get Order Details; List Orders; List Live Orders",
+    "capability": "Commerce & Web",
+    "customApiCall": "No",
+    "eventsInstant": "Order Created/Updated",
+    "icon": "https://cdn.activepieces.com/pieces/quickzu.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Adds new product to store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Category*, MRP Price*, Selling Price, Unit*, Unit Value*, Availability*, Exclude Tax*, Enable Variants*, Status*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Add Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates an existing product in store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product*, Name, Description, Category, MRP Price, Selling Price, Unit, Unit Value, Availability, Exclude Tax, Enable Variants, Status, Non-Veg",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Deletes an existing product from store.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Product*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieves all or single product details from store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product name that need to be search., Category",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Products"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new category in store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Category Name*, Category Status*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing category in store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Category*, Category Name, Category Status*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an existing category from store.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Category*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Delete Category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves all categories from store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Categories"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieves order details from store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order Details"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieves orders of store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Current page number*, Number of orders per page*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieves live orders of store.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Number of live orders that need to be fetched per order status*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Live Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Updates status of order in store.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order*, Order Status*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order Status"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a new discount for category or product level.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Promotion / Discount Title*, Valid From*, Valid To*, Filter*, Select Option*, Discount*, Discount Value*, Enabled ?*, Visibility*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product Discount"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new promo code for category or product level.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Promotion / Discount Title*, Valid From*, Valid To*, Filter*, Select Option*, Promo Code*, Minimum Order Amount*, Maximum Promo Code Limit*, Discount*, Discount Value*, Enabled ?*, Visibility*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Promo/Coupon Code"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates business hours.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Business Hours*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Business Time"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a new order is created or a order status is changed in store.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Created/Updated"
+      }
+    ],
+    "keySource": "https://app.quickzu.com/dash/settings/api-webhooks",
+    "listPulls": "Products; Categories; Orders; Live Orders",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Order Details",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "1. Login to your Quickzu Dashboard. 2. Go to **https://app.quickzu.com/dash/settings/api-webhooks**. 3. Copy **API Token** to the clipboard and paste it."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Token",
+    "whatItDoes": "Quickzu takes orders from customers through WhatsApp."
+  }
+}

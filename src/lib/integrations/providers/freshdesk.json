@@ -1,0 +1,150 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "freshdesk",
+  "docs_url": "https://nango.dev/docs/api-integrations/freshdesk",
+  "is_enabled": true,
+  "name": "FreshDesk",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Customer support software",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-freshdesk",
+    "apPiece": "freshdesk",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/freshdesk",
+    "apVersion": "0.3.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Support",
+    "authFields": [
+      {
+        "help": "Enter the base URL",
+        "label": "Base URL"
+      },
+      {
+        "help": "Enter the API token",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canRead": "Get Tickets; Get Contact from ID; Get Ticket Status; Get Freshdesk Contacts; Get All Tickets By Status",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.freshdesk.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your FreshDesk account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "FreshDesk Domain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API Key of your FreshDesk account",
+          "name": "username",
+          "required": true,
+          "secret": true,
+          "title": "FreshDesk API Key"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/settings/helpdesk",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/freshdesk.png",
+    "integrationPoints": [
+      {
+        "dataType": "Support ticket",
+        "description": "Get Ticket instances from Freshdesk.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Tickets"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get contacts details from Freshdesk using ID number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact ID number*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact from ID"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get Ticket status from Freshdesk. Returns ticket_status, assigned_status, assigned_id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Ticket ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Ticket Status"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get contact details from Freshdesk for all (optional filtered) contacts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Optional Filter, Filter value, Optional Filter Status, Results to return*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Freshdesk Contacts"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get All Tickets by selected status from Freshdesk.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Choose Status(es)*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get All Tickets By Status"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/freshdesk-mcp/connect",
+    "listPulls": "Tickets; Freshdesk Contacts; Tickets By Status",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Contact from ID; Ticket Status",
+    "nango": "freshdesk-mcp",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Get the API token by visiting your profile settings and clicking View API key Base URL: Enter the base URL API Token: Enter the API token"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/freshdesk-mcp",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Base URL*, API Token*",
+    "whatItDoes": "Freshdesk is popular customer-support help-desk software for managing support tickets."
+  }
+}

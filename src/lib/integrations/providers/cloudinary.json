@@ -1,0 +1,179 @@
+{
+  "api_base_url": null,
+  "category": "storage",
+  "code": "cloudinary",
+  "docs_url": "https://nango.dev/docs/api-integrations/cloudinary",
+  "is_enabled": true,
+  "name": "Cloudinary",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "AI & Media",
+    "apDescription": "Cloudinary is a cloud-based image and video management platform that allows you to upload, store, manage, and deliver your media assets. It provides a range of features for image and video optimization, transformation, and delivery.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-cloudinary",
+    "apPiece": "cloudinary",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cloudinary",
+    "apVersion": "0.2.2",
+    "appModules": "Catalog & Design > Studio / My library; Dashboard & Analytics / Reports; Files / My library; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Enter your Cloudinary account credentials. Find these in your Cloudinary Console settings under the API keys page.",
+        "label": "API Key"
+      },
+      {
+        "help": "Your Cloudinary API Key. Found in Console Settings \u2192 API Keys page.",
+        "label": "API Secret"
+      },
+      {
+        "help": "Your Cloudinary API Secret. Found in Console Settings \u2192 API Keys page. Keep this secure and never share publicly.",
+        "label": "Cloud Name"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Upload Resource",
+    "canDelete": "Delete Resource",
+    "canRead": "Create Usage Report; Find Resource by Public ID; Transform Resource",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The API host of your Cloudinary data center.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        },
+        {
+          "description": "The cloud name of your Cloudinary product environment.",
+          "name": "cloudName",
+          "required": true,
+          "secret": false,
+          "title": "Cloud name"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Cloudinary API key.",
+          "name": "username",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        },
+        {
+          "description": "The API secret of your Cloudinary API key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1_1/${connectionConfig.cloudName}/usage",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Resource; New Tag Added to Asset",
+    "icon": "https://cdn.activepieces.com/pieces/cloudinary.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Upload a new image, video, or file to Cloudinary.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, Public ID, Folder, Tags, Overwrite, Use Original Filename",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Resource"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete images, videos, or files from Cloudinary.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Deletion Mode*, Resource Type*, Public IDs, Manual Public IDs, Tags, Manual Tag, Prefix, Delivery Type, Keep Original, Invalidate CDN Cache",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Delete Resource"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Generate a comprehensive report of account usage and quotas including storage, bandwidth, transformations, requests, and add-on usage.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Report Date, Include Detailed Breakdown",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Usage Report"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of an asset using its unique public ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Resource Type*, Public ID, Manual Public ID, Delivery Type",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Find Resource by Public ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Apply transformations (resize, crop, watermark, etc.) to an asset and generate a new URL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Resource Type*, Public IDs, Manual Public ID, Width, Height, Crop Mode, Gravity, Output Format, Quality, Border, Border Radius, Opacity, Rotation, Raw Transformation, Generate URL Only",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Transform Resource"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new image, video, or file is uploaded to a specific folder or account in Cloudinary.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "New Resource"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a tag is added to an asset in Cloudinary.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Tag Added to Asset"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/cloudinary/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Create Usage Report; Resource by Public ID; Transform Resource",
+    "nango": "cloudinary",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Cloudinary account credentials. Find these in your Cloudinary Console settings under the API keys page. API Key: Your Cloudinary API Key. Found in Console Settings \u2192 API Keys page. API Secret: Your Cloudinary API Secret. Found in Console Settings \u2192 API Keys page. Keep this secure and never share publicly. Cloud Name: Your Cloudinary Cloud Name. Found in Console Settings \u2192 API Keys page or in your dashboard URL (e.g., \"demo\" from console.cloudinary.com/console/demo)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/cloudinary",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key*, API Secret*, Cloud Name*",
+    "whatItDoes": "Cloudinary stores, transforms, and delivers images and videos for websites and apps."
+  }
+}

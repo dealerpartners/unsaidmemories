@@ -1,0 +1,132 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "asknews",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Asknews",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Data",
+    "apDescription": "AskNews piece allows you to search and retrieve enriched real-time and historical news articles using AskNews API.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-asknews",
+    "apPiece": "asknews",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/asknews",
+    "apVersion": "0.1.2",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Website / CMS",
+    "authFields": [
+      {
+        "help": "To obtain your AskNews API key: 1. Visit [AskNews](https://asknews.app) 2. Sign up or log in to your account 3. Click on your profile and navigate to 'Settings' > 'API Credentials' 4. Generate a new API key 5. Copy and paste the key here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create a Newsletter; Update a Newsletter",
+    "canRead": "Search News; Generate News Knowledge Graph; Get Article by ID; Chat Completion; Search Stories (Narrative Clusters)",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "eventsInstant": "Alert for Query",
+    "icon": "https://cdn.activepieces.com/pieces/asknews.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for enriched real-time news articles from the past 48 hours or historical archive",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Number of Articles, Search Method, Return Type, Search Historical Archive, Hours Back, Categories, Similarity Score Threshold",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search News"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Build a custom mega-news-knowledge graph with fully disambiguated entities and relationships",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Return Articles, Min Cluster Probability, Geo Disambiguation, Query Method, Number of Articles, Search Historical, Hours Back, Categories, Visualize With",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate News Knowledge Graph"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Retrieve a single article or multiple articles by their UUID(s)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Article ID(s)*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Article by ID"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get chat completions from a news-infused AI assistant powered by OpenAI API",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User Message*, Model, Temperature, Max Tokens, Journalist Mode, Inline Citations, Append References, Include AskNews Watermark, Conversational Awareness, System Prompt",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Chat Completion"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Filter and search for top news narratives and story clusters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query, Search Method, Categories, Expand Updates, Sort By",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Search Stories (Narrative Clusters)"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create an automated newsletter powered by news and AI",
+        "direction": "Your app -> service (writes)",
+        "fields": "Newsletter Name*, Query*, Cron Schedule*, Model*, Sender Email*, Subject, Logo URL, Reply-To Email, Audience ID, Resend API Key, Is Public, Is Active, Expiration Date",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create a Newsletter"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update an existing automated newsletter",
+        "direction": "Your app -> service (writes)",
+        "fields": "Newsletter ID*, Newsletter Name, Query, Cron Schedule, Model, Subject, Sender Email, Logo URL, Reply-To Email, Audience ID, Resend API Key, Is Public, Is Active, Expiration Date",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update a Newsletter"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a new alert is created for a specific news query",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Alert for Query"
+      }
+    ],
+    "keySource": "https://asknews.app",
+    "listPulls": "News; Article by ID",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Generate News Knowledge Graph; Chat Completion",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Stories (Narrative Clusters)",
+    "setupInstructions": [
+      "To obtain your AskNews API key: 1. Visit [AskNews](https://asknews.app) 2. Sign up or log in to your account 3. Click on your profile and navigate to 'Settings' > 'API Credentials' 4. Generate a new API key 5. Copy and paste the key here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "AskNews provides AI-enriched real-time news search and summaries."
+  }
+}

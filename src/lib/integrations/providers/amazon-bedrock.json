@@ -1,0 +1,105 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "amazon-bedrock",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Amazon Bedrock",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apDescription": "Build generative AI applications with foundation models",
+    "apLoginType": "CUSTOM_AUTH OR OIDC",
+    "apPackage": "@activepieces/piece-amazon-bedrock",
+    "apPiece": "amazon-bedrock",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/amazon-bedrock",
+    "apVersion": "0.5.0",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "Connect your AWS account to use Amazon Bedrock AI models. **How to get your credentials:** 1. Open the [AWS IAM Console](https://console.aws.amazon.com/iam/) and go to **Users**. 2. Select your user (or create a new one), then go to **Security credentials**. 3. Click **Create access key** \u2014 copy both the Access Key ID and Secret Access Key. 4. Make sure the IAM user has the **AmazonBedrockFullAccess** policy attached. **Enable model access:** In the [AWS Bedrock Console](https://console.aws.amazon.com/bedrock/), go to **Model access** and request access to the models you want to use.",
+        "label": "Access Key ID"
+      },
+      {
+        "help": "Your AWS access key ID. Found in AWS IAM Console \u2192 Users \u2192 Security credentials.",
+        "label": "Secret Access Key"
+      },
+      {
+        "help": "Your AWS secret access key. Only shown once when you create the access key \u2014 store it safely.",
+        "label": "Session Token"
+      },
+      {
+        "help": "Only for temporary credentials from AWS SSO or STS. They expire.",
+        "label": "Region"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Ask Bedrock; Generate Content from Image; Generate Image; Generate Embeddings",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/amazon-bedrock.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send a text prompt to an Amazon Bedrock model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Prompt*, System Prompt, Temperature, Maximum Tokens, Top P, Stop Sequences, Conversation Memory ID, Attachment Source (Optional), Attachment",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask Bedrock"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Ask a Bedrock model a question about an image.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Image Source*, Image*, Prompt*, System Prompt, Temperature, Maximum Tokens",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Content from Image"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate an image from a text prompt using Amazon Titan Image Generator or Stability AI models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Prompt*, Negative Prompt, Width, Height, Seed",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Image"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate vector embeddings from text using Amazon Titan Embed, Cohere Embed, or Amazon Nova Multimodal Embeddings models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Input Text*, Embedding Purpose, Vector Dimensions, Normalize Output",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Embeddings"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to any AWS Bedrock endpoint. Requests are automatically signed with AWS Signature V4.",
+        "direction": "Either way (any API request)",
+        "fields": "Service*, Method*, Path*, Headers, Query Parameters, Body, Return Error as Output, Timeout (in seconds)",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://console.aws.amazon.com/iam/",
+    "loginType": "Custom credentials or OIDC",
+    "loginTypes": [
+      "Custom credentials",
+      "OIDC"
+    ],
+    "lookupOnly": "Ask Bedrock; Generate Content from Image; Generate Image; Generate Embeddings",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your AWS account to use Amazon Bedrock AI models. **How to get your credentials:** 1. Open the [AWS IAM Console](https://console.aws.amazon.com/iam/) and go to **Users**. 2. Select your user (or create a new one), then go to **Security credentials**. 3. Click **Create access key** \u2014 copy both the Access Key ID and Secret Access Key. 4. Make sure the IAM user has the **AmazonBedrockFullAccess** policy attached. **Enable model access:** In the [AWS Bedrock Console](https://console.aws.amazon.com/bedrock/), go to **Model access** and request access to the models you want to use. Access Key ID: Your AWS access key ID. Found in AWS IAM Console \u2192 Users \u2192 Security credentials. Secret Access Key: Your AWS secret access key. Only shown once when you create the access key \u2014 store it safely. Session Token: Only for temporary credentials from AWS SSO or STS. They expire. Region: Connect your AWS account using an IAM Role via OIDC \u2014 no permanent keys required. Activepieces acts as an OIDC identity provider. AWS trusts this provider and issues temporary credentials via `AssumeRoleWithWebIdentity`. **Setup steps:** 1. In AWS IAM \u2192 Identity Providers \u2192 Create Provider: - Provider type: **O"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Access Key ID*, Secret Access Key*, Session Token, Region*, Role ARN*, Region*",
+    "whatItDoes": "AWS Bedrock is Amazon's service for using many AI models (Claude, Llama, Amazon's own, and more) inside an AWS account."
+  }
+}

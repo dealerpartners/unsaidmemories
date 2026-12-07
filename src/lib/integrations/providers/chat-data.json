@@ -1,0 +1,102 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "chat-data",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Chat Data",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "AI & Media",
+    "apDescription": "Build AI-chatbots with support for live chat escalation, knowledge bases, or custom backend endpoints.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-chat-data",
+    "apPiece": "chat-data",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/chat-data",
+    "apVersion": "0.1.8",
+    "appModules": "Any screen (works on input you give it); Files / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Enter your Chat Data API key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Chatbot; Update Chatbot Settings; Upload File",
+    "canDelete": "Delete Chatbot; Retrain Chatbot",
+    "canRead": "Send Message to Chatbot",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/chat-data.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create and train a chatbot using custom data, medical models, or custom models. Training takes 1-2 minutes.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chatbot Name*, Model, Source Text, URLs to Scrape, Products, Q&As, Custom Backend URL, Bearer Token",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Chatbot"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a chatbot and all its associated data (training data, conversations, leads, etc.). This action is irreversible.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Chatbot*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete Chatbot"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send messages to a chatbot and receive a response with support for streaming and OpenAI-compatible formats",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Chatbot*, Message Content*, Message Role, Conversation, Include Reasoning, Base Model, Base Prompt Override, OpenAI Format, Append to Conversation, Attached Files",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message to Chatbot"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update comprehensive settings for a chatbot including name, prompts, behavior, and appearance",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chatbot*, Chatbot Name, Base Prompt, Initial Messages, Suggested Messages, Visibility, Base Model, Temperature, Store Chat History, Track IP Address, Rate Limit Points, Rate Limit Timeframe, Rate Limit Message, Restrict to Added Domains, Allowed Domains, Show Calendar, Calendar URL, Calendar Message, Enable Bouncing Animation, Ignore Data Source, Custom Backend URL, Bearer Token",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Update Chatbot Settings"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrain an existing chatbot with new data or remove existing data (custom-data-upload model only)",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Chatbot*, Source Text, URLs to Scrape, Cookies, Extract Main Content, Include Only Tags, Exclude Tags, Products, Q&As, Knowledge to Delete",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Retrain Chatbot"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to be used with a chatbot for training or knowledge base",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chatbot*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Send Message to Chatbot",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Chat Data API key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Chat Data builds AI chatbots with live-chat handoff and knowledge bases."
+  }
+}

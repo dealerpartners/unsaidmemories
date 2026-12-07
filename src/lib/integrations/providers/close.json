@@ -1,0 +1,149 @@
+{
+  "api_base_url": "https://api.close.com/api",
+  "category": "other",
+  "code": "close",
+  "docs_url": "https://nango.dev/docs/integrations/all/close",
+  "is_enabled": true,
+  "name": "Close",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Sales automation and CRM integration for Close",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-close",
+    "apPiece": "close",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/close",
+    "apVersion": "0.3.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your Close API key. In Close go to Settings \u2192 Developer \u2192 API Keys and create a key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Lead; Create Contact; Create Opportunity",
+    "canRead": "Find Lead; Find Contact",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.close.com/oauth2/authorize",
+      "baseUrl": "https://api.close.com/api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.close.com/oauth2/token/",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Lead Created; New Contact Added; New Opportunity Added",
+    "howToGetClient": "In Close: Settings > Developer > OAuth Apps > create app with redirect URI and scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/close.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead Name*, URL, Description, Contacts, Status, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead, Name*, Title, Office Phone, Mobile Phone, Home Phone, Direct Phone, Fax Phone, Other Phone, Office Email, Home Email, Direct Email, Other Email, URL, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for leads with advanced filtering options",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Type*, Search Query*, Match Type",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead, Status*, Opportunity Name, Notes, Confidence %, Value (cents), Value Period, Contact ID, User, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for contacts by name, email, or other criteria with advanced filtering",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Type*, Search Query*, Match Type",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Added"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new opportunity is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Opportunity Added"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "close",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/close/callback",
+    "registerPortal": "https://developer.close.com/integrations/create-an-oauth-app",
+    "searchOnly": "Lead; Contact",
+    "setupInstructions": [
+      "Your Close API key. In Close go to Settings \u2192 Developer \u2192 API Keys and create a key."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/close",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Close is a CRM built for inside sales teams with built-in calling and email."
+  }
+}

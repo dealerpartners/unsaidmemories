@@ -1,0 +1,294 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "workable",
+  "docs_url": "https://nango.dev/docs/integrations/all/workable",
+  "is_enabled": true,
+  "name": "Workable",
+  "notes": {
+    "actionsCount": "21",
+    "apCategory": "Operations",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-workable",
+    "apPiece": "workable",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/workable",
+    "apVersion": "0.3.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social; Operations & Orders (shipping); Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "1. In Workable, click your profile icon in the upper right and open **Settings \u2192 Integrations**. 2. In the **API Access Tokens** section, click **Generate new token**. 3. Select these scopes: - r_jobs - r_candidates - w_candidates - w_comments (optional, for Add Comment) 4. Click **Generate token** and paste it here. Workable shows the token only once. If the token can see several Workable accounts, steps use the first one unless you fill **Account Subdomain**.",
+        "label": "API Access Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Move Candidate; Rate Candidate; Create Candidate; Update Candidate; Add Comment; Disqualify Candidate; Revert Disqualification; Add Candidate Tags; Copy Candidate to Job",
+    "canRead": "Get Candidate; Get Members; Get Job; Get Stages; List Candidates; List Jobs; List Disqualification Reasons; List Recruiters; List Job Questions; Get Candidate Activities; List Accounts",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.workable.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Workable account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Workable Domain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Workable account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Candidate; Candidate Stage Changed",
+    "howToGetClient": "Partner-gated: Workable issues OAuth clients only to approved partners. Apply via the Workable partner program, give them your redirect URI; they return a client ID/secret.",
+    "icon": "https://cdn.activepieces.com/pieces/workable.png",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Gets a candidate's full profile.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Candidate ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Candidate"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists members of the hiring team, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Role, Job Shortcode, Email, Name, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Members"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Gets the details of a job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Job Shortcode*, Include Description",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the pipeline stages of a job, or of the account when no job is given.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Job Shortcode",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Stages"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Moves a candidate to another stage of their job pipeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, Job, Stage*, Acting Member*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Move Candidate"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Adds a rating with a comment to a candidate.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, Acting Member ID*, Comment*, Rating Scale*, Grade*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Rate Candidate"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Finds candidates by email, job, stage or date, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Email, Job Shortcode, Stage Slug, Created After, Updated After, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Candidates"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Lists jobs, optionally by state or date, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, State, Created After, Updated After, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Jobs"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Adds a candidate to a job, or to the talent pool when no job is selected.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Job, Stage, First Name*, Last Name*, Email*, Headline, Summary, Phone, Address, Cover Letter, Resume URL, Skills, Tags, Sourced",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Candidate"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Updates a candidate's profile. Empty fields are left unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, First Name, Last Name, Email, Headline, Summary, Phone, Address, Cover Letter, Skills, Clear Fields",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Candidate"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment to a candidate's timeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, Acting Member ID*, Comment*, Visible To",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Disqualifies a candidate, with an optional reason and note.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, Acting Member ID*, Reason ID, Note, Candidate Withdrew",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Disqualify Candidate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Brings a disqualified candidate back into the pipeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, Acting Member ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Revert Disqualification"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Adds tags to a candidate and keeps the tags they already have.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, Tags*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Add Candidate Tags"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the disqualification reasons set up in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Disqualification Reasons"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists external recruiters of the account or of one job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Job Shortcode",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Recruiters"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Lists the application form questions of a job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Job Shortcode*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Job Questions"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Gets a candidate's timeline: comments, stage moves, ratings and more.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Subdomain, Candidate ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Candidate Activities"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Copies a candidate to another job. The original stays where it is.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account Subdomain, Candidate ID*, Acting Member ID*, Target Job Shortcode*, Target Stage Slug",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Copy Candidate to Job"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists the Workable accounts this token can use, with their subdomains.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Accounts"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to your Workable account (https://{subdomain}.workable.com/spi/v3).",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects, Account Subdomain",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a new candidate is added. Can be filtered by job and pipeline stage.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Candidate"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a candidate is moved to another stage. Can be filtered by job and target stage.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Candidate Stage Changed"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/workable/connect",
+    "listPulls": "Members; Stages; Candidates; Jobs; Disqualification Reasons; Recruiters; Job Questions; Accounts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Candidate; Job; Candidate Activities",
+    "nango": "workable-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/workable-oauth/callback",
+    "registerPortal": "https://www.workable.com/partners",
+    "setupInstructions": [
+      "1. In Workable, click your profile icon in the upper right and open **Settings \u2192 Integrations**. 2. In the **API Access Tokens** section, click **Generate new token**. 3. Select these scopes: - r_jobs - r_candidates - w_candidates - w_comments (optional, for Add Comment) 4. Click **Generate token** and paste it here. Workable shows the token only once. If the token can see several Workable accounts, steps use the first one unless you fill **Account Subdomain**."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/workable-oauth",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Access Token",
+    "whatItDoes": "Workable is recruiting software and an applicant-tracking system for small and mid-size companies."
+  }
+}

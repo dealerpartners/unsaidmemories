@@ -1,0 +1,164 @@
+{
+  "api_base_url": "https://partners.shopify.com/${connectionConfig.partnerId}/api/",
+  "category": "other",
+  "code": "shopify-partner",
+  "docs_url": "https://nango.dev/docs/integrations/all/shopify-partner",
+  "is_enabled": true,
+  "name": "Shopify Partner",
+  "notes": {
+    "actionsCount": 6,
+    "apiBaseUrl": "https://partners.shopify.com/${connectionConfig.partnerId}/api/",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "canCreate": "Record native to this service",
+    "canRead": "Bank / ledger transaction; Contact / company / deal; Invoice / payment / subscription; Record native to this service",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://partners.shopify.com/${connectionConfig.partnerId}/api/",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The access token for your Shopify Partner account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Partner Access Token"
+        }
+      ],
+      "headers": {
+        "content-type": "application/json",
+        "x-shopify-access-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "2026-04/graphql.json",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "eventsPolled": "events; transactions",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/shopify-partner.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve the active recurring/usage subscription for an app on a shop.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-active-subscription"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the Partner API versions supported by this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-public-api-versions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List historical events for a single known Partner app.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-app-events"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List Partner account events across apps and shops with filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-events"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List Partner transactions with cursor pagination and filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-transactions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run a constrained Partner API GraphQL query for cases the typed actions do not cover.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "query-partner-data"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Partner account events (installs, charges, credits, earnings, subscription status changes).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "events"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync Partner transactions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "transactions"
+      }
+    ],
+    "keySource": "https://partners.shopify.com",
+    "loginType": "API key",
+    "nango": "shopify-partner",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/shopify-partner",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Shopify Partner API, you will need:",
+      "1. Partner ID -  unique Shopify Partner organization ID",
+      "2. Partner API Client Access Token - The API access token generated from  Partner API client",
+      "This guide will walk you through finding  Partner ID and generating  Partner API Client Access Token.",
+      "Prerequisites:",
+      "- You must have a Shopify Partner account (https://partners.shopify.com)",
+      "Instructions:",
+      "Step 1: Finding  Partner ID",
+      "1. Sign in to  Shopify Partner account (https://partners.shopify.com)",
+      "2.  Partner ID is the number in the URL when you're on  partner home page",
+      "3. For example, if  URL is https://partners.shopify.com/1234567,  Partner ID is 1234567",
+      "Step 2: Creating a Partner API Client",
+      "1. Go to  Partner API Clients page: https://partners.shopify.com/{-partner-id}/settings/partner_api_clients",
+      "2. Click Create API client",
+      "3. Give  API client a name (e.g., \"Nango Integration\")",
+      "4. Select the necessary permissions for  integration:",
+      "- View financials",
+      "- Manage apps",
+      "- Manage themes",
+      "5. Click Create API client",
+      "6. Once created, you'll see  Partner API Client Access Token - copy this as you'll need it for the next step",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Partner ID and Partner API Client Access Token:",
+      "1. Open the form where you need to authenticate with Shopify Partner",
+      "2. Enter the Partner ID and Partner API Client Access Token in their respective fields",
+      "3. Submit the form, and you should be successfully authenticated",
+      "You are now connected to Shopify Partner API."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/shopify-partner/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "userFields": "Partner Access Token, Partner ID",
+    "whatItDoes": "Shopify Partner API returns app installs, transactions and stores for Shopify partners."
+  }
+}

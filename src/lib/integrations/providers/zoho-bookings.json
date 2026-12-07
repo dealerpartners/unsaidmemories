@@ -1,0 +1,115 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "zoho-bookings",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Zoho Bookings",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://accounts.{location}/oauth/v2/auth",
+    "apCategory": "Operations",
+    "apDescription": "Zoho Bookings is an appointment scheduling software for managing bookings, services, and customer appointments.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-zoho-bookings",
+    "apPiece": "zoho-bookings",
+    "apScopes": "zohobookings.data.CREATE zohobookings.data.READ",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zoho-bookings",
+    "apTokenUrl": "https://accounts.{location}/oauth/v2/token",
+    "apVersion": "0.2.0",
+    "appModules": "Calendar",
+    "authFields": [
+      {
+        "help": "The data center location of your Zoho Bookings account",
+        "label": "Data Center"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Book Appointment; Reschedule Appointment",
+    "canDelete": "Cancel Appointment",
+    "canRead": "Fetch Availability; Get Appointment Details",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "howToGetClient": "One Zoho API Console client covers Zoho connectors. Add Client > Server-based Applications > homepage + redirect URI > Create; enable Multi-DC under Settings for users in other regions.",
+    "icon": "https://cdn.activepieces.com/pieces/zoho-bookings.png",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Book an appointment for a customer for a desired service",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Service*, Staff, Resource, Group ID, From Time*, To Time, Timezone, Customer Name*, Customer Email*, Customer Phone*, Notes, Additional Fields, Cost Paid",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Book Appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Reschedule an appointment to a different time or to a different staff",
+        "direction": "Your app -> service (writes)",
+        "fields": "From Time*, To Time, Appointment*, Service (Optional), Staff, Group ID, New Start Time*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Reschedule Appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Fetch availability of appointments across services",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Service*, Staff, Group ID, Resource, Selected Date*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Fetch Availability"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get details of an appointment using its booking ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Time*, To Time, Appointment*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Appointment Details"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update the status of a booking (cancel, complete, or mark as no-show)",
+        "direction": "Your app -> service (deletes)",
+        "fields": "From Time*, To Time, Appointment*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Cancel Appointment"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Availability; Appointment Details",
+    "nango": "zoho",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zoho/callback",
+    "registerPortal": "https://api-console.zoho.com/",
+    "setupInstructions": [
+      "The data center location of your Zoho Bookings account",
+      "Connect your Zoho Bookings account using OAuth2"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zoho",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Data Center (user enters at connect)",
+    "whatItDoes": "Zoho Bookings is Zoho's appointment-scheduling app."
+  }
+}

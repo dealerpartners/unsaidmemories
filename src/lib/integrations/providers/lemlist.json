@@ -1,0 +1,223 @@
+{
+  "api_base_url": "https://api.lemlist.com",
+  "category": "ads",
+  "code": "lemlist",
+  "docs_url": "https://nango.dev/docs/integrations/all/lemlist",
+  "is_enabled": true,
+  "name": "lemlist",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-lemlist",
+    "apPiece": "lemlist",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/lemlist",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Marketing & Social / CRM & Contacts Segments",
+    "auth_mode": "BASIC",
+    "canCreate": "Mark Lead From One Campaign as Interested; Mark Lead From One Campaign as Not Interested; Mark Lead From All Campaign as Interested; Mark Lead From All Campaigns as Not Interested; Pause Lead From All or Specific Campaigns; Resume Lead From All or Specific Campaigns; Remove Lead From Unsubscribe List; Add Lead To A Campaign; Add Custom Variables on Lead; Update Lead From Campaign",
+    "canDelete": "Remove Lead from A Campaign; Unsubscribe a Lead",
+    "canRead": "Search Lead",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.lemlist.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "username"
+        },
+        {
+          "description": "The API key for your Lemlist account",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/team",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Activity; Unsubscribed Recipient",
+    "icon": "https://cdn.activepieces.com/pieces/lemlist.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark a lead in a campaign as interested.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Mark Lead From One Campaign as Interested"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark a lead in a campaign as not interested.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Mark Lead From One Campaign as Not Interested"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark a lead as \u201cinterested\u201d across all campaigns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Mark Lead From All Campaign as Interested"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark a lead as \u201cnot interested\u201d across all campaigns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Mark Lead From All Campaigns as Not Interested"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Pause a lead\u2019s outreach across all or specific campaigns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign, Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Pause Lead From All or Specific Campaigns"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Resume a lead\u2019s outreach across all or specific campaigns. Resumed leads can receive emails right away.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign, Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Resume Lead From All or Specific Campaigns"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a lead from the \u201cunsubscribe\u201d list so lemlist can contact them again. Only do this when the person opted back in.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Lead From Unsubscribe List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Removes a lead from a specific campaign.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Campaign*, Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Lead from A Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe a lead from a campaign.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Campaign*, Lead Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe a Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a lead to a specific campaign with optional enrichment and lead details. Enrichment options use lemlist credits.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Lead Email*, First Name, Last Name, Picture URL, Phone, LinkedIn URL, Company Name, Company Domain, Icebreaker, Job Title, Deduplicate, LinkedIn Enrichment, Find Email, Verify Email, Find Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Lead To A Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add new custom variables to a lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead ID*, Custom Variables*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Custom Variables on Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a lead in a specific campaign. Empty fields are left unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Lead Email*, First Name, Last Name, Picture URL, Phone, LinkedIn URL, Company Name, Company Domain, Icebreaker, Job Title",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead From Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up a lead by email and campaign.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign, Lead Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Lead"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers for each new activity, optionally only some event types or one campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "New Activity"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a recipient unsubscribes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribed Recipient"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/lemlist/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "lemlist",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Lead",
+    "setupInstructions": [
+      "To get your API key: 1. In lemlist, click your profile picture (bottom left) and open **Settings**. 2. Go to **Integrations**. 3. Click **Generate** next to API key and copy it. You won't see it again."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/lemlist",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "Lemlist API Key",
+    "whatItDoes": "Lemlist is a cold-outreach platform for personalized email and LinkedIn campaigns."
+  }
+}

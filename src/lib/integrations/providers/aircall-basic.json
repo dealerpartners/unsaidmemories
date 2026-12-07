@@ -1,0 +1,448 @@
+{
+  "api_base_url": "https://api.aircall.io",
+  "category": "other",
+  "code": "aircall-basic",
+  "docs_url": "https://nango.dev/docs/integrations/all/aircall-basic",
+  "is_enabled": true,
+  "name": "Aircall (Basic Auth)",
+  "notes": {
+    "actionsCount": 33,
+    "activepiecesMatch": "Aircall",
+    "apiBaseUrl": "https://api.aircall.io",
+    "appModules": "Mailboxes / Messages; Support",
+    "auth_mode": "BASIC",
+    "canCreate": "Campaign / audience / subscriber; Contact / company / deal; Invoice / payment / subscription; Teammate / role",
+    "canDelete": "Campaign / audience / subscriber; Contact / company / deal; Invoice / payment / subscription; Teammate / role",
+    "canRead": "Campaign / audience / subscriber; Contact / company / deal; Invoice / payment / subscription; Record native to this service; SMS / call / chat message; Teammate / role",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.aircall.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Application ID (API ID) for your Aircall account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API ID"
+        },
+        {
+          "description": "The Admin API Key (API Token) for your Aircall account",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/ping",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "calls; contacts; numbers; tags; teams; users; webhooks",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/aircall-basic.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a user to an Aircall team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-team-member"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a tag in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a team in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a webhook subscription in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a contact in Aircall.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a tag in Aircall.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a team in Aircall.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a user in Aircall.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete a webhook subscription in Aircall.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve the Aircall company/account information.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single contact from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a single tag from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single team from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the availability status of a single Aircall user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-availability"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single webhook from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-webhook"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List calls from Aircall with optional filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-calls"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List contacts from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contacts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List numbers from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-numbers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List tags from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List availability status for all Aircall users.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-availabilities"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users from Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List all webhook subscriptions in Aircall.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove a user from an Aircall team",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-team-member"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Search calls in Aircall by phone number, contact name, or other criteria.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "search-calls"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search contacts in Aircall by name, phone, or email.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "search-contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a contact in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a user-created tag in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update a webhook subscription in Aircall.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-webhook"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync calls from Aircall",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "calls"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync contacts from Aircall.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync phone numbers from Aircall.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "numbers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync tags from Aircall",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync teams from Aircall.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users from Aircall.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync webhook subscriptions from Aircall.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "webhooks"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "aircall-basic",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/aircall-basic",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Aircall (Basic Auth), you need two key pieces of information:",
+      "1. API ID - A unique identifier for  application on Aircall.",
+      "2. API Token - A key that grants full access to all  application and configurations.",
+      "This guide will walk you through finding or creating those credentials within Aircall.",
+      "Prerequisites:",
+      "- You must set up an account with Aircall.",
+      "- You should have an associated Aircall number.",
+      "Step 1: Finding  Admin API Key (API Token) and Application ID (API ID)",
+      "1. Log into  admin aircall account and navigate to Integrations & API",
+      "2. To generate an API Key, navigate to the API Key tab",
+      "3. Upon creation, a modal window will display  API ID and API Token.",
+      "Copy and store them both securely, they will not be visible again once you close this modal.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have both the API ID and API Token:",
+      "1. Open the form where you need to authenticate with Aircall (Basic Auth).",
+      "2. Enter both API ID and API Token in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Aircall (Basic Auth)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/aircall-basic/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 7,
+    "userFields": "API ID, API Token",
+    "whatItDoes": "Aircall is a cloud phone system for sales and support teams."
+  }
+}

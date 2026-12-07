@@ -1,0 +1,193 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "podio",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Podio",
+  "notes": {
+    "actionsCount": "10",
+    "apAuthorizeUrl": "https://podio.com/oauth/authorize",
+    "apCategory": "Operations",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-podio",
+    "apPiece": "podio",
+    "apScopes": "global:read global:write global:delete",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/podio",
+    "apTokenUrl": "https://podio.com/oauth/token",
+    "apVersion": "0.3.1",
+    "appModules": "Files / My library; Marketing & Social; Tasks (pinned); Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Item; Update Item; Create Task; Update Task; Attach File; Create Comment; Create Status Update",
+    "canRead": "Find Item; Find Task",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Item; New Task; New Status; Item Updated; New App; Member Added",
+    "howToGetClient": "Podio > Account settings > API keys > Generate API key with your domain.",
+    "icon": "https://cdn.activepieces.com/pieces/podio.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new record in a Podio app with specified field values.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization (Optional), Space (Optional), App*, External ID, App Fields*, Advanced: Custom Fields JSON, File IDs, Tags, Reminder, Recurrence, Linked Account ID, Reference, Execute Hooks, Silent Mode",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing record in a Podio app with specified field values. Only provided fields will be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "App*, Item*, App Fields, Revision, External ID, Legacy Fields (Advanced), File IDs, Tags, Reminder, Recurrence, Linked Account ID, Reference, Execute Hooks, Silent Mode",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Item"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a new task to an item or workspace with due dates, assignees, and attachments.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Text*, Description, Private, Due Date, Due Time, Due Date & Time (UTC), Organization*, Space*, App*, Reference Type, Reference Object, Responsible Person, File IDs, Labels (Text), Label IDs, Reminder, Recurrence, External ID, Execute Hooks, Silent Mode",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Modify an existing task's details or status. Only specified fields will be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Text, Description, Due Date, Due Time, Private, Completed, Organization*, Space*, App*, Reference Type, Reference Object, Responsible User ID, Labels, File IDs, Reminder, Execute Hooks, Silent Mode",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload and attach a file to an item/task/comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Space*, App*, File*, Attach To*, Reference Object, Silent Mode",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Attach File"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a comment on an item or task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Space*, App*, Comment On*, Object*, Comment Text*, External ID, Attach Files, Embed ID, Embed URL, Auto-Invite Mentioned Users, Silent Mode, Execute Hooks",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a status to an item or workspace stream.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Space*, Status Message*, Attach Files, Embed ID, Embed URL, Add Poll, Auto-Invite Mentioned Users",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Status Update"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single item by ID or field value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Method*, Item ID, Item*, Mark as Viewed, Organization*, Space*, App*, Search Filters, Limit, Offset, Sort By, Sort Descending",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Item"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a task by ID for further updates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new item (record/entry) is created in an app",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Item"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a new task is added to any workspace",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new status is created in a workspace stream",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an existing item is updated (excluding comments)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Item Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new app is created in a workspace",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New App"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a new member is added to a workspace",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Member Added"
+      }
+    ],
+    "listPulls": "Item",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Task",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://podio.com/settings/api",
+    "setupInstructions": [
+      "Connect your Podio account to automate workspace management and item operations."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "6",
+    "whatItDoes": "Podio is a customizable work-management platform."
+  }
+}

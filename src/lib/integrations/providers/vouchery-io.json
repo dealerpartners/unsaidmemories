@@ -1,0 +1,83 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "vouchery-io",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Vouchery Io",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Vouchery is a  voucher and gift card management platform.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-vouchery-io",
+    "apPiece": "vouchery-io",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/vouchery-io",
+    "apVersion": "0.1.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Vouchery-io API Key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create a voucher; Create Customer",
+    "canRead": "Find Voucher",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/vouchery-io.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new voucher in a campaign",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Voucher Code*, Expiration Date, Customer Identifier, Gift Card Value, Activation Date",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create a voucher"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new customer",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Identifier*, Customer Name, Email, Birthdate, Categories, Metadata, Referrer Code, Loyalty Points",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a voucher by campaign metadata. At least one metadata must be provided",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Purpose, Team, Channel, Medium, Customer Identifier",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find Voucher"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Voucher",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Vouchery-io API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Vouchery manages vouchers, coupons, and gift cards."
+  }
+}

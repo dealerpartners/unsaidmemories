@@ -1,0 +1,113 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "imap",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Imap",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Communication",
+    "apDescription": "Watch for new emails and copy, move, mark or delete them over IMAP.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-imap",
+    "apPiece": "imap",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/imap",
+    "apVersion": "0.6.5",
+    "appModules": "Mailboxes",
+    "authFields": [
+      {
+        "help": "Your provider's IMAP server address.",
+        "label": "Host"
+      },
+      {
+        "help": "Usually your full email address.",
+        "label": "Username"
+      },
+      {
+        "help": "Your email password, or an App Password for Gmail.",
+        "label": "Password"
+      },
+      {
+        "help": "Usually 993 with TLS on, or 143 with TLS off.",
+        "label": "Port"
+      },
+      {
+        "help": "Turn on for port 993. Most providers require it.",
+        "label": "Use TLS"
+      },
+      {
+        "help": "Reject servers whose certificate is invalid or self-signed.",
+        "label": "Validate TLS Certificates"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Mark Email as Read/Unread; Copy Email; Move Email",
+    "canDelete": "Delete Email",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsPolled": "New Email",
+    "icon": "https://cdn.activepieces.com/pieces/imap.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Mark an email as read or unread.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder*, Message UID*, Mark as Read",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Mark Email as Read/Unread"
+      },
+      {
+        "dataType": "Email",
+        "description": "Copy an email to another folder and keep the original.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source Folder*, Message UID*, Target Folder*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Copy Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Move an email to another folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source Folder*, Message UID*, Target Folder*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Move Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Permanently delete an email.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Folder*, Message UID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Delete Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Starts the flow when a new email arrives in a folder.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Email"
+      }
+    ],
+    "keySource": "https://support.google.com/mail/answer/7126229?hl=en",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your email provider's IMAP settings. Their help pages list them. **Gmail** 1. Turn on IMAP in [Gmail settings](https://support.google.com/mail/answer/7126229?hl=en). 2. Create an [App Password](https://support.google.com/accounts/answer/185833?hl=en) and use it as the password. 3. Use host `imap.gmail.com`, port `993`, and turn on **Use TLS**. Host: Your provider's IMAP server address. Username: Usually your full email address. Password: Your email password, or an App Password for Gmail. Port: Usually 993 with TLS on, or 143 with TLS off. Use TLS: Turn on for port 993. Most providers require it. Validate TLS Certificates: Reject servers whose certificate is invalid or self-signed."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Host*, Username*, Password*, Port*, Use TLS*, Validate TLS Certificates*",
+    "whatItDoes": "IMAP is the standard protocol for reading email from any provider (Yahoo, Outlook, custom domains)."
+  }
+}

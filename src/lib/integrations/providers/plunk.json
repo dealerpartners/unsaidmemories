@@ -1,0 +1,97 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "plunk",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Plunk",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Communication",
+    "apDescription": "Open-source email platform for transactional emails, marketing campaigns, and contact management.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-plunk",
+    "apPiece": "plunk",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/plunk",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes",
+    "authFields": [
+      {
+        "help": "Find both API keys in your Plunk project's API settings. - Secret API key (\\`sk_*\\`) is required for sending email and managing contacts. - Public API key (\\`pk_*\\`) is optional.It is only used by the Track Event action.",
+        "label": "Secret API Key"
+      },
+      {
+        "help": "Used for /v1/send, /v1/contacts, and the Custom API Call action.",
+        "label": "Public API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Transactional Email; Track Event",
+    "canRead": "Get All Contacts; Get Contact",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/plunk.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send a transactional email through Plunk. Recipient can be a single address or a comma-separated list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Subject*, Body*, Sender Name, Sender Email (From), Reply-To, Mark Recipient as Subscribed",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Transactional Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Track a Plunk event for a contact. Plunk auto-creates the contact if they do not exist. Requires the public API key.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event Name*, Contact Email*, Mark Contact as Subscribed, Event Data",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Track Event"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve every contact in your Plunk project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get All Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single contact by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Contacts",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Contact",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Find both API keys in your Plunk project's API settings. - Secret API key (`sk_*`) is required for sending email and managing contacts. - Public API key (`pk_*`) is optional.It is only used by the Track Event action. Secret API Key: Used for /v1/send, /v1/contacts, and the Custom API Call action. Public API Key: Required only for the Track Event action."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Secret API Key*, Public API Key",
+    "whatItDoes": "Plunk is an open-source email platform for transactional and marketing email."
+  }
+}

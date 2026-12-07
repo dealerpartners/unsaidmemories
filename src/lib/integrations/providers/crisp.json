@@ -1,0 +1,170 @@
+{
+  "api_base_url": "https://api.crisp.chat",
+  "category": "other",
+  "code": "crisp",
+  "docs_url": "https://nango.dev/docs/integrations/all/crisp",
+  "is_enabled": true,
+  "name": "Crisp",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-crisp",
+    "apPiece": "crisp",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/crisp",
+    "apVersion": "0.2.3",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Identifier"
+      },
+      {
+        "help": null,
+        "label": "Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Add Note to Conversation; Create Conversation; Create/Update Contact; Change Conversation State",
+    "canRead": "Find Conversation; Find User Profile",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.crisp.chat",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The identifier part of your Crisp token keypair",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Token Identifier"
+        },
+        {
+          "description": "The key part of your Crisp token keypair",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "Token Key"
+        }
+      ],
+      "headers": {
+        "x-crisp-tier": "plugin"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/plugin/connect/account",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Contact Created; New Conversation Created",
+    "icon": "https://cdn.activepieces.com/pieces/crisp.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Adds an internal note to a conversation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Website ID*, Conversation ID (session_id)*, Note Content*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Add Note to Conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a new conversation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Website ID*, Customer Email*, Customer Username*, Message From*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new contact or updates an existing contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Website ID*, Email*, Name*, Phone Number, Address, Company, Contact Website, Notepad",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create/Update Contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Updates the state of a conversation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Website ID*, Conversation ID (session_id)*, State*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Change Conversation State"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Searches for conversations matching the specified criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website ID*, Search Query*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Conversation"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user profile by email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Website ID*, Email Address*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User Profile"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Created"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new conversation is started.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Conversation Created"
+      }
+    ],
+    "keySource": "https://marketplace.crisp.chat/",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "User Profile",
+    "nango": "crisp",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Conversation",
+    "setupInstructions": [
+      "1.Go to the [Crisp Marketplace](https://marketplace.crisp.chat/); 2.Sign in or create an account (this account is different from your main Crisp account); 3.Once logged-in, go to Plugins and click on the New Plugin button; 4.Select the plugin type, in this case Private; 5.Give your plugin a name, eg. \"Integration\", and hit Create; 6.On the plugin page, go to Tokens and scroll down to Production; 7.Click on \"Ask a production token\", and pick the scopes you require; - website:conversation:messages website:conversation:sessions website:people:profiles 8.Click on \"Request production token\"; (wait that your submission gets approved, this can take a few minutes); 9.Once accepted, come back to Tokens, and copy your Production token keypair (configure it securely in your integration code); 10.Finally, install the plugin on all websites you need to use it for (using the private install link, provided in the Settings section under Danger Zone / Visibility); Identifier: Key:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/crisp",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "Identifier*, Key*",
+    "whatItDoes": "Crisp is a customer-messaging platform with live chat, a shared inbox, and chatbots."
+  }
+}

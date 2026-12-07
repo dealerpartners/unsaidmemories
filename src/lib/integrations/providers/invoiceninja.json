@@ -1,0 +1,144 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "invoiceninja",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Invoiceninja",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Finance",
+    "apDescription": "Free open-source invoicing tool",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-invoiceninja",
+    "apPiece": "invoiceninja",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/invoiceninja",
+    "apVersion": "0.5.3",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "To connect Invoice Ninja (v5): 1. Log in to Invoice Ninja (https://invoicing.co or your self-hosted server). 2. Open **Settings > Account Management > API Tokens** and create a token. 3. Paste the token below. Base URL is https://invoicing.co for the hosted service, or the address of your own server (for example https://invoices.example.com).",
+        "label": "Base URL"
+      },
+      {
+        "help": "https://invoicing.co for the hosted service, or your self-hosted address such as https://invoices.example.com",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Task; Create Invoice; Create Client; Create Recurring Invoice",
+    "canDelete": "Perform Action on Recurring Invoice",
+    "canRead": "Check Task Existence; Get Client Details from e-mail; Get Invoices; Get Report",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/invoiceninja.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a billable task in Invoice Ninja.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task or Ticket Number*, Client, Project, Description*, Custom Hourly Rate",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Returns 1 if a task with this number exists, 0 if not.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task or Ticket Number*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Check Task Existence"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets the client whose contact has this e-mail. Returns false when there is none.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client e-mail address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Client Details from e-mail"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Gets invoices by payment status, optionally for one client. Returns false when none match.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice Status*, Client, Max Results",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Invoices"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Runs an Invoice Ninja report and returns its columns and rows.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Report Type*, Date Range, Start Date, End Date, Client, Max Rows",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Report"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates an invoice from existing products (price and tax are taken from each product).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Purchase Order Number, Invoice Discount*, Type of discount*, Public notes, Private notes, Order Items JSON*, E-mail the invoice to the client*, Mark the invoice as sent*, Invoice due date",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new client with a primary contact in Invoice Ninja.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact First Name, Contact Last Name, Contact Phone, Contact Email*, Send invoices to the client*, Business Name*, VAT / Tax Number, Private Notes, Address Line 1*, Address Line 2, City / Town*, State / County, Postcode",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Client"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a recurring invoice from existing products on a billing schedule.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Purchase Order Number, Invoice Discount*, Type of discount*, Public notes, Private notes, Order Items JSON*, Frequency of billing*, Number of billing cycles, Override Frequency ID, Next send date*, Last sent date",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Recurring Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Start, stop, send now, restore, archive or delete a recurring invoice.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Recurring Invoice ID*, Action to perform*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Perform Action on Recurring Invoice"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://invoicing.co",
+    "listPulls": "Report",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Check Task Existence; Client Details from e-mail; Invoices",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To connect Invoice Ninja (v5): 1. Log in to Invoice Ninja (https://invoicing.co or your self-hosted server). 2. Open **Settings > Account Management > API Tokens** and create a token. 3. Paste the token below. Base URL is https://invoicing.co for the hosted service, or the address of your own server (for example https://invoices.example.com). Base URL: https://invoicing.co for the hosted service, or your self-hosted address such as https://invoices.example.com API Token: Settings > Account Management > API Tokens in Invoice Ninja."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Base URL*, API Token*",
+    "whatItDoes": "Invoice Ninja is free, open-source invoicing and billing software."
+  }
+}

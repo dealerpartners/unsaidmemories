@@ -1,0 +1,243 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "azure-ad",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Azure Ad",
+  "notes": {
+    "actionsCount": "17",
+    "apAuthorizeUrl": "https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/authorize",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Manage users, groups, and licenses in Microsoft Entra ID (Azure AD) via Microsoft Graph.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-azure-ad",
+    "apPiece": "azure-ad",
+    "apScopes": "{permissions}",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/azure-ad",
+    "apTokenUrl": "https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/token",
+    "apVersion": "0.3.5",
+    "appModules": "Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Use \"common\" for the default multi-tenant flow, or your Directory",
+        "label": "Tenant ID"
+      },
+      {
+        "help": "Choose the level of access to request. Tiers are additive - each",
+        "label": "Permissions"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Add Member to Group; Create Group; Create User; Update User",
+    "canDelete": "Add or Remove User License; Delete Group; Delete User; Reset Custom Attributes; Revoke Sign-in Session",
+    "canRead": "Get Enabled Users; Get Group by ID; Get Group Custom Attributes; Get User by ID; List Enabled Users; List Group Members; List Users",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Deleted User; New Group; New User",
+    "howToGetClient": "One Microsoft Entra app registration (multitenant) covers this and the other Microsoft connectors; add Graph directory permissions (admin consent).",
+    "icon": "https://cdn.activepieces.com/pieces/azure-ad.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Adds a user or group as a member of an Azure AD group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group*, Member*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Member to Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assigns or removes licenses for a user. Use addLicenses to add (include disabledPlans to disable specific service plans) and removeLicenses to remove by SkuId.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Add Licenses, Remove Licenses",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add or Remove User License"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a new group in Azure Active Directory.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Display Name*, Description, Mail Nickname*, Mail Enabled, Security Enabled",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a new user in Microsoft Entra ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Display Name*, User Principal Name*, Mail Nickname*, Password*, Force Password Change on Next Sign-in, Account Enabled, Given Name, Surname, Job Title, Mail, Mobile Phone, Usage Location",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes an Azure AD group by ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a user from Azure Active Directory.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves a single page of enabled users (accountEnabled eq true).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Top",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Enabled Users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves an Azure AD group by its object ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Group by ID"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets extension and custom attributes for an Azure AD group. Returns schema extensions and open extensions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Group Custom Attributes"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves an Azure AD user by object ID or user principal name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User by ID"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists all enabled users in the directory, following nextLink for pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page Size",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Enabled Users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists members of an Azure AD group.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group*, Top",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Group Members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists users in the directory. Supports optional filter and top (page size).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Top, Filter",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clears extension/custom attributes on a user or group. Provide the resource type and ID, and the extension property names to clear.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Resource Type*, Resource*, Extension Property Names",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Reset Custom Attributes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Revokes all refresh tokens for the user, forcing them to sign in again.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Revoke Sign-in Session"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Updates an Azure AD user. Only provide fields you want to change.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Display Name, Given Name, Surname, Job Title, Mail, Mobile Phone, Account Enabled",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a user is deleted from Microsoft Entra ID.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Deleted User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new group is created in Microsoft Entra ID.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new user is created in Microsoft Entra ID.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User"
+      }
+    ],
+    "listPulls": "Enabled Users; Group Members; Users",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Enabled Users; Group by ID; Group Custom Attributes; User by ID",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [
+      "Use \"common\" for the default multi-tenant flow, or your Directory",
+      "Choose the level of access to request. Tiers are additive - each"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "Tenant ID (user enters at connect), Permissions (user enters at connect)",
+    "whatItDoes": "Microsoft Entra ID (Azure Active Directory) is Microsoft's system for managing company user accounts, groups, logins, and licenses."
+  }
+}

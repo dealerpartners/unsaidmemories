@@ -1,0 +1,187 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-365-planner",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft 365 Planner",
+  "notes": {
+    "actionsCount": "12",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Microsoft 365 Planner is part of the Microsoft 365 suite, offering lightweight task and bucket-based planning for teams. This integration supports creating plans, buckets, tasks, fetching them, deleting them, and custom API calls.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-365-planner",
+    "apPiece": "microsoft-365-planner",
+    "apScopes": "Tasks.ReadWrite User.Read User.ReadBasic.All Group.Read.All openid email profile offline_access",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-365-planner",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.4.1",
+    "appModules": "Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create Plan; Create Bucket; Create Task; Update Plan; Update Bucket; Update Task",
+    "canDelete": "Delete Bucket; Delete Task",
+    "canRead": "Find a Plan; Get a Bucket; Find Task",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Plan Created; New Task Created; New Task Assigned to User",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-365-planner.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new planner plan",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group*, Title*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Plan"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a bucket (category) under a plan.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan*, Bucket Name*, Order Hint",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Bucket"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new planner task with title, assignments, due date, etc.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan*, Bucket, Title*, Assignments, Due Date, Percent Complete, Priority, Start Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing bucket.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Plan*, Bucket*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Bucket"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Remove a specific task by ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Plan*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "modify metadata of a plan (e.g. title changes).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan*, Title*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Plan"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Modify bucket\u2019s name or properties.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan*, Bucket*, Name, Order Hint",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Bucket"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Modify existing task fields: title, due date, assignments, descriptions.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Plan*, Task*, Title, Assignments, Due Date, Percent Complete, Priority, Start Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a plan by field.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Title*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find a Plan"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details about a specific bucket.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Plan*, Bucket*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get a Bucket"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find task by fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Plan*, Title*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new Plan is created in Microsoft 365 Planner.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Plan Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new Task is created in Microsoft 365 Planner.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a Task is assigned to the authenticated user in Microsoft 365 Planner.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task Assigned to User"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "a Plan; a Bucket; Task",
+    "nango": "microsoft-planner",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft-planner/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft-planner/how-to-register-your-own-microsoft-planner-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "3",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "Microsoft Planner is the task and plan board in Microsoft 365."
+  }
+}

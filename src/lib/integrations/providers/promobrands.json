@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://api.promobrands.com.au",
+  "category": "other",
+  "code": "promobrands",
+  "docs_url": "https://nango.dev/docs/api-integrations/promobrands",
+  "is_enabled": true,
+  "name": "Promobrands",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.promobrands.com.au",
+    "appModules": "Connected Suppliers; Catalog & Design > Products / Listings / SKUs",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.promobrands.com.au",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Client ID Promobrands issued for your API access.",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The Refresh Token Promobrands issued for your API access.",
+          "name": "refreshToken",
+          "required": true,
+          "secret": true,
+          "title": "Refresh Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://promobrandrestapi.auth.ap-southeast-2.amazoncognito.com/oauth2/token",
+      "verify": {
+        "endpoint": "/category",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/promobrands.png",
+    "iconSource": "mixed",
+    "loginType": "Two-step token exchange",
+    "nango": "promobrands",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/promobrands",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Promobrands, you need:",
+      "1. Client ID - the client identifier Promobrands issued for  API access.",
+      "2. Refresh Token - the refresh token issued with it.",
+      "This guide will show you how to get them.",
+      "Prerequisites",
+      "- An approved Promobrands API access application. Promobrands issues the credentials once  application is approved.",
+      "Step 1: Get  API credentials",
+      "1. Apply to Promobrands for API access.",
+      "2. Once approved, Promobrands sends you a Client ID and a Refresh Token. Both stay valid until you ask Promobrands to cancel them.",
+      "3. Store the refresh token somewhere safe: it gives access to the API.",
+      "Nango sends both values to Promobrands' token endpoint, which returns an ID token for the API calls. Wrong credentials are rejected there, so the connection is only created when they are valid.",
+      "Step 2: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Promobrands.",
+      "2. Enter  Client ID and Refresh Token.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Promobrands."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/promobrands/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Refresh Token",
+    "whatItDoes": "Promobrands is a promotional products supplier."
+  }
+}

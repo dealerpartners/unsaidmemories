@@ -1,0 +1,450 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "tarvent",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Tarvent",
+  "notes": {
+    "actionsCount": "27",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Tarvent is an email marketing, automation, and email API platform that allows you to send campaigns, manage contacts, automate your marketing, and more.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-tarvent",
+    "apPiece": "tarvent",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/tarvent",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance > Bank transactions / Journal entries; Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Website / CMS",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Account ID"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create/Update Contact; Update Contact; Add/Remove Contact Tag; Add/Remove Contact From Audience Group; Add Note To Contact; Add/Remove A Contact From A Journey; Subscribe/Unsubscribe Contact From Audience; Create An Audience Group; Start/Stop Journey; Send A Transactional Email; Send Campaign; Generate A Custom Event; Add Contact To Suppression List; Remove From Suppression List",
+    "canDelete": "Delete Contact",
+    "canRead": "Find Contact; List Contacts; List Contact Notes; Get Transaction; Get Campaign Stats; Find Audience; Find Audience Group; Find Campaign; Find Custom Event; Find Journey; List Tags",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Contact Added; Contact Added Or Removed From A Group; Contact Profile Updated; Contact Status Changed; Contact Tag Added Or Removed; Contact Note Added; Contact Unsubscribed; Form Submission Received; Landing Page CTA Performed; Survey Submission Received; Campaign Or Transactional Link Clicked; Campaign Or Transactional Email Opened; Contact Replied; Campaign Or Transactional Email Bounced; Campaign Sent; Transaction Created; Transaction Sent",
+    "icon": "https://cdn.activepieces.com/pieces/tarvent.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a contact in an audience, or updates it if the email already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Email*, Update existing contact*, Replace existing groups, Audience group, Replace existing tags, Tags, First name, Last name, Street address, Street address 2, City (Locality), State (Region), Zip code (Postal code), Country, Data fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create/Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates fields of an existing contact by its ID. Fields left empty are not changed (Tarvent does not clear fields through the API).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Contact ID*, New email, First name, Last name, Street address, Street address 2, City (Locality), State (Region), Zip code (Postal code), Country, Language, Time zone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds one contact in an audience by email or by contact ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audience*, Contact email, Contact ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists contacts in an audience, optionally only those in one group or segment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audience*, Audience group, Limit, Cursor",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a contact from an audience.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Audience*, Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds or removes tags on a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Contact ID*, Tag action*, Tags*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add/Remove Contact Tag"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds or removes a contact from an audience group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Audience group*, Contact ID*, Add or remove*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add/Remove Contact From Audience Group"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a note to a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Note*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Note To Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists the notes on a contact, newest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact ID*, Limit, Cursor",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contact Notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds or removes the contact from a journey.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Journey*, Add or remove*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add/Remove A Contact From A Journey"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Subscribes or unsubscribes a contact in an audience.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Status*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscribe/Unsubscribe Contact From Audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Creates an audience group in the selected audience.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audience*, Group name*, Group description, Public group*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create An Audience Group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Starts or stops a journey.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Journey*, Action*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Start/Stop Journey"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sends a transactional email. NOTE: This uses your Tarvent email API credits (a paid add-on).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Transaction group name, From email*, From name, To email*, CC Emails, BCC Emails, Subject line*, Reply to email*, Reply to name, Variables, Template, Message type, Content, Ignore suppression filters",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send A Transactional Email"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Gets the delivery status of a transactional email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transaction ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Get Transaction"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sends a copy of a campaign to its audience now.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Send Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Gets delivery and engagement stats for a campaign.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Campaign Stats"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Records a custom event for a contact in your Tarvent account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Custom event*, Contact ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate A Custom Event"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Finds audiences by name or tags.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audience name, Audience tags, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Finds static groups in an audience by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audience*, Group name, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Audience Group"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a suppression filter in your account so an email address receives no more email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email address*, Suppression reason",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact To Suppression List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Removes an email address from your account suppression list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email address, Suppression filter ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Remove From Suppression List"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Finds campaigns by name, status or tags.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign name, Campaign tags, Campaign status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds custom events by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Custom event name, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Custom Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds journeys by name, status or tags.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Journey name, Journey tags, Journey status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Journey"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists the tags used in your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Send a raw GraphQL request to Tarvent (POST /graphql with a JSON body of query and variables). The API key and account ID headers are added for you. Note: Tarvent reports GraphQL errors with HTTP 200, so check body.errors.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is added to the selected audience.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Added"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is added or removed from a group.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Added Or Removed From A Group"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact's profile is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Profile Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact's status changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Status Changed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a tag is added or removed from a contact.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Tag Added Or Removed"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a note is added to a contact.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Note Added"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact unsubscribes from an audience.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Unsubscribed"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when a known or unknown contact submits a sign up, profile update, or other form.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Form Submission Received"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when a known or unknown contact performs a Call-To-Action within a landing page.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Landing Page CTA Performed"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when a known or unknown contact submits a survey.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Survey Submission Received"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a link within a campaign or transactional email is clicked by a recipient.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Campaign Or Transactional Link Clicked"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a campaign or transactional email is opened by a recipient.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Campaign Or Transactional Email Opened"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact replies.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Replied"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a campaign or transactional email bounces (is rejected) for a contact.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Campaign Or Transactional Email Bounced"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a campaign has been sent to a contact. WARNING: This will fire for every contact the campaign is sent to, please be careful using this trigger.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Campaign Sent"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a transactional email is created for a known or unknown contact.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Transaction Created"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a transactional email is processed and sent to one or more recipients.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Transaction Sent"
+      }
+    ],
+    "listPulls": "Contacts; Contact Notes; Audience; Audience Group; Campaign; Custom Event; Journey; Tags",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Contact; Transaction; Campaign Stats",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your Tarvent Account ID and API Key, follow these steps: 1. Log in to your Tarvent account. 2. Go to **Account->API Keys** section. 3. **Create an API key** and copy it. Give it permission for everything your flows use (contacts, audiences, campaigns, journeys, webhooks, transactions). A key limited to some areas (for example transactional email only) still connects; actions outside its permissions fail with a permission error. 4. The **Account ID** is available to copy at the top right. Note: the Transactional Email API (Send A Transactional Email) is a paid Tarvent add-on that uses email API credits. Account ID: API Key:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "17",
+    "userFields": "Account ID*, API Key*",
+    "whatItDoes": "Tarvent is an email marketing and automation platform."
+  }
+}

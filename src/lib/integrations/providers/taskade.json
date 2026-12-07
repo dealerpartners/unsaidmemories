@@ -1,0 +1,465 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "taskade",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Taskade",
+  "notes": {
+    "actionsCount": "40",
+    "apCategory": "Operations",
+    "apDescription": "Collaboration platform for remote teams to organize projects, tasks and AI agents.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-taskade",
+    "apPiece": "taskade",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/taskade",
+    "apVersion": "0.3.1",
+    "appModules": "Any screen (works on input you give it); Files / My library; Marketing & Social; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "1. Go to https://www.taskade.com/settings/api (Settings > API). 2. Under Personal Access Tokens, create a token with any name and copy it (it starts with tskdp_).",
+        "label": "Personal Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Task; Complete Task; Create Project; Create Project from Template; Copy Project; Complete (Archive) Project; Restore Project; Create Tasks; Update Task Text; Reopen Task; Move Task; Set Task Date; Set Task Note; Assign Task; Unassign Task; Set Custom Field Value; Ask AI Agent; Generate AI Agent; Add Project to Agent Knowledge; Remove Project from Agent Knowledge; Trigger Taskade Automation",
+    "canDelete": "Delete Task; Delete AI Agent",
+    "canRead": "List Workspaces; List Folders; List Projects; List My Recent Projects; Get Project; List Project Templates; List Project Members; List Custom Fields; Get Project Share Link; List Tasks; Find Tasks; Get Task; List AI Agents; Get AI Agent; List Agent Conversations; Get Agent Conversation",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "Task Due; Task Assigned; New Comment; New Project; Project Assigned; Member Joined Project",
+    "icon": "https://cdn.activepieces.com/pieces/taskade.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Folder, Project*, Content Type*, Task Content*, Placement*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Complete a task in a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Folder, Project*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Complete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete an existing task in a project.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workspace*, Folder, Project*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists the Taskade workspaces you belong to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Workspaces"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the folders of a workspace, including its home folder.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Folders"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the projects in a workspace or folder, optionally filtered by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace or Folder ID*, Name Contains, Include Archived Projects",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists projects you have access to across all workspaces, most recently viewed first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order, Limit, Page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List My Recent Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets a project by ID or link.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a project in a workspace or folder, optionally with tasks written as a Markdown list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace or Folder ID*, Project Title*, Content (Markdown)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a project from one of your Taskade project templates.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace or Folder ID*, Template ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project from Template"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the project templates saved in a workspace or folder.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace or Folder ID*, Limit, Page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Project Templates"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Copies a project, with its tasks, into a workspace or folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project to Copy*, Workspace or Folder ID*, New Title",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Copy Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Marks a project as completed, which archives it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Complete (Archive) Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Restores a completed (archived) project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Restore Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the people who can be assigned to tasks in a project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*, Limit, Page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Project Members"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the custom fields of a project, with select options.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Custom Fields"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets the view and edit share links of a project, if sharing is on.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project Share Link"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the tasks of a project in outline order, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Tasks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds tasks in a project whose text contains some words.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*, Text Contains*, Status, Max Results, Start Cursor",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Tasks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets a task with its date, note, assignees and custom field values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*, Task ID*, Include Details",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds 1-20 tasks to a project, at the top or bottom, or next to or inside another task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Tasks*, Text Format, Position, Relative To Task ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Tasks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Replaces the text of a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID*, New Text*, Text Format",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task Text"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Marks a completed task as not completed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Reopen Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Moves a task before or after another task, or inside it as a subtask.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID to Move*, Target Task ID*, Position*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Move Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sets or clears the start and end date of a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID*, Start Date, Start Time, End Date, End Time, Timezone, Clear Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Set Task Date"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sets or clears the note attached to a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID*, Note, Text Format, Clear Note",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Set Task Note"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Assigns project members to a task by their handle.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID*, Member Handles*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Assign Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Removes one member from a task's assignees.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID*, Member Handle*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Unassign Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sets or clears the value of a custom field on a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Task ID*, Field ID*, Value, Clear Value",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Set Custom Field Value"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the AI agents in a workspace or folder.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace or Folder ID*, Limit, Page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List AI Agents"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Gets an AI agent with its commands and their prompts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get AI Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Sends a prompt to a Taskade AI agent and returns its answer. Uses Taskade AI credits.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent ID*, Prompt*, Workspace ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask AI Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Lists the conversations of an AI agent.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent ID*, Limit, Page",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Agent Conversations"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Gets one conversation of an AI agent, with its transcript.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent ID*, Conversation ID*, Include Transcript",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Agent Conversation"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Creates a new AI agent from a plain-language description. Uses Taskade AI credits.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace or Folder ID*, What the Agent Should Do*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate AI Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Permanently deletes an AI agent.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Agent ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete AI Agent"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lets an AI agent use a project as knowledge.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent ID*, Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Project to Agent Knowledge"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Stops an AI agent from using a project as knowledge.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent ID*, Project ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Remove Project from Agent Knowledge"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Starts a Taskade automation that begins with a Webhook trigger, sending a JSON payload.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Automation Webhook URL*, Payload, Webhook Bearer Token",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Trigger Taskade Automation"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a task's due date arrives. Needs a Taskade Pro plan or above.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Due"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when tasks are assigned to someone. Needs a Taskade Pro plan or above.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Assigned"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fires when a comment is added to a task. Needs a Taskade Pro plan or above.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a project is created. Needs a Taskade Pro plan or above.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a project is assigned to someone. Needs a Taskade Pro plan or above.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Project Assigned"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when someone joins a project. Needs a Taskade Pro plan or above.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Member Joined Project"
+      }
+    ],
+    "keySource": "https://www.taskade.com/settings/api",
+    "listPulls": "Workspaces; Folders; Projects; My Recent Projects; Project Templates; Project Members; Custom Fields; Tasks; Tasks; AI Agents; Agent Conversations",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Project; Project Share Link; Task; AI Agent; Agent Conversation",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "1. Go to https://www.taskade.com/settings/api (Settings > API). 2. Under Personal Access Tokens, create a token with any name and copy it (it starts with tskdp_)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "6",
+    "userFields": "Personal Token",
+    "whatItDoes": "Taskade is an AI-powered task and project collaboration app."
+  }
+}

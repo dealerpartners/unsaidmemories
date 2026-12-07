@@ -1,0 +1,455 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "youtrack",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Youtrack",
+  "notes": {
+    "actionsCount": "42",
+    "apCategory": "Operations",
+    "apDescription": "JetBrains project management and issue tracking for agile teams.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-youtrack",
+    "apPiece": "youtrack",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/youtrack",
+    "apVersion": "0.3.0",
+    "appModules": "Files / My library; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Tasks (pinned); Website / CMS; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Connect your YouTrack instance.",
+        "label": "YouTrack Connection"
+      },
+      {
+        "help": "Your YouTrack URL (e.g. https://example.youtrack.cloud or https://example.com/youtrack). Do NOT include /api.",
+        "label": "Instance URL"
+      },
+      {
+        "help": "From Profile -> Account Security -> Tokens. Starts with \"perm:\".",
+        "label": "Permanent Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Issue; Update Issue; Apply Command; Add Tag to Issue; Remove Tag from Issue; Create Tag; Upload Attachment; Add Comment; Add User to Project Team; Link Issues; Create Sprint; Add Issue to Sprint; Log Work on Issue; Create Article; Update Article; Update Comment",
+    "canDelete": "Delete Attachment; Delete Work Item; Delete Issue; Delete Comment",
+    "canRead": "Get Issue; Search Issues; List Tags; Download Attachment; Get Issue History; List Comments; List Attachments; List Projects; Get Project; List Project Custom Fields; Find Users; Get Current User; List Groups; List Agile Boards; List Sprints; List Link Types; Get Issue Links; Find Work Items; Search Articles; Get Article; List Saved Searches",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Issue; Updated Issue",
+    "icon": "https://cdn.activepieces.com/pieces/youtrack.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new issue in a YouTrack project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Summary*, Description, Custom Fields (JSON)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves full details of an issue including all custom field values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Searches for issues using YouTrack query syntax. Returns flat rows for spreadsheets.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project, Search Query, Limit, Skip",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search Issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates an existing issue - summary, description, or custom fields.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Summary, Description, Clear Description, Custom Fields (JSON)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Applies a YouTrack command to an issue (e.g. change state, assign, set sprint).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Command*, Comment, Apply silently?",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Apply Command"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Adds an existing tag to an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tag to Issue"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Removes a tag from an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag from Issue"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Creates a new tag in YouTrack.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Tag Name*, Remove when resolved?",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists all tags visible to the current user.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter by Name, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads one or more files as attachments to an existing issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Files*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Attachment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Deletes an attachment from an issue.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Issue*, Attachment ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Attachment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Downloads an attachment from an issue and returns it as a Base64-encoded string. Use this with the \"Upload to Drive\" or \"Send Email\" actions in your flow.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue*, Attachment ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Attachment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves the full change history (activity log) for a specific issue.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue*, Activity Types*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue History"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment to an issue. Supports Markdown formatting.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Comment Text*, Visible to Group",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Lists all comments on an issue with author details and timestamps.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue*, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Comments"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Adds a user as a direct member of a project team, giving them access to the project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add User to Project Team"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a relationship between two issues (e.g. \"relates to\", \"depends on\", \"is duplicated by\").",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Target Issue ID*, Link Type*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Link Issues"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists all attachments on a specific issue with metadata (name, size, type).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue*, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Attachments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the YouTrack projects you can see, optionally filtered by name or short name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter, Limit, Skip",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets a project with its leader, team and time tracking settings (work types).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the custom fields of a project with their types and allowed values. If a field is missing, pass it as an entry with $type.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Project Custom Fields"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds YouTrack users by name, login or email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Limit, Skip",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets the YouTrack user that owns the connection token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists the user groups in YouTrack.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Skip",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Groups"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the agile boards you can see, with their projects and current sprint.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Skip",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Agile Boards"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the sprints of an agile board.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agile Board*, Limit, Skip",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Sprints"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a sprint on an agile board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agile Board*, Name*, Goal, Start Date, Finish Date, Default Sprint",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Sprint"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds an issue to a sprint of an agile board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agile Board*, Sprint*, Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Issue to Sprint"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the issue link types (relates to, depends on, duplicates, subtask of, ...).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Link Types"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the issues linked to an issue, one row per linked issue.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue Links"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds time tracking work items by issue query, author and date range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Issue Query, Author, From Date, To Date, Limit, Skip",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Work Items"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Logs spent time (a work item) on an issue. Time tracking must be enabled in the project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Duration*, Date, Description, Work Type, Author Login",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Log Work on Issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a time tracking work item from an issue.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Issue*, Work Item*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Work Item"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Searches Knowledge Base articles.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Limit, Skip",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Search Articles"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Gets a Knowledge Base article with its content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Article*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Article"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Creates a Knowledge Base article in a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Title*, Content, Parent Article ID",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Article"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Updates the title or content of a Knowledge Base article.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Article*, Title, Content",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Update Article"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the saved searches you can see, with their queries.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Skip",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Saved Searches"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently deletes an issue. This cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Issue"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Replaces the text of a comment on an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Comment*, Comment Text*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Deletes a comment from an issue.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Issue*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Comment"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new issue is created in any project you can access.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an existing issue is modified (summary, description, custom fields, etc.).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Issue"
+      }
+    ],
+    "keySource": "https://example.youtrack.cloud",
+    "listPulls": "Issue; Issues; Tags; Comments; Attachments; Projects; Project Custom Fields; Users; Groups; Agile Boards; Sprints; Link Types; Issue Links; Work Items; Articles; Saved Searches",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Attachment; Issue History; Project; Current User; Article",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your YouTrack instance. **How to get your permanent token:** 1. Log in to your YouTrack instance 2. Click your avatar -> **Profile** -> **Account Security** (older versions: **Authentication**) 3. Click **New token**, give it the **YouTrack** scope 4. Name it (e.g. \"Activepieces\") and click **Create** 5. **Copy the token immediately** - it is shown only once 6. Paste it below with your Instance URL Your **Instance URL** is your browser address, e.g. https://example.youtrack.cloud. A YouTrack Server installed under a path keeps it, e.g. https://example.com/youtrack. The server must use a TLS certificate from a trusted certificate authority. Instance URL: Your YouTrack URL (e.g. https://example.youtrack.cloud or https://example.com/youtrack). Do NOT include /api. Permanent Token: From Profile -> Account Security -> Tokens. Starts with \"perm:\"."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Instance URL*, Permanent Token*",
+    "whatItDoes": "YouTrack is JetBrains' issue tracker for agile teams."
+  }
+}

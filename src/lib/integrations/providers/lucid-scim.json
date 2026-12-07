@@ -1,0 +1,100 @@
+{
+  "api_base_url": "https://users.lucid.app/scim",
+  "category": "other",
+  "code": "lucid-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/lucid-scim",
+  "is_enabled": true,
+  "name": "Lucid (SCIM)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://users.lucid.app/scim",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://users.lucid.app/scim",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The SCIM API key generated from the Lucid admin panel",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/lucid-scim.png",
+    "iconSource": "mixed",
+    "keySource": "https://lucid.readme.io/reference/overview-scim",
+    "loginType": "API key",
+    "nango": "lucid-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/lucid-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Lucid SCIM, you need the following credentials:",
+      "1. Bearer Token - This token is used to authenticate SCIM API requests.",
+      "2. Tenant URL - This is the SCIM endpoint URL for  Lucid account.",
+      "This guide will walk you through generating the Bearer Token and configuring SCIM for  Lucid account.",
+      "---",
+      "Prerequisites:",
+      "- You must have an Enterprise account with Lucid.",
+      "- Contact  Lucid Customer Success Manager or Lucid Support to enable SCIM for  account.",
+      "---",
+      "Step 1: Generate the Bearer Token",
+      "To generate a Bearer Token for SCIM:",
+      "1. Log in to  Lucid admin account.",
+      "2. Navigate to Admin > App Integration.",
+      "3. Under the SCIM section, click on Settings.",
+      "4. Click Generate Token to create  Bearer Token.",
+      "Note: If the \"Generate Token\" button is disabled, ensure the \"Automatically upgrade account when no more licenses are available\" option is enabled in the License Settings.",
+      "5. Copy and securely store  Bearer Token. It will not be visible again once you leave this page.",
+      "---",
+      "Step 2: Obtain the Tenant URL",
+      "Tenant URL is the SCIM endpoint for  Lucid account. Use the following format:",
+      "https://users.lucid.app/scim/v2",
+      "This URL is used to connect to the Lucid SCIM API.",
+      "---",
+      "Step 3: Exclude the \"All Users\" Group from Licensing",
+      "To prevent all users in  organization from being automatically licensed, exclude  \"All Users\" group in the Lucid settings:",
+      "1. In the Lucid admin panel, navigate to SCIM Settings.",
+      "2. Click Specify a Group under \"Exclude a group from  identity provider.\"",
+      "3. Enter the name of  \"All Users\" group from Azure (or  identity provider) and click Save.",
+      "---",
+      "Step 4: Connect  Lucid SCIM Account to Nango",
+      "To authenticate using  SCIM credentials:",
+      "1. Navigate to the Lucid SCIM connection form in the Nango Connect UI.",
+      "2. Enter  credentials:",
+      "- Bearer Token: The token generated in Step 1.",
+      "- Tenant URL: The URL obtained in Step 2.",
+      "3. Click Connect to complete the authentication.",
+      "---",
+      "Resources:",
+      "- Lucid SCIM API Documentation (https://lucid.readme.io/reference/overview-scim)"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/lucid-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Lucid (Lucidchart) is diagramming software; SCIM provisions users."
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "api_base_url": "https://${connectionConfig.serverUrl}/restapi",
+  "category": "other",
+  "code": "odoo-cc",
+  "docs_url": "https://nango.dev/docs/integrations/all/odoo-cc",
+  "is_enabled": true,
+  "name": "Odoo (Client Credentials)",
+  "notes": {
+    "actionsCount": 6,
+    "activepiecesMatch": "Odoo",
+    "apiBaseUrl": "https://${connectionConfig.serverUrl}/restapi",
+    "appModules": "Accounting & Finance; Operations & Orders; Catalog & Design > Products / Listings / SKUs; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "TWO_STEP",
+    "canCreate": "Record native to this service; SMS / call / chat message",
+    "canDelete": "Record native to this service",
+    "canRead": "Record native to this service",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.serverUrl}/restapi",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your App Consumer ID",
+          "name": "consumerId",
+          "required": true,
+          "secret": false,
+          "title": "Consumer ID"
+        },
+        {
+          "description": "Your App Consumer Secret",
+          "name": "consumerSecret",
+          "required": true,
+          "secret": true,
+          "title": "Consumer Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.serverUrl}/restapi/1.0/common/oauth2/access_token",
+      "verify": null
+    },
+    "eventsPolled": "crm-leads; invoices; products; project-tasks; sale-orders",
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/odoo-cc.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an Odoo model record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "create-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an Odoo model record.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "delete-record"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Call an Odoo model method through execute_kw",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "execute-kw"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch Odoo fields metadata for a model",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-record-fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search and read records from any Odoo model",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "search-read-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an Odoo model record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "update-record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Odoo CRM leads and opportunities.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "crm-leads"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync Odoo invoices and bills.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync Odoo products",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Odoo project tasks",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "project-tasks"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync Odoo sale orders",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "sale-orders"
+      }
+    ],
+    "loginType": "Two-step token exchange",
+    "nango": "odoo-cc",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/odoo-cc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Odoo (Client Credentials), you need:",
+      "1. Domain - The domain URL to  Odoo instance.",
+      "2. Consumer Key - A unique identifier for  client.",
+      "3. Consumer Secret - A confidential key used to authenticate the identity of the application (client).",
+      "This guide will walk you through obtaining these credentials within Odoo.",
+      "Prerequisites:",
+      "- You must have an account with Odoo and installed the Odoo REST API by (Synconics Technologies Pvt. Ltd).",
+      "Instructions:",
+      "Step 1: Finding  Odoo Domain",
+      "1. Login to  Odoo account. On you address bar, The URL will be similar to: https://example.odoo.com.  domain is the text after https://, which in this case would be example.odoo.com.",
+      "Step 2: Generating  Odoo Client Credentials",
+      "1. Log in to  Odoo instance with an administrator account.",
+      "2. Go to Settings \u2023 Users \u2023 Users.",
+      "3. Click on the user you want to use for REST API access.",
+      "4. Click the OAuth applications button.",
+      "5. Register an Application you want to interact with  Odoo instance",
+      "6. Click on Save button to generate Consumer Key and Secret.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have the Domain, Consumer Key and Consumer Secret:",
+      "1. Open the form where you need to authenticate with Odoo (Client Credentials).",
+      "2. Enter the Domain, Consumer Key and Consumer Secret in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Odoo (Client Credentials)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/odoo-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 5,
+    "userFields": "Consumer ID, Consumer Secret, Domain",
+    "whatItDoes": "Odoo is open-source ERP covering accounting, inventory, sales, CRM and more."
+  }
+}

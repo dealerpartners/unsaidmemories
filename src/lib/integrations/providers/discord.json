@@ -1,0 +1,233 @@
+{
+  "api_base_url": "https://discord.com",
+  "category": "social",
+  "code": "discord",
+  "docs_url": "https://nango.dev/docs/api-integrations/discord",
+  "is_enabled": true,
+  "name": "Discord",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Communication",
+    "apDescription": "Instant messaging and VoIP social platform",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-discord",
+    "apPiece": "discord",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/discord",
+    "apVersion": "0.8.5",
+    "appModules": "Mailboxes / Messages; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Bot Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Send Message with Bot; Send Message via Webhook; Request Approval in a Channel; Add Role to Member; Remove Role from Member; Rename Channel; Create Channel; Remove Ban from User; Create Role",
+    "canDelete": "Remove Member from Server; Delete Channel; Delete Role; Ban Member",
+    "canRead": "List Members; Find Channel",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://discord.com/api/oauth2/authorize",
+      "baseUrl": "https://discord.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://discord.com/api/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Message; New Member",
+    "howToGetClient": "Sign in to Discord Developer Portal: Create a new application: Navigate to OAuth2 settings: Copy your credentials: - Client ID: Copy this value - Client Secret: Click \"Reset Secret\" to generate a new secret (or use an existing one), then copy it Add redirect URL: Select OAuth2 scopes: - identify: Access basic user information - email: Access user's email address - guilds: Access user's guilds (servers) - connections: Access user's connected accounts Add credentials to Nango: - Client ID: Paste the Client ID from step 4 - Client Secret: Paste the Client Secret from step 4 - Scopes: Add the scopes you need (e.g., identify email guilds) - Discord OAuth2 documentation - Discord API reference",
+    "icon": "https://cdn.activepieces.com/pieces/discord.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Post a message and optional files to a channel or thread as the bot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel*, Message, Attachments",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message with Bot"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Post a message to a channel through a Discord webhook URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook URL*, Message*, Display Name, Avatar URL, Embeds, Text to Speech",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message via Webhook"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Post a message with a review button and pause until someone responds.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Request Approval in a Channel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Give a member of a server a role.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Server*, User ID*, Role*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Role to Member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Take a role away from a member of a server.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Server*, User ID*, Role*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove Role from Member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Kick a member; they can rejoin with an invite.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Server*, User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove Member from Server"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List server members, optionally filtered by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Server*, Search",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Members"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Give a channel a new name.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel*, Name*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Rename Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a text channel in a server.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Server*, Name*, Topic",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Permanently delete a channel and all of its messages.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Channel*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Look up a channel in a server by its exact name. The bot needs the View Channel permission on the channel to find it.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Server*, Name*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Channel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lift a ban so the user can rejoin the server.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Server*, User ID*, Reason",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove Ban from User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a role in a server.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Server*, Name*, Color, Show Separately, Mentionable, Reason",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a role from a server.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Server*, Role*, Reason",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Role"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Ban a user from a server so they cannot rejoin.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Server*, User ID*, Reason",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Ban Member"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a message is posted in a channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a member joins a server.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Member"
+      }
+    ],
+    "keySource": "https://discord.com/developers/applications",
+    "listPulls": "Members",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Channel",
+    "nango": "discord",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/discord/callback",
+    "registerPortal": "https://discord.com/developers/applications",
+    "setupInstructions": [
+      "1. Open https://discord.com/developers/applications and select or create an application. 2. In **Bot**, click **Reset Token** and copy the token. 3. Still in **Bot**, enable **Server Members Intent** and **Message Content Intent**. 4. In **OAuth2 \u2192 URL Generator**, pick the **bot** scope and the permissions you need, open the URL and add the bot to your server."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/discord/how-to-register-your-own-discord-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "userFields": "Bot Token",
+    "whatItDoes": "Discord is a messaging and voice platform used by communities, gamers, and increasingly businesses."
+  }
+}

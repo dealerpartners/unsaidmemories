@@ -1,0 +1,131 @@
+{
+  "api_base_url": "https://public-api.wordpress.com/rest/v1",
+  "category": "other",
+  "code": "wordpress",
+  "docs_url": "https://nango.dev/docs/integrations/all/wordpress",
+  "is_enabled": true,
+  "name": "WordPress",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Open-source website creation software",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-wordpress",
+    "apPiece": "wordpress",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/wordpress",
+    "apVersion": "0.9.2",
+    "appModules": "Marketing & Social; Website / CMS",
+    "authFields": [
+      {
+        "help": "The WordPress user the flow acts as.",
+        "label": "Username"
+      },
+      {
+        "help": "Application password, or the login password with the Basic Auth plugin.",
+        "label": "Password"
+      },
+      {
+        "help": "Address of your WordPress site.",
+        "label": "Website URL"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Post; Create Page; Update Post",
+    "canRead": "Get Post Details",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://public-api.wordpress.com/oauth2/authorize",
+      "baseUrl": "https://public-api.wordpress.com/rest/v1",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://public-api.wordpress.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Post",
+    "howToGetClient": "WordPress.com Developer > My Applications > Create New Application; redirect URL, website. Self-hosted WordPress uses application passwords instead.",
+    "icon": "https://cdn.activepieces.com/pieces/wordpress.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a new post to your WordPress site",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Content*, Status, Publish Date, Categories, Tags, Featured Image, Featured Image File, Excerpt, Slug, ACF Fields, Allow Comments, Allow Pingbacks",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Add a new page to your WordPress site",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Content*, Status, Publish Date, Slug, Excerpt, Allow Comments, Allow Pingbacks",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Page"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Change the title, content or settings of an existing post",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post*, Markdown, Title, Content, Status, Categories, Tags, Featured Image, Featured Image File, Excerpt, Publish Date, Slug, ACF Fields, Allow Comments, Allow Pingbacks",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fetch one post by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Details"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new post is published",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Post"
+      }
+    ],
+    "keySource": "https://github.com/WP-API/Basic-Auth",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Post Details",
+    "nango": "wordpress",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/wordpress/callback",
+    "registerPortal": "https://developer.wordpress.com/apps/",
+    "setupInstructions": [
+      "Connect with a WordPress **application password**: 1. In your WordPress admin, open **Users \u2192 Profile**. 2. Under **Application Passwords**, type a name and click **Add New Application Password**. 3. Copy the generated password and paste it below together with your username. Your site must use HTTPS: the password travels with every request. On WordPress older than 5.6, install the [Basic Auth plugin](https://github.com/WP-API/Basic-Auth) and use your login password instead, still over HTTPS. Username: The WordPress user the flow acts as. Password: Application password, or the login password with the Basic Auth plugin. Website URL: Address of your WordPress site."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/wordpress",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Username*, Password*, Website URL*",
+    "whatItDoes": "WordPress is the world's most popular website and blogging platform."
+  }
+}

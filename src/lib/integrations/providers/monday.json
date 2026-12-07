@@ -1,0 +1,169 @@
+{
+  "api_base_url": "https://api.monday.com",
+  "category": "other",
+  "code": "monday",
+  "docs_url": "https://nango.dev/docs/api-integrations/monday",
+  "is_enabled": true,
+  "name": "Monday",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Operations",
+    "apDescription": "Work operating system for businesses",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-monday",
+    "apPiece": "monday",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/monday",
+    "apVersion": "0.4.1",
+    "appModules": "Files / My library; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API v2 Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Column; Create Group; Create Item; Create Update; Update Column Values of Specific Item; Update Item Name; Upload File to Column",
+    "canRead": "Get Board Values; Get an Item's Column Values",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://auth.monday.com/oauth2/authorize",
+      "baseUrl": "https://api.monday.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://auth.monday.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Item in Board; Specific Column Value Updated in Board",
+    "howToGetClient": "monday.com: avatar > Developers > Create app; OAuth section: redirect URLs and scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/monday.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new column in board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace ID*, Board ID*, Column Title*, Column Type*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Column"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a new group in board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace ID*, Board ID*, Group Name*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new item inside a board.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace ID*, Board ID*, Board Group ID, Item Name*, Columns*, Create Labels if Missing",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new update.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Item ID*, Body*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Update"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets a list of board's items.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace ID*, Board ID*, Column IDs",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Board Values"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets column values of an item.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace ID*, Board ID*, Item ID*, Column IDs",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get an Item's Column Values"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates multiple columns values of specific item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace ID*, Board ID*, Item ID*, Columns*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Column Values of Specific Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an item name.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace ID*, Board ID*, Item ID*, New Item name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Item Name"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to a column in Monday.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace ID*, Board ID*, Item ID*, File Column ID*, File*, File Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Column"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new item is created in board.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Item in Board"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a specific column value is updated in board.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Specific Column Value Updated in Board"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/monday-api-key/connect",
+    "listPulls": "Board Values",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "an Item's Column Values",
+    "nango": "monday",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/monday/callback",
+    "registerPortal": "https://developer.monday.com/apps/docs/create-an-app",
+    "setupInstructions": [
+      "1.Log into your monday.com account. 2.Click on your avatar/profile picture in the top right corner. 3.Select **Administration** (this requires you to have admin permissions). 4.Go to the **API** section. 5.Copy your personal token"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/monday/how-to-register-your-own-monday-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "userFields": "API v2 Token",
+    "whatItDoes": "monday.com is a popular work-management platform with customizable boards for projects, sales, and operations."
+  }
+}

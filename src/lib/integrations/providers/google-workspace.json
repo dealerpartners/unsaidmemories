@@ -1,0 +1,171 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "google-workspace",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Google Workspace",
+  "notes": {
+    "actionsCount": "9",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Manage Google Workspace users, groups, organizational units and devices, and react to Admin audit events.",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-google-workspace",
+    "apPiece": "google-workspace",
+    "apScopes": "https://www.googleapis.com/auth/admin.directory.user https://www.googleapis.com/auth/admin.directory.group https://www.googleapis.com/auth/admin.directory.group.member https://www.googleapis.com/auth/admin.directory.orgunit https://www.googleapis.com/auth/admin.directory.device.mobile https://www.googleapis.com/auth/admin.directory.device.chromeos https://www.googleapis.com/auth/admin.directory.rolemanagement https://www.googleapis.com/auth/admin.directory.userschema.readonly https://www.googleapis.com/auth/admin.datatransfer https://www.googleapis.com/auth/admin.reports.audit.readonly email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-workspace",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.0.1",
+    "appModules": "Accounting & Finance > Bank transactions / Journal entries; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Google Account (OAuth2)"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Record; Update Record; Transfer Data",
+    "canDelete": "Delete Record; Suspend User; Mobile Device Action",
+    "canRead": "Get Record; Search Records",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Admin Activity Event; New Application Activity Event; New User Event",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-workspace.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a user, group, group member, organizational unit or role assignment",
+        "direction": "Your app -> service (writes)",
+        "fields": "Resource Type*, Parent Record, Fields, Extra Fields (JSON)",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change fields of a user, group, group member, organizational unit or Chrome OS device (PATCH: untouched fields stay as they are)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Resource Type*, Record Identifier*, Parent Record, Fields, Extra Fields (JSON)",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a user, group, group member, organizational unit, mobile device or role assignment. Deleted users can be restored for 20 days from the Admin console; everything else is permanent.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Resource Type*, Record Identifier*, Parent Record",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Return the full record of a user, group, group member, org unit, device or role assignment",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Resource Type*, Record Identifier*, Parent Record, Extra Query Parameters",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List records of one type with the Directory search syntax and pagination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Resource Type*, Parent Record, Query, Domain, Extra Query Parameters, Fetch All Pages, Max Rows, Page Token",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Search Records"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Suspend a directory user (blocks sign-in, keeps data), or lift the suspension",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User*, Suspended",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Suspend User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Approve, block or wipe a managed mobile device",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Device Resource ID*, Action*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Mobile Device Action"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Transfer a user's application data (Drive files, Calendar events, ...) to another user, e.g. when offboarding",
+        "direction": "Your app -> service (writes)",
+        "fields": "From User*, To User*, Application*, Transfer Parameters, Wait for Completion",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Transfer Data"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Call any Admin SDK endpoint. Paths are relative to https://admin.googleapis.com, e.g. /admin/directory/v1/users?customer=my_customer, /admin/reports/v1/activity/users/all/applications/login, /admin/datatransfer/v1/applications.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an administrator performs an action in the Admin console (audit log \"admin\"), in real time through a push notification",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Admin Activity Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires on an audit event of a Google Workspace application (Drive, Login, Calendar, Groups, Mobile, ...), in real time through a push notification",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Application Activity Event"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a user is created, deleted, suspended, undeleted, promoted/demoted as admin or otherwise changed, in real time through a push notification",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User Event"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/",
+    "listPulls": "Records",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Record",
+    "nango": "google-workspace-admin",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-workspace-admin/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Connect with a **service account** that has **domain-wide delegation**, so flows run without an administrator signing in: 1. In [Google Cloud Console](https://console.cloud.google.com/), enable **Admin SDK API**, then **IAM & Admin \u2192 Service Accounts \u2192 Create**. Open the account, **Keys \u2192 Add key \u2192 JSON** and download the key file. 2. In the [Admin console](https://admin.google.com/) go to **Security \u2192 Access and data control \u2192 API controls \u2192 Manage domain-wide delegation \u2192 Add new**. Paste the service account's numeric **Client ID** (from the key file, `client_id`) and, as scopes (comma-separated), exactly these: - `https://www.googleapis.com/auth/admin.directory.user` - `https://www.googleapis.com/auth/admin.directory.group` - `https://www.googleapis.com/auth/admin.directory.group.member` - `https://www.googleapis.com/auth/admin.directory.orgunit` - `https://www.googleapis.com/auth/admin.directory.device.mobile` - `https://www.googleapis.com/auth/admin.directory.device.chromeos` - `https://www.googleapis.com/auth/admin.directory.rolemanagement` - `https://www.googleapis.com/auth/admin.directory.userschema.readonly` - `https://www.googleapis.com/auth/admin.datatransfer` - `https:/"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-workspace-admin/how-to-register-your-own-google-workspace-admin-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "3",
+    "userFields": "Service Account E-mail*, Private Key*, Administrator to Impersonate*",
+    "whatItDoes": "Google Workspace admin manages a company's Google user accounts, groups, and devices."
+  }
+}

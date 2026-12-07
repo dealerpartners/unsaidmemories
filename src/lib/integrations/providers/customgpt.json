@@ -1,0 +1,160 @@
+{
+  "api_base_url": "https://app.customgpt.ai/api",
+  "category": "ai",
+  "code": "customgpt",
+  "docs_url": "https://nango.dev/docs/api-integrations/customgpt",
+  "is_enabled": true,
+  "name": "CustomGPT.ai",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "AI & Media",
+    "apDescription": "CustomGPT allows you to create and deploy custom AI chatbots tailored to your specific needs.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-customgpt",
+    "apPiece": "customgpt",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/customgpt",
+    "apVersion": "0.1.8",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Agent; Create Conversation; Send Message; Update Agent; Update Agent Settings",
+    "canDelete": "Delete Agent",
+    "canRead": "Export Conversation; Find Conversation",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.customgpt.ai/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your CustomGPT.ai API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/user",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsPolled": "New Conversation",
+    "icon": "https://cdn.activepieces.com/pieces/customgpt.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create a new CustomGPT agent by importing data from a sitemap or file",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project Name*, Sitemap URL, File",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Agent"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new conversation in a CustomGPT project",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Conversation Name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Delete a CustomGPT agent",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Agent*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete Agent"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Export a conversation with all messages, authors, feedbacks and metadata",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent*, Session ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Export Conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List and search conversations for an agent with optional filtering",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent*, Conversation Name, User Filter, Last Updated After",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to a conversation within an agent",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Session ID*, Prompt*, Enable Streaming, Custom Persona, Agent Model, Response Source, Agent Capability, Language, Custom Context, File",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Update an existing agent with specific details",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Agent Name, Is Shared, Sitemap Path, File Data Retention, OCR Enabled, Anonymized, File, Are Licenses Allowed",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Update Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Update agent configuration and behavior settings",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Default Prompt, Response Source, Chatbot Avatar, Chatbot Background, Chatbot Message Language, Chatbot Color, Chatbot Toolbar Color, Persona Instructions, Citations Answer Source Label, Citations Sources Label, Hang In There Message, Chatbot Siesta Message, Enable Loading Indicator, Enable Citations, Enable Feedbacks, Citations View Type, No Answer Message, Ending Message, Remove Branding, Enable reCAPTCHA, Chatbot Model, Enable Selling",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Update Agent Settings"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new conversation is created in an agent",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Conversation"
+      }
+    ],
+    "keySource": "https://app.customgpt.ai/login",
+    "listPulls": "Conversation; Conversation",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "customgpt",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your CustomGPT API Key: 1. Log in to [CustomGPT](https://app.customgpt.ai/login) 2. Click the circle in the top right corner of the page and select **My Profile** 3. Select the **API** tab 4. Click the **Create API Key** button at the bottom of the page 5. Copy your API key and paste it below For more details, visit the [API Keys and Authentication guide](https://docs.customgpt.ai/reference/api-keys-and-authentication)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/customgpt",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "CustomGPT builds custom AI chatbots that answer from a business's own content."
+  }
+}

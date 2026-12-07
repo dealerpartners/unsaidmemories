@@ -1,0 +1,92 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "appfollow",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Appfollow",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Appfollow helps to manage and improve app reviews and ratings.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-appfollow",
+    "apPiece": "appfollow",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/appfollow",
+    "apVersion": "0.2.3",
+    "appModules": "Mailboxes; Marketing & Social / CRM & Contacts Segments; Support; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your API Key: 1. Go to [Appfollow platform](https://watch.appfollow.io/apps/) 2. Sign up or log in to your account 3. Click on the \"Integrations\" from the left sidebar 4. Navigate to the \"API Dashboard\" section 5. Create a new API token or the use existing one 6. Copy and save your API token",
+        "label": "Appfollow API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add user; Reply to Review",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Review; New Tag",
+    "icon": "https://cdn.activepieces.com/pieces/appfollow.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Adds a new user to the Appfollow account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Email*, Role*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add user"
+      },
+      {
+        "dataType": "Email",
+        "description": "Reply to a specific review within a date range for a selected application and collection",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection Name*, Application*, From Date*, To Date, Review ID*, Answer Text*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Review"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggered when a new review is added",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Review"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggered when a new tag is added",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Tag"
+      }
+    ],
+    "keySource": "https://watch.appfollow.io/apps/",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API Key: 1. Go to [Appfollow platform](https://watch.appfollow.io/apps/) 2. Sign up or log in to your account 3. Click on the \"Integrations\" from the left sidebar 4. Navigate to the \"API Dashboard\" section 5. Create a new API token or the use existing one 6. Copy and save your API token"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Appfollow API Key",
+    "whatItDoes": "AppFollow helps app publishers monitor and reply to App Store and Google Play reviews and ratings."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.ccbchurch.com",
+  "category": "commerce_channel",
+  "code": "pushpay-chms-v1",
+  "docs_url": "https://nango.dev/docs/api-integrations/pushpay-chms-v1",
+  "is_enabled": true,
+  "name": "Pushpay ChMS (v1)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.ccbchurch.com",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "BASIC",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.ccbchurch.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API login created in Pushpay ChMS API Admin.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API username"
+        },
+        {
+          "description": "The password for your Pushpay ChMS API user.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "loginType": "Username and password / API token",
+    "nango": "pushpay-chms-v1",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/pushpay-chms-v1",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Pushpay ChMS, you will need:",
+      "1. Church subdomain \u2014 the hostname prefix for  ChMS site (https://{subdomain}.ccbchurch.com).",
+      "2. API username \u2014 created in API Admin inside Pushpay ChMS (not the API User Community login).",
+      "3. API password \u2014 the password for the API user created in API Admin.",
+      "This guide will walk you through finding  Church subdomain and creating an API user within Pushpay ChMS.",
+      "Prerequisites:",
+      "- You must have a Pushpay ChMS account with API access enabled for  organization.",
+      "Instructions:",
+      "Step 1: Finding  Church subdomain",
+      "1. Log in to Pushpay ChMS as an administrator.",
+      "2. Open API Admin (location may vary by version;  implementer guide references this section).",
+      "3. Note the HTTPS base URL for API calls. It is of the form https://{-subdomain}.ccbchurch.com/api.php.",
+      "4. The value before .ccbchurch.com is  Church subdomain (for example, acme from https://acme.ccbchurch.com).",
+      "Step 2: Create an API user",
+      "1. In Pushpay ChMS, go to API Admin.",
+      "2. Create a dedicated API login for this integration (recommended so access can be revoked independently).",
+      "3. Assign only the services this integration needs; each login's permissions are granular per service.",
+      "4. Copy the username and password for use in Nango.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Church subdomain, API Username, and API Password:",
+      "1. Open the form where you need to authenticate with Pushpay ChMS.",
+      "2. Enter  Church subdomain, API Username, and API Password in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Pushpay ChMS (v1)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/pushpay-chms-v1/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API username, API password, Church subdomain",
+    "whatItDoes": "Pushpay ChMS is church management software for members and giving."
+  }
+}

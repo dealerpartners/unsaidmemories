@@ -1,0 +1,202 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "eden-ai",
+  "docs_url": "https://nango.dev/docs/api-integrations/eden-ai",
+  "is_enabled": true,
+  "name": "Eden AI",
+  "notes": {
+    "actionsCount": "13",
+    "apCategory": "AI & Media",
+    "apDescription": "Eden AI is a platform that provides a range of AI services, including text generation, summarization, translation, and more.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-eden-ai",
+    "apPiece": "eden-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/eden-ai",
+    "apVersion": "0.2.5",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Receipts; Any screen (works on input you give it); Catalog & Design > Studio / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "You can obtain your API key from your [Eden AI dashboard](https://app.edenai.run/admin/api-settings/features-preferences).",
+        "label": "Eden AI API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Generate Text; Summarize Text; Extract Keywords in Text; Detect Language of Text; Extract Named Entities in Text; Moderate Text; Spell Check; Translate Text; Invoice Parser; Receipt Parser; Extract Text in Image (OCR); Image Generation; Generate Audio From Text",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The Eden AI API endpoint to use, global or EU.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Eden AI API key (production or sandbox).",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/manage/routing-policies/?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/eden-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate text completions using various AI providers through Eden AI chat endpoint.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Prompt*, System Prompt, Model, Temperature, Max Completion Tokens, Reasoning Effort, Fallback Providers, Include Image, Image URL",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Text"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extract key sentences and create summaries from long text passages using various AI providers.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text to Summarize*, Number of Summary Sentences, Text Language, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Summarize Text"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Identify important terms in a text using Eden AI. Supports multiple providers, languages, and models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text to Analyze*, Text Language, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Keywords in Text"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Detect the language used in a text using Eden AI. Supports multiple providers and models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text to Analyze*, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Detect Language of Text"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Identify entities (names, places) in text using Eden AI. Supports multiple providers, languages, and models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text to Analyze*, Text Language, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Named Entities in Text"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Detect explicit or policy-violating text using Eden AI. Supports multiple providers, languages, and models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text to Moderate*, Text Language, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Moderate Text"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Identify and correct spelling or grammar errors using Eden AI. Supports multiple providers, languages, and models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text to Check*, Text Language, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Spell Check"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Translate text into different languages using Eden AI. Supports multiple providers, languages, and models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text to Translate*, Source Language, Target Language*, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Translate Text"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Extract structured invoice data from files using Eden AI. Supports multiple providers, languages, and document types.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, File*, Document Type, Document Language, Specific Model, PDF Password, Convert to PDF, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Invoice Parser"
+      },
+      {
+        "dataType": "Receipt",
+        "description": "Extract structured data from receipts and documents using Eden AI. Supports general data extraction with bounding boxes.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, File URL*, PDF Password, Convert to PDF, Attributes as List, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Accounting & Finance > Receipts",
+        "name": "Receipt Parser"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extract text from images (OCR) using Eden AI. Supports multiple providers, languages, and bounding box coordinates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, File URL*, Document Language, PDF Password, Attributes as List, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Text in Image (OCR)"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Create images from text prompts using Eden AI. Supports multiple providers, models, and resolutions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Prompt*, Resolution*, Number of Images, Specific Model, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Image Generation"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Convert text to spoken audio using Eden AI. Supports multiple providers, languages, and voice customization.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Provider*, Text*, Language, Voice Gender, Speaking Rate, Voice Pitch, Audio Volume, Audio Format, Sampling Rate, Fallback Providers, Include Original Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Audio From Text"
+      }
+    ],
+    "keySource": "https://app.edenai.run/admin/api-settings/features-preferences",
+    "listPulls": "Extract Keywords in Text; Detect Language of Text; Extract Named Entities in Text; Moderate Text; Spell Check; Translate Text; Invoice Parser; Extract Text in Image (OCR); Image Generation; Generate Audio From Text",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Generate Text; Summarize Text; Receipt Parser",
+    "nango": "eden-ai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API key from your [Eden AI dashboard](https://app.edenai.run/admin/api-settings/features-preferences)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/eden-ai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Eden AI API Key",
+    "whatItDoes": "Eden AI is a single gateway to many AI services (text, image, speech, translation, OCR) from different vendors."
+  }
+}

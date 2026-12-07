@@ -1,0 +1,229 @@
+{
+  "api_base_url": "https://${connectionConfig.tokenDomain}/ccx/api",
+  "category": "payroll",
+  "code": "workday-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/workday-oauth",
+  "is_enabled": true,
+  "name": "Workday (OAuth)",
+  "notes": {
+    "actionsCount": 15,
+    "activepiecesMatch": "Workday",
+    "apiBaseUrl": "https://${connectionConfig.tokenDomain}/ccx/api",
+    "appModules": "Workspace > Staff; Accounting & Finance",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Employee / candidate / time; Order / fulfillment",
+    "canRead": "Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Record native to this service",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.authorizationDomain}/${connectionConfig.tenant}/authorize",
+      "baseUrl": "https://${connectionConfig.tokenDomain}/ccx/api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.tokenDomain}/ccx/oauth2/${connectionConfig.tenant}/token",
+      "verify": null
+    },
+    "eventsPolled": "organizations; workers",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/workday-oauth.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Execute a Workday Query Language (WQL) query and return structured tabular results",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "execute-wql-query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single custom object definition by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-custom-object-definition"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a single job requisition by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-job-requisition"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single organization by id",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single supervisory organization by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-supervisory-organization"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a single time-off entry's details.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-time-off-detail"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a worker's compensation details (base pay, compensation plans, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-worker-compensation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single worker's record by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-worker"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List open/filled job requisitions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-job-requisitions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations (cost centers, companies, regions, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List supervisory organizations (Workday management-hierarchy org units)",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-supervisory-organizations"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List a worker's current absence/PTO plan balances",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-worker-absence-balances"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List a worker's time-off/absence entries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-worker-time-off"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List worker (employee/contingent worker) records.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-workers"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Submit a new time-off request for a worker",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "submit-time-off-request"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync organizations (cost centers, companies, regions, supervisory orgs, etc.)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organizations"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync worker (employee/contingent worker) records",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "workers"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "workday-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/workday-oauth",
+    "registerGuide": "https://nango.dev/docs/api-integrations/workday-oauth/how-to-register--own-workday-oauth-app",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Workday (OAuth), you need:",
+      "1. Authorization Domain -  The domain used to authorize  Workday account.",
+      "2. Token Domain - The domain used to obtain the token for  Workday account, which also serves as the base URL for REST API requests.",
+      "3. Tenant - The unique identifier for  Workday instance, often included in the homepage URL.",
+      "This guide will walk you through obtaining these connection configuration values within Workday.",
+      "Prerequisites:",
+      "- You must have an account with Workday with administrative access.",
+      "Instructions:",
+      "Step 1: Finding  Authorization Domain",
+      "1. Log in to  Workday instance.",
+      "2. In  Workday homepage, go to the search bar and type View API Clients then select it.",
+      "3. Look for the Authorization Endpoint field.",
+      "4. The Authorization Domain is everything after https:// and before tenant.",
+      "- Example: If the endpoint is https://impl.workday.com/tenant_abc/authorize,  Authorization Domain is impl.workday.com.",
+      "Step 2: Finding  Token Domain",
+      "1. In the same page, you can locate  Token Domain within the Token Endpoint field.",
+      "2. The Token Domain is everything after https:// and before ccx.",
+      "- Example: If the endpoint is  https://wd2-impl-services1.workday.com/ccx/oauth2/tenant_abc/token,  Token Domain is wd2-impl-services1.workday.com.",
+      "Step 3: Finding  Tenant",
+      "1. In the same Token Endpoint field from the View API Clients report, the Tenant is the final part of the URL after /oauth2/ and before /token.",
+      "- Example: If the endpoint is https://wd2-impl-services1.workday.com/ccx/oauth2/tenant_abc/token,  Tenant is tenant_abc.",
+      "Step 4: Enter credentials in the Connect UI",
+      "Once you have  Authorization Domain, Token Domain and Tenant:",
+      "1. Open the form where you need to authenticate with Workday (OAuth).",
+      "2. Enter  Authorization Domain, Token Domain and Tenant in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Workday (OAuth)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/workday-oauth/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "userFields": "Authorization Domain, Token Domain, Tenant",
+    "whatItDoes": "Workday is enterprise HR and finance software."
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "api_base_url": "https://${connectionConfig.serverUrl}/json",
+  "category": "other",
+  "code": "odoo-api-key",
+  "docs_url": "https://nango.dev/docs/api-integrations/odoo-api-key",
+  "is_enabled": true,
+  "name": "Odoo (API Key)",
+  "notes": {
+    "actionsCount": 11,
+    "activepiecesMatch": "Odoo",
+    "apiBaseUrl": "https://${connectionConfig.serverUrl}/json",
+    "appModules": "Accounting & Finance; Operations & Orders; Catalog & Design > Products / Listings / SKUs; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "canCreate": "Lookup / enrichment / verification; Record native to this service; SMS / call / chat message",
+    "canDelete": "Record native to this service",
+    "canRead": "Lookup / enrichment / verification; Record native to this service",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.serverUrl}/json",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Odoo API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "bearer ${apiKey}",
+        "content-type": "application/json",
+        "x-odoo-database": "${connectionConfig.database}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "contacts; crm-leads; invoices; payments; products; project-tasks; sale-orders",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/odoo-api-key.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Call an arbitrary Odoo model method through the JSON-2 API.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "call-method"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Count Odoo records matching a domain, without fetching them.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "count-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an Odoo model record",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "create-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an Odoo model record.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "delete-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Duplicate an existing Odoo model record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "duplicate-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find Odoo records by a partial name match, as used for autocomplete/dropdown lookups.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "find-records-by-name"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch Odoo fields metadata for a model.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-record-fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch specific Odoo records by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "read-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search and read records from any Odoo model.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "search-read-records"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Search for Odoo record IDs matching a domain, without reading their fields.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "search-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an Odoo model record",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "update-record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Odoo contacts and companies.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync Odoo CRM leads and opportunities.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "crm-leads"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync Odoo invoices and bills",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync Odoo customer and vendor payments",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "payments"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync Odoo products.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "products"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Odoo project tasks.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "project-tasks"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync Odoo sale orders.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "sale-orders"
+      }
+    ],
+    "keySource": "https://www.odoo.com/documentation/latest/developer/reference/external_api.html#access-rights",
+    "loginType": "API key",
+    "nango": "odoo-api-key",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/odoo-api-key",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Odoo's JSON-2 API, you will need:",
+      "1. Domain - The domain of  Odoo instance.",
+      "2. Database Name (optional) - Only needed if  server hosts multiple databases.",
+      "3. API Key - A personal API key generated from  Odoo account.",
+      "This guide walks you through finding these values.",
+      "Prerequisites:",
+      "- You must have an Odoo account with access to Preferences > Account Security.",
+      "Instructions:",
+      "Step 1: Finding  Odoo domain",
+      "1. Log in to  Odoo instance.",
+      "2. Check the URL in  browser's address bar \u2014 for Odoo Online this typically looks like https://mycompany.odoo.com; for a self-hosted instance it's whatever domain you access Odoo through (e.g. mycompany.example.com).",
+      "3.  Domain is that hostname, without the https:// prefix.",
+      "Step 2: Finding  database name (if applicable)",
+      "Most Odoo Online instances only host a single database and don't need this. If  server hosts multiple databases (common for self-hosted or multi-tenant deployments), find the database name shown in the Odoo database selection screen, or ask  Odoo administrator.",
+      "Step 3: Generating an API key",
+      "1. In Odoo, click  profile picture in the top right, go to My Preferences, then open the Security tab.",
+      "2. Click Add API Key.",
+      "3. Enter a Name, leave the scope as RPC, and select a longer duration so the key doesn't expire too frequently.",
+      "4. Click Generate Key.  key is generated and shown once \u2014 copy it now, since you won't be able to see it again.",
+      "For automated integrations, Odoo recommends using a dedicated bot user with the minimum required permissions rather than a personal account, so a compromised key has limited impact and login/password access can be disabled entirely. See Odoo's Access Rights documentation (https://www.odoo.com/documentation/latest/developer/reference/external_api.htmlaccess-rights) for details.",
+      "Step 4: Enter credentials in the Connect UI",
+      "Once you have  Domain, Database Name (if applicable), and API Key:",
+      "1. Open the Odoo (API Key) connection form in Nango.",
+      "2. Enter each value in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Odoo."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/odoo-api-key/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 7,
+    "userFields": "API Key, Domain, Database Name",
+    "whatItDoes": "Odoo is open-source ERP covering accounting, inventory, sales, CRM and more."
+  }
+}

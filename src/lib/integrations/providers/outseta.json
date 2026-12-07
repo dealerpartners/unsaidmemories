@@ -1,0 +1,513 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "outseta",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Outseta",
+  "notes": {
+    "actionsCount": "44",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Triggers and actions for Outseta CRM and Billing",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-outseta",
+    "apPiece": "outseta",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/outseta",
+    "apVersion": "0.3.3",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Mailboxes; Support; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Connect Activepieces to your Outseta account using the Admin API. **To get your credentials:** 1. Log in to your Outseta account 2. Go to **Settings \u2192 Integrations \u2192 API** 3. Copy your **API Key** and **API Secret** 4. Your domain is your Outseta subdomain, e.g. \\`https://yourcompany.outseta.com\\` Need help? See [Outseta API docs](https://documenter.getpostman.com/view/3613332/outseta-rest-api-v1).",
+        "label": "Outseta Admin API"
+      },
+      {
+        "help": "Your full Outseta domain URL, e.g. https://yourcompany.outseta.com",
+        "label": "Outseta Domain"
+      },
+      {
+        "help": "Found in Outseta \u2192 Settings \u2192 Integrations \u2192 API",
+        "label": "API Key"
+      },
+      {
+        "help": "Found alongside your API Key in Outseta \u2192 Settings \u2192 Integrations \u2192 API",
+        "label": "API Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Account; Create Deal; Find or Add Person; Find or Add Deal; Update Account; Update Person; Update Deal; Change Account Plan; Remove Cancellation; Apply Discount to Account; Add Usage for Add-on; Add Add-on to Subscription; Extend Trial Subscription; Update Payment Information; Create Discount; Create Invoice; Add Invoice Payment; Send Invoice Email; Process Payment; Manage Account Membership; Update Account Membership; Add Custom Activity; Send Confirmation Email; Create Ticket; Reply to Ticket",
+    "canDelete": "Delete Account; Delete Person; Delete Deal; Cancel Subscription; Manage Email List Subscription",
+    "canRead": "Retrieve Account; Retrieve Person; Retrieve Deal; Retrieve Subscription; Get Last Payment for Account; List Accounts; List Persons; List Deals; List Plans; List Add-Ons; List Discounts; List Cases; List Account Transactions",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Account Event; New Person Event; New Deal Event; New Task Event; New Plan Event; New Add-On Event",
+    "icon": "https://cdn.activepieces.com/pieces/outseta.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve an account by its UID, or by the email of its primary contact. Returns plan, subscription, billing address, primary contact and add-on details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Lookup by*, Account UID, Primary contact email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Retrieve Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a person by email or by UID, including the linked account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Lookup by*, Email, Person UID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Retrieve Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a deal by its UID, or by the email of the contact associated with the deal plus the pipeline.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Lookup by*, Deal UID, Contact Email, Pipeline",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Retrieve Deal"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a subscription by its UID, or fetch the current subscription of an account by Account UID. Returns plan, billing terms, renewal dates, discount, and add-on details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Lookup by*, Subscription UID, Account UID",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Retrieve Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve the most recent payment transaction for an account. Returns found=false if no payment has ever been recorded.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account UID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Last Payment for Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new account in Outseta CRM. Optionally start a subscription on a plan in the same call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Account Stage, Client Identifier, Invoice Notes, Address Line 1, Address Line 2, City, State/Region, Postal Code, Country, Primary Contact Person UID, Starting Plan, Billing Renewal Term, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new deal in the CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal Name*, Pipeline*, Pipeline Stage*, Contact Email, Amount, Account UID, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for a person by email. If not found, create a new one.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Mobile #, Work #, Address Line 1, Address Line 2, City, State/Region, Postal Code, Country, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Add Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for a deal by contact email and pipeline. If not found, create a new one.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Email*, Pipeline*, Pipeline Stage, Deal Name*, Amount, Account UID, Assigned To (Person Client Identifier), Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find or Add Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing account in Outseta.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Name, Account Stage, Client Identifier, Invoice Notes, Address Line 1, Address Line 2, City, State/Region, Postal Code, Country, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing person in Outseta.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person UID*, Email, First Name, Last Name, Mobile #, Work #, Title, Address Line 1, Address Line 2, City, State/Region, Postal Code, Country, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing deal.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal UID*, Name, Pipeline, Pipeline Stage, Amount, Assigned To (Client Identifier), Due Date, Account UID, Person UID, Custom Properties",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete an account from Outseta CRM.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Account UID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a person from Outseta CRM.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Person UID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a deal from the CRM.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Deal UID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a paginated list of accounts from your Outseta CRM.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a paginated list of persons from your Outseta CRM.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Persons"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a paginated list of deals from your Outseta CRM.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Deals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a paginated list of subscription plans from your Outseta billing catalog.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Plans"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a paginated list of add-ons from your Outseta billing catalog.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Add-Ons"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a paginated list of discount coupons from your Outseta billing catalog.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Discounts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a paginated list of support tickets (cases) from Outseta. Optionally filter by the person who submitted them.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From Person UID, From Person Email, Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Cases"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve all billing transactions (payments, refunds, invoices) for a given account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account UID*, Limit, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Account Transactions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Change an account's current subscription plan (upgrade, downgrade, or switch to free).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, New Plan*, Billing Renewal Term*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Change Account Plan"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Cancel the current subscription on an account. By default, the subscription expires at the end of the current term. You can also cancel immediately.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Account UID*, Cancel Immediately, Cancellation Reason, Comment",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Cancel Subscription"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a pending cancellation request from an account, keeping the subscription active.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Cancellation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Apply a discount coupon to the current subscription of an account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Discount*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Apply Discount to Account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Track usage for a metered (usage-based) add-on on an account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Add-On*, Amount*, Usage Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Usage for Add-on"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Attach a recurring add-on to an account's current subscription. Different from Add Usage for Add-on, which only records consumption on a metered add-on already attached.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Add-On*, Quantity, Billing Renewal Term",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Add Add-on to Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Extend the trial period of an account by setting a new trial end date.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, New Trial End Date*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Extend Trial Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update the credit card / payment method on an account. The payment processor tokens (CustomerToken, PaymentToken) must come from your payment processor (e.g. Stripe Elements) \u2014 not from Outseta.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Customer Token*, Payment Token*, Name on Card",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Payment Information"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new discount coupon in the Outseta billing catalog. Either AmountOff or PercentOff must be set, never both.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Coupon Code*, Name*, Is Active, Duration*, Duration in Months, Amount Off, Percent Off, Max Redemptions, Redeem By",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Discount"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an ad-hoc invoice for an account. The invoice is linked to the account's current subscription.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Description*, Amount*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Record a payment against an invoice. The invoice is marked as paid if the total payments match the invoice amount.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Invoice UID*, Amount*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Add Invoice Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Send (or resend) the invoice email to the customer associated with an invoice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice UID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Send Invoice Email"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Manually trigger the processing (retry) of a previously recorded payment. Typically used to retry a failed payment after a customer updates their card.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment UID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Process Payment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add or remove a person from an account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Action*, Account UID*, Person UID*, Is Primary Contact",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Manage Account Membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a person's membership on an account \u2014 typically used to designate them as the primary contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Person UID*, Is Primary Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Account Membership"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Record a custom activity on an account, person, or deal. Activities show on the activity feed and can trigger drip campaigns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Entity Type*, Entity*, Description, Data",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Custom Activity"
+      },
+      {
+        "dataType": "Email",
+        "description": "Subscribe a person to an email list, or unsubscribe them from it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Action*, Email List*, Email*, First Name, Last Name, Send Welcome Email",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Manage Email List Subscription"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send a confirmation email to the primary contact of an account, a specific person, or all members.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account UID*, Person UID",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Confirmation Email"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Create a new support ticket (case) in Outseta.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person UID*, Subject*, Body*, Source*, Send Auto Responder",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Email",
+        "description": "Add a reply to an existing support ticket (case) in Outseta.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Case UID*, Agent Name*, Comment*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Ticket"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers on account-scoped events (lifecycle, stage, billing, subscription, invoice).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Account Event"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers on person-scoped events (lifecycle, login, email engagement, list, segment, support ticket).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Person Event"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers on deal-scoped events (lifecycle, contact/account association).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal Event"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers on task lifecycle events (created, updated).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a billing plan is created or updated in the Outseta catalog.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Plan Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an add-on is created or updated in the Outseta catalog.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Add-On Event"
+      }
+    ],
+    "keySource": "https://yourcompany.outseta.com",
+    "listPulls": "Accounts; Persons; Deals; Plans; Add-Ons; Discounts; Cases; Account Transactions",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Account; Person; Deal; Subscription; Last Payment for Account",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect Activepieces to your Outseta account using the Admin API. **To get your credentials:** 1. Log in to your Outseta account 2. Go to **Settings \u2192 Integrations \u2192 API** 3. Copy your **API Key** and **API Secret** 4. Your domain is your Outseta subdomain, e.g. `https://yourcompany.outseta.com` Need help? See [Outseta API docs](https://documenter.getpostman.com/view/3613332/outseta-rest-api-v1). Outseta Domain: Your full Outseta domain URL, e.g. https://yourcompany.outseta.com API Key: Found in Outseta \u2192 Settings \u2192 Integrations \u2192 API API Secret: Found alongside your API Key in Outseta \u2192 Settings \u2192 Integrations \u2192 API"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "6",
+    "userFields": "Outseta Domain*, API Key*, API Secret*",
+    "whatItDoes": "Outseta is an all-in-one membership platform (billing, CRM, email, help desk) for SaaS and memberships."
+  }
+}

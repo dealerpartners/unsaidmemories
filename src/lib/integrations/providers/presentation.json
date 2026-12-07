@@ -1,0 +1,74 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "presentation",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Presentation",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Documents & Files",
+    "apDescription": "Generate AI-powered presentations using Presenton (https://presenton.ai). Supports templates, themes, images, synchronous and asynchronous generation, status polling, and export to PPTX/PDF.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-presentation",
+    "apPiece": "presentation",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/presentation",
+    "apVersion": "0.3.2",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": "Your Presenton API key. Create one from your account at https://presenton.ai.",
+        "label": "Presenton API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Generate Presentations (async)",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Presentation",
+    "icon": "https://cdn.activepieces.com/pieces/presentation.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create an asynchronous presentation generation task at Presenton and return the created task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content, Instructions, Tone, Verbosity, Slides markdown, Markdown emphasis, Enable web search, Image type, Theme, Number of slides, Language, Template, Include table of contents, Include title slide, Allow access to user's info, Files, Export as, Trigger webhook",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Presentations (async)"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new presentation is created in Presenton.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Presentation"
+      }
+    ],
+    "keySource": "https://presenton.ai",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Presenton API key. Create one from your account at https://presenton.ai."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Presenton API Key",
+    "whatItDoes": "Presenton generates AI presentations."
+  }
+}

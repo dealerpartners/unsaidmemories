@@ -1,0 +1,74 @@
+{
+  "api_base_url": "https://open.semble.io",
+  "category": "other",
+  "code": "semble",
+  "docs_url": "https://nango.dev/docs/api-integrations/semble",
+  "is_enabled": true,
+  "name": "Semble",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://open.semble.io",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://open.semble.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The email address of the Semble user to authenticate as.",
+          "name": "email",
+          "required": true,
+          "secret": false,
+          "title": "Email"
+        },
+        {
+          "description": "The password for the Semble user.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {
+        "x-token": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://open.semble.io/graphql",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/semble.svg",
+    "iconSource": "mixed",
+    "loginType": "Two-step token exchange",
+    "nango": "semble",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/semble",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Semble, you need the email and password of the Semble user account to authenticate as.",
+      "Nango exchanges these credentials for a short-lived token via Semble's signIn mutation (valid for 12 hours), and re-authenticates automatically before it expires \u2014 you don't need to manage tokens self.",
+      "Semble also supports a static API token method (generated in the Semble app's Settings section) for cases where individual users don't need to authenticate themselves \u2014 Nango's Semble integration uses email/password authentication instead, since it lets each connection authenticate as its own Semble user.",
+      "Prerequisites",
+      "- A Semble user account (email and password) with access to the data  integration needs.",
+      "Instructions",
+      "Step 1: Authenticating with email and password",
+      "Use the email and password you sign in to the Semble application with.",
+      "Access is scoped to whatever permissions that Semble user account has. If a request fails with a permission error, check the account's role and permissions in Semble.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  email and password:",
+      "1. Open the form where you need to authenticate with Semble.",
+      "2. Enter  email and password in the fields provided.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Semble."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/semble/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Email, Password",
+    "whatItDoes": "Semble is practice management software for UK healthcare clinics."
+  }
+}

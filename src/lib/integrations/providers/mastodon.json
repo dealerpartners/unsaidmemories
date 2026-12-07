@@ -1,0 +1,217 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "mastodon",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Mastodon",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Open-source decentralized social network",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-mastodon",
+    "apPiece": "mastodon",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mastodon",
+    "apVersion": "0.9.2",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Calendar; Files / My library; Marketing & Social",
+    "authFields": [
+      {
+        "help": "Address of your Mastodon server.",
+        "label": "Base URL"
+      },
+      {
+        "help": "Created under Preferences > Development; see the steps above.",
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Post Status; Schedule Status; Edit Status; Favourite Status; Boost Status; Upload Media; Follow Account; Unfollow Account",
+    "canDelete": "Delete Status",
+    "canRead": "Get Status; Lookup Account; Get Hashtag Timeline; Search",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Mention; New Follower; New Status from Account; New Status with Hashtag",
+    "icon": "https://cdn.activepieces.com/pieces/mastodon.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a status, optionally with media, a content warning or a reply.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Status Text*, Media, Visibility, Content Warning, Reply To Status ID, Media IDs, Mark Media as Sensitive",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Post Status"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Schedule a status to be published at a later time.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Scheduled At*, Status Text, Visibility, Reply To Status ID, Content Warning, Mark Media as Sensitive, Language, Media IDs, Poll Options, Poll Duration, Allow Multiple Choices, Deduplication Key",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Schedule Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single status by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Edit the text, content warning, media, language or poll of your status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Status ID*, Markdown, Status Text, Content Warning, Mark Media as Sensitive, Language, Media IDs, Poll Options, Poll Duration, Allow Multiple Choices",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Edit Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete one of your own statuses.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Status ID*, Delete Media Now",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a status to your favourites.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Status ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Favourite Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Share a status with your followers by boosting it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Status ID*, Visibility",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Boost Status"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload an image, video or audio file to attach to a status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, File*, Alt Text, Focal Point",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Media"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find an account by its handle to get its Account ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Handle*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Lookup Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Follow an account, or send a follow request to a locked account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Markdown, Show Their Boosts, Notify When They Post, Languages",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Follow Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Stop following an account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Unfollow Account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get recent public statuses that use a hashtag.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Hashtag*, Any of These Tags, All of These Tags, None of These Tags, Markdown, Only Local Statuses, Only Remote Statuses, Only Statuses with Media, Limit, Max ID, Since ID, Min ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Hashtag Timeline"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for accounts, statuses and hashtags.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Result Type, Resolve Remote Content, Only Accounts I Follow, Statuses by Account ID, Exclude Unreviewed Hashtags, Limit, Offset, Max ID, Min ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Search"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when someone mentions your account, including replies and direct messages.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Mention"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when someone starts following your account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Follower"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a chosen account publishes a new status.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Status from Account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new public status uses a hashtag.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Status with Hashtag"
+      }
+    ],
+    "keySource": "https://mastodon.social",
+    "listPulls": "Hashtag Timeline; Search",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Status; Account",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Base URL**: the address of your Mastodon server, for example `https://mastodon.social`. **Access Token**: 1. In Mastodon, open **Preferences** > **Development** > **New Application**. 2. Enter any application name. 3. Under **Scopes**, tick **read** and **write** (only `profile` is ticked by default). 4. Click **Submit**, then open the application. 5. Copy **Your access token** and paste it below. If a step later fails with a missing-scope error, tick **read** and **write** on the application, save (this creates a new token) and paste the new token here. Base URL: Address of your Mastodon server. Access Token: Created under Preferences > Development; see the steps above."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "Base URL*, Access Token*",
+    "whatItDoes": "Mastodon is an open-source, decentralized social network."
+  }
+}

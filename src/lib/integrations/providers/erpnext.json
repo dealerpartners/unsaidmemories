@@ -1,0 +1,86 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}/api",
+  "category": "other",
+  "code": "erpnext",
+  "docs_url": "https://nango.dev/docs/api-integrations/erpnext",
+  "is_enabled": true,
+  "name": "ERPNext",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}/api",
+    "appModules": "Accounting & Finance; Operations & Orders; Catalog & Design > Products / Listings / SKUs; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "BASIC",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your ERPNext user.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "The API Secret shown once after generating keys.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Secret"
+        }
+      ],
+      "headers": {
+        "accept": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/method/frappe.auth.get_logged_user",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "https://cdn.simpleicons.org/erpnext",
+    "keySource": "https://frappecloud.com/erpnext/signup",
+    "loginType": "Username and password / API token",
+    "nango": "erpnext",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/erpnext",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with ERPNext, you need:",
+      "1. Site Hostname \u2014 the hostname of  ERPNext site, for example erp.example.com.",
+      "2. API Key \u2014 the API key of the ERPNext user the integration acts as.",
+      "3. API Secret \u2014 the API secret generated together with the API key.",
+      "This guide will show you how to find all three.",
+      "Prerequisites",
+      "- An ERPNext site, self-hosted or on Frappe Cloud (https://frappecloud.com/erpnext/signup). Frappe Cloud offers a 14-day free trial.",
+      "- A user with the System Manager role. Only System Managers can generate API keys.",
+      "Step 1: Find  site hostname",
+      "1. Open  ERPNext site in  browser.",
+      "2. Copy the hostname from the address bar, without https:// or any path. On Frappe Cloud it ends in .frappe.cloud; on a self-hosted install it is  own domain, such as erp.example.com.",
+      "Step 2: Generate  API key and API secret",
+      "API requests run with the permissions of the user the keys belong to, so pick a user whose roles cover the data  integration needs.",
+      "1. In  ERPNext site, go to Setup > Users and open the user the API key should act as.",
+      "2. Open the Settings tab, expand API Access and click Generate Keys.",
+      "3. In the API Keys popup, copy the API Secret and the API Key. The API Secret is shown only once: store it somewhere safe. If you lose it, click Generate Keys again to get a new secret.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with ERPNext.",
+      "2. In Site Hostname, enter  hostname from Step 1 (for example, erp.example.com).",
+      "3. In API Key, paste the API Key from Step 2.",
+      "4. In API Secret, paste the API Secret from Step 2.",
+      "5. Submit the form. Nango checks the credentials with  ERPNext site before saving the connection.",
+      "You are now connected to ERPNext."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/erpnext/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, API Secret, Site Hostname",
+    "whatItDoes": "ERPNext is open-source ERP for accounting, inventory, sales and HR."
+  }
+}

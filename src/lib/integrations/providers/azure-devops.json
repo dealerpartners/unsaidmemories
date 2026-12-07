@@ -1,0 +1,165 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "azure-devops",
+  "docs_url": "https://nango.dev/docs/integrations/all/azure-devops",
+  "is_enabled": true,
+  "name": "Azure DevOps",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Track work, code, and ship software with Azure Boards, Repos, and Pipelines.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-azure-devops",
+    "apPiece": "azure-devops",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/azure-devops",
+    "apVersion": "0.1.3",
+    "appModules": "Marketing & Social",
+    "authFields": [
+      {
+        "help": "Your Azure DevOps organization URL (e.g. https://dev.azure.com/mycompany)",
+        "label": "Organization URL"
+      },
+      {
+        "help": "Your Azure DevOps PAT with Work Items (Read & Write) and Project and Team (Read) scopes.",
+        "label": "Personal Access Token"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Work Item; Update Work Item; Add Comment",
+    "canRead": "Get Work Item; List Work Items",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.organizationUrl}",
+      "connectionFields": [
+        {
+          "description": "The URL of your Azure DevOps organization",
+          "name": "organizationUrl",
+          "required": true,
+          "secret": false,
+          "title": "Organization URL"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "username"
+        },
+        {
+          "description": "The Personal Access Token of your Azure DevOps account",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New or Updated Work Item (Instant)",
+    "eventsPolled": "New or Updated Work Item (Polling)",
+    "icon": "https://cdn.activepieces.com/pieces/azure-devops.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new work item (Bug, Task, User Story, etc.) in Azure DevOps",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Work Item Type*, Title*, Description, Assigned To, Priority",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Work Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a work item by ID from Azure DevOps",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Work Item ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Work Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing work item in Azure DevOps",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Work Item Type*, Work Item ID*, Title, Description, State, Assigned To, Priority",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Work Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists work items from Azure DevOps using a WIQL query",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, WIQL Query, Limit",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Work Items"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment to an existing work item in Azure DevOps",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Work Item ID*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires instantly when a work item is created, updated, or commented on in Azure DevOps via a Service Hooks subscription. Requires a public webhook URL reachable from Azure DevOps.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New or Updated Work Item (Instant)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Polls Azure DevOps every few minutes and fires when a work item is created or updated. Use this when your Activepieces instance is not reachable from the public internet; otherwise prefer the Instant trigger. Pick a work item type to unlock the state filter.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New or Updated Work Item (Polling)"
+      }
+    ],
+    "keySource": "https://dev.azure.com/mycompany",
+    "listPulls": "Work Items",
+    "liveRequirements": "Paid dev account (Free tier available but with limitations); Paid test account (Free tier available but with limitations)",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Work Item",
+    "nango": "azure-devops",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Personal Access Token (PAT): 1. Go to **Azure DevOps** and click your profile icon (top-right) 2. Select **Personal access tokens** 3. Click **+ New Token** 4. Give it a name and set expiration 5. Under **Scopes**, select: - **Work Items**: Read & Write - **Project and Team**: Read 6. Click **Create** and copy the token (you won't see it again) **Organization URL** is your Azure DevOps URL, e.g. `https://dev.azure.com/mycompany` Organization URL: Your Azure DevOps organization URL (e.g. https://dev.azure.com/mycompany) Personal Access Token: Your Azure DevOps PAT with Work Items (Read & Write) and Project and Team (Read) scopes."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/azure-devops",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "Organization URL*, Personal Access Token*",
+    "whatItDoes": "Azure DevOps is Microsoft's toolset for software teams to plan work, store code, and run build/release pipelines."
+  }
+}

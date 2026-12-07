@@ -1,0 +1,94 @@
+{
+  "api_base_url": "https://${connectionConfig.ionApiUrl}/${connectionConfig.tenant}",
+  "category": "other",
+  "code": "infor-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/infor-cc",
+  "is_enabled": true,
+  "name": "Infor (ION API, Resource Owner Grant)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.ionApiUrl}/${connectionConfig.tenant}",
+    "appModules": "Accounting & Finance; Operations & Orders",
+    "auth_mode": "TWO_STEP",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.ionApiUrl}/${connectionConfig.tenant}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Authorized App's Client ID.",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Authorized App's Client Secret.",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        },
+        {
+          "description": "Your Service Account's Access Key.",
+          "name": "saak",
+          "required": true,
+          "secret": false,
+          "title": "Service Account Access Key"
+        },
+        {
+          "description": "Your Service Account's Secret Key.",
+          "name": "sask",
+          "required": true,
+          "secret": false,
+          "title": "Service Account Secret Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.ssoUrl}/${connectionConfig.tenant}/as/token.oauth2",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/infor-cc.svg",
+    "iconSource": "mixed",
+    "loginType": "Two-step token exchange",
+    "nango": "infor-cc",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/infor-cc",
+    "setupInstructions": [
+      "Overview",
+      "To connect Infor in Nango using the Resource Owner Grant, you need to provide:",
+      "1. Client ID and Client Secret \u2014  Authorized App's OAuth credentials.",
+      "2. Service Account Access Key and Service Account Secret Key \u2014 credentials for a Service Account bound to that app.",
+      "3. Tenant, Authorization Server URL, and ION API Gateway URL \u2014  Infor OS tenant and its endpoints.",
+      "This guide walks you through finding all of these in  .ionapi credentials file.",
+      "Prerequisites",
+      "- You must have registered an Authorized App in Infor OS \u2014 see [how to register  own Infor OAuth app](/api-integrations/infor/how-to-register--own-infor-api-oauth-app). Use Type: Backend Service instead of Web \u2014 this flow doesn't use a redirect URI.",
+      "Step 1: Finding  credentials",
+      "When downloading  app's credentials, check the box to include a service account access key and secret key for the downloaded file (this option isn't needed for the standard [Infor (ION API)](/api-integrations/infor/connect) integration, but is required here). Open the downloaded .ionapi JSON file and find:",
+      "- ci \u2014  Client ID.",
+      "- cs \u2014  Client Secret.",
+      "- saak \u2014  Service Account Access Key.",
+      "- sask \u2014  Service Account Secret Key.",
+      "Step 2: Finding  tenant and URLs",
+      "In the same file, find:",
+      "- ti \u2014  Tenant (for example, ACME_PRD).",
+      "- pu \u2014  Authorization Server URL. Enter the hostname only, without https:// (for example, mingle-sso.inforcloudsuite.com).",
+      "- iu \u2014  ION API Gateway URL. Enter the hostname only, without https:// (for example, mingle-ionapi.inforcloudsuite.com).",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Infor.",
+      "2. Enter the Client ID, Client Secret, Service Account Access Key, Service Account Secret Key, Tenant, Authorization Server URL, and ION API Gateway URL in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Infor."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/infor-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Service Account Access Key, Service Account Secret Key, Tenant, Authorization Server URL, ION API Gateway URL",
+    "whatItDoes": "Infor is enterprise ERP software; ION API connects Infor apps."
+  }
+}

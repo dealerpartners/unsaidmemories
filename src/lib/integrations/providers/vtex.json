@@ -1,0 +1,252 @@
+{
+  "api_base_url": null,
+  "category": "commerce_channel",
+  "code": "vtex",
+  "docs_url": "https://nango.dev/docs/api-integrations/vtex",
+  "is_enabled": true,
+  "name": "VTEX",
+  "notes": {
+    "actionsCount": "17",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Unified commerce platform",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-vtex",
+    "apPiece": "vtex",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/vtex",
+    "apVersion": "0.3.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "authFields": [
+      {
+        "help": "{accountName}.{environment}.com",
+        "label": "Host Url"
+      },
+      {
+        "help": "VTEX App Key",
+        "label": "App Key"
+      },
+      {
+        "help": "VTEX App Token",
+        "label": "App Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create New Product; Update a Product; Create new Brand; Update Brand; Create New Sku; Create New Sku File",
+    "canDelete": "Delete Brand",
+    "canRead": "Get Product By ID; Get Brand List; Get Brand By ID; Get Category; Get SKU By Product ID; Get Client List; Get Client By ID; Get Order By ID; Get Orders List",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.accountName}.vtexcommercestable.com.br",
+      "connectionFields": [
+        {
+          "description": "Your VTEX store account name.",
+          "name": "accountName",
+          "required": true,
+          "secret": false,
+          "title": "Account Name"
+        },
+        {
+          "description": "Your VTEX application key.",
+          "name": "appKey",
+          "required": true,
+          "secret": true,
+          "title": "App Key"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The application token associated with your VTEX App Key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "App Token"
+        }
+      ],
+      "headers": {
+        "x-vtex-api-appkey": "${connectionConfig.appKey}",
+        "x-vtex-api-apptoken": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/vtex.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Find a product in your catalog by it's id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product By ID"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new product in your catalog",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Title*, Description*, Brand ID*, Category ID*, Link ID, Ref ID, Product ID, Is Visible, Short Description, Release Date, Key Words, Is Active, Tax Code, Metatag description, Show Without Stock, Score",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create New Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product in your catalog",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Name*, Title*, Description*, Brand ID*, Category ID*, DepartmentId*, Link ID, Ref ID, Brand Name, Is Visible, Short Description, Release Date, Key Words, Is Active, Tax Code, Metatag description, Show Without Stock, Score",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update a Product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find all Brands in your catalog",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Brand List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a Brand in your catalog by it's id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Brand ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Brand By ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new Brand to your catalog",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Site Title, Link ID, Brand ID, Text, Menu Home, Keywords, Active, Score",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create new Brand"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a Brand in your catalog",
+        "direction": "Your app -> service (writes)",
+        "fields": "Brand ID*, Name*, Site Title*, Link ID*, Text*, Menu Home*, Keywords*, Active*, Score*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Brand"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a Brand in your catalog by it's id",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Brand ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Delete Brand"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a Category in your catalog by it's id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Category ID",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Category"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Find a Sku in your catalog by a Product id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get SKU By Product ID"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new SKU to your catalog",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, SKU Name*, Package Height*, Package Length*, Package Width*, Package Weight (Kg)*, Is Active, Is Kit, Sku ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create New Sku"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new SKU File to your catalog",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sku ID*, Image Url*, Image Name*, Is Main Image*, Image Label, Image Name",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create New Sku File"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find all Clients",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Client List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a Client by Id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Client By ID"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Find a Order by Id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order By ID"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Find Orders",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From (Year)*, To (Year)*, From (Month), To (Month), From (Day), To (Day)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Orders List"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/vtex/connect",
+    "listPulls": "Brand List; Client List",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Product By ID; Brand By ID; Category; SKU By Product ID; Client By ID; Order By ID; Orders List",
+    "nango": "vtex",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Host Url**: The VTEX store host (e.g `{{accountName}}.{{environment}}.com`) **App Key** and **App Token**: To get your app key and app token, follow the steps below: 1. Go to your vtex account on **Account Settings** -> **Account** -> **Security** 2. Click on **Generate access key and secret** 4. Copy the access key as your **App Key** and the secret is your **App Token**. Host Url: {accountName}.{environment}.com App Key: VTEX App Key App Token: VTEX App Token"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/vtex",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Host Url*, App Key*, App Token*",
+    "whatItDoes": "VTEX is an enterprise commerce platform used by large retailers."
+  }
+}

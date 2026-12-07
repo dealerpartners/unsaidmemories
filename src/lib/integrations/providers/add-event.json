@@ -1,0 +1,149 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "add-event",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Add Event",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Operations",
+    "apDescription": "Create and manage calendars, events, and RSVPs with AddEvent \u2014 the add-to-calendar service.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-add-event",
+    "apPiece": "add-event",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/add-event",
+    "apVersion": "0.1.3",
+    "appModules": "Calendar",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Event; Update Event; Find or Create Event; Create RSVP Attendee; Create Dynamic Add to Calendar Links",
+    "canDelete": "Delete Event; Delete Calendar Subscriber",
+    "canRead": "Find Event",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Calendar Subscriber; New RSVP Attendee",
+    "icon": "https://cdn.activepieces.com/pieces/add-event.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new event on your AddEvent calendar.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Calendar, Start Date/Time*, End Date/Time, All-day Event, Timezone, Description, Location, Saved Location ID, Organizer Name, Organizer Email, Reminder (minutes before), Color, Show As, Recurrence Rule, Internal Name, Landing Page Template ID, Enable RSVP, RSVP Form ID, Custom Data",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an event on your AddEvent calendar. Only the fields you fill in are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event*, Title, Calendar, Start Date/Time, End Date/Time, All-day Event, Timezone, Description, Location, Saved Location ID, Organizer Name, Organizer Email, Reminder (minutes before), Color, Show As, Recurrence Rule, Internal Name, Landing Page Template ID, Enable RSVP, RSVP Form ID, Custom Data",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Update Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an event on your AddEvent calendar.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Event*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds events matching a search term. Returns up to 20 of the best matches.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*, Calendar, Earliest Start, Latest Start",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for an event by a term. If no match is found, creates a new event with the details below.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Search Term*, Title*, Calendar, Start Date/Time*, End Date/Time, All-day Event, Timezone, Description, Location, Saved Location ID, Organizer Name, Organizer Email, Reminder (minutes before), Color, Show As, Recurrence Rule, Internal Name, Landing Page Template ID, Enable RSVP, RSVP Form ID, Custom Data",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find or Create Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new RSVP attendee on your AddEvent event.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event*, Email*, Name*, Attending, Send Notification Emails, Additional Form Fields",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create RSVP Attendee"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Deletes a subscriber from your AddEvent calendar.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Calendar, Subscriber*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete Calendar Subscriber"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Creates an AddEvent event and returns its shareable \"Add to Calendar\" links. Opening a link lets recipients add the event to Apple, Google, Outlook, and other calendars. Each run produces a unique link, so links can be personalized per recipient.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Calendar, Title*, Start Date/Time*, End Date/Time, All-day Event, Timezone, Description, Location",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Dynamic Add to Calendar Links"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a new subscriber is added to your AddEvent calendar. Leave the calendar blank to watch all of them.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Calendar Subscriber"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new attendee RSVPs to your AddEvent event.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New RSVP Attendee"
+      }
+    ],
+    "keySource": "https://dashboard.addevent.com",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Event",
+    "setupInstructions": [
+      "**Authenticate with your AddEvent API key.** 1. Sign in to your AddEvent account at https://dashboard.addevent.com. 2. Open **Account \u2192 Settings** (https://dashboard.addevent.com/account/settings). 3. Copy your **API key** and paste it below. Note: API access requires a paid AddEvent plan \u2014 the free Hobby plan does not support the API."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "AddEvent provides \"add to calendar\" buttons, shared event calendars, and RSVP tracking for event organizers and marketers."
+  }
+}

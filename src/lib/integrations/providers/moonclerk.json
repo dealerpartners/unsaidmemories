@@ -1,0 +1,111 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "moonclerk",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Moonclerk",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Finance",
+    "apDescription": "MoonClerk is an easy-to-use payment form builder for Stripe.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-moonclerk",
+    "apPiece": "moonclerk",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/moonclerk",
+    "apVersion": "0.1.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR",
+    "authFields": [
+      {
+        "help": "Your Moonclerk API Key. You can find it in your Moonclerk account settings. (https://app.moonclerk.com/settings/api-key)",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Retrieve Plan",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Payment; New Plan; Payment Succeeds; Plan Ended; Plan Payment Failed",
+    "icon": "https://cdn.activepieces.com/pieces/moonclerk.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a customer plan from MoonClerk using the customer ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Retrieve Plan"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a payment is created in any state (failed, succeeded, etc).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new plan is created in MoonClerk",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Plan"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Succeeds"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a plan is canceled or when the set number periods have been exhausted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Plan Ended"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a payment related to a plan has failed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Plan Payment Failed"
+      }
+    ],
+    "keySource": "https://app.moonclerk.com/settings/api-key",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Plan",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Moonclerk API Key. You can find it in your Moonclerk account settings. (https://app.moonclerk.com/settings/api-key)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "MoonClerk builds recurring-payment forms on top of Stripe."
+  }
+}

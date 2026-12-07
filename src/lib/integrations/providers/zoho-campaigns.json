@@ -1,0 +1,188 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "zoho-campaigns",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Zoho Campaigns",
+  "notes": {
+    "actionsCount": "11",
+    "apAuthorizeUrl": "https://accounts.{location}/oauth/v2/auth",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Zoho Campaigns is an email marketing platform for managing mailing lists, sending campaigns, tracking engagement, and automating subscriber workflows.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-zoho-campaigns",
+    "apPiece": "zoho-campaigns",
+    "apScopes": "ZohoCampaigns.campaign.ALL ZohoCampaigns.contact.ALL",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/zoho-campaigns",
+    "apTokenUrl": "https://accounts.{location}/oauth/v2/token",
+    "apVersion": "0.3.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "The data center location of your Zoho Campaigns account",
+        "label": "Data Center"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Campaign; Clone Campaign; Send Campaign; Add/Update Contact; Add Tag to Contact; Remove Tag; Add Contact to Mailing List",
+    "canDelete": "Unsubscribe Contact",
+    "canRead": "Find Contact; Find Campaign",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Contact; Unsubscribe; New Campaign",
+    "howToGetClient": "One Zoho API Console client covers Zoho connectors. Add Client > Server-based Applications > homepage + redirect URI > Create; enable Multi-DC under Settings for users in other regions.",
+    "icon": "https://cdn.activepieces.com/pieces/zoho-campaigns.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new campaign with campaign name, subject, topic, sender name/address, and mailing list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Name*, From Email*, Subject*, Mailing Lists*, Content URL, Topic",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Clone an existing campaign, optionally renaming.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Campaign Name, Subject, From Name, From Email, Reply-To Email, Encoding Type",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Clone Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Send a campaign that has been created or cloned.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Send Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new contact or update an existing one. Confirmation email sent based on mailing list settings.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mailing List*, Contact Information*, Source, Topic",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add/Update Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Apply a tag to a contact by email. Creates the tag if it doesn't exist.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Tag*, Contact Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tag to Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a tag from a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Tag*, Contact Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a contact from a mailing list.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Mailing List*, Contact Information*, Topic",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add contacts to your mailing lists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mailing List*, Emails*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Mailing List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up an existing contact by email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Mailing List*, Contact Email*, Contact Status*, Sort Order*, From Index, Range",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Locate an existing campaign by campaign name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign Name*, Campaign Status, Sort Order, From Index, Range",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Campaign"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new contact is added to a selected mailing list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a contact is removed from a mailing list or unsubscribed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a new campaign is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Contact; Campaign",
+    "nango": "zoho",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/zoho/callback",
+    "registerPortal": "https://api-console.zoho.com/",
+    "setupInstructions": [
+      "The data center location of your Zoho Campaigns account",
+      "Connect your Zoho Campaigns account using OAuth2"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/zoho",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "3",
+    "userFields": "Data Center (user enters at connect)",
+    "whatItDoes": "Zoho Campaigns is Zoho's email-marketing tool."
+  }
+}

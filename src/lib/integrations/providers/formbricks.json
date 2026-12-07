@@ -1,0 +1,255 @@
+{
+  "api_base_url": "https://app.formbricks.com/api",
+  "category": "other",
+  "code": "formbricks",
+  "docs_url": "https://nango.dev/docs/api-integrations/formbricks",
+  "is_enabled": true,
+  "name": "Formbricks",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Open source Survey Platform",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-formbricks",
+    "apPiece": "formbricks",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/formbricks",
+    "apVersion": "0.4.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "**Create an API key:** 1. Log in to Formbricks. 2. Open **Organization Settings > API Keys**. 3. Click **Add API Key**, give it a label and grant **read & write** access to each workspace you want to automate. 4. Copy the key and paste it below. **App URL:** - Formbricks Cloud: \\`https://app.formbricks.com\\` - Self-hosted: the address you open Formbricks at, for example \\`https://surveys.example.com\\`. A trailing slash or \\`/api\\` is removed automatically.",
+        "label": "App URL"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Update Survey Status; Create Response; Update Response; Create or Update Contact; Create Contact Attribute Key",
+    "canDelete": "Delete Response; Delete Contact",
+    "canRead": "List Surveys; Get Survey; List Responses; Get Response; Find Contact; List Contact Attribute Keys; List Actions; Get Personal Survey Link",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.formbricks.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Formbricks API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/management/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Response Created; Response Updated; Response Finished",
+    "icon": "https://cdn.activepieces.com/pieces/formbricks.png",
+    "integrationPoints": [
+      {
+        "dataType": "Form / survey response",
+        "description": "Lists the surveys in a workspace, optionally only those with a given status. Scans up to 1,000 surveys; \"More Available\" is true when the list may be incomplete.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace, Status, Limit",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Surveys"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Gets a survey with its questions and their IDs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace, Survey*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Survey"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Pauses, resumes or completes a survey.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace, Survey*, New Status*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Update Survey Status"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Lists survey responses, newest first, with optional survey and date filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace, Survey, From, To, Limit, Skip",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Responses"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Gets a single survey response by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Response ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Response"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Adds a response to a survey, for example to import answers collected elsewhere.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace, Survey*, Answers*, Finished, Contact ID",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Create Response"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Changes answers on a response or marks it finished.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Response ID*, Answers, Finished",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Update Response"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Permanently deletes a survey response.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Response ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Delete Response"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a contact, or updates the contact with the same email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Email*, User ID, First Name, Last Name, Other Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds a contact by email or user ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Email, User ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a contact and its attributes.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists the contact attributes (email, user ID and custom ones) defined in Formbricks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Contact Attribute Keys"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a custom contact attribute, such as plan or company.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Key*, Display Name, Description",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact Attribute Key"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the user actions (action classes) that can trigger in-app surveys.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace ID",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Actions"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Generates a survey link tied to one contact, so the response is linked to them.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace, Survey*, Contact ID*, Expires After (days)",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Personal Survey Link"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when someone starts answering a survey (a new response is created).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Response Created"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when an existing response gets new or changed answers.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Response Updated"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when a respondent completes a survey.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Response Finished"
+      }
+    ],
+    "keySource": "https://app.formbricks.com",
+    "listPulls": "Surveys; Responses; Contact Attribute Keys; Actions",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Survey; Response; Contact; Personal Survey Link",
+    "nango": "formbricks",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Create an API key:** 1. Log in to Formbricks. 2. Open **Organization Settings > API Keys**. 3. Click **Add API Key**, give it a label and grant **read & write** access to each workspace you want to automate. 4. Copy the key and paste it below. **App URL:** - Formbricks Cloud: `https://app.formbricks.com` - Self-hosted: the address you open Formbricks at, for example `https://surveys.example.com`. A trailing slash or `/api` is removed automatically. App URL: API Key:"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/formbricks",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "App URL*, API Key*",
+    "whatItDoes": "Formbricks is an open-source survey platform for in-app and website surveys."
+  }
+}

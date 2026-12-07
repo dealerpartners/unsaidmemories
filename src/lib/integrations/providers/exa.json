@@ -1,0 +1,167 @@
+{
+  "api_base_url": "https://api.exa.ai",
+  "category": "other",
+  "code": "exa",
+  "docs_url": "https://nango.dev/docs/integrations/all/exa",
+  "is_enabled": true,
+  "name": "Exa",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Data",
+    "apDescription": "AI-powered search and content extraction from the web.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-exa",
+    "apPiece": "exa",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/exa",
+    "apVersion": "0.3.1",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Start Agent Run",
+    "canDelete": "Cancel Agent Run",
+    "canRead": "Get Contents; Ask AI; Perform Search; Find Similar Links; Get Agent Run; List Agent Runs",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.exa.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Exa account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Search Monitor Results",
+    "icon": "https://cdn.activepieces.com/pieces/exa.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve clean HTML content from specified URLs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URLs*, Return Full Text, Livecrawl Option, Livecrawl Timeout (ms), Number of Subpages, Subpage Target, Include Highlights, Summary Question, Max Content Age (hours), Links per Page",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Contents"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Provides direct answers to queries by summarizing results.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Include Text Content, Model*, Instructions, User Country",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask AI"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search the web using semantic or keyword-based search.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Search Type, Category, Number of Results, Include Domains, Exclude Domains, Start Crawl Date, End Crawl Date, Start Published Date, End Published Date, Include Text, Exclude Text, Max Text Characters, Include Highlights, Max Content Age (hours), User Country, Filter Unsafe Content",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Perform Search"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find pages similar to a given URL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Number of Results, Include Domains, Exclude Domains, Start Crawl Date (ISO), End Crawl Date (ISO), Start Published Date (ISO), End Published Date (ISO), Include Text, Exclude Text",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Find Similar Links"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Starts an Exa Agent run for deep research, list building or structured extraction. The run works in the background; use Get Agent Run to read the result.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Effort, Instructions, Output Schema, Max Cost (USD), Previous Run ID, Metadata",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Start Agent Run"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Gets the status and result of an Exa Agent run. Use it after Start Agent Run, for example behind a Delay step.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Run ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Agent Run"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Lists your team's Exa Agent runs, newest first, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Cursor",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Agent Runs"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Cancels a queued or running Exa Agent run right away. The run returns no results, and usage so far is still billed.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Run ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Cancel Agent Run"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs a search on a schedule and triggers with the new results Exa found since the last run.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Search Monitor Results"
+      }
+    ],
+    "keySource": "https://dashboard.exa.ai/api-keys",
+    "listPulls": "Contents; Agent Runs",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Ask AI; Similar Links; Agent Run",
+    "nango": "exa",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Perform Search",
+    "setupInstructions": [
+      "Obtain your API key from [Dashboard Setting](https://dashboard.exa.ai/api-keys)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/exa",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Exa is an AI-powered web search engine that returns clean page content for AI apps."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "polydoc",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Polydoc",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Documents & Files",
+    "apDescription": "Convert HTML or a URL to PDF, capture screenshots, and generate EU e-invoices (Factur-X / ZUGFeRD).",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-polydoc",
+    "apPiece": "polydoc",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/polydoc",
+    "apVersion": "0.1.3",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": "Your PolyDoc API key from dashboard.polydoc.tech.",
+        "label": "API Key"
+      },
+      {
+        "help": "Use sandbox quota (watermarked output).",
+        "label": "Sandbox"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Convert to PDF; Capture Screenshot; Generate E-Invoice",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/polydoc.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Convert HTML, a URL, or a saved template to a PDF.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source Type*, Source*, Template Data, Page Format, Landscape, Print Background, Scale, Page Ranges, Outline (Bookmarks), Tagged (Accessible), Margin Top, Margin Right, Margin Bottom, Margin Left, Delivery*, Presigned URL, Webhook URL, Webhook Options, Filename, Tag, Timeout (ms), Advanced (JSON)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert to PDF"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Capture a screenshot of a URL, inline HTML, or a saved template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source Type*, Source*, Template Data, Image Type, Full Page, Quality, Viewport Width, Viewport Height, Device Pixel Ratio, Output, Delivery*, Presigned URL, Webhook URL, Webhook Options, Filename, Tag, Timeout (ms), Advanced (JSON)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Capture Screenshot"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a hybrid e-invoice PDF (Factur-X / ZUGFeRD, EN 16931) from a visual layout plus structured invoice data.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source Type*, Source*, Template Data, Standard*, Profile*, Invoice Data*, Verify, Delivery*, Presigned URL, Webhook URL, Webhook Options, Filename, Tag, Timeout (ms), Advanced (JSON)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate E-Invoice"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Get an API key from the PolyDoc dashboard (dashboard.polydoc.tech, API Keys). It is sent as Authorization: Bearer <key>. Turn on **Sandbox** to test against sandbox quota (output is watermarked). Leave it off for production conversions. API Key: Your PolyDoc API key from dashboard.polydoc.tech. Sandbox: Use sandbox quota (watermarked output)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key*, Sandbox",
+    "whatItDoes": "PolyDoc converts HTML to PDF and generates EU e-invoices."
+  }
+}

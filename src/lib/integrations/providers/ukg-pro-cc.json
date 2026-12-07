@@ -1,0 +1,83 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "payroll",
+  "code": "ukg-pro-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/ukg-pro-cc",
+  "is_enabled": true,
+  "name": "UKG Pro HCM (Client Credentials)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Workspace > Staff; Accounting & Finance",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Unique identifier of the identity client provided by UKG customer support.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Client secret associated with the client ID provided by UKG customer support.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.identityServer}/signin/oauth2/t/${connectionConfig.tenantId}/access_token",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "loginType": "Client credentials",
+    "nango": "ukg-pro-cc",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/ukg-pro-cc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with UKG Pro (Client Credentials), you will need:",
+      "1. Client ID \u2013 Unique identifier of the identity client provided by UKG customer support.",
+      "2. Client Secret \u2013 Client secret associated with the client ID, provided by UKG customer support.",
+      "3. Identity Server \u2013 Identity server for  tenant (e.g. signin.ukg.net, signin.ultipro.com), provided by UKG customer support.",
+      "4. Tenant \u2013 The tenant value from  UKG Pro Recruiting URL.",
+      "5. Recruiting Application Domain \u2013 The recruiting application domain (hostname) from  UKG Pro Recruiting URL.",
+      "This guide walks you through obtaining these values.",
+      "Prerequisites",
+      "-  organization must be registered with UKG.",
+      "Instructions",
+      "Step 1: Getting the credentials from UKG support",
+      "The UKG Identity team registers  integration with UKG Pro Recruiting via an offline process. You need the following provided by UKG customer support:",
+      "- Client ID \u2013 Unique identifier of the identity client.",
+      "- Client Secret \u2013 Secret associated with the client ID.",
+      "- Identity Server \u2013 Identity server for  tenant (e.g. signin.ukg.net, signin.ultipro.com).",
+      "Request this authentication information from UKG customer support before setting up the connection.",
+      "Step 2: Identify tenant and recruiting application domain",
+      "Log in to  UKG Pro Recruiting account and check the URL in the browser address bar. You can identify:",
+      "- Recruiting Application Domain \u2013 The hostname of the Recruiting application (e.g. recruiting.example.ultipro.com).",
+      "- Tenant \u2013 The tenant value is the segment that follows the first slash after the domain name in the URL.",
+      "Example: for a URL like https://recruiting.example.ultipro.com/UO32145HGOGOG/some-path, the Recruiting Application Domain is recruiting.example.ultipro.com and the tenant is UO32145HGOGOG.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Client ID, Client Secret, Identity Server, Tenant, and Recruiting Application Domain:",
+      "1. Open the form where you need to connect UKG Pro (Client Credentials).",
+      "2. Enter Identity Server (e.g. signin.ukg.net), Tenant, and Recruiting Application Domain in their respective fields.",
+      "3. Enter Client ID and Client Secret in their respective fields.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to UKG Pro HCM (Client Credentials)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/ukg-pro-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Identity Server, Tenant, Recruiting Application Domain",
+    "whatItDoes": "UKG Pro HCM is HR and payroll software."
+  }
+}

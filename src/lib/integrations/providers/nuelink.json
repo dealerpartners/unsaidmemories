@@ -1,0 +1,122 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "nuelink",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Nuelink",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Social media scheduling: create, schedule, edit and track posts across your Nuelink brands and collections.",
+    "apLoginType": "CUSTOM_AUTH OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-nuelink",
+    "apPiece": "nuelink",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/nuelink",
+    "apVersion": "0.2.3",
+    "appModules": "Files / My library; Marketing & Social",
+    "authFields": [
+      {
+        "help": "Works only with **Create Post**, which adds posts to the one collection chosen when the token was made. For every other action, add an **API Key** connection instead. To get an automation token: 1. Sign in to Nuelink and open **Automations**. 2. Create a new automation for **Activepieces** and pick the collection the posts should go to. 3. Copy the token Nuelink shows and paste it here.",
+        "label": "Automation Token (legacy)"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Post in Collection; Update Post; Upload Media; Create Post",
+    "canDelete": "Delete Post",
+    "canRead": "List Posts; List Published Posts",
+    "capability": "Marketing & Social",
+    "customApiCall": "No",
+    "eventsPolled": "New Published Post",
+    "icon": "https://cdn.activepieces.com/pieces/nuelink.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Creates a post in a Nuelink collection as a draft, in the queue, at a scheduled time or right away. It goes to every channel in the collection.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Brand*, Collection*, Publish Mode*, Scheduled Time, Caption*, Title, Media, Alt Text, Link, Post as Story, Split Long Text into a Thread, First Comment, First Comment Delay (seconds), Instagram: Share Reel to Feed, Instagram: Collaborator, TikTok: Add Music Automatically, YouTube: Tags",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post in Collection"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Changes the caption of a post that is not published yet, turns it back into a draft, reschedules it or moves it in the queue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Brand*, Post ID*, New Caption, New Publish Mode, Scheduled Time, Queue Position",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Permanently deletes a post from Nuelink. Anything already published on a social network stays there. Needs \"Allow AI to perform sensitive actions\" turned on in Nuelink Settings \u2192 API.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Brand*, Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Lists a brand's drafts, queued, scheduled and published posts, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Brand*, Collection, Show, Post Type, Created From, Created To, Sort By, Sort Order, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Posts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Lists what Nuelink sent to each channel, with the delivery status, the link to the post and its engagement counts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Brand*, Delivery Status, Collection, Channel, Post ID, Search Text, Published From, Published To, Sort By, Sort Order, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Published Posts"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads an image, video or PDF to the brand's Nuelink media library and returns its media ID for Create Post in Collection.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Brand*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Media"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a post to the collection linked to your Nuelink automation token. Needs an Automation Token connection; with an API key, use Create Post in Collection.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Caption*, Media, Title, Alt Text, Share Instagram Reel to Feed, Treat videos as short-form vertical videos",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fires when Nuelink publishes a post to a channel (or fails to, if you choose Failed). Runs once per channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Published Post"
+      }
+    ],
+    "listPulls": "Posts; Published Posts",
+    "loginType": "Custom credentials or API key",
+    "loginTypes": [
+      "Custom credentials",
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Works only with **Create Post**, which adds posts to the one collection chosen when the token was made. For every other action, add an **API Key** connection instead. To get an automation token: 1. Sign in to Nuelink and open **Automations**. 2. Create a new automation for **Activepieces** and pick the collection the posts should go to. 3. Copy the token Nuelink shows and paste it here. Works with every Nuelink action: choose the brand and collection, schedule, edit, delete and track posts. To get an API key: 1. Sign in to Nuelink and open **Settings \u2192 API**. 2. Click **Generate API key**, choose how long it stays valid (up to 1 year) and copy it. Nuelink shows it only once. 3. Paste it below. The key acts as your Nuelink user and sees the same brands you do. To use **Delete Post**, also turn on **Allow AI to perform sensitive actions** on the same page. API Key: The key from Nuelink Settings \u2192 API."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Automation Token (legacy), API Key*",
+    "whatItDoes": "Nuelink schedules and tracks social media posts."
+  }
+}

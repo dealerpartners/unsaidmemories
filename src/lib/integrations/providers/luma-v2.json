@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://public-api.luma.com",
+  "category": "other",
+  "code": "luma-v2",
+  "docs_url": "https://nango.dev/docs/api-integrations/luma-v2",
+  "is_enabled": true,
+  "name": "Luma (v2)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://public-api.luma.com",
+    "appModules": "Calendar; Marketing & Social",
+    "auth_mode": "API_KEY",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://public-api.luma.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Luma account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-luma-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/users/get-self",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/luma-v2.png",
+    "iconSource": "mixed",
+    "keySource": "https://luma.com/calendar/manage/api-keys",
+    "loginType": "API key",
+    "nango": "luma-v2",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/luma-v2",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Luma, you will need:",
+      "1. API Key - A key that grants full access to the Luma calendar it was created on.",
+      "This guide will walk you through creating  API Key within Luma.",
+      "Prerequisites:",
+      "- You must have a Luma account with a Luma Plus subscription. The Luma API is only available on Luma Plus.",
+      "Instructions:",
+      "Step 1: Creating  API Key",
+      "1. Go to luma.com/calendar/manage/api-keys (https://luma.com/calendar/manage/api-keys) and select the calendar you want a key for",
+      "2. Generate an API key",
+      "3. Store it securely",
+      "API keys are scoped to a single calendar. Each calendar you want to manage via the API needs its own key.",
+      "Be careful with this API key since it grants full access to the calendar it's scoped to.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Luma.",
+      "2. Enter  API Key in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Luma."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/luma-v2/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Luma creates event pages and manages registrations."
+  }
+}

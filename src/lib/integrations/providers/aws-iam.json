@@ -1,0 +1,113 @@
+{
+  "api_base_url": "https://iam.amazonaws.com",
+  "category": "other",
+  "code": "aws-iam",
+  "docs_url": "https://nango.dev/docs/api-integrations/aws-iam",
+  "is_enabled": true,
+  "name": "AWS IAM",
+  "notes": {
+    "actionsCount": 2,
+    "apiBaseUrl": "https://iam.amazonaws.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "BASIC",
+    "canCreate": "Teammate / role",
+    "canDelete": "Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://iam.amazonaws.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Access Key ID",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "AWS Access Key ID"
+        },
+        {
+          "description": "Your Secret Access Key",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "AWS Secret Access Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${awsSigV4(${credentials.username}, ${credentials.password}, us-east-1, iam)}",
+        "x-amz-date": "${now:YYYYMMDDTHHmmss[Z]}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "users",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/aws-iam.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of users from AWS IAM",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a user in AWS IAM.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete an existing user in AWS IAM. When you delete a user, you must delete the items attached to the user manually, or the deletion fails.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "aws-iam",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/aws-iam",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with AWS IAM, you will need:",
+      "1. Access Key ID - This is a unique identifier that specifies the IAM user or role making the request.",
+      "2. Secret Access Key - This is a confidential key that acts as a password used to sign API requests made to AWS IAM services.",
+      "This guide will walk you through finding the API Key within AWS IAM.",
+      "Prerequisites:",
+      "- You must have a registered account with AWS.",
+      "Instructions:",
+      "Step 1: Finding  pair keys",
+      "1. Log in to  AWS IAM console.",
+      "2. In the navigation bar on the upper right, select  user name, and then select Security credentials.",
+      "3. In the Access keys section, click Create access key. If you already have two access keys, this button is deactivated and you must delete an access key before you can create a new one.",
+      "4. On the Access key best practices & alternatives page, choose  use case to learn about additional options which can help you avoid creating a long-term access key. If you determine that  use case still requires an access key, click Other and then click Next.",
+      "5. Once you are done, a pair of both Access and Secret Access keys will be generated.",
+      "Step 2: Finding  region host",
+      "1. You can obtain this directly from the web address bar.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have these keys and the region:",
+      "1. Open the form where you need to authenticate with AWS IAM.",
+      "2. Enter the Access Key ID, Secret Access Key, and Region in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to AWS IAM."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/aws-iam/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "AWS Access Key ID, AWS Secret Access Key, Region",
+    "whatItDoes": "AWS IAM manages users, roles and permissions in Amazon Web Services."
+  }
+}

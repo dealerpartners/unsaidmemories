@@ -1,0 +1,84 @@
+{
+  "api_base_url": "https://api.ro.am/scim",
+  "category": "other",
+  "code": "roam-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/roam-scim",
+  "is_enabled": true,
+  "name": "Roam (SCIM API)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.ro.am/scim",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.ro.am/scim",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The SCIM API token generated from your Roam organization settings.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "SCIM API Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/roam-scim.png",
+    "iconSource": "mixed",
+    "keySource": "https://ro.am/r/",
+    "loginType": "API key",
+    "nango": "roam-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/roam-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Roam SCIM, you need one key piece of information:",
+      "1. SCIM API Token - A token generated from  Roam organization settings to authenticate SCIM requests.",
+      "This guide will walk you through the steps to generate and use this token to connect  Roam account.",
+      "---",
+      "Prerequisites:",
+      "- You must have an Roam account.",
+      "- You must have a verified domain for  organization.",
+      "- The logged-in user must have the necessary admin privileges to generate the SCIM API token.",
+      "---",
+      "Step 1: Finding  SCIM API Key (token)",
+      "1. Log into  Roam account (https://ro.am/r/)",
+      "2. Go to Settings > Roam Administration",
+      "3. Click on Technical Setup in the left sidebar",
+      "4. In the Automatic User Provisioning (SCIM) section, select Enable SCIM.",
+      "5. The SCIM configuration will be shown, click on Reveal API Key > Copy to copy the generated Bearer token to  clipboard.",
+      "Copy and store  API Token securely.",
+      "---",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  SCIM API Token:",
+      "1. Open the form where you need to authenticate with Roam SCIM.",
+      "2. Enter  SCIM API Token in its designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Roam SCIM."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/roam-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "SCIM API Token",
+    "whatItDoes": "Roam is a virtual office for remote teams; SCIM provisions users."
+  }
+}

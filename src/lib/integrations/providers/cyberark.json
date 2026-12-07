@@ -1,0 +1,211 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "cyberark",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Cyberark",
+  "notes": {
+    "actionsCount": "17",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Manage users, groups, and access controls in CyberArk Privileged Access Management",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-cyberark",
+    "apPiece": "cyberark",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cyberark",
+    "apVersion": "0.1.8",
+    "appModules": "Accounting & Finance > Bank transactions / Journal entries; CRM & Contacts > Parties (data check); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "CyberArk PVWA Authentication",
+        "label": "PVWA Server URL"
+      },
+      {
+        "help": "The PVWA server URL (e.g., https://pvwa-server)",
+        "label": "Username"
+      },
+      {
+        "help": "CyberArk username",
+        "label": "Password"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create User; Update User; Activate User; Enable User; Add Member to Group; Change Credentials in the Vault; Verify Credentials in Bulk; Change Credentials Immediately in Bulk; Set Next Password in Bulk; Change Credentials in the Vault in Bulk; Reconcile Credentials in Bulk",
+    "canDelete": "Delete User; Disable User; Remove Member from Group",
+    "canRead": "Find User; Get Password Value; Retrieve Private SSH Key",
+    "capability": "Technical & Automation",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/cyberark.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a new user in the CyberArk Vault",
+        "direction": "Your app -> service (writes)",
+        "fields": "Username*, User Type, Initial Password, Authentication Method, Allowed Authentication Methods, Location, Enable User, Change Password on Next Logon, Password Never Expires, Description, Vault Authorization, First Name, Middle Name, Last Name, Home Email, Business Email, Home Phone, Business Phone, Cellular Phone, Fax Number, Pager Number, Expiry Date, Unauthorized Interfaces, Work Street, Work City, Work State, Work ZIP, Work Country, Home Street, Home City, Home State, Home ZIP, Home Country, Title, Organization, Department, Profession, Home Page, Other Email",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Updates an existing Vault user (except Master and Batch built-in users)",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Username*, User Type, Enable User, Change Password on Next Logon, Password Never Expires, Suspended, Expiry Date, Activity Log Retention Days, Authentication Method, Allowed Authentication Methods, Unauthorized Interfaces, Location, Distinguished Name, Password, Description, Vault Authorization, First Name, Middle Name, Last Name, Title, Organization, Department, Profession, Street, City, State, ZIP Code, Country, Work Street, Work City, Work State, Work ZIP, Work Country, Home Page, Home Email, Business Email, Other Email, Home Phone, Business Phone, Cellular Phone, Fax Number, Pager Number, Login From Hour, Login To Hour",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a specific user in the Vault (requires Add/Update Users authorization)",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User*, Confirm Deletion*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Activates an existing user who was suspended after entering incorrect credentials multiple times",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Activate User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Enables a specific user in the Vault",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Enable User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Disables a specific user in the Vault",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Disable User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Returns a list of existing users in the Vault based on filter criteria (requires Audit users permissions)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter, Search, Sort, Extended Details, Page Offset, Page Size, Component User Only, User Type",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Adds a user as a member to an existing Vault group (requires Add/Update users permissions)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group*, Member*, Member Type*, Domain Name",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Member to Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Removes a specific user from a user group in the Vault",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group*, Member*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove Member from Group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the password or SSH key of an existing account identified by its Account ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*, Reason, Ticketing System Name, Ticket ID, Version, Action Type, Is Use, Machine",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Password Value"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a private SSH key file from an existing account identified by its Account ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*, Reason, Ticketing System Name, Ticket ID, Version, Action Type, Is Use, Machine",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Retrieve Private SSH Key"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sets account credentials and changes them in the Vault. This will not affect credentials on the target device.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, New Credentials*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Change Credentials in the Vault"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Marks multiple accounts for verification by the CPM",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account IDs*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Verify Credentials in Bulk"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Marks multiple accounts for an immediate credentials change by the CPM to a new random value",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account IDs*, Change Entire Group",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Change Credentials Immediately in Bulk"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sets multiple accounts' credentials to use for the next CPM change",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bulk Items*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Set Next Password in Bulk"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sets credentials for multiple accounts and changes them in the Vault. This does not affect credentials on the target device.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bulk Items*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Change Credentials in the Vault in Bulk"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Marks multiple accounts for automatic reconciliation by the CPM",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account IDs*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Reconcile Credentials in Bulk"
+      }
+    ],
+    "keySource": "https://pvwa-server",
+    "listPulls": "User",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Password Value; Private SSH Key",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "CyberArk PVWA Authentication PVWA Server URL: The PVWA server URL (e.g., https://pvwa-server) Username: CyberArk username Password: CyberArk password"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "PVWA Server URL*, Username*, Password*",
+    "whatItDoes": "CyberArk is enterprise security software for managing privileged accounts and access."
+  }
+}

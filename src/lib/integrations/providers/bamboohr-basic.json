@@ -1,0 +1,676 @@
+{
+  "api_base_url": "https://api.bamboohr.com/api/gateway.php/${connectionConfig.subdomain}",
+  "category": "payroll",
+  "code": "bamboohr-basic",
+  "docs_url": "https://nango.dev/docs/integrations/all/bamboohr-basic",
+  "is_enabled": true,
+  "name": "BambooHR (Basic Auth)",
+  "notes": {
+    "actionsCount": 50,
+    "activepiecesMatch": "BambooHR",
+    "apiBaseUrl": "https://api.bamboohr.com/api/gateway.php/${connectionConfig.subdomain}",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "BASIC",
+    "canCreate": "Employee / candidate / time; Invoice / payment / subscription",
+    "canDelete": "Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Shipment / tracking",
+    "canRead": "Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Record native to this service; Report / metric; Shipment / tracking; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.bamboohr.com/api/gateway.php/${connectionConfig.subdomain}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your BambooHR account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API key"
+        },
+        {
+          "description": "Password",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/meta/fields",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "unified-employees; applicants; company-files; departments; employee-files; employee-table-rows; employees; goals; job-openings; locations; time-off-requests; time-off-types; time-tracking; training-records; users",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/bamboohr-basic.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches employees from BambooHR and maps them to the standard HRIS employee model.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "unified-employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a new candidate application for a job opening in the BambooHR ATS.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-applicant"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a performance goal for an employee in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-employee-goal"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create an employee table row in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-employee-table-row"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a training record for an employee in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-employee-training"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create an employee in BambooHR",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-employee"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a time off request in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-time-off-request"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a webhook subscription in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a company file in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-company-file"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a file from an employee record in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-employee-file"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a performance goal from an employee record in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-employee-goal"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete or archive an employee table row in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-employee-table-row"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a training record from an employee in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-employee-training"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete or archive an employee in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-employee"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete or archive a time off request in BambooHR by canceling it.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-time-off-request"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Delete a time tracking entry for an employee in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "delete-time-tracking-entry"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete a webhook subscription in BambooHR.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single applicant from the BambooHR ATS.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-applicant"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single company file from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company-file"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Run a BambooHR custom company report.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company-report"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single file from an employee record in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-employee-file"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single employee table row from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-employee-table-row"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single employee from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-employee"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Run a saved BambooHR report by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-saved-report"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve the time off balance for an employee in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-time-off-balance"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single time off request from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-time-off-request"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single BambooHR user account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List applicants from the BambooHR ATS.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-applicants"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List company files from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-company-files"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List departments configured in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-departments"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List available fields for a BambooHR v2 dataset (e.g. \"employee\"). Use this to discover valid field names before configuring the employees sync.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-dataset-fields"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List available BambooHR employee fields.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employee-fields"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List files attached to an employee record in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employee-files"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List performance goals for an employee in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employee-goals"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List employee table rows from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employee-table-rows"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List training records for an employee in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employee-training"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List employees from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List job openings from the BambooHR ATS.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-job-openings"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List job titles configured in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-job-titles"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List office locations configured in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-locations"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List time off requests from BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-time-off-requests"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List time off types configured in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-time-off-types"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "List time tracking entries for an employee in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "list-time-tracking-entries"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List training types configured in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-training-types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List BambooHR user accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List webhook subscriptions in BambooHR.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update a performance goal for an employee in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-employee-goal"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update an employee table row in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-employee-table-row"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update a training record for an employee in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-employee-training"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update an employee in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-employee"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Approve, deny, or cancel a time off request in BambooHR.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-time-off-request-status"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync applicants from the BambooHR ATS.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "applicants"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync company files from BambooHR",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "company-files"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync department list values from BambooHR",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "departments"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync employee file metadata from BambooHR.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employee-files"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync employee table rows from BambooHR.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employee-table-rows"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync employees from BambooHR using the v2 datasets API with incremental updates via lastChanged.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync employee performance goals from BambooHR",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "goals"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync job openings from the BambooHR ATS.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "job-openings"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync office location list values from BambooHR.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "locations"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync time off requests from BambooHR",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "time-off-requests"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync time off types configured in BambooHR.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "time-off-types"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Sync time tracking entries from BambooHR",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "time-tracking"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync employee training records from BambooHR.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "training-records"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync BambooHR user accounts.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "bamboohr-basic",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/bamboohr-basic",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with BambooHR (Basic Auth), you will need:",
+      "1. Subdomain - The subdomain used to access  BambooHR account.",
+      "2. API Key - A key that grants Nango permission to interact with BambooHR APIs resources and services.",
+      "This guide will walk you through generating or finding both the API Key and subdomain within BambooHR.",
+      "Prerequisites:",
+      "- You must have a registered account with BambooHR.",
+      "- Sufficient permission to view the API Keys.",
+      "Instructions:",
+      "Step 1: Finding  subdomain",
+      "1. Log in to  BambooHR account.",
+      "2. Check the URL in  browser\u2019s address bar.  Subdomain is the text that appears after https:// and before .bamboohr.com.",
+      "- For example, if the URL is https://nango.bamboohr.com/home,  Subdomain is nango.",
+      "Step 2: Finding  API Key",
+      "1. Log in to  BambooHR account and click on My Account in the bottom-left corner.",
+      "2. From the menu that appears, select API Keys to view existing keys or add new ones.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have the Subdomain and API Key:",
+      "1. Open the form where you need to authenticate with BambooHR (Basic Auth).",
+      "2. Enter  Subdomain and API Key in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to BambooHR (Basic Auth)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/bamboohr-basic/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 15,
+    "userFields": "API key, BambooHR Domain",
+    "whatItDoes": "BambooHR is HR software for employee records, time off and onboarding."
+  }
+}

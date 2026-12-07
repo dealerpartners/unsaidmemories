@@ -1,0 +1,160 @@
+{
+  "api_base_url": "https://openrouter.ai",
+  "category": "other",
+  "code": "open-router",
+  "docs_url": "https://nango.dev/docs/api-integrations/openrouter",
+  "is_enabled": true,
+  "name": "OpenRouter",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "AI & Media",
+    "apDescription": "Use any AI model to generate code, text, or images via OpenRouter.ai.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-open-router",
+    "apPiece": "open-router",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/open-router",
+    "apVersion": "0.4.1",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Ask LLM; List Models; List Embedding Models; List My Available Models; List Providers for a Model; List Providers; Get Credits; Get API Key Usage",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://openrouter.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your OpenRouter account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v1/key",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/open-router.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send a prompt to any model on OpenRouter and get the reply.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Prompt*, Temperature, Maximum Tokens, Top P",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask LLM"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the models available through OpenRouter, with pricing and context limits.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Category",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Models"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Lists the embedding models available through OpenRouter.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Embedding Models"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the models your account can actually use once your provider preferences, privacy settings, and guardrails are applied.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List My Available Models"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists every provider serving a specific model, with the pricing and uptime each one offers.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Providers for a Model"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the upstream AI model providers routed through OpenRouter.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Providers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets this account's current API credit balance and total usage.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Credits"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets usage, spend limit, and rate-limit info for your connected API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get API Key Usage"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://openrouter.ai/keys",
+    "listPulls": "Models; Embedding Models; My Available Models; Providers for a Model; Providers; Credits",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Ask LLM; API Key Usage",
+    "nango": "openrouter",
+    "nangoAuthMode": "API_KEY",
+    "onKeysList": "Yes - Section C (AI keys)",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "1. Open [openrouter.ai/keys](https://openrouter.ai/keys) and sign in. 2. Click **Create Key**, name it and copy the key. 3. Paste it here. It starts with `sk-or-`."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/openrouter",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "OpenRouter is a single gateway to hundreds of AI models from many providers."
+  }
+}

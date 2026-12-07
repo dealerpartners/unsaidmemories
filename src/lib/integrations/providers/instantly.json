@@ -1,0 +1,860 @@
+{
+  "api_base_url": "https://api.instantly.ai/api",
+  "category": "commerce_channel",
+  "code": "instantly",
+  "docs_url": "https://nango.dev/docs/integrations/all/instantly",
+  "is_enabled": true,
+  "name": "Instantly",
+  "notes": {
+    "actionsCount": 77,
+    "apiBaseUrl": "https://api.instantly.ai/api",
+    "appModules": "Mailboxes; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "canCreate": "Campaign / audience / subscriber; Contact / company / deal; Email; Record native to this service; Shipment / tracking",
+    "canDelete": "Campaign / audience / subscriber; Contact / company / deal; Email; Record native to this service",
+    "canRead": "Campaign / audience / subscriber; Contact / company / deal; Email; Employee / candidate / time; Record native to this service; Report / metric; Shipment / tracking",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.instantly.ai/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Instantly account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "account-analytics; accounts; background-jobs; campaign-analytics; campaigns; custom-tags; emails; lead-lists; leads; webhooks",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/instantly.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Activate or resume a campaign",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "activate-campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add custom variable names to a campaign",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "add-campaign-variables"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add leads in bulk to a campaign",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "add-leads"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Bulk assign leads to organization users.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "bulk-assign-leads"
+      },
+      {
+        "dataType": "Email",
+        "description": "Count unread emails.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "count-unread-emails"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an email account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-account"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new campaign by cloning an existing campaign's structure.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-campaign-from-export"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create an Instantly campaign.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a custom tag.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-custom-tag"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a lead list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-lead-list"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a single lead.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete an email account.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-account"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a campaign",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a custom tag.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-custom-tag"
+      },
+      {
+        "dataType": "Email",
+        "description": "Delete an email.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a lead list.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-lead-list"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a lead by ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete leads in bulk.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-leads-bulk"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a webhook",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Disable warmup for accounts.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "disable-account-warmup"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Duplicate a campaign",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "duplicate-campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Enable warmup for accounts.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "enable-account-warmup"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Export a campaign to JSON metadata",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "export-campaign"
+      },
+      {
+        "dataType": "Email",
+        "description": "Forward an email",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "forward-email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve an email account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a background job.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-background-job"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get campaign analytics overview.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-campaign-analytics-overview"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get campaign analytics",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-campaign-analytics"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get campaign sending status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-campaign-sending-status"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get per-step analytics for a campaign.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-campaign-steps-analytics"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a campaign by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a custom tag.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-custom-tag"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Get custom tracking domain status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "get-custom-tracking-domain-status"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get daily account analytics showing the number of emails sent per day for each email account. Useful for tracking daily sending activity across  accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-daily-account-analytics"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get daily campaign analytics.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-daily-campaign-analytics"
+      },
+      {
+        "dataType": "Email",
+        "description": "Retrieve an email.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get launched campaign count.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-launched-campaigns-count"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get verification statistics for a lead list",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-lead-list-verification-stats"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a lead list",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-lead-list"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a lead by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-lead"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get warmup analytics for email accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-warmup-analytics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a webhook.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List email accounts",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-accounts"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List background jobs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-background-jobs"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List campaigns.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-campaigns"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List custom tags.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-custom-tags"
+      },
+      {
+        "dataType": "Email",
+        "description": "List Unibox emails.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-emails"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List lead lists",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-lead-lists"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List leads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-leads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List available webhook event types",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-webhook-event-types"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List webhooks.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark an account as fixed.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "mark-account-fixed"
+      },
+      {
+        "dataType": "Email",
+        "description": "Mark all emails in a thread as read",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "mark-thread-as-read"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Merge two leads",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "merge-leads"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Move a lead to a subsequence.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "move-lead-to-subsequence"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Move leads to a campaign or list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "move-leads"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Patch an email account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "patch-account"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Patch campaign fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "patch-campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Patch a custom tag",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "patch-custom-tag"
+      },
+      {
+        "dataType": "Email",
+        "description": "Patch an email.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "patch-email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Patch a lead list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "patch-lead-list"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Patch lead fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "patch-lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Patch a webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "patch-webhook"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Pause an account.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "pause-account"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Pause a campaign",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "pause-campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a lead from a subsequence.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-lead-from-subsequence"
+      },
+      {
+        "dataType": "Email",
+        "description": "Reply to an email.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "reply-to-email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Resume a paused account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "resume-account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Resume a paused or errored webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "resume-webhook"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Search campaigns by lead email",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "search-campaigns-by-contact"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send a test email.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "send-test-email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Share a campaign.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "share-campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Test account vitals (SPF, DKIM, DMARC, blacklists).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "test-account-vitals"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Send a test delivery to a webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "test-webhook"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Assign or unassign a tag to/from a resource. Toggles assignment: assigns if not present, removes if already assigned.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "toggle-custom-tag-resource"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a lead interest status.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-lead-interest-status"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync account analytics.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "account-analytics"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync email sending accounts",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "accounts"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync background jobs.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "background-jobs"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync campaign analytics.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "campaign-analytics"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync campaigns.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "campaigns"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync custom tags.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "custom-tags"
+      },
+      {
+        "dataType": "Email",
+        "description": "Sync Unibox emails.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "emails"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync lead lists.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "lead-lists"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync leads.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "leads"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync webhook subscription configurations",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "webhooks"
+      }
+    ],
+    "keySource": "https://app.instantly.ai/app/settings/integrations",
+    "loginType": "API key",
+    "nango": "instantly",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/instantly",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Instantly, you need:",
+      "1. API Key - A key that grants Nango permission to interact with Instantly's API resources and services.",
+      "This guide will walk you through generating  API Key within Instantly.",
+      "Prerequisites:",
+      "- You must have an Instantly account.",
+      "Step 1: Generate an API Key",
+      "1. Log into  Instantly account and navigate to the Integrations (https://app.instantly.ai/app/settings/integrations) page.",
+      "2. Click on API Keys in the left sidebar.",
+      "3. Click the Create API Key button.",
+      "4. Enter a Name and select Scopes you want this API Key to have access to.",
+      "5. Click Create.",
+      "7. Copy  API Key and store it securely, as it will only be shown once and cannot be recovered.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Instantly.",
+      "2. Enter  API Key in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Instantly."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/instantly/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 10,
+    "userFields": "API Key",
+    "whatItDoes": "Instantly sends cold email campaigns at scale."
+  }
+}

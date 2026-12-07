@@ -1,0 +1,131 @@
+{
+  "api_base_url": "https://api.clay.com",
+  "category": "other",
+  "code": "clay",
+  "docs_url": "https://nango.dev/docs/api-integrations/clay",
+  "is_enabled": true,
+  "name": "Clay",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Search Clay's GTM database, and move table rows in and out of Clay.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-clay",
+    "apPiece": "clay",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/clay",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Create a key from [Settings > Account > API keys (beta)](https://app.clay.com/workspaces/~/settings/account?accountTab=api-keys-beta), then paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send Row to Clay Table",
+    "canRead": "Search Companies; Search People",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.clay.com",
+      "connectionFields": [
+        {
+          "description": "The ID of your Clay workspace.",
+          "name": "workspaceId",
+          "required": true,
+          "secret": false,
+          "title": "Workspace ID"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Clay account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/my-workspaces",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Row Received from Clay",
+    "icon": "https://cdn.activepieces.com/pieces/clay.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches Clay's company database using structured filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Company Identifiers, Industry, Company Size, Annual Revenue, Company Type, Headquarters Country, Match headquarters location only, Description Keyword, Advanced Filter (Clay query syntax), Max results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches Clay's people database using structured filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Full Name Contains, Job Title, Seniority, Employment Tenure, Employer (Domains or LinkedIn URLs), Employer Name Contains, City, State / Province, Country, Region, Languages, Headline Contains, About Contains, Advanced Filter (Clay query syntax), Max results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search People"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a row to a Clay table through its webhook source.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook URL*, Authentication Token, Row*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Send Row to Clay Table"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when Clay sends a row to this flow.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Row Received from Clay"
+      }
+    ],
+    "keySource": "https://app.clay.com/workspaces/~/settings/account?accountTab=api-keys-beta",
+    "listPulls": "Companies; People",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "clay",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Create a key from [Settings > Account > API keys (beta)](https://app.clay.com/workspaces/~/settings/account?accountTab=api-keys-beta), then paste it here."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/clay",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Clay is a sales data-enrichment platform that combines many data sources to research and enrich leads in a spreadsheet."
+  }
+}

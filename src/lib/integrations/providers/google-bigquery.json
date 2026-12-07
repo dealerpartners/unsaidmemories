@@ -1,0 +1,183 @@
+{
+  "api_base_url": "https://bigquery.googleapis.com",
+  "category": "other",
+  "code": "google-bigquery",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-bigquery",
+  "is_enabled": true,
+  "name": "Google BigQuery",
+  "notes": {
+    "actionsCount": "10",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Data",
+    "apDescription": "Query, analyze, and stream data into Google BigQuery \u2014 the fully managed, serverless data warehouse",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-google-bigquery",
+    "apPiece": "google-bigquery",
+    "apScopes": "https://www.googleapis.com/auth/bigquery email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-bigquery",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.1.3",
+    "appModules": "Dashboard & Analytics / Reports; Workspace > Staff",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Run a Query; Create Row; Create Rows; Update Row(s); Find or Create Record; Import Data",
+    "canDelete": "Delete Rows",
+    "canRead": "Find One Row; Get Rows for Job Completed",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Row; Updated Row; Query Job Completed (With Row Data); New Job Completed",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-bigquery.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Execute a SQL query on BigQuery and return the results as flat rows",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, SQL Query*, Max Rows, Location, Use Legacy SQL",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Run a Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a single new row in a BigQuery table. Column fields are loaded from the table schema.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Dataset*, Table*, Row Values*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates new rows of data in a BigQuery table (accepts an array of row objects). Rows are available to query within seconds.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Dataset*, Table*, Rows*, Skip Invalid Rows, Ignore Unknown Fields",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes one or more rows from a BigQuery table using a SQL WHERE condition.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Dataset*, Table*, WHERE Clause*, Location",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Delete Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates one or more existing rows in a BigQuery table using SQL SET and WHERE expressions.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Dataset*, Table*, SET Expression*, WHERE Clause*, Location",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Update Row(s)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a single row by specifying a WHERE clause and an optional ORDER BY. Returns the first matching row, or empty if none found.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Dataset*, Table*, WHERE Clause*, ORDER BY, Location",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Find One Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for a row matching a WHERE clause. If found, returns it. If not found, inserts the provided row data and returns that.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Dataset*, Table*, WHERE Clause*, Row to Create (if not found)*, Location",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Find or Create Record"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves the result rows from a completed BigQuery query job by Job ID. Use this after a \"Query Job Completed\" trigger to fetch the full result set.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Job ID*, Max Rows, Location",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Rows for Job Completed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Imports a batch of rows into a BigQuery table. Accepts a JSON array or newline-delimited JSON (NDJSON). Large datasets are automatically split into chunks.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Dataset*, Table*, Data*, Skip Invalid Rows, Ignore Unknown Fields",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Import Data"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is added to a BigQuery table. Polls every 5 minutes by comparing the latest value in a sort column against the previous check.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing row is updated in a BigQuery table. Requires an `updated_at` TIMESTAMP column that is set whenever a row changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Updated Row"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a BigQuery query job finishes successfully. Each flow run receives the job metadata and the result rows from that query.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Query Job Completed (With Row Data)"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when any BigQuery job (query, load, copy, or extract) finishes. Returns the job metadata including status, type, and timing.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Job Completed"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/",
+    "listPulls": "Rows for Job Completed",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "nango": "google-bigquery",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-bigquery/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "searchOnly": "One Row",
+    "setupInstructions": [
+      "Use a GCP service account for automated, server-to-server access \u2014 no user sign-in required. Recommended for production workflows. Markdown: **How to create a service account key:** 1. Open [Google Cloud Console](https://console.cloud.google.com/) and select your project from the top dropdown. 2. Go to **IAM & Admin** \u2192 **Service Accounts** in the left sidebar. 3. Click **Create Service Account** (or open an existing one). 4. Give it a name (e.g. `activepieces-bigquery`) and click **Create and Continue**. 5. Under **Grant this service account access**, add the **BigQuery User** role (or **BigQuery Admin** for full access). Click **Done**. 6. Click on the service account you just created, then open the **Keys** tab. 7. Click **Add Key** \u2192 **Create new key** \u2192 select **JSON** \u2192 click **Create**. 8. A `.json` file will download \u2014 open it in a text editor and paste the entire contents into the field below. Service Account JSON: Paste the full contents of the downloaded .json key file here"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-bigquery/how-to-register-your-own-google-bigquery-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Markdown, Service Account JSON*",
+    "whatItDoes": "Google BigQuery is Google's cloud data warehouse for analyzing large datasets."
+  }
+}

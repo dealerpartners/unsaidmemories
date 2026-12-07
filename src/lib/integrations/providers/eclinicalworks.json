@@ -1,0 +1,68 @@
+{
+  "api_base_url": "https://${connectionConfig.fhirBaseUrl}",
+  "category": "other",
+  "code": "eclinicalworks",
+  "docs_url": "https://nango.dev/docs/api-integrations/eclinicalworks",
+  "is_enabled": true,
+  "name": "eClinicalWorks (FHIR)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.fhirBaseUrl}",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.fhirBaseUrl}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "",
+          "name": "assertion",
+          "required": true,
+          "secret": false,
+          "title": "assertion"
+        }
+      ],
+      "headers": {
+        "accept": "application/fhir+json"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.oauthServerUrl}/oauth/oauth2/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "loginType": "Two-step token exchange",
+    "nango": "eclinicalworks",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/eclinicalworks",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with eClinicalWorks, you need:",
+      "1. FHIR Base URL \u2014 the practice-specific FHIR R4 base URL, e.g. fhir4.eclinicalworks.com/fhir/r4/. Nango uses this as the base for all proxied API calls.",
+      "2. OAuth Server URL \u2014  practice-specific OAuth authorization server host, used to reach the token endpoint. Nango uses this to request access tokens.",
+      "Prerequisites",
+      "-  practice has approved and activated the developer application in the eClinicalWorks Dev Portal, and  administrator has mapped its Client ID to  practice.",
+      "Step 1: Finding  FHIR Base URL",
+      "eClinicalWorks (or  practice's IT/eCW team) provides this when  practice activates the application \u2014 it's specific to  eClinicalWorks environment, e.g. fhir4.eclinicalworks.com/fhir/r4/SANDBOX.",
+      "Step 2: Finding  OAuth Server URL",
+      "eClinicalWorks calls this the issuer URL. Once you have  FHIR Base URL, fetch its .well-known/smart-configuration document:",
+      "bash",
+      "curl https:///.well-known/smart-configuration",
+      "The response includes a token_endpoint field, e.g. https://oauthserver.eclinicalworks.com/oauth/oauth2/token \u2014  OAuth Server URL is the host portion of that value (oauthserver.eclinicalworks.com in this example).",
+      "Step 3: Enter  details in the Connect UI",
+      "Once you have both values:",
+      "1. Open the form where you need to authenticate with eClinicalWorks.",
+      "2. Enter  FHIR Base URL and OAuth Server URL in the designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to eClinicalWorks."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/eclinicalworks/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "FHIR Base URL, OAuth Server URL",
+    "whatItDoes": "eClinicalWorks is electronic health records software; FHIR gives patient data access."
+  }
+}

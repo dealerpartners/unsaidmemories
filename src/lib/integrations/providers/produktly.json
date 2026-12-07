@@ -1,0 +1,221 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "produktly",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Produktly",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Onboarding, in-app announcements, feedback collection and NPS for SaaS products.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-produktly",
+    "apPiece": "produktly",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/produktly",
+    "apVersion": "0.1.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "**How to get your Produktly API key:** 1. Sign in to your [Produktly dashboard](https://produktly.com). 2. Open **Settings \u2192 [API keys](https://produktly.com/app/settings/private-keys)**. 3. Click **Generate API Key**, give it a name (e.g. \"Activepieces\") and copy the key. 4. Paste the key below. **Important:** Treat the key like a password \u2014 anyone with it can read and write your Produktly data. The same key works for both REST and MCP.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Changelog Post; Update Changelog Post",
+    "canRead": "List Changelogs; List Changelog Posts; List Feedback Widgets; List Feedback Responses; List Roadmaps; Get Roadmap; List NPS Widgets; Get NPS Score; List NPS Responses; List Tags; Get Company Stats; Get Widget Stats",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Changelog Post; New Feedback Response; New NPS Response; New Tag",
+    "icon": "https://cdn.activepieces.com/pieces/produktly.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List all changelogs in your Produktly account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Changelogs"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List all posts within a specific changelog.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Changelog*, Limit, Offset, Start Date, End Date",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Changelog Posts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Publish a new post inside a changelog. Visible to your users once active.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Changelog*, Title*, Description, Date, Active, Tag Names",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Changelog Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Edit an existing changelog post \u2014 change its title, body, tags or visibility.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Changelog*, Post ID*, Title, Description, Date, Active, Tag Names",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Changelog Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all feedback widgets configured in your Produktly account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Feedback Widgets"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List the user responses submitted through a feedback widget.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Feedback Widget*, Limit, Offset, Start Date, End Date",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Feedback Responses"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all public roadmaps in your Produktly account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Roadmaps"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single roadmap with its sections, items, tags and vote counts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Roadmap*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Roadmap"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all NPS widgets configured in your Produktly account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List NPS Widgets"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the current Net Promoter Score (NPS) for a widget, broken down into promoters, passives and detractors.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "NPS Widget*, Start Date, End Date",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get NPS Score"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List individual NPS responses (rating + comment + user info) for a widget.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "NPS Widget*, Limit, Offset, Start Date, End Date",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List NPS Responses"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List all tags that can be attached to changelog posts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a company-wide statistics summary across all your Produktly features.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date, End Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Stats"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get event and unique-user statistics for a specific entity type (e.g. all changelogs, all NPS widgets).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity Type*, Entity ID, Start Date, End Date",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Widget Stats"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fires when a new post is published in the selected changelog.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Changelog Post"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Fires when a user submits a new response to the selected feedback widget.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Feedback Response"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Fires when a user submits a new NPS rating for the selected widget.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New NPS Response"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a new tag is created in your Produktly account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Tag"
+      }
+    ],
+    "keySource": "https://produktly.com",
+    "listPulls": "Changelogs; Changelog Posts; Feedback Widgets; Feedback Responses; Roadmaps; NPS Widgets; NPS Responses; Tags; Company Stats; Widget Stats",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Roadmap; NPS Score",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**How to get your Produktly API key:** 1. Sign in to your [Produktly dashboard](https://produktly.com). 2. Open **Settings \u2192 [API keys](https://produktly.com/app/settings/private-keys)**. 3. Click **Generate API Key**, give it a name (e.g. \"Activepieces\") and copy the key. 4. Paste the key below. **Important:** Treat the key like a password \u2014 anyone with it can read and write your Produktly data. The same key works for both REST and MCP."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Produktly offers onboarding tours, announcements, and NPS for SaaS products."
+  }
+}

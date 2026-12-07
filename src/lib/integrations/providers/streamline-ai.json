@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://${connectionConfig.customer}.${connectionConfig.domain}/api",
+  "category": "other",
+  "code": "streamline-ai",
+  "docs_url": "https://nango.dev/docs/api-integrations/streamline-ai",
+  "is_enabled": true,
+  "name": "Streamline AI",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.customer}.${connectionConfig.domain}/api",
+    "appModules": "Tasks (pinned); Files / My library",
+    "auth_mode": "BASIC",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.customer}.${connectionConfig.domain}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Auth Key ID shown in Streamline AI after registering your public key.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Auth Key ID"
+        },
+        {
+          "description": "The private key (PEM format) for your Streamline AI Auth Key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Private Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Signature keyid=\"${credentials.username}\"",
+        "content-digest": "sha-256=:${sha256Base64(${bodyCanonicalParams})}:",
+        "content-type": "application/json",
+        "signature": "sig=:${ed25519Sign(\"@method\": ${method}\n\"@target-uri\": https://${host}${path}\n\"content-digest\": sha-256=:${sha256Base64(${bodyCanonicalParams})}:\n\"content-type\": application/json\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-digest\" \"content-type\");alg=\"ed25519\";created=${now:X};expires=${now+1:minutes:X};keyid=\"${credentials.username}\", ${credentials.password})}:",
+        "signature-input": "sig=(\"@method\" \"@target-uri\" \"content-digest\" \"content-type\");alg=\"ed25519\";created=${now:X};expires=${now+1:minutes:X};keyid=\"${credentials.username}\""
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v0/request-forms",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "loginType": "Username and password / API token",
+    "nango": "streamline-ai",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/streamline-ai",
+    "setupInstructions": [
+      "Overview",
+      "To connect Streamline AI, you need:",
+      "1. An Ed25519 Auth Key registered in  Streamline AI instance.",
+      "2.  Streamline AI customer subdomain and environment (production or demo/sandbox).",
+      "Prerequisites",
+      "-   Admin access to  organization's Streamline AI instance.",
+      "Instructions",
+      "Step 1: Generate and register an auth key",
+      "1. In Streamline AI, go to Settings \u2192 Integrations \u2192 API.",
+      "2. Either generate a new Ed25519 keypair in the browser \u2014 you'll be prompted to download the private key \u2014 or paste a public key you generated elsewhere.",
+      "3. Copy the Auth Key ID Streamline AI shows you afterwards, and keep the private key file handy.",
+      "Step 2: Find  customer subdomain",
+      "customer subdomain is the part of  Streamline AI URL before the environment domain. If you access Streamline AI at https://acme.streamline.ai,  customer subdomain is acme and  environment is production (streamline.ai). If you access a demo/sandbox workspace at https://acme.demo.streamline.ai,  subdomain is still acme and  environment is demo (demo.streamline.ai).",
+      "Step 3: Enter connection details",
+      "1. Open the Connect form.",
+      "2. Enter  Customer Subdomain, Environment, Auth Key ID and Private Key in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to the Streamline AI integration."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/streamline-ai/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Auth Key ID, Private Key, Customer Subdomain, Environment",
+    "whatItDoes": "Streamline AI manages legal team intake requests and workflows."
+  }
+}

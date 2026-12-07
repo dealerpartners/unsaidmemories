@@ -1,0 +1,86 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.myshopify.com",
+  "category": "other",
+  "code": "shopify-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/shopify-cc",
+  "is_enabled": true,
+  "name": "Shopify (Client Credentials)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Shopify",
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.myshopify.com",
+    "appModules": "Operations & Orders; Catalog & Design > Products / Listings / SKUs; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.myshopify.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Client ID for your Shopify app.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The Client Secret for your Shopify app.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {
+        "x-shopify-access-token": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.myshopify.com/admin/oauth/access_token",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "/logos/shopify-cc.svg",
+    "iconSource": "mixed",
+    "keySource": "https://dev.shopify.com/dashboard/",
+    "loginType": "Client credentials",
+    "nango": "shopify-cc",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/shopify-cc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Shopify using Client Credentials, you will need:",
+      "1. Shopify Store Domain - The subdomain of the store  app is installed in (e.g. my-store from my-store.myshopify.com)",
+      "2. Client ID -  app's client ID from the Dev Dashboard",
+      "3. Client Secret -  app's client secret from the Dev Dashboard",
+      "The client credentials grant is only available for Dev Dashboard apps installed in stores that you own. Public or custom apps must use the authorization code grant.",
+      "---",
+      "Step 1: Generating  client credentials",
+      "1. Go to the Shopify Dev Dashboard (https://dev.shopify.com/dashboard/) and sign in.",
+      "2. Click Create app.",
+      "3. Give  app a name and click Create.",
+      "4. From the Access tab, select  preferred scopes.",
+      "5. Click the name of  application to go to the home page.",
+      "6. Click Install app and confirm the installation.",
+      "7. Go to Settings.",
+      "8. Copy  Client ID and Client Secret.",
+      "Step 2: Find  Shopify Store Domain",
+      "1.  Shopify Domain is visible in the address bar when viewing  store. For example, in https://admin.shopify.com/store/6nzh0y-y6, the domain is 6nzh0y-y6.",
+      "2. Alternatively, click  profile in the top right corner and select All Stores.",
+      "3. From the list,  Shopify Domain is the value shown before myshopify.com.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  credentials:",
+      "1. Open the form where you need to authenticate with Shopify (Client Credentials).",
+      "2. Enter  Shopify Store Domain, Client ID, and Client Secret in their respective fields.",
+      "3. Submit the form \u2014 you should now be successfully authenticated.",
+      "You are now connected to Shopify (Client Credentials)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/shopify-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Shopify Store Domain",
+    "whatItDoes": "Shopify is an e-commerce platform for online stores (app-only login)."
+  }
+}

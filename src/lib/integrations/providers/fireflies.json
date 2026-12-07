@@ -1,0 +1,402 @@
+{
+  "api_base_url": "https://api.fireflies.ai",
+  "category": "other",
+  "code": "fireflies",
+  "docs_url": "https://nango.dev/docs/integrations/all/fireflies",
+  "is_enabled": true,
+  "name": "Fireflies",
+  "notes": {
+    "actionsCount": 29,
+    "apiBaseUrl": "https://api.fireflies.ai",
+    "appModules": "Calendar / Mailboxes (meeting notes)",
+    "auth_mode": "API_KEY",
+    "canCreate": "Calendar event / booking; Email; File / document; Meeting recording / transcript",
+    "canDelete": "Email; Meeting recording / transcript",
+    "canRead": "Calendar event / booking; Contact / company / deal; Email; Meeting recording / transcript; Record native to this service; Report / metric; SMS / call / chat message; Teammate / role",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.fireflies.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Fireflies account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/graphql?query=%7B__schema%7Btypes%7Bname%7D%7D%7D",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "analytics; bites; channels; contacts; transcript-sentences; transcripts; user-groups; users",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/fireflies.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Add Fireflies bot to a live meeting by URL.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "add-to-live"
+      },
+      {
+        "dataType": "Email",
+        "description": "Continue an existing AskFred conversation thread.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "continue-askfred-thread"
+      },
+      {
+        "dataType": "Email",
+        "description": "Start a new AskFred AI conversation thread",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "create-askfred-thread"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Create a soundbite clip from a transcript segment",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "create-bite"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a live action item during an active meeting.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-live-action-item"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a soundbite/clip during an active live meeting",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-live-soundbite"
+      },
+      {
+        "dataType": "Email",
+        "description": "Delete an AskFred conversation thread and all its messages.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-askfred-thread"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Permanently delete a transcript by ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "delete-transcript"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get conversation analytics for a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-analytics"
+      },
+      {
+        "dataType": "Email",
+        "description": "Retrieve an AskFred conversation thread with all messages.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "get-askfred-thread"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a specific bite/soundbite by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-bite"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a specific channel by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-channel"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Retrieve a single transcript by ID including sentences, summary, speakers, and metadata.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-transcript"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a specific user by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List currently active/live meetings",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-active-meetings"
+      },
+      {
+        "dataType": "Email",
+        "description": "List AskFred AI conversation threads, optionally filtered by transcript.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-askfred-threads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List soundbite clips with optional filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "list-bites"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List all channels in the workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-channels"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all contacts in the workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contacts"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "List transcripts with optional filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "list-transcripts"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user groups, optionally filtered to mine.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all users in the workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Revoke a previously shared meeting access.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "revoke-shared-meeting-access"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Share a meeting transcript via email with optional expiry",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "share-meeting"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Assign transcripts to a channel",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-meeting-channel"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update the privacy setting of a meeting transcript.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-meeting-privacy"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Pause or resume a live meeting recording.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-meeting-state"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update the title of a meeting transcript.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-meeting-title"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Submit an audio file URL for transcription.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-audio"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Sync conversation analytics for rolling date windows",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "analytics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Full-refresh sync of soundbite clips.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "bites"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Full-refresh sync of workspace channels",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "channels"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Full-refresh sync of contacts derived from meeting participants.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Full-refresh sync of all transcript sentences, fetched per transcript.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "transcript-sentences"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Incrementally sync transcript metadata and structured notes using fromDate checkpoint",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "transcripts"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Full-refresh sync of user groups.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "user-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Full-refresh sync of workspace users.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "fireflies",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/fireflies",
+    "setupInstructions": [
+      "To connect Fireflies, you need an API key from your Fireflies account.",
+      "1. Log in to Fireflies and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/fireflies",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 8,
+    "userFields": "API Key",
+    "whatItDoes": "Fireflies records, transcribes and summarizes meetings with AI."
+  }
+}

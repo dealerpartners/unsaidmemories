@@ -1,0 +1,258 @@
+{
+  "api_base_url": "https://wakatime.com",
+  "category": "other",
+  "code": "wakatime",
+  "docs_url": "https://nango.dev/docs/integrations/all/wakatime",
+  "is_enabled": true,
+  "name": "Wakatime",
+  "notes": {
+    "actionsCount": 19,
+    "apiBaseUrl": "https://wakatime.com",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "OAUTH2",
+    "canCreate": "SMS / call / chat message; Task / project",
+    "canDelete": "Record native to this service; Task / project",
+    "canRead": "Contact / company / deal; Lookup / enrichment / verification; Record native to this service; Report / metric; Task / project; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://wakatime.com/oauth/authorize",
+      "baseUrl": "https://wakatime.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://wakatime.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "daily-summaries; goals; heartbeats; projects",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/wakatime",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send one or more coding-activity heartbeats in a single call (up to 25 per request, per WakaTime's documented limit).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-heartbeats-bulk"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete one or more heartbeats on a given day by their IDs.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-heartbeats-bulk"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete a project record by its ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the total coding time logged since the account was created, up through today.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-all-time-since-today"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a consolidated view of the user's coding activity: profile, recent stats, today's heartbeats, goals, and lifetime total, flagging any component still being calculated.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-coding-activity-digest"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the authenticated WakaTime user's profile.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "COMPOSITE: find out where this user ranks - checks their private (team) leaderboard first (the first one, or the one given by leaderboard_id), and falls back to the public global leaderboard if they are not part of one.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-leaderboard-standing"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get WakaTime infrastructure metadata, including the public IP ranges of its API, website, and worker servers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "get-meta"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get aggregate coding-activity stats (languages, editors, OSes, projects, categories) for a given range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-stats"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get per-day coding-activity summaries over a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-summaries"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List individual coding-activity duration blocks for a single given day.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-durations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List externally-reported duration blocks for a single day.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-external-durations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the user's coding goals (e.g. daily/weekly time targets per project or language).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-goals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all heartbeats (individual coding-activity pings) recorded for a single given day.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-heartbeats"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the WakaTime for Teams organizations this user belongs to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-orgs"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the private leaderboards (team/custom leaderboards) this user belongs to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-private-leaderboards"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List all projects WakaTime has recorded activity for (auto-created from heartbeats).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List WakaTime's public global coding leaderboard, optionally filtered by language, country, or hireable status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-public-leaderboard"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "COMPOSITE: Create one or more heartbeats, poll until they are confirmed visible (or a timeout is reached), and optionally delete the heartbeats and any project they created.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "log-heartbeat-and-confirm"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Syncs per-day coding-activity summaries (grand totals plus language, project, and category breakdowns) over a rolling date window.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "daily-summaries"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync the user's configured coding goals.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "goals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync individual coding-activity heartbeats, windowed one day at a time.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "heartbeats"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync all projects WakaTime has derived from the user's heartbeat history.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "wakatime",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/wakatime",
+    "setupInstructions": [
+      "Wakatime connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Wakatime window opens. Sign in with the Wakatime account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/wakatime",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 4,
+    "whatItDoes": "WakaTime tracks programming time."
+  }
+}

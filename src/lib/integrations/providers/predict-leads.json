@@ -1,0 +1,197 @@
+{
+  "api_base_url": "https://predictleads.com/api",
+  "category": "other",
+  "code": "predict-leads",
+  "docs_url": "https://nango.dev/docs/api-integrations/predictleads",
+  "is_enabled": true,
+  "name": "PredictLeads",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Company Intelligence Data Source",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-predict-leads",
+    "apPiece": "predict-leads",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/predict-leads",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "To obtain your PredictLeads tokens, follow these steps: 1. Have a PredictLeads account - Create a new user here: https://predictleads.com/sign_up. 2. Go to: https://predictleads.com/subscriptions. 3. In the subscription page, locate the API Key and Tokens section where you can also find the usage.",
+        "label": "API Key"
+      },
+      {
+        "help": "The key of the Predict Leads account.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canRead": "List Companies; Retrieve a company; List Job Openings; List Company's Job Openings; Get Job Opening; List Technologies by domain; Retrieve companies by technology ID; List Company News Events; Get News Event; List Connections; Get Company Connections",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://predictleads.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your PredictLeads API key (Authentication key).",
+          "name": "username",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        },
+        {
+          "description": "Your PredictLeads API token (Authentication token).",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${credentials.username}",
+        "x-api-token": "${credentials.password}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/api_subscription",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/predict-leads.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves all companies.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location*, Min Max Size*, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves a company by its domain.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Retrieve a company"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves a list of job openings",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "onet_codes, Page, Limit",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Job Openings"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves job openings by company domain.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, Active Only, Not Closed, First Seen At From, First Seen At Until, Last Seen At From, Last Seen At Until, With Description Only, With Location Only, Categories, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Company's Job Openings"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves a single job opening by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job Opening ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Opening"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieve technologies used by specific company",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, First Seen At From, First Seen At Until, Last Seen At From, Last Seen At Until, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "List Technologies by domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves company using specific technology ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "ID*, First Seen At From, First Seen At Until, Last Seen At From, Last Seen At Until, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Retrieve companies by technology ID"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves news events by company domain",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, Found At From, Found At Until, Categories, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Company News Events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single news event by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get News Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds all portfolio companies.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "List Connections"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves company connections by domain.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, Page, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Connections"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://predictleads.com/sign_up",
+    "listPulls": "Companies; Job Openings; Company's Job Openings; Technologies by domain; companies by technology ID; Company News Events; Connections; Company Connections",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "a company; Job Opening; News Event",
+    "nango": "predictleads",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your PredictLeads tokens, follow these steps: 1. Have a PredictLeads account - Create a new user here: https://predictleads.com/sign_up. 2. Go to: https://predictleads.com/subscriptions. 3. In the subscription page, locate the API Key and Tokens section where you can also find the usage. API Key: The key of the Predict Leads account. API Token: The token of the Predict Leads account."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/predictleads",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key*, API Token*",
+    "whatItDoes": "PredictLeads provides company intelligence (hiring, news, tech stack)."
+  }
+}

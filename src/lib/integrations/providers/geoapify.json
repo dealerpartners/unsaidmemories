@@ -1,0 +1,80 @@
+{
+  "api_base_url": "https://${connectionConfig.region}",
+  "category": "other",
+  "code": "geoapify",
+  "docs_url": "https://nango.dev/docs/api-integrations/geoapify",
+  "is_enabled": true,
+  "name": "Geoapify",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}",
+    "appModules": "Operations & Orders (shipping); Any screen (works on input you give it)",
+    "auth_mode": "API_KEY",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key from your Geoapify project.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/mcp",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://myprojects.geoapify.com/",
+    "loginType": "API key",
+    "nango": "geoapify",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/geoapify",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Geoapify, you need:",
+      "1. API Key \u2014 the API key of a Geoapify project.",
+      "2. Region \u2014 the Geoapify API endpoint to use.",
+      "This guide will show you how to get both.",
+      "Prerequisites",
+      "- A Geoapify account. The Free plan needs no credit card. If you don't have an account, sign up (https://myprojects.geoapify.com/).",
+      "Step 1: Create a project",
+      "1. Sign in to Geoapify MyProjects (https://myprojects.geoapify.com/).",
+      "2. On the Projects page, click Create project, enter a project name and click OK.",
+      "Step 2: Copy  API key",
+      "1. After you create the project, Geoapify opens its API keys page, where an API key has already been created.",
+      "2. Click the Copy API key button next to the masked key.",
+      "You can restrict a key to allowed IP addresses, HTTP referrers and origins by expanding it on the API keys page.",
+      "Step 3: Choose  region",
+      "Geoapify accounts have no region setting: the same API key works on both endpoints. Pick the one  application should call:",
+      "- api.geoapify.com \u2014 the default endpoint.",
+      "- api-eu.geoapify.com \u2014 use it when  application requires Geoapify's EU-focused service-processing configuration.",
+      "Step 4: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Geoapify.",
+      "2. Select  region in the Region field.",
+      "3. Enter  API key in the API Key field.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Geoapify."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/geoapify/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Region",
+    "whatItDoes": "Geoapify provides maps, geocoding and routing."
+  }
+}

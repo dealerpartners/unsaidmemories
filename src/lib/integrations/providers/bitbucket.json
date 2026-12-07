@@ -1,0 +1,429 @@
+{
+  "api_base_url": "https://api.bitbucket.org",
+  "category": "other",
+  "code": "bitbucket",
+  "docs_url": "https://nango.dev/docs/integrations/all/bitbucket",
+  "is_enabled": true,
+  "name": "Bitbucket",
+  "notes": {
+    "actionsCount": 34,
+    "apiBaseUrl": "https://api.bitbucket.org",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools); Tasks (pinned)",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Record native to this service; Social post / comment; Task / project; Teammate / role",
+    "canDelete": "Record native to this service",
+    "canRead": "Campaign / audience / subscriber; Contact / company / deal; Record native to this service; Social post / comment; Task / project; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://bitbucket.org/site/oauth2/authorize",
+      "baseUrl": "https://api.bitbucket.org",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://bitbucket.org/site/oauth2/access_token",
+      "verify": null
+    },
+    "eventsPolled": "branches; commits; pipelines; pull-requests; repositories; tags; workspace-members; workspaces",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/bitbucket",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a branch in a repository",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "create-branch"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to a pull request",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-pr-comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a project in a workspace",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a pull request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "create-pull-request"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a repository in a workspace.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-repository"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a webhook on a repository",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Decline (reject) a pull request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "decline-pull-request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a branch from a repository",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "delete-branch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a repository.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "delete-repository"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a repository webhook",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single commit.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-commit"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the authenticated user's profile",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a project in a workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a repository.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "get-repository"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a Bitbucket workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-workspace"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List branches for a repository",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-branches"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List commits for a repository.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-commits"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List deployment environments for a repository",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-deployment-environments"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List pipelines for a repository",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-pipelines"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the activity log for all pull requests in a repository",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-pr-activity"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List comments on a pull request",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-pr-comments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List projects in a workspace",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List pull requests for a repository",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-pull-requests"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List repositories in a workspace",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-repositories"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List tags for a repository",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users watching a repository",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-watchers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List webhooks on a repository.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all members of a workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workspace-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List workspaces the authenticated user belongs to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workspaces"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Merge a pull request",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "merge-pull-request"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a workspace project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a pull request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-pull-request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update repository metadata.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-repository"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a repository webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "update-webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync branches per repository",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "branches"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync commits per repository",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "commits"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync pipeline runs per repository",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "pipelines"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync pull requests per repository",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "System & Personal > Integrations (developer & infrastructure tools)",
+        "name": "pull-requests"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync repositories in a workspace",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "repositories"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync tags per repository.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "tags"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync members of a workspace",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "workspace-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync workspaces the authenticated user belongs to.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "workspaces"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "bitbucket",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/bitbucket",
+    "setupInstructions": [
+      "Bitbucket connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Bitbucket window opens. Sign in with the Bitbucket account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/bitbucket",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 8,
+    "whatItDoes": "Bitbucket is Atlassian's Git code hosting with pull requests and pipelines."
+  }
+}

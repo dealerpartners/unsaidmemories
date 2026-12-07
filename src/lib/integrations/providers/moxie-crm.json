@@ -1,0 +1,748 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "moxie-crm",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Moxie Crm",
+  "notes": {
+    "actionsCount": "45",
+    "apCategory": "Sales & Customers",
+    "apDescription": "CRM build for the freelancers.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-moxie-crm",
+    "apPiece": "moxie-crm",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/moxie-crm",
+    "apVersion": "0.4.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Calendar; Files / My library; Mailboxes; Support; Tasks (pinned); Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "The API Key of the Moxie CRM account",
+        "label": "API Key"
+      },
+      {
+        "help": null,
+        "label": "Base URL"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create a Client; Create a Contact; Create a Task; Create a Project; Add Ticket Comment; Record Payment; Approve Task; Attach File from URL; Create Expense; Submit Lead Form; Create Invoice; Create Opportunity; Create or Update Calendar Event; Create Ticket; Log Time; Update Client; Update Contact; Update Expense; Update Opportunity; Update Project; Update Task; Update Ticket Status; Upload Attachment",
+    "canDelete": "Delete Calendar Event",
+    "canRead": "List Clients; Search Clients; Search Contacts; Search Projects; List Pipeline Stages; List Workspace Users; List Invoice Templates; Get Email Template; Get Workspace Account; List Email Templates; List Form Names; List Project Types; List Task Stages; List Tasks; List Tickets; List Vendors; Search Agreements; Search Open Invoices; Search Tasks; Search Tickets",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsInstant": "Client Created; Client Updated; Client Deleted; Project Created; Project Updated; Project Completed; Task Created; Task Updated; Task Deleted; Client Task Approval; Form Submitted; Time Entry Created; Time Entry Updated; Time Entry Deleted; Meeting Scheduled; Meeting Updated; Meeting Cancelled; Opportunity Created; Opportunity Updated; Opportunity Deleted; Invoice Sent; Payment Received; Invoice Voided; Invoice Written Off; Agreement Sent; Agreement Viewed; Agreement Signed; Ticket Created; Ticket Updated; Ticket Closed; Ticket Comment Added; Ticket Deleted",
+    "icon": "https://cdn.activepieces.com/pieces/moxie-crm.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new client record in moxie CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Client Type*, Initials, Address 1, Address 2, City, Locality, Postal, Country, Website, Phone, Color, Tax ID, Lead Source, Archive ?*, Pay Instructions, Hourly Amount, Rounding Increment, Currency, Stripe Client ID, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create a Client"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact record in moxie CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email, Phone, Client, Default Contact, Invoice Contact, Portal Access, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create a Contact"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a task in project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Client Name*, Project Name*, Status*, Description, Start Date, Due Date, Priority, Subtasks, Assigned To, Custom Values",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create a Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new project in moxie CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project Name*, Client*, Start Date, Due Date, Client Portal Access*, Show time worked in portal ?, Fee Type*, Amount, Estimate maximum Amount, Estimate minimum Amount, Is amount taxable ?, Project Template, Custom Values",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create a Project"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve every client and prospect in the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Clients"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find clients by name, phone, contact email or contact name, or look one up by id.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query, Client ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Clients"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find contacts by first name, last name or email, or look one up by id.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query, Contact ID",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Contacts"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List a client's projects, look up one project by id, or list every project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Name, Project ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search Projects"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve the opportunity pipeline stages of the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Pipeline Stages"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the users of the workspace and their access.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Workspace Users"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve the invoice template names of the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Invoice Templates"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Add a comment to a ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket Number*, Comment*, Author Email*, Private Note",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Add Ticket Comment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Record a payment against an open invoice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Invoice*, Amount*, Payment Date, Payment Method, Reference Number, Memo",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Record Payment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Approve a task that is waiting for client approval.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client Name*, Project Name*, Task Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Approve Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Attach a file from a public URL to a client, project, task, opportunity, expense or ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Attach To*, Record ID*, File URL*, File Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Attach File from URL"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Record an expense, optionally billable to a client.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Amount*, Vendor, Client, Expense Date, Category, Currency, Paid, Billable to Client, Markup Percentage, Bill or Receipt Number, Description, Notes",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Expense"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Submit a Moxie lead or discovery form, which adds a lead to the pipeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form Name*, First Name, Last Name, Email, Phone, Role, Business Name, Website, Address Line 1, Address Line 2, City, State or Region, Postal Code, Country, Tax ID, Source URL, Lead Source, Pipeline Stage, Notes, Answers",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Submit Lead Form"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an invoice with line items. It stays a draft unless you turn on Send Invoice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Invoice Template, Line Items*, Due Date, Tax Rate, Discount Percentage, Payment Instructions, Description, Invoice Number, Send Invoice, Send To Contacts, Email Template",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a deal to the sales pipeline.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity Name*, Client, Pipeline Stage, Description, Estimated Value, Estimated Close Date, Custom Values",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a Moxie calendar event, or update one by id.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event ID, Start Time, End Time, Time Zone, All Day, Show as Busy, Title, Description, Location, Owner Email",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create or Update Calendar Event"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Open a support ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Comment, Requester Email, Ticket Type, Due Date",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Log a time entry against a client, project and task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Start Time*, End Time*, Client, Project, Task, User, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Log Time"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete a Moxie calendar event.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Event ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete Calendar Event"
+      },
+      {
+        "dataType": "Email",
+        "description": "Get the subject and HTML content of an email template.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Template ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email Template"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the business name, address, tax id and currency of the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Workspace Account"
+      },
+      {
+        "dataType": "Email",
+        "description": "List the email templates of the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Email Templates"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List the names of the lead and discovery forms.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Form Names"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the project types with their task stages and custom fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Project Types"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the task stages of a project type.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project Type ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Task Stages"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List tasks, optionally filtered by project, client, stage or archived state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID, Client ID, Stage ID, Archived",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Tasks"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "List tickets, optionally filtered by client, open state or archived state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client ID, Open, Archived",
+        "kind": "Action",
+        "module": "Support",
+        "name": "List Tickets"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List the vendor names of the workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "List Vendors"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List agreements (contracts), for one client or by id.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client ID, Agreement ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Agreements"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List outstanding invoices, for one client or by invoice id.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client Name, Invoice ID",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Search Open Invoices"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find tasks by name or description, or look one up by id.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query, Task ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search Tasks"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Find tickets by text, id or ticket number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query, Ticket ID, Ticket Number",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Search Tickets"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update details of an existing client. Empty fields keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Name, Client Type, Initials, Address Line 1, Address Line 2, City, State or Region, Postal Code, Country, Website, Phone, Colour, Tax ID, Lead Source, Payment Instructions, Hourly Rate, Time Rounding Increment, Currency, Notes, Archived, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Client"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update details of an existing contact. Empty fields keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, First Name, Last Name, Role, Email, Phone, Mobile, Notes, Default Contact, Invoice Contact, Portal Access, Move to Client, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Update fields on an existing expense.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Expense ID*, Amount, Tax Rate, Category, Currency, Paid, Paid Date, Due Date, Billable to Client, Markup Percentage, Bill or Receipt Number, Description, Notes, Client ID, Project ID, Clear Fields",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Update Expense"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Move a deal to another pipeline stage or update its details. Empty fields keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity ID*, Move to Stage, Client, Name, Description, Estimated Value, Estimated Close Date, Actual Close Date, Sentiment, Archived, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update details of an existing project. Empty fields keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Project*, Name, Description, Start Date, Due Date, Active, Client Portal Access, Show Time Worked in Portal, Colour, Clear Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a task, move it to another stage or change its assignees. Empty fields keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Project*, Task*, Stage, Assignees, Name, Description, Priority, Start Date, Due Date, Clear Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Change the status of a ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket ID, Ticket Number, Status*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Ticket Status"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file and attach it to a client, project, task, opportunity, expense or ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Attach To*, Record ID*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Attachment"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when a new client is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Client Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when an existing client is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Client Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when an existing client is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Client Deleted"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a new project is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Project Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when an existing project is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Project Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when an existing project is completed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Project Completed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when an existing task is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Updated"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggered when an existing task is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Deleted"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when a task is moved to client approval.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Client Task Approval"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggered when a new form is submitted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Form Submitted"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggered when a new time entry is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Time Entry Created"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggered when an existing time entry is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Time Entry Updated"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggered when an existing time entry is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Time Entry Deleted"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when a new meeting is scheduled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Meeting Scheduled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when an existing meeting is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Meeting Updated"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggered when a meeting is cancelled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Meeting Cancelled"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when a new pipeline opportunity is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Opportunity Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when an existing opportunity is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Opportunity Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when an existing pipeline opportunity is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Opportunity Deleted"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggered when an invoice is sent.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Invoice Sent"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggered when a payment is received.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Payment Received"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggered when a sent invoice is voided.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Invoice Voided"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggered when an invoice is written off.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Invoice Written Off"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggered when an agreement is sent to a client.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Agreement Sent"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggered when a client views an agreement.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Agreement Viewed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggered when an agreement is signed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Agreement Signed"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggered when a new support ticket is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Ticket Created"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggered when a ticket is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Ticket Updated"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggered when a ticket is closed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Ticket Closed"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggered when a comment is added to a ticket.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Ticket Comment Added"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggered when a ticket is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Ticket Deleted"
+      }
+    ],
+    "keySource": "https://pod01.withmoxie.com/api/public",
+    "listPulls": "Clients; Clients; Contacts; Projects; Pipeline Stages; Workspace Users; Invoice Templates; Email Templates; Form Names; Project Types; Task Stages; Tasks; Tickets; Vendors; Agreements; Open Invoices; Tasks; Tickets",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Email Template; Workspace Account",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To connect your Moxie workspace: 1. Log in to Moxie and click **Workspace Settings** (bottom left). 2. Open **Connected Apps** and go to the **Integrations** tab. 3. Under **Custom Integration**, click **Enable Custom Integration**. 4. Copy the **API Key** and the **Base URL** (it looks like `https://pod01.withmoxie.com/api/public`) and click **Save**. API Key: The API Key of the Moxie CRM account Base URL: The Base URL shown next to the API key, for example https://pod01.withmoxie.com/api/public"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "32",
+    "userFields": "API Key*, Base URL*",
+    "whatItDoes": "Moxie is a CRM and business-management app for freelancers (clients, projects, invoices)."
+  }
+}

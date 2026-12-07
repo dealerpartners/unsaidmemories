@@ -1,0 +1,105 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "mattermost",
+  "docs_url": "https://nango.dev/docs/api-integrations/mattermost",
+  "is_enabled": true,
+  "name": "Mattermost",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Communication",
+    "apDescription": "Open-source, self-hosted Slack alternative",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-mattermost",
+    "apPiece": "mattermost",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mattermost",
+    "apVersion": "0.6.1",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "**Workspace URL**: The url of mattermost instance (e.g \\`https://activepieces.mattermost.com\\`) **Bot Token**: Obtain it from settings > integrations > bot accounts > add bot account",
+        "label": "Workspace URL"
+      },
+      {
+        "help": "The workspace URL of the Mattermost instance (e.g https://activepieces.mattermost.com)",
+        "label": "Bot Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send Message",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [
+        {
+          "description": "The hostname of your Mattermost server.",
+          "name": "hostname",
+          "required": true,
+          "secret": false,
+          "title": "Server URL"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Mattermost personal access token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v4/users/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/mattermost.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to a Mattermost channel",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel ID*, Message Text*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://activepieces.mattermost.com",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "mattermost",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Workspace URL**: The url of mattermost instance (e.g `https://activepieces.mattermost.com`) **Bot Token**: Obtain it from settings > integrations > bot accounts > add bot account Workspace URL: The workspace URL of the Mattermost instance (e.g https://activepieces.mattermost.com) Bot Token: The bot token to use to authenticate"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/mattermost",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Workspace URL*, Bot Token*",
+    "whatItDoes": "Mattermost is an open-source, self-hosted Slack alternative for team chat."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "cryptolens",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Cryptolens",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Cryptolens is a Software Licensing as a Service (SLaaS) platform that provides developers with tools to manage software licenses, protect against piracy, and analyze usage data.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-cryptolens",
+    "apPiece": "cryptolens",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cryptolens",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your Cryptolens access token. Get it from https://app.cryptolens.io/User/AccessToken",
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Customer; Block Key; Create Key; Extend License",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsPolled": "New API Event",
+    "icon": "https://cdn.activepieces.com/pieces/cryptolens.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new customer to your Cryptolens account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Email*, Company Name*, Notes, Enable Customer Portal, Allow Activation Management, Allow Multiple User Association",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Block a license key to prevent it from being accessible by most Web API methods",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, License Key*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Block Key"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new license key for a product",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Validity Period (days), Feature 1, Feature 2, Feature 3, Feature 4, Feature 5, Feature 6, Feature 7, Feature 8, Notes, Block Key, Customer ID, Enable Trial Activation, Max Number of Machines, Allowed Machines, Reseller ID, Number of Keys",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Key"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Extend a license key by a specified number of days",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, License Key*, Number of Days",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Extend License"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a new API event is logged (activation, deactivation, key creation, etc.)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New API Event"
+      }
+    ],
+    "keySource": "https://app.cryptolens.io/User/AccessToken",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Cryptolens access token. Get it from https://app.cryptolens.io/User/AccessToken"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Access Token",
+    "whatItDoes": "Cryptolens is a software-licensing service for issuing and checking license keys."
+  }
+}

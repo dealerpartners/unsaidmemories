@@ -1,0 +1,82 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "seek-table",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Seek Table",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Data",
+    "apDescription": "Generate and automate reports from SeekTable.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-seek-table",
+    "apPiece": "seek-table",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/seek-table",
+    "apVersion": "0.0.9",
+    "appModules": "Dashboard & Analytics / Reports; Files / My library",
+    "authFields": [
+      {
+        "help": "Get your API key from Manage Account \u2192 Get API Key dialog in your SeekTable dashboard.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upload CSV File; Share Report by Email",
+    "capability": "Data",
+    "customApiCall": "No",
+    "eventsPolled": "New CSV Cube; New Report",
+    "icon": "https://cdn.activepieces.com/pieces/seek-table.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Uploads a CSV file and creates new or refreshes existing CSV cube.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Existing Cube (Optional), Filename (Optional), CSV File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload CSV File"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Sends report in email body with optional attachments.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Report*, Recipient Email*, Subject*, Message (Optional), Include Report HTML in Email Body, Attach Export Files, Report Parameters (Optional)",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Share Report by Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new CSV cube is added to your SeekTable account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New CSV Cube"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Triggers when a new report is added to your SeekTable account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Report"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Get your API key from Manage Account \u2192 Get API Key dialog in your SeekTable dashboard."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "SeekTable is a web reporting and pivot-table tool."
+  }
+}

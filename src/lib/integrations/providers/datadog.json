@@ -1,0 +1,133 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "datadog",
+  "docs_url": "https://nango.dev/docs/api-integrations/datadog",
+  "is_enabled": true,
+  "name": "Datadog",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Cloud monitoring and analytics platform",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-datadog",
+    "apPiece": "datadog",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/datadog",
+    "apVersion": "0.2.2",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "Datadog authentication requires an API key and a site (by default, US1).",
+        "label": "Datadog API key"
+      },
+      {
+        "help": null,
+        "label": "Datadog App key (required for some endpoints)"
+      },
+      {
+        "help": null,
+        "label": "Site"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Send Multiple logs; Send One log",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.${connectionConfig.siteParameter}/api",
+      "connectionFields": [
+        {
+          "description": "The Datadog site for your account.",
+          "name": "siteParameter",
+          "required": true,
+          "secret": false,
+          "title": "Site Parameter"
+        },
+        {
+          "description": "The application key required for read data access.",
+          "name": "applicationKey",
+          "required": true,
+          "secret": false,
+          "title": "Application Key"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Datadog account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "dd-api-key": "${apiKey}",
+        "dd-application-key": "${connectionConfig.applicationKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/validate",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "- Redirect URI: your redirect URI - Onboarding URL: required by Datadog's form; Nango doesn't use it, so any placeholder URL works. - Scopes: select the scopes your app needs, following the principle of least privilege. See Authorization scopes for OAuth clients for the full list. If you also need to call the API Key Creation endpoint to send data on behalf of users, include API_KEYS_WRITE.",
+    "icon": "https://cdn.activepieces.com/pieces/datadog.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Send your logs to your Datadog platform over HTTP.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Logs*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Send Multiple logs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send one log to your Datadog platform over HTTP.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*, DD Source, DD Tags, Hostname, Service, Additional Properties",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Send One log"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/datadog/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "datadog-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/datadog-oauth/callback",
+    "registerPortal": "https://docs.datadoghq.com/developers/authorization/oauth2_in_datadog/",
+    "setupInstructions": [
+      "Datadog authentication requires an API key and a site (by default, US1). Datadog API key: Datadog App key (required for some endpoints): Site:"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/datadog-oauth/how-to-register-your-own-datadog-oauth-api-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Datadog API key*, Datadog App key (required for some endpoints), Site*",
+    "whatItDoes": "Datadog is a monitoring platform for servers, apps, and logs."
+  }
+}

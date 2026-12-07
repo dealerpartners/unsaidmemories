@@ -1,0 +1,139 @@
+{
+  "api_base_url": "https://www.hackerrank.com",
+  "category": "other",
+  "code": "hackerrank-work",
+  "docs_url": "https://nango.dev/docs/integrations/all/hackerrank-work",
+  "is_enabled": true,
+  "name": "HackerRank Work",
+  "notes": {
+    "actionsCount": 2,
+    "apiBaseUrl": "https://www.hackerrank.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "BASIC",
+    "canCreate": "Record native to this service",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://www.hackerrank.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your HackerRank Work API Key",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/x/api/v3/users?limit=10&offset=10",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "interviews; tests; teams; users",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/hackerrank-work.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches a list of interviews from hackerrank work",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "interviews"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches a list of tests from hackerrank work",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "tests"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Action to create an interview on hackerrank work",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-interview"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Action to create a test on hackerrank work",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-test"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of teams from hackerrank work",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of users from hackerrank work",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "hackerrank-work",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/hackerrank-work",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Hackerrank, you need one key piece of information:",
+      "1. API Key -  Hackerrank Work API Key",
+      "This guide will walk you through finding or creating those credentials within Hackerrank.",
+      "Prerequisites:",
+      "- You must set up an account with Hackerrank.",
+      "- An Enterprise plan with a Recruiter license.",
+      "- You must have an activated Recruiter-type user account with Company Admin permissions.",
+      "Step 1: Finding Hackerrank API Key",
+      "1. Log into  Hackerrank account.",
+      "2. Click the down arrow next to the user icon on the top right corner of the Home page.",
+      "3. Click Settings from the drop-down menu and then click API Access in the left navigation pane.",
+      "4. On the displayed page, click New Token.",
+      "5. In the New Token dialog box, specify the token label and then click Generate Token.",
+      "Step 2: Connect  Hackerrank Account",
+      "To authenticate using  API credentials, navigate to the Hackerrank authentication form.",
+      "Enter  credentials as follows:",
+      "- API Key:  Hackerrank API Key",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/hackerrank-work/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 4,
+    "userFields": "API Key",
+    "whatItDoes": "HackerRank runs technical coding assessments for hiring."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "api_base_url": "https://api.videoask.com",
+  "category": "other",
+  "code": "videoask",
+  "docs_url": "https://nango.dev/docs/api-integrations/videoask",
+  "is_enabled": true,
+  "name": "VideoAsk",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://auth.videoask.com/authorize",
+    "apCategory": "Marketing & Social",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-videoask",
+    "apPiece": "videoask",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/videoask",
+    "apTokenUrl": "https://auth.videoask.com/oauth/token",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social / CRM & Contacts Segments",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add tag to contact; create contact; Update contact",
+    "canDelete": "Remove tag from contact",
+    "canRead": "Search form by keyword(s)",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://auth.videoask.com/authorize",
+      "baseUrl": "https://api.videoask.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://auth.videoask.com/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Form contact message; Form transcribed; new form response; New form author response",
+    "howToGetClient": "Create a VideoAsk account: Register an OAuth app: Next:",
+    "icon": "https://cdn.activepieces.com/pieces/videoask.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a tag to a contact (respondent) in VideoAsk",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization ID*, Contact ID*, Tag ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add tag to contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new respondent (contact)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization ID*, Name, Email*, Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a tag from a contact (respondent) in VideoAsk",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Organization ID*, Contact ID*, Tag ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove tag from contact"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Search forms by keyword(s) within the organization",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization ID*, Limit, Search term*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Search form by keyword(s)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing respondent (contact) in VideoAsk",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization ID*, Respondent ID*, Name, Email, Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects, Organization ID*",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when a contact sends a message via a form",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Form contact message"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggered when a form is transcribed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Form transcribed"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Trigger when a new form response is submitted",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "new form response"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Trigger when a form author responds to a contact message",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New form author response"
+      }
+    ],
+    "listPulls": "form by keyword(s)",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "videoask",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/videoask/callback",
+    "registerPortal": "https://developers.videoask.com/",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/videoask/how-to-register-your-own-videoask-api-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "4",
+    "whatItDoes": "VideoAsk (by Typeform) collects video, audio, and text responses in interactive forms."
+  }
+}

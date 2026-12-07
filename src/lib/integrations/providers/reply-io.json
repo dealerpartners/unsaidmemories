@@ -1,0 +1,168 @@
+{
+  "api_base_url": "https://api.reply.io",
+  "category": "ads",
+  "code": "reply-io",
+  "docs_url": "https://nango.dev/docs/api-integrations/reply-io",
+  "is_enabled": true,
+  "name": "Reply.io",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Sales engagement platform for contacts, campaigns, and outbound outreach workflows.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-reply-io",
+    "apPiece": "reply-io",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/reply-io",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Your Reply.io API key. Find it in Reply.io under **Settings \u2192 API**.",
+        "label": "Reply.io"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create or Update Contact; Add Contact to Campaign; Push Contact to Campaign; Mark Contact as Replied; Mark Contact as Finished",
+    "canDelete": "Delete Contact; Remove Contact from Campaign; Remove Contact from All Campaigns",
+    "canRead": "Get Contact",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.reply.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Reply.io account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/whoami",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/reply-io.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up a contact in Reply.io by their email address and retrieve their details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new contact to Reply.io, or update their details if a contact with that email already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email Address*, First Name*, Last Name, Company, Job Title, Phone Number, LinkedIn Profile URL, City, State / Province, Country, Time Zone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a contact from Reply.io by their email address. This cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact (or update an existing one) and immediately enrol them in a campaign so they start receiving outreach emails.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Email Address*, First Name*, Last Name, Company, Job Title, Phone Number, LinkedIn Profile URL, Notes, City, State / Province, Country, Time Zone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Enrol an existing contact in a campaign so they start receiving outreach emails. Enable \"Force Push\" to move the contact even if they are already active in another campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Contact Email Address*, Force Push",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Push Contact to Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Stop a contact from receiving further emails in a specific campaign. The contact's record is kept in Reply.io.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Campaign*, Contact Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Contact from Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a contact from every campaign they are enrolled in. No further emails will be sent to them. Their contact record is kept in Reply.io.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Contact from All Campaigns"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Record that a contact has replied to your outreach. This stops further follow-up emails to that contact across all active campaigns.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Mark Contact as Replied"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark a contact as finished so they no longer receive emails in any campaign. Use this when you have completed all outreach to that contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Email Address*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Mark Contact as Finished"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/reply-io/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Contact",
+    "nango": "reply-io",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Reply.io API key. Find it in Reply.io under **Settings \u2192 API**."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/reply-io",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Reply.io",
+    "whatItDoes": "Reply.io is a sales-engagement platform for outbound outreach."
+  }
+}

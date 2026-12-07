@@ -1,0 +1,177 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "linkupapi",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Linkupapi",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Sales & Customers",
+    "apDescription": "LinkupAPI lets agents send messages, manage conversations, and automate outreach across every channel, for sales and recruitment.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-linkupapi",
+    "apPiece": "linkupapi",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/linkupapi",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your LinkupAPI key, sent as the `x-api-key` header. Get it from https://app.linkupapi.com",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Message; Send Connection Request",
+    "canRead": "List Accounts; Get Account Details; Get My Profile; Get Profile Info; Search People; Search Companies; Get Company Info; Get Conversation; Check Invitation Status",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Message Received; Invitation Accepted",
+    "icon": "https://cdn.activepieces.com/pieces/linkupapi.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all connected LinkedIn accounts linked to your API key. Free (0 credits). Use the returned account_id in other actions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get detailed information and status for a specific connected account. Free (0 credits).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve the profile of the connected LinkedIn account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get My Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve detailed information about a LinkedIn profile by URL, public identifier, or URN.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Profile URL, Identifier, Profile URN",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Profile Info"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search LinkedIn profiles by keyword, company, title, location, school, industry and more. Returns the LinkedIn URL of each match.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Keyword, First Name, Last Name, Current Job Title, Current Company Name, Company URL, Past Company, Location, School URL, Industry, Network, Connection Of, Follower Of, Fetch Invitation State, Total Results, Start Page, End Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search People"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search LinkedIn companies by keyword, location, sector and company size.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Keyword, Location, Sector, Company Size, Total Results, Results Per Page, Start Page, End Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve detailed information about a LinkedIn company page.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Company URL*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Company Info"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a LinkedIn message to a profile, optionally with a media attachment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Profile URL*, Message*, Media Link",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve the message history of a LinkedIn conversation, by conversation ID or profile URL.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Conversation ID, Profile URL, Count, Cursor",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Conversation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a LinkedIn connection invitation to a profile, with an optional note.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Profile URL, Identifier, Note",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Send Connection Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Check the status of a connection invitation sent to a profile.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*, Profile URL*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Check Invitation Status"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires in real time when the connected LinkedIn account receives a new message. Registers a LinkupAPI webhook (\u224810 credits/day per monitored account while active).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message Received"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires in real time when a connection request sent from the connected LinkedIn account is accepted. Registers a LinkupAPI webhook (\u224810 credits/day per monitored account while active).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Invitation Accepted"
+      }
+    ],
+    "keySource": "https://app.linkupapi.com",
+    "listPulls": "Accounts; Companies; Conversation",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Account Details; My Profile; Profile Info; Company Info; Check Invitation Status",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "People",
+    "setupInstructions": [
+      "Your LinkupAPI key, sent as the `x-api-key` header. Get it from https://app.linkupapi.com"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "LinkupAPI automates LinkedIn messaging and conversations."
+  }
+}

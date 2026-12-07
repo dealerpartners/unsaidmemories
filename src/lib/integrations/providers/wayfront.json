@@ -1,0 +1,150 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "wayfront",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Wayfront",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Unify your process, automate steps, and help clients find what they need.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-wayfront",
+    "apPiece": "wayfront",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/wayfront",
+    "apVersion": "0.0.5",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Operations & Orders; Support",
+    "authFields": [
+      {
+        "help": "Provide your Wayfront workspace URL and bearer token.",
+        "label": "Workspace URL"
+      },
+      {
+        "help": "Your Wayfront workspace URL (e.g. example.wayfront.com)",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Client; Update Client; Create Activity; Update Activity; Complete Activity; Create Ticket; Update Ticket; Create Order; Update Order",
+    "canRead": "List Tickets; List Orders",
+    "capability": "Sales & Customers",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/wayfront.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new client in your Wayfront workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email, First Name, Last Name, Company, Phone, Note, Status ID, Referrer Team Member ID, Tax ID, Balance, Opt-in, Stripe Customer ID, Created Date, Address Line 1, City, State / Province, Postcode / ZIP, Country, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Client"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a client in your Wayfront workspace. Only provided fields are changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Email, First Name, Last Name, Company, Phone, Note, Status ID, Referrer Team Member ID, Employee IDs, Tax ID, Balance, Opt-in, Stripe Customer ID, Created Date, Address Line 1, City, State / Province, Postcode / ZIP, Country, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Client"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new activity log entry for a client in Wayfront.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Content*, Scheduled At, Assigned To",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Activity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing activity for a client in Wayfront.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Activity*, Content*, Scheduled At, Assigned To",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Activity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Marks a scheduled activity as complete for a client in Wayfront.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Activity*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Complete Activity"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Creates a new support ticket for a client in Wayfront.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Subject*, Note, Status ID, Assigned Employee IDs, Tags, Order Reference, Metadata",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Returns a list of tickets from your Wayfront workspace, sorted by most recent first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "Support",
+        "name": "List Tickets"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Updates a ticket in Wayfront. Only the fields you provide will be changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, Subject, Status ID, Assigned Employee IDs, Tags, Order Reference, Metadata",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Ticket"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Returns a list of orders from your Wayfront workspace, sorted by most recent first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Page",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Creates a new order for a client in Wayfront.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Client*, Service / Order Title, Service ID, Note, Status ID, Order Number, Due Date, Start Date, Completion Date, Created Date, Assigned Employee IDs, Tags, Linked Order Numbers, Metadata",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Updates an order in Wayfront. Only the fields you provide will be changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order*, Note, Status ID, Service ID, Due Date, Start Date, Completion Date, Created Date, Assigned Employee IDs, Tags, Linked Order Numbers, Form Data, Metadata",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order"
+      }
+    ],
+    "listPulls": "Tickets; Orders",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Provide your Wayfront workspace URL and bearer token. Workspace URL: Your Wayfront workspace URL (e.g. example.wayfront.com) API Token: Your Wayfront bearer token"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Workspace URL*, API Token*",
+    "whatItDoes": "Wayfront (formerly SPP) is client-portal and service-business software."
+  }
+}

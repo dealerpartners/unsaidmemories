@@ -1,0 +1,188 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "clickfunnels",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Clickfunnels",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Commerce & Web",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-clickfunnels",
+    "apPiece": "clickfunnels",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/clickfunnels",
+    "apVersion": "0.2.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Calendar; Marketing & Social / CRM & Contacts Segments; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Enter your ClickFunnels subdomain and API key.",
+        "label": "Subdomain"
+      },
+      {
+        "help": "Your ClickFunnels subdomain (e.g., if your URL is https://mycompany.myclickfunnels.com, enter \"mycompany\").",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Opportunity; Apply Tag to Contact; Enroll a Contact Into a Course; Update or Create Contact",
+    "canDelete": "Remove Tag From Contact",
+    "canRead": "Search Contacts",
+    "capability": "Commerce & Web",
+    "customApiCall": "Yes",
+    "eventsInstant": "Scheduled Appointment Event Created; Course Enrollment Created for contact; Contact Submitted Form; One-Time Order Paid; Subscription Invoice Paid; Contact Completed Course; Contact Identified; Contact Suspended From Course",
+    "icon": "https://cdn.activepieces.com/pieces/clickfunnels.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new opportunity for a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Opportunity Name*, Team*, Workspace*, Pipeline*, Pipeline Stage*, Contact*, Assignee, Value, Close Date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Apply a tag to a contact if it doesn\u2019t already exist.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Workspace*, Contact*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Apply Tag to Contact"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a specific tag from a contact.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Team*, Workspace*, Contact*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag From Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an enrollment for a contact in a course.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Workspace*, Course*, Contact*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Enroll a Contact Into a Course"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches for a contact by email and updates it, or creates a new one if not found.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Workspace*, Email*, First Name, Last Name, Phone Number, Tag, Custom Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update or Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up contacts by ID or email",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team*, Workspace*, Search Query*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Contacts"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a scheduled appointment event is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Scheduled Appointment Event Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a course enrollment is created for a contact.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Course Enrollment Created for contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers each time a contact submits a form (opt-in or order).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Submitted Form"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a customer pays a one-time order.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "One-Time Order Paid"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription invoice is paid.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Subscription Invoice Paid"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact completes a course.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Completed Course"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is identified by email/phone.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Identified"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is suspended from a course.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Contact Suspended From Course"
+      }
+    ],
+    "keySource": "https://mycompany.myclickfunnels.com",
+    "listPulls": "Contacts",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your ClickFunnels subdomain and API key. Subdomain: Your ClickFunnels subdomain (e.g., if your URL is https://mycompany.myclickfunnels.com, enter \"mycompany\"). API Key: Your ClickFunnels API key. You can find this in your ClickFunnels account settings."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "8",
+    "userFields": "Subdomain*, API Key*",
+    "whatItDoes": "ClickFunnels builds sales funnels and landing pages for online marketers selling products and courses."
+  }
+}

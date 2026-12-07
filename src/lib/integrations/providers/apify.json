@@ -1,0 +1,147 @@
+{
+  "api_base_url": "https://api.apify.com",
+  "category": "other",
+  "code": "apify",
+  "docs_url": "https://nango.dev/docs/integrations/all/apify",
+  "is_enabled": true,
+  "name": "Apify",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Data",
+    "apDescription": "Access Apify tools for web scraping, data extraction, and automation.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-apify",
+    "apPiece": "apify",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/apify",
+    "apVersion": "0.4.2",
+    "appModules": "Any screen (works on input you give it); Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Enter API key authentication details",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Run Actor; Run Task",
+    "canRead": "Get Dataset Items; Get Key-Value Store Record; Scrape Single URL",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.apify.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API token for your Apify account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Watch Actor Runs; Watch Task Runs",
+    "icon": "https://cdn.activepieces.com/pieces/apify.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves items from a dataset.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Dataset*, Offset, Limit",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Dataset Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs an Actor and, if you wait, returns its results.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Actor Source*, Actor*, Input*, Build, Memory, Timeout, Wait for Finish",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run Actor"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Runs a saved Actor task and, if you wait, returns its results.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Input*, Build, Memory, Timeout, Wait for Finish",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Run Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a record from a key-value store by its key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Key-Value Store*, Record Key*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Key-Value Store Record"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Gets one page's content as Markdown and HTML using Apify.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URL*, Crawler Type*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Scrape Single URL"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a run of the Actor ends with a chosen status.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "Watch Actor Runs"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a run of the task ends with a chosen status.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Watch Task Runs"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/apify/connect",
+    "listPulls": "Dataset Items",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Key-Value Store Record; Scrape Single URL",
+    "nango": "apify",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter API key authentication details API Key: Find your API key on Apify in the settings, API & Integrations section."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/apify",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key*",
+    "whatItDoes": "Apify is a marketplace of ready-made web data extractors (\"actors\") and a platform for collecting data from websites at scale."
+  }
+}

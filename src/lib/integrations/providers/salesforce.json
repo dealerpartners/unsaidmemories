@@ -1,0 +1,415 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "salesforce",
+  "docs_url": "https://nango.dev/docs/api-integrations/salesforce",
+  "is_enabled": true,
+  "name": "Salesforce",
+  "notes": {
+    "actionsCount": "27",
+    "apAuthorizeUrl": "https://{environment}/services/oauth2/authorize",
+    "apCategory": "Sales & Customers",
+    "apDescription": "CRM software solutions and enterprise cloud computing",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-salesforce",
+    "apPiece": "salesforce",
+    "apScopes": "refresh_token full api",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/salesforce",
+    "apTokenUrl": "https://{environment}/services/oauth2/token",
+    "apVersion": "0.10.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Files / My library; Mailboxes; Mailboxes / Messages; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "login.salesforce.com for production, test.salesforce.com for a sandbox, or your My Domain.",
+        "label": "Salesforce Domain"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Consumer Key (client ID), Consumer Secret",
+    "canCreate": "Add Contact to Campaign; Add File to Record; Add Lead to Campaign; Create Legacy Attachment; Create Case; Create Contact; Create Lead; Create Note; Create Opportunity; Create Record; Create Task; Log Email; Update Contact; Update Lead; Update Record; Batch Upsert; Bulk Upsert",
+    "canDelete": "Delete Opportunity; Delete Record",
+    "canRead": "Export Report; Find Child Records; Find Record; Find Records by Query; Get Record Attachments; Run Query; Run Report",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.hostname}/services/oauth2/authorize || https://login.salesforce.com/services/oauth2/authorize",
+      "baseUrl": "${connectionConfig.instance_url}",
+      "connectionFields": [
+        {
+          "description": "The instance URL of your Salesforce account",
+          "name": "instance_url",
+          "required": true,
+          "secret": false,
+          "title": "Instance URL"
+        },
+        {
+          "description": "The hostname to your Salesforce instance",
+          "name": "hostname",
+          "required": true,
+          "secret": false,
+          "title": "Hostname"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/services/oauth2/token || https://login.salesforce.com/services/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Outbound Message",
+    "eventsPolled": "New Case Attachment; New Contact; New Field History Event; New Lead; New or Updated Record; New Record; New or Updated File; New Case in Queue",
+    "howToGetClient": "In a Salesforce org (free Developer Edition works): Setup > App Manager > New External Client App (or Connected App) > enable OAuth, callback URL, scopes (api, refresh_token). Copy Consumer Key/Secret.",
+    "icon": "https://cdn.activepieces.com/pieces/salesforce.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a contact to a campaign with a member status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Contact*, Member Status*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact to Campaign"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file and attaches it to an existing record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, Record*, File*, File Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add File to Record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a lead to a campaign with a member status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Lead*, Member Status*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Lead to Campaign"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a classic attachment. For new work, use Add File to Record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, Record*, File*, File Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Legacy Attachment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a case for a customer issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Description, Status, Priority, Origin, Account, Contact, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Case"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Last Name*, First Name, Account, Email, Phone, Title, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Last Name*, Company*, First Name, Email, Phone, Lead Source, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a note on a record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, Record*, Title*, Body*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates an opportunity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Close Date*, Stage*, Account, Amount, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Opportunity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a record of any object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Owner*, Status*, Priority*, Description, Contact or Lead ID, Related Record ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deletes an opportunity. It goes to the Recycle Bin.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Opportunity*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Opportunity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a record. It goes to the Recycle Bin.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Object*, Record*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Exports a report as an Excel file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Report*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Export Report"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds child records related to a parent record.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Parent Object*, Parent Record*, Child Relationship*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Child Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds records where a field equals a value, up to 200.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object*, Field*, Search Value*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds up to 200 records of an object that match SOQL conditions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object*, Conditions*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Records by Query"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the files and classic attachments on a record.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Object*, Record*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Record Attachments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs a SOQL query in Salesforce.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Run Query"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Runs a report and returns its rows.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Report*, Filters",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Run Report"
+      },
+      {
+        "dataType": "Email",
+        "description": "Records an email on a contact or lead. Salesforce does not send it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Recipient*, Subject*, Body*, Related Record ID",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Log Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a contact.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact*, Markdown, First Name, Last Name, Account, Email, Phone, Title, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a lead.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead*, Markdown, First Name, Last Name, Company, Email, Phone, Lead Source, Other Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates fields on a record of any object.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, Record*, Markdown, Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates or updates up to 200 records, matched on an external ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Object*, External ID Field*, Records*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Batch Upsert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates or updates records from a CSV with a Bulk API job.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Object*, External ID Field*, Records*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Bulk Upsert"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new Attachment or File is added to any Case record.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Case Attachment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new Contact record is created in Salesforce.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a tracked field is updated on a specified object.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Field History Event"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new Lead record is created in Salesforce.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a record of the chosen object is created or changed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Record"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when Salesforce sends an outbound message to this flow.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Outbound Message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a record of the chosen object is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Record"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a file is added or changed. Classic attachments are not included.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a case is assigned to the chosen queue.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Case in Queue"
+      }
+    ],
+    "listPulls": "Report; Record Attachments; Run Query",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Child Records; Run Report",
+    "nango": "salesforce",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/salesforce/callback",
+    "registerPortal": "https://developer.salesforce.com/signup",
+    "searchOnly": "Record; Records by Query",
+    "setupInstructions": [
+      "login.salesforce.com for production, test.salesforce.com for a sandbox, or your My Domain.",
+      "Authenticate with Salesforce"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/salesforce/salesforce-api-oauth-app-setup",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "9",
+    "userFields": "Salesforce Domain (user enters at connect)",
+    "whatItDoes": "Salesforce is the world's largest CRM, used by sales and service teams in mid-size and enterprise companies."
+  }
+}

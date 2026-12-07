@@ -1,0 +1,225 @@
+{
+  "api_base_url": "https://api.airtable.com",
+  "category": "other",
+  "code": "airtable",
+  "docs_url": "https://nango.dev/docs/api-integrations/airtable",
+  "is_enabled": true,
+  "name": "Airtable",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Data",
+    "apDescription": "Low\u2012code platform to build apps.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-airtable",
+    "apPiece": "airtable",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/airtable",
+    "apVersion": "0.9.5",
+    "appModules": "Files / My library; Marketing & Social",
+    "authFields": [
+      {
+        "help": "To obtain your personal token, follow these steps: 1. Log in to your Airtable account. 2. Visit https://airtable.com/create/tokens/ to create one 3. Click on \"+ Add a base\" and select the base you want to use or all bases. To create new bases, also add the workspace under \"+ Add a workspace\". 4. Click on \"+ Add a scope\" and select \"data.records:read\", \"data.records:write\", \"data.recordComments:read\", \"data.recordComments:write\", \"schema.bases:read\" and \"schema.bases:write\" for full functionality. 5. Click on \"Create token\" and copy the token.",
+        "label": "Personal Access Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client Secret, Client ID",
+    "canCreate": "Create Airtable Record; Update Airtable Record; Upload File to Column; Add Comment to Record; Create Base; Create Table",
+    "canDelete": "Clean Record; Delete Airtable Record",
+    "canRead": "Find Airtable Record; Find Base; Find Table by ID; Get Record by ID; Find Table; Get Base Schema",
+    "capability": "Data",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://airtable.com/oauth2/v1/authorize",
+      "baseUrl": "https://api.airtable.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://airtable.com/oauth2/v1/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Record; New or Updated Record",
+    "howToGetClient": "Create an Airtable account: Register a new OAuth integration: 1. Go to the OAuth integrations panel in your Airtable account. 2. Click Register new OAuth integration. 3. Enter a unique name for your integration. 4. Add your redirect URI as your OAuth redirect URI. 5. Click Register integration. Configure OAuth scopes and details: 1. Select the scopes your application requires. 2. Add optional details like tagline, homepage URL, and logo. 3. For public integrations, add required fields: support email, privacy policy URL, and terms of service URL. 4. Click Save changes. Generate credentials: 1. Click Generate client secret and confirm the action. 2. Copy the Client Secret (you'll only see it once). 3. Note your Client ID from the integration management page. 4. You'll need both when configuring your integration in Nango. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/airtable.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a new record to a table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Airtable Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns up to 1000 records whose field contains a value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table*, Search Field*, Search Value*, View",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Airtable Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Changes the fields you fill in on an existing record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Record ID*, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Airtable Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a record and empties every field you leave blank.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Base*, Table*, Record ID*, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clean Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a record from a table.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Base*, Table*, Record ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Airtable Record"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file to an attachment field of a record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Attachment Column*, Record ID*, File*, File Content Type*, File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Column"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment to an existing record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Record ID*, Comment*, Parent Comment ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment to Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new base with a specified table structure.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Base Name*, Tables*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Base"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new table in an existing base.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table Name*, Description, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a base by its name or a keyword.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Base"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a table's details and schema using its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Table by ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single record from a table by its unique ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table*, Record*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Record by ID"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a table in a given base by its name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists every table in a base with its fields and views.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Base Schema"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is added to the selected table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record is created or changed in the selected table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated Record"
+      }
+    ],
+    "keySource": "https://airtable.com/create/tokens/",
+    "listPulls": "Base Schema",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Base; Table by ID; Record by ID; Table",
+    "nango": "airtable",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/airtable/callback",
+    "registerPortal": "https://airtable.com/create/oauth",
+    "searchOnly": "Airtable Record",
+    "setupInstructions": [
+      "To obtain your personal token, follow these steps: 1. Log in to your Airtable account. 2. Visit https://airtable.com/create/tokens/ to create one 3. Click on \"+ Add a base\" and select the base you want to use or all bases. To create new bases, also add the workspace under \"+ Add a workspace\". 4. Click on \"+ Add a scope\" and select \"data.records:read\", \"data.records:write\", \"data.recordComments:read\", \"data.recordComments:write\", \"schema.bases:read\" and \"schema.bases:write\" for full functionality. 5. Click on \"Create token\" and copy the token."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/airtable/how-to-register-your-own-airtable-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "userFields": "Personal Access Token",
+    "whatItDoes": "Airtable is a spreadsheet-database hybrid where teams build their own lightweight apps for tracking inventory, projects, contacts, and anything else."
+  }
+}

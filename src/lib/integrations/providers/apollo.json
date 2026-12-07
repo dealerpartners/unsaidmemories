@@ -1,0 +1,141 @@
+{
+  "api_base_url": "https://app.apollo.io/api",
+  "category": "ads",
+  "code": "apollo",
+  "docs_url": "https://nango.dev/docs/api-integrations/apollo",
+  "is_enabled": true,
+  "name": "Apollo",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Sales & Customers",
+    "apDescription": "AI sales platform for prospecting, lead gen, and deal automation. Close more deals, faster, with smart data.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-apollo",
+    "apPiece": "apollo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/apollo",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Website / CMS",
+    "authFields": [
+      {
+        "help": "To create your Apollo API key: 1. Go to **Settings** > **[Integrations](https://app.apollo.io/#/settings/integrations)** in Apollo 2. Click **Connect** beside Apollo API 3. Click **API Keys** > **Create new key** 4. Enter a name and description, then select the endpoints you need (or toggle **Set as master key** for full access) 5. Click **Create API key** and copy it to a secure location **Note:** Some endpoints require a master API key. Keep your API keys secure and be careful with whom you share access. [Learn more about creating API keys](https://docs.apollo.io/docs/create-api-key)",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canRead": "Match Person; Enrich Company; News Articles Search; Organization Job Postings; Organization Search; People Search",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.apollo.io/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Apollo account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Apollo admin registers an OAuth app in Apollo (Settings > Integrations > API > OAuth registration) with redirect URI and scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/apollo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Enrich a persons details using their email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*, Cache Response",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Match Person"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*, Cache Response",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Company"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Search for news articles related to companies in the Apollo database",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization IDs*, Categories, Published Date Min, Published Date Max, Cache Response",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "News Articles Search"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve current job postings for a company to identify growing headcount areas",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization ID*, Cache Response",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Organization Job Postings"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for companies in the Apollo database with various filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization Name, Organization Locations, Exclude Locations, Employee Count Ranges, Organization IDs, Domains, Industry Tag IDs, Cache Response",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Organization Search"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for people in the Apollo database (does not return email/phone, use enrichment for that)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Keywords, Person Titles, Person Locations, Person Seniorities, Organization IDs, Organization Employee Ranges, Organization Domains, Organization Locations, Cache Response",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "People Search"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.apollo.io/#/settings/integrations",
+    "liveRequirements": "Paid dev account (Free, self-signup [here](https://www.apollo.io/sign-up).); Paid test account (Free, self-signup [here](https://www.apollo.io/sign-up).); Partnership; App review (Required only if you plan to list your integration on the [Apollo Marketplace](https://docs.apollo.io/docs/add-your-integration-to-apollos-marketplace). Not needed for general integration use or distribution.); Security audit",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Match Person; Enrich Company; Organization Job Postings",
+    "nango": "apollo-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 3 (named)",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/apollo-oauth/callback",
+    "registerPortal": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+    "searchOnly": "News Articles Search; Organization Search; People Search",
+    "setupInstructions": [
+      "To create your Apollo API key: 1. Go to **Settings** > **[Integrations](https://app.apollo.io/#/settings/integrations)** in Apollo 2. Click **Connect** beside Apollo API 3. Click **API Keys** > **Create new key** 4. Enter a name and description, then select the endpoints you need (or toggle **Set as master key** for full access) 5. Click **Create API key** and copy it to a secure location **Note:** Some endpoints require a master API key. Keep your API keys secure and be careful with whom you share access. [Learn more about creating API keys](https://docs.apollo.io/docs/create-api-key)"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/apollo-oauth",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Apollo.io is a B2B sales database and prospecting platform used to find contacts, enrich leads with emails and phone numbers, and run outreach."
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "api_base_url": "https://integrations.expensify.com/Integration-Server/",
+  "category": "other",
+  "code": "expensify",
+  "docs_url": "https://nango.dev/docs/integrations/all/expensify",
+  "is_enabled": true,
+  "name": "Expensify",
+  "notes": {
+    "actionsCount": 3,
+    "apiBaseUrl": "https://integrations.expensify.com/Integration-Server/",
+    "appModules": "Accounting & Finance > Expenses & Bills",
+    "auth_mode": "BASIC",
+    "canCreate": "Teammate / role",
+    "canRead": "Record native to this service",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://integrations.expensify.com/Integration-Server/",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your unique account identifier of Expensify",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Partner User ID"
+        },
+        {
+          "description": "Unique secret for your account",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Partner User Secret"
+        }
+      ],
+      "headers": {
+        "content-type": "application/x-www-form-urlencoded"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "users",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "https://cdn.simpleicons.org/expensify",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of users from Expensify.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user in the account",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Disables a user in Expensify",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "disable-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Action to fetch a list of policies with some relevant information about them",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-policies"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "expensify",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/expensify",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Expensify, you need two key pieces of information:",
+      "1. Server URL - The server receiving the API requests",
+      "2. partnerUserID -  unique account identifier",
+      "3. partnerUserSecret - Uniquer secret for  account",
+      "This guide will walk you through finding or creating those credentials within Expensify.",
+      "Note: Finally, there is a general rate limit of 50 jobs started per minute.",
+      "Exceeding this limit will result in the following error message: You have been rate-limited.",
+      "Please try again later or contact help@expensify.com for assistance.",
+      "Prerequisites:",
+      "- You must set up an Enterprise account with Expensify.",
+      "Step 1: Finding  partnerUserID and partnerUserSecret",
+      "1. If you don\u2019t already have one, create an Expensify account for free at https://www.expensify.com",
+      "2. To generate the keys, go to https://www.expensify.com/tools/integrations/. You will be provided with a partnerUserID, partnerUserSecret pair and Server URL.",
+      "Important: Copy and store  partnerUserID and partnerUserSecret securely, they will not be visible again once you leave this page.",
+      "Step 2: Connect  Expensify Account",
+      "To authenticate using  API credentials, navigate to the Expensify authentication form.",
+      "Enter  credentials as follows:",
+      "- User Name:  partnerUserID",
+      "- Password:  partnerUserSecret",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/expensify/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "Partner User ID, Partner User Secret",
+    "whatItDoes": "Expensify manages expense reports and receipts."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "command-alkon",
+  "docs_url": "https://nango.dev/docs/api-integrations/command-alkon",
+  "is_enabled": true,
+  "name": "Command Alkon",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Operations & Orders; Operations & Orders (shipping)",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The x-api-key Command Alkon issued for your site.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        },
+        {
+          "description": "Your Command Alkon API client ID.",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Command Alkon API client secret.",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        },
+        {
+          "description": "The apiScopeRef assigned to your API credentials.",
+          "name": "apiScopeRef",
+          "required": true,
+          "secret": false,
+          "title": "API Scope Ref"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${credentials.apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/v4/services/authnz/${connectionConfig.entityRef}/api/login",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://developer.commandalkon.io/",
+    "loginType": "Two-step token exchange",
+    "nango": "command-alkon",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/command-alkon",
+    "setupInstructions": [
+      "Overview",
+      "To connect with Command Alkon CONNEX, you need these credentials:",
+      "1. API Hostname \u2014 the API host for  CONNEX environment, such as api.us.commandalkon.io.",
+      "2. Entity Ref \u2014 the GUID of  CONNEX site.",
+      "3. API Key \u2014 sent as the x-api-key header on every request.",
+      "4. Client ID, Client Secret, and API Scope Ref \u2014 used to get access tokens.",
+      "Credentials are issued per site. If you have several sites, create one connection for each.",
+      "Step 1: Find  API hostname",
+      "API hostname depends on where  CONNEX environment is hosted. Find it from the address you use to log in to CONNEX. If you log in at connex.us.commandalkon.io,  API hostname is api.us.commandalkon.io.",
+      "Step 2: Get  API credentials",
+      "Command Alkon issues API credentials when you sign up for API access. They aren't available in the CONNEX app.",
+      "1. Contact  Command Alkon representative or Command Alkon support (https://developer.commandalkon.io/) to request API access for  site.",
+      "2. Command Alkon sends you the API key, entity ref, client ID, client secret, and API scope ref. Store them securely.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Command Alkon.",
+      "2. Select  API Hostname and enter  Entity Ref, API Key, Client ID, Client Secret, and API Scope Ref.",
+      "3. Click Connect.",
+      "You are now connected to Command Alkon."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/command-alkon/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Client ID, Client Secret, API Scope Ref, API Hostname, Entity Ref",
+    "whatItDoes": "Command Alkon is software for construction materials suppliers (ordering, dispatch, delivery)."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "api_base_url": "https://api.tally.so",
+  "category": "other",
+  "code": "tally",
+  "docs_url": "https://nango.dev/docs/api-integrations/tally",
+  "is_enabled": true,
+  "name": "Tally",
+  "notes": {
+    "actionsCount": "1",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Receive form submissions from Tally forms",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-tally",
+    "apPiece": "tally",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/tally",
+    "apVersion": "0.7.1",
+    "appModules": "Files / My library; Website / CMS",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Sign in to [Tally](https://tally.so) and open **Settings**. 2. Go to **API keys** and click **Create API key**. 3. Copy the key and paste it below.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.tally.so",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Tally API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/forms?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Submission",
+    "icon": "https://cdn.activepieces.com/pieces/tally.png",
+    "integrationPoints": [
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when someone submits the selected form",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Submission"
+      }
+    ],
+    "keySource": "https://tally.so",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "tally",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Sign in to [Tally](https://tally.so) and open **Settings**. 2. Go to **API keys** and click **Create API key**. 3. Copy the key and paste it below."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/tally",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Tally is a free, simple form builder that is popular with startups and creators."
+  }
+}

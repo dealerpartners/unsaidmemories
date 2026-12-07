@@ -1,0 +1,112 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "knock",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Knock",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Notification infrastructure for developers. Manage users, trigger workflows, and track messages.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-knock",
+    "apPiece": "knock",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/knock",
+    "apVersion": "0.2.2",
+    "appModules": "Mailboxes / Messages; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Knock secret API key (starts with sk_). Found under Developer > API Keys in the Knock dashboard.",
+        "label": "Knock Secret API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Trigger Workflow; Identify User",
+    "canDelete": "Delete User",
+    "canRead": "Get User; Get Message; List Messages",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/knock.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger a Knock notification workflow for one or more recipients.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workflow Key*, Recipient IDs*, Actor ID, Data, Tenant",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Trigger Workflow"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create or update a user in Knock.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, Name, Email, Phone Number, Avatar URL, Custom Properties",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Identify User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a user from Knock by their ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a user from Knock by their ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a Knock message by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List Knock messages with optional filters and pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Channel ID, Status, Workflow Key, Tenant, Page Size, After Cursor",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Messages"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Messages",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "User; Message",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Knock secret API key (starts with sk_). Found under Developer > API Keys in the Knock dashboard."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Knock Secret API Key",
+    "whatItDoes": "Knock is notification infrastructure that sends in-app, email, SMS, and push notifications from one place."
+  }
+}

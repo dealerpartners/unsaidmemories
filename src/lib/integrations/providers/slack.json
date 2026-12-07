@@ -1,0 +1,470 @@
+{
+  "api_base_url": "https://slack.com/api",
+  "category": "other",
+  "code": "slack",
+  "docs_url": "https://nango.dev/docs/api-integrations/slack",
+  "is_enabled": true,
+  "name": "Slack",
+  "notes": {
+    "actionsCount": "29",
+    "apAuthorizeUrl": "https://slack.com/oauth/v2/authorize?user_scope=search:read,users.profile:write,reactions:read,reactions:write,im:history,stars:read,channels:write,groups:write,im:write,mpim:write,channels:write.invites,groups:write.invites,channels:history,groups:history,chat:write,users:read,usergroups:write",
+    "apCategory": "Communication",
+    "apDescription": "Channel-based messaging platform",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-slack",
+    "apPiece": "slack",
+    "apScopes": "channels:read channels:manage channels:history chat:write groups:read groups:write groups:history reactions:read mpim:read mpim:write mpim:history im:write im:read im:history users:read files:write files:read users:read.email reactions:write usergroups:read usergroups:write chat:write.customize links:read links:write emoji:read users.profile:read channels:write.invites groups:write.invites channels:join conversations.connect:write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/slack",
+    "apTokenUrl": "https://slack.com/api/oauth.v2.access",
+    "apVersion": "0.23.3",
+    "appModules": "Files / My library; Mailboxes; Mailboxes / Messages; Marketing & Social; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Authenticate via a Slack OAuth flow.",
+        "label": "Bot Token"
+      },
+      {
+        "help": "Authenticate using a Slack bot token (and optional user token).",
+        "label": "Bot Token"
+      },
+      {
+        "help": "The bot token for your Slack app (starts with xoxb-)",
+        "label": "User Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Reaction to Message; Send Message To A User; Send Message To Multiple Users; Send Message To A Channel; Request Approval from A User; Request Approval in a Channel; Request Action from A User; Request Action in A Channel; Upload File; Update Message; Create Channel; Update Profile; Set User Status; Set Channel Topic; Invite User to Channel; Update User Group Members",
+    "canDelete": "Delete Message",
+    "canRead": "Get File; Search Messages; Find User by Email; Find User by Handle; Find User by ID; List Users; Get Channel History; Markdown to Slack Format; Retrieve Thread Messages; Get Message by Timestamp; Get User Group by Handle",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://slack.com/oauth/v2/authorize",
+      "baseUrl": "https://slack.com/api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://slack.com/api/oauth.v2.access",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Public Message Posted Anywhere; New Message Posted to Channel; New Direct Message; New Mention in Channel; New Mention in Direct Message; New Reaction; Reaction Removed; New Channel; New Command in Channel; New Command in Direct Message; New User; New Saved Message; New Team Custom Emoji; New Modal Interaction",
+    "howToGetClient": "api.slack.com/apps > Create New App > OAuth & Permissions: add redirect URL and scopes; enable public distribution under Manage Distribution.",
+    "icon": "https://cdn.activepieces.com/pieces/slack.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Add an emoji reaction to a message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Message Timestamp*, Emoji*, React as User",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Add Reaction to Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send message to a user",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Message, Username, Profile Picture, Icon Emoji, Mention Origin Flow, Block Kit Blocks, Unfurl Links",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message To A User"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a direct message to many users at once, in parallel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message Mode*, Recipients*, Username, Profile Picture, Icon Emoji, Mention Origin Flow, Block Kit Blocks, Unfurl Links, Parallel Sends",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message To Multiple Users"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send message to a channel",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Message, Send as Bot, Reply to Thread, Attachment, Username, Profile Picture, Icon Emoji, Also Post to Channel, Mention Origin Flow, Unfurl Links, Block Kit Blocks",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message To A Channel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sends approve/reject buttons to a user and waits for the answer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Message*, Username, Profile Picture, Mention Origin Flow",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Request Approval from A User"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends approve/reject buttons to a channel and waits for the answer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Message*, Username, Profile Picture, Mention Origin Flow",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Request Approval in a Channel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Send a message to a user and wait until the user selects an action",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Message*, Action Buttons*, Blocks, Username, Profile Picture, Mention Origin Flow",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Request Action from A User"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message in a channel and wait until an action is selected",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Message*, Action Buttons*, Blocks, Reply to Thread, Username, Profile Picture, Also Post to Channel, Mention Origin Flow",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Request Action in A Channel"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file, optionally into a channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, Title, Filename, Only Channels the Bot Is In, Channel",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Return information about a given file ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get File"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Searches messages. Needs a user token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Search Messages"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user by matching against their email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User by Email"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user by matching against their Slack handle.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Handle*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User by Handle"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Returns the profile of a user by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User by ID"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all users of the workspace",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Include Bots, Include Deactivated Users",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Users"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Update an existing message",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Message Timestamp*, Message, Mention Origin Flow, Block Kit Blocks",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Update Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Deletes a message. Needs a user token.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Message Timestamp*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a new channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel Name*, Private Channel",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Channel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates name, email or title. Needs a user token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, First Name, Last Name, Email, User ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Update Profile"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lists messages in a channel, newest first, within a time window.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Oldest, Latest, Inclusive, Include All Metadata",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Channel History"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sets the connected user's status. Needs a user token.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Status Text*, Emoji, Expires At",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Set User Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Converts Markdown text to Slack's mrkdwn syntax.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown Text*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Markdown to Slack Format"
+      },
+      {
+        "dataType": "Email",
+        "description": "Retrieves thread messages by channel and thread timestamp.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Thread Timestamp*, Continue From Cursor",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Retrieve Thread Messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sets the topic on a selected channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Topic*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Set Channel Topic"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieves a specific message from a channel history using the message's timestamp.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, Message Timestamp*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Message by Timestamp"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Invites an existing User to an existing channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Only Channels the Bot Is In, Channel*, User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Invite User to Channel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a user group by handle and returns its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group Handle*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User Group by Handle"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add users to or overwrite the member list of a Slack user group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group Handle*, User IDs, Append to Existing Members",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User Group Members"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects, Use User Token",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is posted to any channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Public Message Posted Anywhere"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is posted to a specific #channel you choose.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message Posted to Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a message was posted in a direct message channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Direct Message"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a user or user group is mentioned.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Mention in Channel"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a username is mentioned in a direct message channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Mention in Direct Message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new reaction is added to a message",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Reaction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a reaction is removed from a message",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "Reaction Removed"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a channel is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a specific command is sent to the bot (e.g., @bot command arg1 arg2)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Command in Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a specific command is sent to the bot (e.g., @bot command arg1 arg2) via Direct Message.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Command in Direct Message"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new user is created / first joins your org.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New User"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a message is saved.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Saved Message"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a custom emoji has been added to a team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Team Custom Emoji"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a user interacts with a modal.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Modal Interaction"
+      }
+    ],
+    "listPulls": "Messages; Users; Channel History; Thread Messages",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "File; User by ID; Markdown to Slack Format; Message by Timestamp; User Group by Handle",
+    "nango": "slack",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/slack/callback",
+    "registerPortal": "https://api.slack.com/apps",
+    "searchOnly": "User by Email; User by Handle",
+    "setupInstructions": [
+      "Authenticate using a Slack bot token (and optional user token). Bot Token: The bot token for your Slack app (starts with xoxb-) User Token: Optional user token for actions that require user-level access (starts with xoxp-)"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/slack/how-to-register-your-own-slack-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "14",
+    "userFields": "Bot Token*, User Token",
+    "whatItDoes": "Slack is the leading business messaging app where teams talk in channels and get notifications from other tools."
+  }
+}

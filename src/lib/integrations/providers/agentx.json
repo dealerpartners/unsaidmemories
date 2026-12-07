@@ -1,0 +1,113 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "agentx",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Agentx",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-agentx",
+    "apPiece": "agentx",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/agentx",
+    "apVersion": "0.1.8",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "**Enter your AgentX API Key** --- ### How to obtain your API key 1. Visit [AgentX](https://www.agentx.so/) and log in. 2. Click on your avatar (bottom-left corner). 3. Copy your API Key from the popup window. 4. Paste it here.",
+        "label": "AgentX API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Conversation With Single Agent; Send Message to Existing Conversation",
+    "canRead": "Find Message; Search Agents; Find Conversation",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsPolled": "New Agent; New Conversation",
+    "icon": "https://cdn.activepieces.com/pieces/agentx.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new conversation with a specific Agent by ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Conversation Type*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation With Single Agent"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to an existing conversation with an agent.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Conversation, Agent Mode*, Message*, Memory Context",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message to Existing Conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Searches for a specific message by ID (or searches text within messages) inside a conversation.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent*, Conversation, Search Term",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Message"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find agents by name or ID using search filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent Name, Agent ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search Agents"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Looks up an existing conversation by Agent ID (optionally by conversation ID or Name).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent*, Conversation ID, Conversation Name,tittle or ID",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Conversation"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a new AgentX agent is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Agent"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new conversation begins with a specific Agent. Only detects conversations created after the trigger is enabled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Conversation"
+      }
+    ],
+    "keySource": "https://www.agentx.so/",
+    "listPulls": "Agents",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Conversation",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Message",
+    "setupInstructions": [
+      "**Enter your AgentX API Key** --- ### How to obtain your API key 1. Visit [AgentX](https://www.agentx.so/) and log in. 2. Click on your avatar (bottom-left corner). 3. Copy your API Key from the popup window. 4. Paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "AgentX API Key",
+    "whatItDoes": "AgentX is a platform for building and deploying custom AI chat agents trained on your own content."
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "api_base_url": "https://api.hunter.io",
+  "category": "ads",
+  "code": "hunter",
+  "docs_url": "https://nango.dev/docs/api-integrations/hunter",
+  "is_enabled": true,
+  "name": "Hunter",
+  "notes": {
+    "actionsCount": "20",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Find, verify and manage professional email addresses at scale. Automate email discovery, validation, lead tracking, and campaign outreach with Hunter.io.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-hunter",
+    "apPiece": "hunter",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/hunter",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Copy your API key from the [Hunter API page](https://hunter.io/api-keys) (Dashboard > API).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Add Recipients; Create Lead; Update Lead; Create or Update Lead; Create Leads List",
+    "canDelete": "Delete Lead; Remove Campaign Recipients",
+    "canRead": "Count Emails; Find Email; Get Lead; Search Leads; Verify Email; Domain Search; List Leads Lists; Get Leads List; List Campaigns; Get Account; Enrich Person and Company; Enrich Company",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.hunter.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Hunter API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/account",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Lead",
+    "icon": "https://cdn.activepieces.com/pieces/hunter.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Add one or more recipients to a campaign (sequence).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Emails, Leads",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Add Recipients"
+      },
+      {
+        "dataType": "Email",
+        "description": "Returns the number of email addresses found for a domain or company.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain, Company, Type",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Count Emails"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create and store a lead record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Position, Company, Company Industry, Company Size, Confidence Score, Website, Country Code, LinkedIn URL, Phone Number, Twitter Handle, Notes, Source, Leads List, Leads List IDs, Custom Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a specific lead record.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Lead to Delete*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Lead"
+      },
+      {
+        "dataType": "Email",
+        "description": "Find the most likely email of a person at a company. Uses 1 credit when an email is found.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain, Company, First Name, Last Name, Full Name, LinkedIn Handle, Max Duration (seconds)",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details of a specific lead.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Lead*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List and filter leads in the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Leads List, Email, First Name, Last Name, Position, Company, Industry, Website, Country Code, Company Size, Source, Twitter Handle, LinkedIn URL, Phone Number, Sync Status, Sending Status(es), Verification Status(es), Last Activity Date, Last Contacted Date, Custom Attributes Filter, Query, Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Leads"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Modify existing lead data. Empty fields are left unchanged; use Clear Fields to blank them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead*, Email, First Name, Last Name, Position, Company, Company Industry, Company Size, Confidence Score, Website, Country Code, LinkedIn URL, Phone Number, Twitter Handle, Notes, Source, Leads List, Leads List IDs, Custom Attributes, Clear Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Check email deliverability. Uses 0.5 credit per new email verified.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Verify Email"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Find the email addresses Hunter knows for a company domain. Uses 1 credit per 1-10 emails returned.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain, Company, Type, Seniority, Department, Required Fields, Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Domain Search"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a lead, or update the existing lead with the same email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Position, Company, Company Industry, Company Size, Confidence Score, Website, Country Code, LinkedIn URL, Phone Number, Twitter Handle, Notes, Source, Leads List IDs, Custom Attributes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the leads lists in your Hunter account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Leads Lists"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a leads list and its leads by list ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Leads List ID*, Leads Limit, Leads Offset",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Leads List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new leads list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Leads List"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List the campaigns (sequences) in your Hunter account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Started Only, Archived Only, Limit, Offset",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Campaigns"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove recipients from a campaign (sequence) and cancel their pending emails.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Campaign ID*, Emails*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Campaign Recipients"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get your Hunter plan, credits used and available, and the reset date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get profile data about a person and their company from an email. Uses 0.2 credit per match.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Person and Company"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Get company data (industry, size, location, tech) from a domain. Uses 0.2 credit per match.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Company"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new lead is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      }
+    ],
+    "keySource": "https://hunter.io/api-keys",
+    "listPulls": "Leads; Domain Search; Leads Lists; Leads List; Campaigns",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Count Emails; Email; Lead; Verify Email; Account; Enrich Person and Company; Enrich Company",
+    "nango": "hunter",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Copy your API key from the [Hunter API page](https://hunter.io/api-keys) (Dashboard > API)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/hunter",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Hunter finds and verifies professional email addresses for outreach."
+  }
+}

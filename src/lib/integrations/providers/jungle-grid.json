@@ -1,0 +1,147 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "jungle-grid",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Jungle Grid",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Submit async compute jobs, monitor status and logs, and retrieve artifacts from Jungle Grid.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-jungle-grid",
+    "apPiece": "jungle-grid",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/jungle-grid",
+    "apVersion": "0.2.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Any screen (works on input you give it); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Connect with a scoped Jungle Grid API key. Use the default API base URL unless your workspace provides a custom endpoint.",
+        "label": "Connection"
+      },
+      {
+        "help": "Base URL for the Jungle Grid API. Keep the default unless Jungle Grid provides a specific endpoint for your workspace.",
+        "label": "API Base URL"
+      },
+      {
+        "help": "Paste a scoped Jungle Grid API key from the Jungle Grid portal.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Submit Job",
+    "canDelete": "Cancel Job",
+    "canRead": "Estimate Job; List Jobs; Get Job Status; Get Job Runtime; Get Job Logs; List Job Artifacts; Get Artifact Download URL",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/jungle-grid.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Estimate the cost, duration, and resources for a Jungle Grid job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Job Name, Workload Type*, Container Image*, Model Size (GB), Command, Arguments, Optimize For, Max Price Per Hour, Preferred GPU Family, Avoid GPU Families, Region Preference, Latency Priority, Cost Priority",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Estimate Job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Submit a Jungle Grid job and return immediately with job metadata. This action does not wait for completion.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Job Name, Workload Type*, Container Image*, Model Size (GB), Command, Arguments, Optimize For, Max Price Per Hour, Preferred GPU Family, Avoid GPU Families, Region Preference, Latency Priority, Cost Priority, Callback URL, Callback Metadata",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Submit Job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List Jungle Grid jobs for the authenticated workspace, optionally filtered by status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Cursor, Status",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Jobs"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get the current status and metadata for a submitted Jungle Grid job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Status"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get runtime tails, exit code, and runtime availability details for a Jungle Grid job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Runtime"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get recent stdout, stderr, or combined logs for a submitted Jungle Grid job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*, Tail Lines, Cursor, Stream",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Logs"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List files produced by a Jungle Grid job when managed artifact storage is available.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List Job Artifacts"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Create a temporary signed download URL for a Jungle Grid artifact. Treat the returned URL as a secret.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*, Artifact ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Artifact Download URL"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Cancel a non-terminal Jungle Grid job. This may stop active execution.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Job ID*, Reason",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Cancel Job"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Jobs; Job Logs; Job Artifacts",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Estimate Job; Job Status; Job Runtime; Artifact Download URL",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect with a scoped Jungle Grid API key. Use the default API base URL unless your workspace provides a custom endpoint. API Base URL: Base URL for the Jungle Grid API. Keep the default unless Jungle Grid provides a specific endpoint for your workspace. API Key: Paste a scoped Jungle Grid API key from the Jungle Grid portal."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Base URL*, API Key*",
+    "whatItDoes": "Jungle Grid runs compute jobs asynchronously in the cloud."
+  }
+}

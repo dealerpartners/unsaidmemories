@@ -1,0 +1,165 @@
+{
+  "api_base_url": "https://api.digitalocean.com",
+  "category": "other",
+  "code": "digital-ocean",
+  "docs_url": "https://nango.dev/docs/integrations/all/digitalocean",
+  "is_enabled": true,
+  "name": "DigitalOcean",
+  "notes": {
+    "actionsCount": "11",
+    "apAuthorizeUrl": "https://cloud.digitalocean.com/v1/oauth/authorize",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Cloud infrastructure provider for developers.",
+    "apLoginType": "OAUTH2 OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-digital-ocean",
+    "apPiece": "digital-ocean",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/digital-ocean",
+    "apTokenUrl": "https://cloud.digitalocean.com/v1/oauth/token",
+    "apVersion": "0.1.2",
+    "appModules": "CRM & Contacts > Parties (data check)",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Domain; Create Droplet",
+    "canDelete": "Delete Domain; Delete Droplet",
+    "canRead": "List All Domains; Get Domain; List All Droplets; Get Droplet; List Database Clusters; List Database Events",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://cloud.digitalocean.com/v1/oauth/authorize",
+      "baseUrl": "https://api.digitalocean.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://cloud.digitalocean.com/v1/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Control panel > API > OAuth Applications > Register OAuth Application with callback URL.",
+    "icon": "https://cdn.activepieces.com/pieces/digital-ocean.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a list of all domains in your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Results Per Page, Page",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List All Domains"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Add a new domain to your DigitalOcean account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain Name*, IP Address",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Create Domain"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieve details about a specific domain.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Domain"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Remove a domain from your DigitalOcean account.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Domain Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Delete Domain"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a list of all Droplets in your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Results Per Page, Page, Tag Name, Name, Type",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List All Droplets"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details about a specific Droplet.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Droplet*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Droplet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new Droplet or multiple Droplets.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Creation Mode*, Droplet Name*, Droplet Names*, Region, Size*, Image*, SSH Keys, VPC, Enable Backups, Enable IPv6, Enable Monitoring, Tags, User Data, Install Droplet Agent",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Droplet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an existing Droplet.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Droplet*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Droplet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a list of all database clusters in your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Tag Name",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Database Clusters"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve all event logs for a database cluster.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database Cluster*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Database Events"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Domains; Droplets; Database Clusters; Database Events",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0 or API key",
+    "loginTypes": [
+      "OAuth 2.0",
+      "API key"
+    ],
+    "lookupOnly": "Domain; Droplet",
+    "nango": "digitalocean",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/digital-ocean/callback",
+    "registerPortal": "https://cloud.digitalocean.com/account/api/applications/new",
+    "setupInstructions": [
+      "Generate a Personal Access Token from DigitalOcean Control Panel under API > Personal access tokens."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/digitalocean",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Personal Access Token",
+    "whatItDoes": "DigitalOcean is a cloud-hosting provider for servers, databases, and apps."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "google-my-business",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Google My Business",
+  "notes": {
+    "actionsCount": "7",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Publish posts and reply to reviews on Google Business Profile.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-google-my-business",
+    "apPiece": "google-my-business",
+    "apScopes": "https://www.googleapis.com/auth/business.manage email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-my-business",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.6.1",
+    "appModules": "Mailboxes; Marketing & Social",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Post; Update Post; Delete Post; Create or Update Reply",
+    "canRead": "List Posts; Get Post",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Review",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.simpleicons.org/google",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Publish an update, event, offer or alert on a location.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Location*, Post Type*, Post Text*, Photo URL, Language Code*, Alert Type, Title, Start Date, Start Time, End Date, End Time, Coupon Code, Redeem Online URL, Terms and Conditions, Button Type, Button Link, Publish At",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List the posts published on a location.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account*, Location*, Maximum Results",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Posts"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Get one post by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Change the text, photo, button or details of a post.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post ID*, Markdown, Post Text, Photo URL, Language Code, Title, Start Date, Start Time, End Date, End Time, Coupon Code, Redeem Online URL, Terms and Conditions, Button Type, Button Link, Publish At",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a post from its location.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Post"
+      },
+      {
+        "dataType": "Email",
+        "description": "Reply to a review, or replace the reply already posted.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Review ID*, Comment*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create or Update Reply"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a customer posts a new review on the location.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Review"
+      }
+    ],
+    "listPulls": "Posts",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Post",
+    "nango": "google",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/google/how-to-register-your-own-google-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "Google Business Profile is the listing that shows a business on Google Search and Maps, with posts and reviews."
+  }
+}

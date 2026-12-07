@@ -1,0 +1,79 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "leexi",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Leexi",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Communication",
+    "apDescription": "AI Notetaker",
+    "apLoginType": "BASIC_AUTH",
+    "apPackage": "@activepieces/piece-leexi",
+    "apPiece": "leexi",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/leexi",
+    "apVersion": "0.3.1",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "You can obtain Key ID and secret from [API Keys Settings](https://app.leexi.ai/en/settings/api_keys). The key needs the scopes of the actions you use: read_calls for calls, notes, transcripts and the New Call Created trigger, read_users for List Users, read_meeting_events for List Meeting Events and write_meeting_events for Create Meeting Event. The connection check needs read_calls.",
+        "label": "Key ID"
+      },
+      {
+        "help": null,
+        "label": "Key Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Get Call",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Call Created",
+    "icon": "https://cdn.activepieces.com/pieces/leexi.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Gets call details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new call is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Call Created"
+      }
+    ],
+    "keySource": "https://app.leexi.ai/en/settings/api_keys",
+    "loginType": "Username & password",
+    "loginTypes": [
+      "Username & password"
+    ],
+    "lookupOnly": "Call",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain Key ID and secret from [API Keys Settings](https://app.leexi.ai/en/settings/api_keys). The key needs the scopes of the actions you use: read_calls for calls, notes, transcripts and the New Call Created trigger, read_users for List Users, read_meeting_events for List Meeting Events and write_meeting_events for Create Meeting Event. The connection check needs read_calls."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Username, Password",
+    "whatItDoes": "Leexi is an AI notetaker for sales calls."
+  }
+}

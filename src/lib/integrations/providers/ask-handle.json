@@ -1,0 +1,111 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "ask-handle",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Ask Handle",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-ask-handle",
+    "apPiece": "ask-handle",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/ask-handle",
+    "apVersion": "0.1.8",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To get your API Key: 1. Go to https://dashboard.askhandle.com 2. Sign in to your account 3. Navigate to API settings 4. Create or copy your API token 5. Paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Message; Create Lead",
+    "canRead": "List Rooms; List Leads",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsInstant": "New Message; New Lead; New Room",
+    "icon": "https://cdn.activepieces.com/pieces/ask-handle.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to a room",
+        "direction": "Your app -> service (writes)",
+        "fields": "Room*, Message*, Nickname, Email, Phone Number",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new lead",
+        "direction": "Your app -> service (writes)",
+        "fields": "Nickname, Email, Phone Number, Device, From Page Title, Referrer",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of all rooms",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Rooms"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a list of all leads",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date, End Date, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Leads"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is received",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new room is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Room"
+      }
+    ],
+    "keySource": "https://dashboard.askhandle.com",
+    "listPulls": "Rooms; Leads",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API Key: 1. Go to https://dashboard.askhandle.com 2. Sign in to your account 3. Navigate to API settings 4. Create or copy your API token 5. Paste it here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "AskHandle is an AI customer-support chatbot platform."
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "housecall-pro",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Housecall Pro",
+  "notes": {
+    "actionsCount": "46",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Manage your home service business with Housecall Pro CRM integration",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-housecall-pro",
+    "apPiece": "housecall-pro",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/housecall-pro",
+    "apVersion": "0.2.3",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Calendar; Files / My library; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Your Housecall Pro API Key. You can find it in your Housecall Pro account settings under API.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Customer; Update Customer; Create an Address on a Customer; Create Job; Update Job Schedule; Create appointment; Update Appointment; Add job note; Add an attachment to a job; Add a line item to a job; Update a single line item for a job; Add job tag; Remove job tag; Create Job Link; Bulk update a job's line items; Bulk update a job's input materials; Dispatch job to employees; Lock Job; Lock Jobs; Create estimate; Create estimate option note; Create estimate option attachment; Create estimate option link; Update estimate option schedule; Create Lead; Convert Lead to Estimate or Job",
+    "canDelete": "Delete Job Schedule; Delete appointment; Delete job note; Delete a single line item for a job; Delete estimate option note",
+    "canRead": "Get Customers; Get Customer; Get All of a Customer's Addresses; Get a Customer's Address; Get Jobs; Get a Job; Get Appointments; Lists all line items for a job; Get Job Invoices; Lists all job input materials for a job; Get estimate by ID; Get estimates; Get Lead; Get Leads",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/housecall-pro.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer in Housecall Pro.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, First Name, Last Name, Email, Mobile Number, Home Number, Work Number, Company, Notifications Enabled, Lead Source, Notes, Tags, Addresses",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves a list of customers from Housecall Pro.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Page Size, Search Query, Expand, Location IDs, Sort By, Sort Direction",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves the customer by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*, Expand",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing customer in Housecall Pro.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, First Name, Last Name, Email, Mobile Number, Home Number, Work Number, Company, Notes, Tags, Notifications Enabled, Lead Source, Addresses",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves all of a customer's addresses.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*, Page, Page Size, Sort By, Sort Direction",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get All of a Customer's Addresses"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Creates an address on a customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Street*, Street Line 2, City*, State*, ZIP*, Country*, Latitude, Longitude",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Create an Address on a Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves a customer's address by customer ID and address ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*, Address ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get a Customer's Address"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates a job with the ID for an already existing address and customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Address ID*, Invoice Number, Scheduled Start, Scheduled End, Arrival Window (minutes), Assigned Employee IDs, Tags, Lead Source, Notes, Line Items, Pricing Form, Job Fields",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a list of jobs from Housecall Pro.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID, Employee IDs, Expand, Location IDs, Page, Page Size, Scheduled Start Min, Scheduled Start Max, Scheduled End Min, Scheduled End Max, Sort By, Sort Direction, Work Status",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Jobs"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves a single job by ID from Housecall Pro.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*, Expand",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get a Job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Updates a job's schedule. Jobs with multi days feature containing more than 1 appointment can't be updated through this action.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Start Time*, End Time*, Arrival Window (minutes), Notify, Notify Pro, Expand, Dispatched Employees",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Job Schedule"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Deletes schedule on a job.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete Job Schedule"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Add an appointment to a job",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Start Time*, End Time*, Arrival Window (minutes), Dispatched Employees IDs*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get all of the appointments for a job",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Appointments"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update job appointment",
+        "direction": "Your app -> service (writes)",
+        "fields": "Appointment ID*, Job ID*, Start Time*, End Time*, Arrival Window (minutes), Dispatched Employees IDs*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Update Appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete a job appointment",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Appointment ID*, Job ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete appointment"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Add a note to a job",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Content*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Add job note"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a specific job note",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Job ID*, Note ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete job note"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload an attachment to a job",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add an attachment to a job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Add a line item to a job. This is a rate limited request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Name*, Description, Unit Price, Unit Cost, Quantity, Tax/Surcharge Type, Kind, Taxable, Service Line ID, Service Line Type",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Add a line item to a job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update a specific line item for a job",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Line Item ID*, Service Line ID, Service Line Type, Name, Unit Price, Unit Cost, Quantity, Kind, Taxable, Description",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update a single line item for a job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a specific line item from a job",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Job ID*, Line Item ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete a single line item for a job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve all line items for a specific job",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Lists all line items for a job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Add a tag to a job",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Tag ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Add job tag"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Remove a tag from a job",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Tag ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Remove job tag"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a new job link",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Title*, URL*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Job Link"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Lists all invoices for a job",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Invoices"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve all job input materials for a specific job",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Lists all job input materials for a job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Bulk update job line items. If upsert not define for a line item it will be considered as a new line item for the job.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Line Items*, Append Line Items",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Bulk update a job's line items"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Bulk update job input materials. If upsert not define for a job input material it will be consider as a new entry.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Job Input Materials*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Bulk update a job's input materials"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Dispatch a job to employees",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*, Dispatched Employees*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Dispatch job to employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Lock the job identified by the given job_id",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Lock Job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Lock completed or scheduled jobs by the given time range",
+        "direction": "Your app -> service (writes)",
+        "fields": "Starting At*, Ending At*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Lock Jobs"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an estimate",
+        "direction": "Your app -> service (writes)",
+        "fields": "Estimate Number, Note Message, Customer ID, Assigned Employee IDs, Address ID, Address, Schedule, Estimate Fields, Options (array of option objects), Additional Fields (advanced)",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create estimate"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single estimate by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Estimate ID*, Expand",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get estimate by ID"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get a list of estimates with filtering and pagination",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID, Employee IDs, Expand, Location IDs, Page, Page Size, Scheduled End Max, Scheduled End Min, Scheduled Start Max, Scheduled Start Min, Sort By, Sort Direction, Work Status",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get estimates"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new estimate option note",
+        "direction": "Your app -> service (writes)",
+        "fields": "Estimate ID*, Option ID*, Content*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create estimate option note"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Delete a specific estimate option note",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Estimate ID*, Option ID*, Note ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Delete estimate option note"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Upload an attachment to an estimate option",
+        "direction": "Your app -> service (writes)",
+        "fields": "Estimate ID*, Option ID*, File*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create estimate option attachment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a new estimate option link",
+        "direction": "Your app -> service (writes)",
+        "fields": "Estimate ID*, Option ID*, Title*, URL*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create estimate option link"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update an estimate option's schedule.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Estimate ID*, Option ID*, Start Time*, End Time*, Arrival Window (minutes)*, Notify Customer*, Notify Pro*, Expand, Dispatched Employees",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update estimate option schedule"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a lead with the ID for an already existing customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Customer, First Name, Last Name, Email, Notifications Enabled, Mobile Number, Home Number, Work Number, Lead Source, Notes, Tags, Addresses, Assigned Employees",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the lead via ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Lead ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a list of leads",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID, Employee IDs, Lead Source, Location IDs, Page, Page Size, Sort By, Sort Direction, Status, Tag IDs",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Leads"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Converts a lead into an estimate or job.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Lead ID*, Type*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Convert Lead to Estimate or Job"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Customers; of a Customer's Addresses; Jobs; Appointments; Lists all line items for a job; Job Invoices; Lists all job input materials for a job; estimates; Leads",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Customer; a Customer's Address; a Job; estimate by ID; Lead",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Housecall Pro API Key. You can find it in your Housecall Pro account settings under API."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Housecall Pro is field-service software for home-service businesses (scheduling jobs, estimates, invoicing)."
+  }
+}

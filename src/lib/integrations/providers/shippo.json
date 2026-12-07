@@ -1,0 +1,123 @@
+{
+  "api_base_url": "https://api.goshippo.com",
+  "category": "shipping",
+  "code": "shippo",
+  "docs_url": "https://nango.dev/docs/api-integrations/shippo",
+  "is_enabled": true,
+  "name": "Shippo",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Multi-carrier shipping platform for real-time rates, labels, and tracking",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-shippo",
+    "apPiece": "shippo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/shippo",
+    "apVersion": "0.1.8",
+    "appModules": "Operations & Orders; Operations & Orders (shipping)",
+    "authFields": [
+      {
+        "help": "Your Shippo API token",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Order",
+    "canRead": "Find Order; Find Shipping Label",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.goshippo.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Shippo API token (live or test).",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "ShippoToken ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/parcel-templates?page=1&results=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsPolled": "New Shipping Label; New Order",
+    "icon": "https://cdn.activepieces.com/pieces/shippo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create a new order in Shippo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order Number*, Order Status*, Order Date*, Total Price*, Subtotal Price, Total Tax, Currency*, Sender Name, Sender Company, Sender Street Address, Sender City, Sender State, Sender ZIP Code, Sender Country, Sender Phone, Sender Email, Recipient Name*, Recipient Company, Recipient Street Address*, Recipient City*, Recipient State*, Recipient ZIP Code*, Recipient Country*, Recipient Phone, Recipient Email, Item Title, Item Quantity, Item Total Price, Item SKU, Item Weight, Item Weight Unit, Total Package Weight*, Package Weight Unit, Shipping Cost, Shipping Cost Currency, Shipping Method, Additional Line Items",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Search for an order by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find Order"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Search for a shipping label by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Label ID*",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Find Shipping Label"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Trigger when a new shipping label is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders (shipping)",
+        "name": "New Shipping Label"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Trigger when a new order is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/shippo/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "shippo",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Order; Shipping Label",
+    "setupInstructions": [
+      "Your Shippo API token"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/shippo",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "userFields": "API Token",
+    "whatItDoes": "Shippo compares shipping rates and prints labels across carriers (USPS, UPS, FedEx)."
+  }
+}

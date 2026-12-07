@@ -1,0 +1,189 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "jira-service-management",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Jira Service Management",
+  "notes": {
+    "actionsCount": "13",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Service desk for IT and support teams: customer requests, comments, approvals, customers and queues. Works with Jira Cloud and Jira Data Center. For alerts and on-call, use Jira Service Management Operations.",
+    "apLoginType": "BASIC_AUTH OR CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-jira-service-management",
+    "apPiece": "jira-service-management",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/jira-service-management",
+    "apVersion": "0.0.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social; Support",
+    "authFields": [
+      {
+        "help": "Use this when your Jira site ends with \\`atlassian.net\\`. For Jira hosted by your company, click **Try another method** below and pick Jira Data Center. 1. Open ***https://id.atlassian.com/manage-profile/security/api-tokens*** and click **Create API token** (not \"with scopes\"). 2. Fill in your site URL, the email you log in with, and the token. Connect an account that is an agent or admin of the service desk.",
+        "label": "Jira Cloud"
+      },
+      {
+        "help": "For example https://example.atlassian.net",
+        "label": "Instance URL"
+      },
+      {
+        "help": "The email you use to log in to Jira.",
+        "label": "Email"
+      },
+      {
+        "help": "Your Jira API token.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Request; Add Comment; Transition Request; Answer Approval; Add Request Participants; Create Customer; Add Customers to Service Desk; Create Organization; Add Organization to Service Desk",
+    "canRead": "Get Request; Find Requests; List Queue Requests",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Request",
+    "icon": "https://cdn.simpleicons.org/jira",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a customer request in a service desk.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Service Desk*, Request Type*, Fields*, Raise on Behalf Of, Participants",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one customer request with its status and fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Request*, Include Status History, Include SLAs, Include Participants",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds customer requests by service desk, text and status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Service Desk, Search Text, Status, Max Results",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Find Requests"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a reply to the customer or an internal note to a request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Request*, Visibility*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Moves a request to another status, such as resolving it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Request*, Transition*, Resolution, Comment",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Transition Request"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Approves or declines a request that is waiting for approval.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Request*, Decision*, Approval",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Answer Approval"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Shares a request with more people so they can follow and comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Request*, Participants*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Add Request Participants"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a customer account that can raise requests. On Jira Cloud the connected account must be a Jira administrator.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Full Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lets existing customers raise requests in a service desk.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Service Desk*, Customers*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Customers to Service Desk"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates an organization to group customers of the same company.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Service Desk",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lets every customer of an organization raise requests in a service desk.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Service Desk*, Organization*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Organization to Service Desk"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the requests that sit in one of your service desk queues.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Service Desk*, Queue*, Max Results",
+        "kind": "Action",
+        "module": "Support",
+        "name": "List Queue Requests"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new request is created in a service desk.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Request"
+      }
+    ],
+    "keySource": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "listPulls": "Requests; Queue Requests",
+    "loginType": "Username & password or Custom credentials",
+    "loginTypes": [
+      "Username & password",
+      "Custom credentials"
+    ],
+    "lookupOnly": "Request",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Use this when your Jira site ends with `atlassian.net`. For Jira hosted by your company, click **Try another method** below and pick Jira Data Center. 1. Open ***https://id.atlassian.com/manage-profile/security/api-tokens*** and click **Create API token** (not \"with scopes\"). 2. Fill in your site URL, the email you log in with, and the token. Connect an account that is an agent or admin of the service desk. Instance URL: For example https://example.atlassian.net Email: The email you use to log in to Jira. API Token: Your Jira API token. Use this when Jira is hosted by your company. For a site ending with `atlassian.net`, click **Try another method** below and pick Jira Cloud. 1. In Jira, click your **profile picture** (top right) \u2192 **Profile** \u2192 **Personal Access Tokens** \u2192 **Create token**. 2. Fill in your Jira URL and the token. Connect an account that is an agent or admin of the service desk."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Instance URL*, Email*, API Token*, Username, Password",
+    "whatItDoes": "Jira Service Management is Atlassian's IT and customer service desk."
+  }
+}

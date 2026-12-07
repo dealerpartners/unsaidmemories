@@ -1,0 +1,124 @@
+{
+  "api_base_url": "https://chat.googleapis.com",
+  "category": "other",
+  "code": "googlechat",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-chat",
+  "is_enabled": true,
+  "name": "Google Chat",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Communication",
+    "apDescription": "Google Chat is a messaging app that allows you to send and receive messages, create spaces, and more.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-googlechat",
+    "apPiece": "googlechat",
+    "apScopes": "https://www.googleapis.com/auth/chat.messages https://www.googleapis.com/auth/chat.spaces https://www.googleapis.com/auth/chat.memberships https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/directory.readonly email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/googlechat",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.1.8",
+    "appModules": "Mailboxes / Messages; Marketing & Social; Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Send a Message; Add a Space Member",
+    "canRead": "Get Direct Message Details; Get Message Details; Search Messages; Find Member",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "New Message; New Mention",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/googlechat.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to a space or direct conversation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Message*, Thread, Reply Behavior, Custom Message ID, Send as Private Message, Private Message Recipient",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send a Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve details of a specific direct message by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Direct Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Direct Message Details"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a user to a Google Chat space.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Select A Person*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add a Space Member"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve details of a specific message by ID. Supports both system-generated and custom message IDs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message Resource Name*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Message Details"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Search within Chat for messages matching keywords or filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Space*, Keyword*, Max Results",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Search Messages"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search space member by email",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Space*, Member Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Member"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is received in Google Chat.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new mention is received in Google Chat.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Mention"
+      }
+    ],
+    "listPulls": "Messages",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Direct Message Details; Message Details",
+    "nango": "google-chat",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-chat/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "searchOnly": "Member",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-chat/how-to-register-your-own-google-chat-api-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "whatItDoes": "Google Chat is the team messaging app in Google Workspace."
+  }
+}

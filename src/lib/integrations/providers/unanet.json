@@ -1,0 +1,176 @@
+{
+  "api_base_url": "https://compass.cosential.com",
+  "category": "commerce_channel",
+  "code": "unanet",
+  "docs_url": "https://nango.dev/docs/integrations/all/unanet",
+  "is_enabled": true,
+  "name": "Unanet",
+  "notes": {
+    "actionsCount": 9,
+    "apiBaseUrl": "https://compass.cosential.com",
+    "appModules": "Accounting & Finance; Tasks (pinned); CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "BASIC",
+    "canCreate": "Contact / company / deal",
+    "canRead": "Contact / company / deal; Record native to this service",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://compass.cosential.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Unanet username",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "User name"
+        },
+        {
+          "description": "Your Unanet password",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {
+        "x-compass-api-key": "${connectionConfig.apiKey}",
+        "x-compass-firm-id": "${connectionConfig.firmId}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/projects",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/unanet.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a company in the system",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact in the system",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a lead with with information about the federal agency, the name, due date, posted date, solicitation number, naics category or categories, the city, state, country, and description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-lead"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an opportunity in the system. Requires a stage that exists in the system. Use the list-stages action to find the appropriate stage.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve information about a company",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetch all leads",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-leads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the schema of any entity. Useful to know the properties of any object that exists in the system.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-schema"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all the stages that exist in the system. Use this action to find the correct stage to be able to create an opportunity.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-stages"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a lead with any changed information about the federal agency, the name, due date, posted date, solicitation number, naics category or categories, the city, state, country, and description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-lead"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "unanet",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/unanet",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Unanet, you need four key pieces of information:",
+      "1. API Key -  Unanet Access Key",
+      "2. Firm ID -  Unanet subdomain",
+      "3. Username -  Unanet username",
+      "4. Password -  Unanet password",
+      "This guide will walk you through finding or creating those credentials within Unanet.",
+      "Prerequisites:",
+      "- Before you can use Compass, you will need a client key issued to you by Cosential.",
+      "- If you are not currently a Cosential client, you will also need a Cosential account or a sandbox account.",
+      "Step 1: Finding Username and Password",
+      "1. Log in to Unanet.",
+      "2. Create a user with a Username and Password.",
+      "Step 2: Finding the Firm ID",
+      "1. Find the Server URL, which will have a format similar to https://.infocusapp.com/api/.",
+      "2. Find the Firm ID (the subdomain name).",
+      "Step 3: Finding the API Key",
+      "1. Navigate to Administration > API Management > Manage Keys to create a new API Key.",
+      "Step 4: Connect  Unanet Account",
+      "To authenticate using  API credentials, navigate to the Unanet authentication form.",
+      "Enter  credentials as follows:",
+      "- User Name:  Unanet username",
+      "- Password:  Unanet password",
+      "- Firm ID:  Unanet Firm ID",
+      "- API Key:  Unanet API Key",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/unanet/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "User name, Password, Firm ID, API Key",
+    "whatItDoes": "Unanet is ERP and CRM for government contractors and AEC firms."
+  }
+}

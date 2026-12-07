@@ -1,0 +1,135 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "kustomer",
+  "docs_url": "https://nango.dev/docs/integrations/all/kustomer",
+  "is_enabled": true,
+  "name": "Kustomer",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Create and manage Kustomer customers, conversations, and custom objects.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-kustomer",
+    "apPiece": "kustomer",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/kustomer",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes / Messages; Support",
+    "authFields": [
+      {
+        "help": "Authenticate using a Kustomer API token. Paste a private Kustomer API token with access to customers, conversations, and KObjects.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Customer; Create Conversation; Update Conversation",
+    "canRead": "Get Customer; Get Custom Objects",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.extension}.kustomerapp.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Kustomer account",
+          "name": "extension",
+          "required": true,
+          "secret": false,
+          "title": "Kustomer Domain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Kustomer account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/kustomer.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer record in Kustomer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Full Name, Email Address, Phone Number, Company, External ID, Username, Locale, Time Zone, Gender, Birthday, Signed Up At, Avatar URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a new conversation in Kustomer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Conversation Name, Status, Priority, Direction, External ID, Reply Channel",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Updates an existing conversation in Kustomer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation ID*, Status, Priority, Conversation Name, Direction, Reply Channel",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Update Conversation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets a customer by ID from Kustomer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves all custom objects (KObjects) for a given class in Kustomer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "KObject Class Name*, From Date",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Custom Objects"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Custom Objects",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Customer",
+    "nango": "kustomer",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Authenticate using a Kustomer API token. Paste a private Kustomer API token with access to customers, conversations, and KObjects."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/kustomer",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "Kustomer is a CRM-based customer-service platform."
+  }
+}

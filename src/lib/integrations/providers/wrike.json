@@ -1,0 +1,178 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "wrike",
+  "docs_url": "https://nango.dev/docs/integrations/all/wrike",
+  "is_enabled": true,
+  "name": "Wrike",
+  "notes": {
+    "actionsCount": "9",
+    "apAuthorizeUrl": "https://login.wrike.com/oauth2/authorize/v4",
+    "apCategory": "Operations",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-wrike",
+    "apPiece": "wrike",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/wrike",
+    "apTokenUrl": "https://login.wrike.com/oauth2/token",
+    "apVersion": "0.2.1",
+    "appModules": "Files / My library; Marketing & Social; Tasks (pinned)",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Task; Update Task; Create Folder; Create Project; Add Comment; Upload Attachment",
+    "canRead": "Find Task; Find Folder / Project",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://login.wrike.com/oauth2/authorize/v4",
+      "baseUrl": "https://${connectionConfig.host}/api/v4",
+      "connectionFields": [
+        {
+          "description": "The domain of your Wrike account",
+          "name": "host",
+          "required": true,
+          "secret": false,
+          "title": "Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://login.wrike.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Task; New Folder; New Subtask Created",
+    "howToGetClient": "Wrike: Profile > Apps & Integrations > API > + App; name, redirect URI; copy Client ID and Secret.",
+    "icon": "https://cdn.activepieces.com/pieces/wrike.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task in Wrike",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder ID*, Task Title*, Description, Status, Importance, Assignees, Start Date, Due Date, Duration, Custom Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update fields of an existing task in Wrike",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Task Title, Description, Status, Importance, Assignees, Start Date, Due Date, Duration, Custom Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a new folder in Wrike",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parent Folder ID, Folder Title*, Description, Shared Users, Create as Project, Project Owner ID, Project Start Date, Project End Date",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Folder"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project in Wrike",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parent Folder ID, Project Title*, Description, Owner IDs, Shared Users, Start Date, End Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment or internal note to a task or folder",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Entity ID*, Comment Text*, Plain Text",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file and attach it to a task or folder",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entity Type*, Entity ID*, File*, File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Attachment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a task by its ID or lookup fields",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID, Task Title, Folder ID, Status, Importance, Assignee IDs, Author IDs, Page Size, Sort Field, Sort Order",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve folder / project metadata by ID or name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder ID, Title, Parent IDs, Is Project, Page Size, Author IDs, Owner IDs",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Folder / Project"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a new task is created in Wrike (optionally within a folder).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new folder (or project) is created in Wrike.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Folder"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a subtask is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Subtask Created"
+      }
+    ],
+    "listPulls": "Task; Folder / Project",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "wrike",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/wrike/callback",
+    "registerPortal": "https://www.wrike.com/frontend/apps/index.html#api",
+    "setupInstructions": [
+      "To obtain your OAuth2 credentials: 1. Go to Wrike (https://www.wrike.com/) 2. Sign in to your account or create one 3. Go to Apps & Integrations (https://www.wrike.com/apps/) 4. Click \"Create new app\" or use an existing one 5. For local development, add \\`http://localhost:4200/redirect\\` to the allowed redirect URIs 6. For production, add \\`https://cloud.activepieces.com/redirect\\` to the allowed redirect URIs 7. Copy the Client ID and Client Secret"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/wrike",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "whatItDoes": "Wrike is enterprise project-management software."
+  }
+}

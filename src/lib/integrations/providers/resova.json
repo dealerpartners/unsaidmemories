@@ -1,0 +1,72 @@
+{
+  "api_base_url": "https://api.resova.${connectionConfig.region}/",
+  "category": "other",
+  "code": "resova",
+  "docs_url": "https://nango.dev/docs/api-integrations/resova",
+  "is_enabled": true,
+  "name": "Resova",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.resova.${connectionConfig.region}/",
+    "appModules": "Calendar; Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.resova.${connectionConfig.region}/",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key generated in your Resova account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/items",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "resova",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/resova",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Resova, you need an API Key generated from  Resova account.",
+      "Prerequisites",
+      "- A fully active (paid) Resova account. Trial accounts cannot access the API.",
+      "Instructions",
+      "Step 1: Generating  API key",
+      "1. Log in to  Resova account.",
+      "2. Go to Settings > General Settings > Developer.",
+      "3. Copy  API Key.",
+      "4. If you want to restrict API access by IP, go to IP Whitelisting in the same Developer section and add the IP addresses you'll be calling the API from. See [Nango's public IP addresses](/guides/platform/securityip-allowlist) if Nango's proxy will be making the calls.",
+      "Step 2: Determine  region",
+      "Resova hosts separate datacenters per region. Most accounts are on the US datacenter (the default) \u2014 if  account is on the EU datacenter, select EU instead. If you're not sure which one you're on, check with  Resova account contact.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Resova.",
+      "2. Enter  API Key in the field provided.",
+      "3. Select  Region.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Resova."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/resova/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Region",
+    "whatItDoes": "Resova is booking software for tours, activities and attractions."
+  }
+}

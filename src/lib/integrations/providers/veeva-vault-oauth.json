@@ -1,0 +1,80 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.veevavault.com/api",
+  "category": "commerce_channel",
+  "code": "veeva-vault-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/veeva-vault-oauth",
+  "is_enabled": true,
+  "name": "Veeva Vault (OAuth 2.0 / OIDC)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.veevavault.com/api",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Files / My library",
+    "auth_mode": "TWO_STEP",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.veevavault.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The client ID of the client credentials application configured in your identity provider.",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The client secret of the client credentials application configured in your identity provider.",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.tokenUrl}",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://vaulthelp.veeva.com/doc/Content/VaultHelp/OpenIDConnect/ConfiguringOAuthOIDCProfiles.htm",
+    "loginType": "Two-step token exchange",
+    "nango": "veeva-vault-oauth",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/veeva-vault-oauth",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Veeva Vault via OAuth 2.0 / OpenID Connect, you will need:",
+      "1. Client ID and Client Secret - Credentials for a client credentials application configured in  identity provider.",
+      "2. Identity Provider Token Endpoint - The OAuth 2.0 token endpoint URL of  identity provider.",
+      "3. OAuth 2.0 / OpenID Connect Profile ID - The ID of the profile configured in Veeva Vault that trusts  identity provider.",
+      "4. Vault DNS (subdomain) - The subdomain of  Veeva Vault instance.",
+      "5. OAuth Scope (optional) - Only needed if  Vault profile has strict audience restriction validation enabled. See Step 1.",
+      "This guide walks you through configuring these on  identity provider and in Veeva Vault.",
+      "Prerequisites:",
+      "- You must have administrator access to both  identity provider and  Veeva Vault instance.",
+      "- Vault's OAuth 2.0 / OpenID Connect profiles support PingFederate, ADFS 4.0, and Okta authorization servers. Vault's Authorization Server Provider dropdown also lists an Azure AD (Microsoft Entra ID) option since version 20R2.2 \u2014 confirm with Veeva support that it's supported for  Vault version before relying on it.",
+      "Instructions:",
+      "Step 1: Configuring a client credentials application in  identity provider",
+      "1. In  identity provider, register a new application using the client credentials OAuth 2.0 grant type. Nango authenticates to the token endpoint using HTTP Basic authentication (client ID and secret in the Authorization header) \u2014 make sure  application is configured to accept this method.",
+      "2. Note the application's Client ID and Client Secret.",
+      "3. Note the identity provider's OAuth 2.0 token endpoint (e.g. https://{-okta-domain}/oauth2/default/v1/token for Okta).",
+      "If  Vault OAuth 2.0 / OpenID Connect profile has Perform strict Audience Restriction validation enabled, Vault checks the access token's aud claim against the profile's Resource Server URI (its Vault Session ID URL) or a Client Applications mapping entry, and rejects the token otherwise. If  identity provider needs a scope or resource parameter to stamp the correct aud claim, provide it in the optional OAuth Scope field.",
+      "Step 2: Configuring an OAuth 2.0 OpenID Connect profile in Veeva Vault",
+      "1. In Veeva Vault, go to Admin > Settings > OAuth 2.0 / OpenID Connect Profiles.",
+      "2. Click Create, enter a Label and Name, and select the Authorization Server Provider that matches  identity provider.",
+      "3. Upload  identity provider's AS Metadata (JSON file or URL) under OAuth 2.0 / OpenID Connect Configuration.",
+      "4. Provision a Vault service account user for this integration, then set the profile's Identity Claim to map to that service account rather than an individual human user. A client credentials token represents the application, not a person, so it typically has no meaningful sub claim \u2014 select Identity is in another claim and enter the claim  identity provider uses to identify the client application (e.g. azp or client_id), and make sure t"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/veeva-vault-oauth/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Identity Provider Token Endpoint, OAuth 2.0 / OpenID Connect Profile ID, Vault DNS (subdomain), OAuth Scope",
+    "whatItDoes": "Veeva Vault is content and data management for life sciences."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "api_base_url": "https://api.grammarly.com/ecosystem/api",
+  "category": "other",
+  "code": "grammarly",
+  "docs_url": "https://nango.dev/docs/integrations/all/grammarly",
+  "is_enabled": true,
+  "name": "Grammarly",
+  "notes": {
+    "actionsCount": 1,
+    "apiBaseUrl": "https://api.grammarly.com/ecosystem/api",
+    "appModules": "Any screen (works on input you give it)",
+    "auth_mode": "OAUTH2_CC",
+    "canDelete": "Teammate / role",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.grammarly.com/ecosystem/api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://auth.grammarly.com/v4/api/oauth2/token",
+      "verify": {
+        "endpoint": "/v2/analytics/users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "users",
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "https://cdn.simpleicons.org/grammarly",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches a list of users from Grammarly",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a user in Grammarly",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      }
+    ],
+    "loginType": "Client credentials",
+    "nango": "grammarly",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/grammarly",
+    "setupInstructions": [
+      "Grammarly connects with a client ID and client secret from your own Grammarly app or integration.",
+      "1. In Grammarly, create an app or integration in the developer settings.",
+      "2. Copy its client ID and client secret.",
+      "3. Paste them into the connect form.",
+      "4. Click Connect \u2014 the credentials are checked against the API before they're saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/grammarly",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "whatItDoes": "Grammarly checks writing for grammar, clarity and tone."
+  }
+}

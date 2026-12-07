@@ -1,0 +1,411 @@
+{
+  "api_base_url": "https://api.airtable.com",
+  "category": "other",
+  "code": "airtable-pat",
+  "docs_url": "https://nango.dev/docs/integrations/all/airtable-pat",
+  "is_enabled": true,
+  "name": "Airtable (Personal Access Token)",
+  "notes": {
+    "actionsCount": 32,
+    "activepiecesMatch": "Airtable",
+    "apiBaseUrl": "https://api.airtable.com",
+    "appModules": "Files / My library; Tasks (pinned)",
+    "auth_mode": "API_KEY",
+    "canCreate": "File / document; Record native to this service; Social post / comment; Teammate / role",
+    "canDelete": "Record native to this service; Social post / comment",
+    "canRead": "Record native to this service; Shipment / tracking; Social post / comment; Teammate / role",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.airtable.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Personal Access Token for your Airtable account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "bases; records; tables; views; webhooks",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/airtable-pat.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create multiple Airtable records in one request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "batch-create-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete multiple Airtable records by record ID.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "batch-delete-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace multiple Airtable records in one request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "batch-replace-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update multiple Airtable records in one request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "batch-update-records"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new Airtable base in a workspace.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-base"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a comment on an Airtable record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new field on an Airtable table.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a single Airtable record in a table.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new table in an Airtable base",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an Airtable webhook on a base.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a comment from an Airtable record.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a single Airtable record by record ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an Airtable webhook from a base.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-webhook"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve collaborators and permissions for an Airtable base.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-base-collaborators"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve Airtable base schema metadata including tables and fields.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-base-schema"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single Airtable record by record ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-record"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve information about the authenticated Airtable user and scopes.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-info"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Airtable bases accessible to the authenticated user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-bases"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List comments on an Airtable record.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-comments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List Airtable records from a table with view, filter, and pagination options.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List views available in an Airtable base.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-views"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "List delivered payload batches for an Airtable webhook.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "list-webhook-payloads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List webhooks configured on an Airtable base.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Refresh an Airtable webhook expiration before it expires.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "refresh-webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace a single Airtable record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "replace-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Enable or disable notifications for an Airtable webhook.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "set-webhook-notifications"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Update a comment on an Airtable record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update metadata for an Airtable field.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update fields on a single Airtable record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update metadata for an Airtable table.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-table"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload an attachment into a record's attachment field.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-attachment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update or insert Airtable records using performUpsert match fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upsert-records"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync Airtable bases visible to the authenticated user.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "bases"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Airtable records for a specific base and table.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Airtable table schemas across bases in scope.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "tables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Airtable views for bases and tables in scope.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "views"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Airtable webhooks configured on bases in scope",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "webhooks"
+      }
+    ],
+    "keySource": "https://airtable.com/",
+    "loginType": "API key",
+    "nango": "airtable-pat",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/airtable-pat",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Airtable (Personal Access Token), you will need:",
+      "1. Personl Access Token - A key that grants Nango permission to interact with Airtable's APIs resources and services.",
+      "This guide will walk you through generating  Personal Access Token within Airtable.",
+      "Prerequisites:",
+      "- You must have a registered account with Airtable.",
+      "Instructions:",
+      "Step 1: Generating  Personal Access Token",
+      "1. Login to  Airtable (https://airtable.com/) account.",
+      "2. Navigate to the Personal Access Token page (https://airtable.com/create/tokens) then click on the Create new token button.",
+      "3. Fill in the form by providing a unique and recognizable name for  token.",
+      "4. Click Add a scope to choose the level of access required for  API interactions.",
+      "Optional: Click Add a base if you need to restrict access to specific bases or workspaces.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have the Personal Access Token:",
+      "1. Open the form where you need to authenticate with Airtable (Personal Access Token).",
+      "2. Enter the Personal Access Token in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Airtable (Personal Access Token)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/airtable-pat/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 5,
+    "userFields": "Personal Access Token",
+    "whatItDoes": "Airtable is a spreadsheet-database for organizing records, projects and workflows."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.environment}",
+  "category": "other",
+  "code": "dock-certs",
+  "docs_url": "https://nango.dev/docs/api-integrations/dock-certs",
+  "is_enabled": true,
+  "name": "Dock Certs",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.environment}",
+    "appModules": "Files / My library",
+    "auth_mode": "API_KEY",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environment}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Truvera API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/data/profile",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://truvera.io/",
+    "loginType": "API key",
+    "nango": "dock-certs",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/dock-certs",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Dock Certs (now Truvera), you need:",
+      "1. Environment \u2014 the Truvera API host that matches the mode  API key was created in.",
+      "2. API Key \u2014 a key from  Truvera Workspace.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- A Truvera Workspace account. If you don't have one, start a free trial (https://truvera.io/).",
+      "Step 1: Find  environment",
+      "1. Sign in to Truvera Workspace (https://truvera.io/).",
+      "2. Check the Test mode toggle at the top right, next to  avatar. Truvera has one API host per mode, and you use the host of the mode  API key was created in:",
+      "| Mode       | Environment (select in Nango) |",
+      "|------------|-------------------------------|",
+      "| Production | api.truvera.io              |",
+      "| Test mode  | api-testnet.truvera.io      |",
+      "Trial accounts only have test mode, so they use api-testnet.truvera.io.",
+      "Step 2: Create  API key",
+      "1. In the left sidebar, open the Developer menu and click API Keys.",
+      "2. Click Create API key.",
+      "3. In the API key created dialog, click Copy to copy the API key. It is shown only once. The dialog also shows the API endpoint of the key, which tells you which environment to select.",
+      "4. Optionally enter an alias and whitelisted IPs, then click Continue.",
+      "Step 3: Enter  environment and API key in the Connect UI",
+      "1. Open the form where you need to authenticate with Dock Certs.",
+      "2. Select  Environment and enter  API key in the API Key field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Dock Certs."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/dock-certs/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Environment",
+    "whatItDoes": "Dock Certs issues verifiable digital credentials and certificates."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "api_base_url": "https://api.postmarkapp.com",
+  "category": "email",
+  "code": "postmark",
+  "docs_url": "https://nango.dev/docs/api-integrations/postmark",
+  "is_enabled": true,
+  "name": "Postmark",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Communication",
+    "apDescription": "Transactional email platform for sending email, templates, and retrieving delivery and bounce insights.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-postmark",
+    "apPiece": "postmark",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/postmark",
+    "apVersion": "0.1.2",
+    "appModules": "Mailboxes; Operations & Orders (shipping)",
+    "authFields": [
+      {
+        "help": "Create or copy a Postmark Server API Token from Servers \u2192 API Tokens in Postmark.",
+        "label": "Server API Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send Email; Send Email With Template",
+    "canRead": "Get Email Bounces; Get Delivery Stats",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.postmarkapp.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API token of your Postmark server.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "Server API Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "content-type": "application/json",
+        "x-postmark-server-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/server",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/postmark.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send a single transactional email using Postmark.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*, CC, BCC, Reply To, Subject*, Text Body, HTML Body, Tag, Track Opens, Message Stream",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send an email using a Postmark template ID and template model.",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*, CC, BCC, Reply To, Template ID*, Template Model*, Tag, Track Opens, Message Stream",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email With Template"
+      },
+      {
+        "dataType": "Email",
+        "description": "List bounces from your Postmark server.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Count*, Offset*, Type, Inactive Only, Email Filter, Message ID",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email Bounces"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Retrieve delivery statistics for the current Postmark server.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "Get Delivery Stats"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/postmark/connect",
+    "listPulls": "Email Bounces",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Delivery Stats",
+    "nango": "postmark",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Create or copy a Postmark Server API Token from Servers \u2192 API Tokens in Postmark."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/postmark",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Server API Token",
+    "whatItDoes": "Postmark is a fast, reliable transactional email service."
+  }
+}

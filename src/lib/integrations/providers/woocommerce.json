@@ -1,0 +1,354 @@
+{
+  "api_base_url": null,
+  "category": "commerce_channel",
+  "code": "woocommerce",
+  "docs_url": "https://nango.dev/docs/integrations/all/woocommerce",
+  "is_enabled": true,
+  "name": "WooCommerce",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Commerce & Web",
+    "apDescription": "E-commerce platform built on WordPress",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-woocommerce",
+    "apPiece": "woocommerce",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/woocommerce",
+    "apVersion": "0.5.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Your store's address. It must start with https://.",
+        "label": "Base URL"
+      },
+      {
+        "help": "Starts with ck_. Created under Settings > Advanced > REST API.",
+        "label": "Consumer Key"
+      },
+      {
+        "help": "Starts with cs_. WooCommerce shows it only once.",
+        "label": "Consumer Secret"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Customer; Create Coupon; Create Product; Update Customer; Update Product; Update Coupon; Create Order; Update Order; Add Order Note",
+    "canRead": "Find Customer; Find Product; Find Coupon; Get Customer; Get Order; Find Orders",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.storeURL}",
+      "connectionFields": [
+        {
+          "description": "The domain of your WooCommerce store",
+          "name": "storeURL",
+          "required": true,
+          "secret": false,
+          "title": "Domain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your woocommerce Consumer Key",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "User name"
+        },
+        {
+          "description": "Your woocommerce Consumer Secret",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/wp-json/wc/v3/customers",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Product Created; Product Updated; Product Deleted; Order Created; Order Updated; Order Deleted; Coupon Created; Coupon Updated; Coupon Deleted; Customer Created; Customer Updated; Customer Deleted",
+    "icon": "https://cdn.activepieces.com/pieces/woocommerce.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer account in your store",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Markdown, Username, Password, Markdown, Street Address, City, State, Postcode, Country, Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a discount coupon customers can use at checkout",
+        "direction": "Your app -> service (writes)",
+        "fields": "Coupon Code*, Discount Type*, Markdown, Amount*, Minimum Spend",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Coupon"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Add a new product to your store",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Product Type*, Regular Price, Description, Short Description, Category IDs, Image URLs",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a customer by their email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get a product by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find Product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a coupon by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Coupon ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find Coupon"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single customer by their ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer name, email or billing details",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Markdown, Email, First Name, Last Name, Billing City, Billing Postcode, Billing Country, Billing Phone",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a product, for example its price or stock level",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Markdown, Name, Regular Price, Sale Price, Stock Quantity, Status, Description",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a coupon amount, description, expiry or usage limit",
+        "direction": "Your app -> service (writes)",
+        "fields": "Coupon ID*, Markdown, Amount, Discount Type, Minimum Spend, Usage Limit, Expiry Date, Description",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Coupon"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve a single order by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Search orders by status, customer or creation date",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Customer ID, Created After, Max Results",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create an order with one or more line items",
+        "direction": "Your app -> service (writes)",
+        "fields": "Line Items*, Customer ID, Status, Billing Email, Payment Method ID, Payment Method Title",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update an order, most commonly its status",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order ID*, Markdown, Status, Customer Note, Transaction ID",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Add a note to an order, optionally visible to the customer",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order ID*, Note*, Visible to Customer",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Add Order Note"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when a new product is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product Created"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when an existing product is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product Updated"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Triggers when an existing product is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product Deleted"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a new order is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Created"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an existing order is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Updated"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when an existing order is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new coupon is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Coupon Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing coupon is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Coupon Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing coupon is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Coupon Deleted"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new customer is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Created"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an existing customer is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an existing customer is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Deleted"
+      }
+    ],
+    "keySource": "https://",
+    "listPulls": "Orders",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Customer; Product; Coupon; Customer; Order",
+    "nango": "woocommerce",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To generate your API credentials, follow the steps below: 1. Go to WooCommerce -> Settings -> Advanced tab -> REST API. 2. Click on Add Key to create a new key. 3. Enter the key description and change the permissions to Read/Write. 4. Click Generate Key. 5. Copy the Consumer Key and Consumer Secret into the fields below. You will not be able to view the Consumer Secret after exiting the page. Note that the base URL of your WooCommerce instance needs to be on a secure (HTTPS) connection, or the piece will not work even on local instances on the same device. Base URL: Your store's address. It must start with https://. Consumer Key: Starts with ck_. Created under Settings > Advanced > REST API. Consumer Secret: Starts with cs_. WooCommerce shows it only once."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/woocommerce",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "12",
+    "userFields": "Base URL*, Consumer Key*, Consumer Secret*",
+    "whatItDoes": "WooCommerce is the e-commerce plugin that turns WordPress sites into online stores."
+  }
+}

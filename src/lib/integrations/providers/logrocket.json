@@ -1,0 +1,73 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "logrocket",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Logrocket",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Data",
+    "apDescription": "Get AI-generated summaries of user sessions to understand customer behavior and troubleshoot issues faster.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-logrocket",
+    "apPiece": "logrocket",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/logrocket",
+    "apVersion": "0.1.7",
+    "appModules": "Dashboard & Analytics / Reports; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your LogRocket API key: 1. **Login to your LogRocket Dashboard** 2. **Go to Settings > General Settings** 3. **Copy your API key** from the API Key section 4. **Paste it here** Your API key is used to authenticate requests to the LogRocket API.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Request Highlights; Identify User",
+    "capability": "Data",
+    "customApiCall": "No",
+    "eventsInstant": "Highlights Ready",
+    "icon": "https://cdn.activepieces.com/pieces/logrocket.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Request session highlights for a user. Results will be sent to the webhook URL when ready.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization ID*, Project ID*, User Email, User ID, Start Time, End Time, Webhook URL*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Request Highlights"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create or update user information and traits in LogRocket to contextualize user behavior.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization ID*, App ID*, User ID*, Name, Email, Timestamp, Traits",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Identify User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when session highlights are ready. Use this webhook URL when requesting highlights.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Highlights Ready"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your LogRocket API key: 1. **Login to your LogRocket Dashboard** 2. **Go to Settings > General Settings** 3. **Copy your API key** from the API Key section 4. **Paste it here** Your API key is used to authenticate requests to the LogRocket API."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "LogRocket records user sessions and gives AI summaries of user behavior."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "api_base_url": "https://api.quickbase.com/v1/",
+  "category": "other",
+  "code": "quickbase",
+  "docs_url": "https://nango.dev/docs/integrations/all/quickbase",
+  "is_enabled": true,
+  "name": "Quickbase",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Data",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-quickbase",
+    "apPiece": "quickbase",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/quickbase",
+    "apVersion": "0.2.2",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "Enter your Quickbase Realm Hostname (e.g., yourrealm.quickbase.com)",
+        "label": "Realm Hostname"
+      },
+      {
+        "help": "Enter your Quickbase User Token",
+        "label": "User Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Record; Update Record; Create / Update Records From Array",
+    "canDelete": "Delete Record",
+    "canRead": "Find Record; Find or Create Record",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.quickbase.com/v1/",
+      "connectionFields": [
+        {
+          "description": "Your Quickbase Realm Hostname",
+          "name": "domain",
+          "required": true,
+          "secret": false,
+          "title": "Realm Hostname"
+        },
+        {
+          "description": "The details of your app",
+          "name": "appDetails",
+          "required": true,
+          "secret": false,
+          "title": "App Details"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your User Token",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "User Token"
+        }
+      ],
+      "headers": {
+        "authorization": "QB-USER-TOKEN ${apiKey}",
+        "qb-realm-hostname": "${connectionConfig.domain}",
+        "user-agent": "${connectionConfig.appDetails} || App (support@nango.dev)"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Record; New or Updated Record",
+    "icon": "https://cdn.activepieces.com/pieces/quickbase.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new record in a Quickbase table",
+        "direction": "Your app -> service (writes)",
+        "fields": "App*, Table*, Field Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing record in a Quickbase table",
+        "direction": "Your app -> service (writes)",
+        "fields": "App*, Table*, Record*, Field Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a record from a Quickbase table",
+        "direction": "Your app -> service (deletes)",
+        "fields": "App*, Table*, Record*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for records in a Quickbase table using filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "App*, Table*, Filters, Sort Field, Sort Order, Maximum Records",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find an existing record or create a new one if not found",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "App*, Table*, Merge Field*, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find or Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Bulk create or update multiple records based on a merge key",
+        "direction": "Your app -> service (writes)",
+        "fields": "App*, Table*, Merge Field*, Records*, Merge Behavior*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create / Update Records From Array"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is created in a Quickbase table",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record is created or updated in a Quickbase table",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated Record"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/quickbase/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "or Create Record",
+    "nango": "quickbase",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Record",
+    "setupInstructions": [
+      "## Quickbase Authentication Setup ### 1. Get Your User Token - Log in to your Quickbase account - Go to **My Preferences** \u2192 **My User Information** - Click on **Manage User Tokens** - Click **New User Token** - Enter a name for your token and click **Create** - Copy the generated token (it will only be shown once) ### 2. Required Permissions Your user token needs access to: - Read/write permissions for the apps and tables you want to use - Admin permissions for creating/deleting records (if needed) **Security Note:** Keep your user token secure - it provides access to your Quickbase data. Realm Hostname: Enter your Quickbase Realm Hostname (e.g., yourrealm.quickbase.com) User Token: Enter your Quickbase User Token"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/quickbase",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "Realm Hostname*, User Token*",
+    "whatItDoes": "Quickbase is a low-code platform for business apps."
+  }
+}

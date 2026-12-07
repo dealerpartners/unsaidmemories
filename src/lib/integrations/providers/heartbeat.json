@@ -1,0 +1,500 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "heartbeat",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Heartbeat",
+  "notes": {
+    "actionsCount": "45",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Community platform for members, groups, channels, threads, events and courses",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-heartbeat",
+    "apPiece": "heartbeat",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/heartbeat",
+    "apVersion": "0.3.2",
+    "appModules": "Files / My library; Mailboxes; Mailboxes / Messages; Marketing & Social; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "API access is included in Heartbeat's Scale plan. To create a key: 1. Log in to your Heartbeat community as an admin. 2. Open **Settings**, then **Automation**, then **API Keys**. 3. Click **Create API Key** and give it a label. 4. Copy the key and paste it here. Actions run as the admin who created the key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create User; Update Member; Reactivate Member; Pre-register Member; Mark Lessons Completed; Create Group; Update Group; Add Members to Group; Create Channel Category; Create Channel; Update Channel; Create Thread; Reply to Thread; Send Channel Chat Message; Send Direct Message; Get Direct Chat; Create Event; Create Invitation Link; Invite Emails to Invitation Link",
+    "canDelete": "Remove Member (Deactivate); Delete Group; Remove Members from Group; Delete Channel",
+    "canRead": "List Members; Get Member; Find Member by Email; List Completed Lessons; List Roles; List Groups; Get Group; List Channels; List Channel Categories; List Threads; Get Thread; List Channel Chat Messages; List Direct Messages; List Events; Get Event; Get Event Attendance; List Invitation Links; List Courses; Get Lesson; List Documents; Get Document",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Member Joined; New Thread; New Mention in Thread or Comment; New Event; New Direct Message to Admin",
+    "icon": "https://cdn.activepieces.com/pieces/heartbeat.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new user in a Heartbeat community",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Email*, Roles*, Groups, Profile Picture, Bio, Status, LinkedIn, Twitter, Instagram, Website, Create introduction thread",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists community members, optionally filtered by text, group, role or admin status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name or Email Contains, Group ID, Role Name, Admins Only, Include Profile Details, Limit",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets one member by user ID, including profile details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Looks up a member by exact email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Member by Email"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Updates a member's profile, identified by email. Fields left empty stay as they are.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Name, Bio, Status, LinkedIn URL, Twitter URL, Instagram URL, Fields to Clear",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update Member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deactivates a member by email. Their threads, comments and messages stay; Reactivate Member undoes it.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove Member (Deactivate)"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gives a deactivated member access to the community again.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Reactivate Member"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Pre-registers a person who becomes a member with this role and groups the first time they log in.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Name*, Role ID*, Group IDs, Bio",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Pre-register Member"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists a member's completed course lessons, newest completion first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User ID*, Limit, Starting After (Cursor)",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Completed Lessons"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds lessons to a member's completed lessons. Never removes completions.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Member Email*, Lesson IDs*, Completed At",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Mark Lessons Completed"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists the roles in the community with their IDs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists the groups in the community.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Include Archived, Include Members",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets one group with its members.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a group, optionally under a parent group and with initial members.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Member Emails, Parent Group ID, Isolated, Joinable",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Changes a group. Fields left empty stay as they are.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group ID*, Name, Description, Isolated, Joinable",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a group. Members stay in the community.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Adds members to a group by email, optionally moving them out of sibling groups.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group ID*, Member Emails*, Remove from Sibling Groups",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Members to Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Removes members from a group by email. They stay in the community.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group ID*, Member Emails*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Remove Members from Group"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lists the channels in the community, optionally only one type.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Type",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Channels"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lists the channel categories (sidebar sections).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Channel Categories"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a channel category (sidebar section).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Channel Category"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a posts (threads) or chat channel in a category.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Channel Category ID*, Channel Type*, Visibility*, Description, Invited Member Emails, Invited Group IDs, Read Only",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Changes a channel's name, description, read-only setting or who can access it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel ID*, Name, Description, Read Only, Access, Allowed Member Emails, Allowed Group IDs",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Update Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Permanently deletes a channel and all its threads.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Channel ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Channel"
+      },
+      {
+        "dataType": "Email",
+        "description": "Lists threads in a posts channel, newest first, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Channel ID*, Include Comments, Limit, Starting After (Cursor)",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Threads"
+      },
+      {
+        "dataType": "Email",
+        "description": "Gets one thread with its comments and replies.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Thread ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Thread"
+      },
+      {
+        "dataType": "Email",
+        "description": "Posts a new thread in a posts channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel ID*, Text*, Author (Admin User ID), Created At",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Thread"
+      },
+      {
+        "dataType": "Email",
+        "description": "Adds a comment to a thread, or a reply to a comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Thread ID*, Text*, Parent Comment ID, Author (Admin User ID), Created At",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Thread"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a message to a chat channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Channel ID*, Text*, Sender (Admin User ID)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Channel Chat Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lists messages in a chat channel, newest first, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Channel ID*, Limit, Starting After (Cursor)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Channel Chat Messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a direct message from an admin to a member.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Recipient User ID*, Text*, Sender (Admin User ID)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Direct Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Returns the direct chat between two users, creating an empty one if none exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First User ID*, Second User ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Direct Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Lists the 100 most recent messages of a direct chat that includes an admin.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Chat ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Direct Messages"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists community events, optionally for one group or a time range.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group ID, Starts After, Starts Before, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one event, optionally with the dates of all its occurrences.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Event ID*, Include Occurrences",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets who attended the last 10 occurrences of an event.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Event ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Event Attendance"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a community event and invites members, groups or outside guests.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Start Time*, Duration (Minutes)*, Location*, Custom Location, Invited Emails, Invited Group IDs",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the invitation links with their role and groups.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Invitation Links"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates an invitation link that gives new members a role and groups.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Role ID*, Group IDs",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Invitation Link"
+      },
+      {
+        "dataType": "Email",
+        "description": "Lets these emails join through an invitation link, optionally emailing them the invitation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invitation Link ID*, Emails*, Send Invitation Email*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Invite Emails to Invitation Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists courses with their cohorts, modules and lessons.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Courses"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one course lesson with its Markdown content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Lesson ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Lesson"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the community documents (wiki pages), one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Starting After (Cursor)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Documents"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Gets one community document (wiki page) with its Markdown content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Document"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a new member joins the community. Members added with Create User or Create Member do not fire it.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Member Joined"
+      },
+      {
+        "dataType": "Email",
+        "description": "Fires when a new thread is posted, in any channel or one channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "New Thread"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fires when chosen members or groups are @mentioned in a thread or comment.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Mention in Thread or Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new event is created in the community.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Event"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a chosen admin receives a direct message.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Direct Message to Admin"
+      }
+    ],
+    "listPulls": "Members; Completed Lessons; Roles; Groups; Channels; Channel Categories; Threads; Channel Chat Messages; Direct Messages; Events; Event; Invitation Links; Courses; Documents",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Member; Member by Email; Group; Thread; Event Attendance; Lesson; Document",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API access is included in Heartbeat's Scale plan. To create a key: 1. Log in to your Heartbeat community as an admin. 2. Open **Settings**, then **Automation**, then **API Keys**. 3. Click **Create API Key** and give it a label. 4. Copy the key and paste it here. Actions run as the admin who created the key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key",
+    "whatItDoes": "Heartbeat is a platform for running online communities with members, events, and courses."
+  }
+}

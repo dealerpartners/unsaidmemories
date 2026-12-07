@@ -1,0 +1,171 @@
+{
+  "api_base_url": "https://missiveapp.com",
+  "category": "other",
+  "code": "missive",
+  "docs_url": "https://nango.dev/docs/integrations/all/missive",
+  "is_enabled": true,
+  "name": "Missive",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-missive",
+    "apPiece": "missive",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/missive",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Mailboxes / Messages; Marketing & Social; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "To get your API token: 1. Go to your Missive preferences 2. Click the API tab 3. Click \"Create a new token\" 4. Copy the generated token (starts with 'missive_pat-') Note: You need to be part of an organization subscribed to the Productive plan to generate API tokens.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Contact; Update Contact; Create Draft/Post; Create Task",
+    "canRead": "Find Contact",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://missiveapp.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Missive account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "api_token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Message; New Comment; New Contact; New Contact Book; New Contact Group",
+    "icon": "https://cdn.activepieces.com/pieces/missive.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new contact within a specified contact book",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Book*, First Name, Last Name, Middle Name, Phonetic First Name, Phonetic Last Name, Phonetic Middle Name, Prefix, Suffix, Nickname, File As, Notes, Starred, Gender, Contact Information, Memberships",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Modify fields for an existing contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Book*, Contact*, Move to Contact Book, First Name, Last Name, Middle Name, Phonetic First Name, Phonetic Last Name, Phonetic Middle Name, Prefix, Suffix, Nickname, File As, Notes, Starred, Gender, Contact Information, Memberships",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Email",
+        "description": "Create a draft message or post in Missive, with option to send",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message Type*, Subject, Message Body*, Message Configuration, Conversation Options, Send Immediately, Schedule Send, Send At (Unix Timestamp), Auto Follow-up, Attachments",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Draft/Post"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a task that can be standalone or associated with a conversation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Type*, Task Title*, Description, Task State, Due Date, Task Configuration",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for contacts by text, email, name, or any contact information",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact Book*, Search Term, Search & Filter Options, Result Format",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when new messages are received (email, SMS, WhatsApp, Facebook, etc.)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when new comments are added to conversations",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when new contacts are added to contact books",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when new contact books are created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Book"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when new contact groups are created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact Group"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "missive",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Contact",
+    "setupInstructions": [
+      "To get your API token: 1. Go to your Missive preferences 2. Click the API tab 3. Click \"Create a new token\" 4. Copy the generated token (starts with 'missive_pat-') Note: You need to be part of an organization subscribed to the Productive plan to generate API tokens."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/missive",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "API Token",
+    "whatItDoes": "Missive is a collaborative team inbox for email, SMS, and chat."
+  }
+}

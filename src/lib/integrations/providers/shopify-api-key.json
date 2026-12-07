@@ -1,0 +1,92 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.myshopify.com",
+  "category": "other",
+  "code": "shopify-api-key",
+  "docs_url": "https://nango.dev/docs/integrations/all/shopify-api-key",
+  "is_enabled": true,
+  "name": "Shopify (API Key)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Shopify",
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.myshopify.com",
+    "appModules": "Operations & Orders; Catalog & Design > Products / Listings / SKUs; CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.myshopify.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API access token generated",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Access Token"
+        }
+      ],
+      "headers": {
+        "content-type": "application/json",
+        "x-shopify-access-token": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/admin/api/2024-10/graphql.json?query=%7B__schema%7Btypes%7Bname%2Ckind%2Cfields%7Bname%7D%7D%7D%7D",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/shopify-api-key.svg",
+    "iconSource": "mixed",
+    "keySource": "https://www.shopify.com/",
+    "loginType": "API key",
+    "nango": "shopify-api-key",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/shopify-api-key",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Shopify, you will need:",
+      "1. Shopify Domain - The domain associated with  Shopify account.",
+      "2. API Access Token - The API access token generated after installing an app in  Shopify store.",
+      "This guide will walk you through finding  Shopify Domain and generating  API Access Token within Shopify.",
+      "Prerequisites:",
+      "- You must have an account with Shopify.",
+      "- Custom app development must be activated in  Shopify admin account.",
+      "Instructions:",
+      "Step 1: Finding  Shopify Domain",
+      "1. Sign in to  Shopify (https://www.shopify.com/) account.",
+      "2.  Shopify Domain is the text found after the URL of  store in the address bar. For example, in https://admin.shopify.com/store/6nzh0y-y6, the domain is 6nzh0y-y6.",
+      "3. You can also click on  profile in the top right corner, then select All Stores to view the list of stores associated with  account.",
+      "4. From the displayed list,  Shopify Domain is the value before myshopify.com.",
+      "Step 2: Generating  API Access Token",
+      "- After you've activated custom app development (https://help.shopify.com/en/manual/apps/app-types/custom-appsenable-custom-app-development), you can create and install a custom app in  Shopify admin.",
+      "1. From  Shopify admin, go to Settings > Apps and sales channels (https://admin.shopify.com/settings/apps).",
+      "2. Click Develop apps.",
+      "3. Click Create a custom app.",
+      "4. In the modal window, enter the App name and select an App developer. The app developer can be the store owner, or any staff or collaborator account with the Develop apps permission.",
+      "5. Click Create app.",
+      "- After you create a custom app, you can assign API scopes to it. A custom app can have Admin API scopes, Storefront API scopes, or both, depending on the requirements of the app. You need to select at least one scope before you install the app.",
+      "6. In the Overview tab, select at least a single scope from either Admin or Storefront API scopes, or both, depending on the app's requirements.",
+      "7. Click Install app.",
+      "8. In the modal window, click Install.",
+      "9. Once  custom app is installed,  API Access Token will be generated.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Shopify Domain and API Access Token:",
+      "1. Open the form where you need to authenticate with Shopify (api key).",
+      "2. Enter the Shopify Domain and API Access Token in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Shopify (api key)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/shopify-api-key/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Access Token, Shopify Domain",
+    "whatItDoes": "Shopify is an e-commerce platform for online stores (API key login)."
+  }
+}

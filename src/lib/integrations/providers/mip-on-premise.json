@@ -1,0 +1,86 @@
+{
+  "api_base_url": "https://api.mip.com",
+  "category": "tax",
+  "code": "mip-on-premise",
+  "docs_url": "https://nango.dev/docs/integrations/all/mip-on-premise",
+  "is_enabled": true,
+  "name": "MIP On Premise",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.mip.com",
+    "appModules": "Accounting & Finance",
+    "auth_mode": "TWO_STEP",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.mip.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Login ID for MIP Fund Accounting",
+          "name": "login",
+          "required": true,
+          "secret": false,
+          "title": "ID"
+        },
+        {
+          "description": "Your Password for MIP Fund Accounting.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        },
+        {
+          "description": "The MIP Fund Accounting database you will be using.",
+          "name": "org",
+          "required": true,
+          "secret": false,
+          "title": "ORG"
+        }
+      ],
+      "headers": {
+        "authorization-token": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.domain}/api/security/login",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/mip-on-premise.png",
+    "iconSource": "mixed",
+    "loginType": "Two-step token exchange",
+    "nango": "mip-on-premise",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/mip-on-premise",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with MIP On Premise, you need four key pieces of information:",
+      "1. HOST_REST - The REST service URL for the on premise API service.",
+      "2. _ID -  login ID for MIP Fund Accounting.",
+      "3. _PASSWORD -  password for MIP Fund Accounting.",
+      "4. _ORG - The MIP Fund Accounting database you will be using.",
+      "This guide will walk you through finding or creating those credentials within MIP.",
+      "Prerequisites:",
+      "- You must have valid login credentials for MIP On Premise.",
+      "Instructions:",
+      "Step 1: Finding the HOST_REST variable",
+      "- This is provided in  enrollment materials",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have the HOST_REST ID, ID, PASSWORD and _ORG:",
+      "1. Open the form where you need to authenticate with MIP.",
+      "2. Enter the ID in the designated field.",
+      "3. Enter the Password in the password field.",
+      "4. Enter the ORG in the org field.",
+      "5. Enter the HOST_REST in the HOST_REST Key field.",
+      "6. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to MIP."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/mip-on-premise/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "ID, Password, ORG, HOST REST Service URL",
+    "whatItDoes": "MIP is fund accounting software for nonprofits (self-hosted)."
+  }
+}

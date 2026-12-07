@@ -1,0 +1,102 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "just-invoice",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Just Invoice",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Finance",
+    "apDescription": "Create and manage invoices with JustInvoice API",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-just-invoice",
+    "apPiece": "just-invoice",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/just-invoice",
+    "apVersion": "0.0.8",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR",
+    "authFields": [
+      {
+        "help": "Enter your JustInvoice API key. You can find this in your JustInvoice account settings.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Invoice; Mark Invoice Final; Mark Invoice Cancelled; Mark Invoice Paid",
+    "canDelete": "Delete Invoice",
+    "canRead": "Get Invoice",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/just-invoice.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new invoice in JustInvoice",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer Email*, Customer First Name, Customer Last Name, Customer Company Name, Customer Address, Customer City, Customer Province/State, Customer Postal Code, Customer Country, Invoice Date, Invoice Status, Currency Code, Note to Customer, Line Items*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Gets detailed information about a specific invoice",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Marks an invoice currently in draft as final and ready to accept payment",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Mark Invoice Final"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Marks an invoice currently in final as cancelled",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Mark Invoice Cancelled"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Marks an existing final invoice as paid",
+        "direction": "Your app -> service (writes)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Mark Invoice Paid"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Permanently deletes an invoice",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Invoice ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Delete Invoice"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Invoice",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your JustInvoice API key. You can find this in your JustInvoice account settings."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "JustInvoice is a simple invoicing service."
+  }
+}

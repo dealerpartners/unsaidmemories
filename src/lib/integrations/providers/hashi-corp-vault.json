@@ -1,0 +1,123 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "hashi-corp-vault",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Hashi Corp Vault",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Securely manage secrets and sensitive data with HashiCorp Vault",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-hashi-corp-vault",
+    "apPiece": "hashi-corp-vault",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/hashi-corp-vault",
+    "apVersion": "0.1.1",
+    "appModules": "Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "The URL of your HashiCorp Vault instance (e.g., https://vault.example.com:8200)",
+        "label": "Vault URL"
+      },
+      {
+        "help": "Choose how to authenticate with Vault",
+        "label": "Authentication Method"
+      },
+      {
+        "help": "Your Vault authentication token",
+        "label": "Vault Token"
+      },
+      {
+        "help": "The Role ID for AppRole authentication",
+        "label": "Role ID"
+      },
+      {
+        "help": "The Secret ID for AppRole authentication",
+        "label": "Secret ID"
+      },
+      {
+        "help": "The mount path of the AppRole auth method",
+        "label": "AppRole Mount Path"
+      },
+      {
+        "help": "Vault namespace (Enterprise feature, leave empty if not using)",
+        "label": "Namespace"
+      },
+      {
+        "help": "The version of the KV secrets engine",
+        "label": "KV Secrets Engine Version"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Write Secret",
+    "canDelete": "Delete Secret",
+    "canRead": "Read Secret; List Secrets",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/hashi-corp-vault.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Read a secret from HashiCorp Vault",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Secret Engine*, Secret Path*, Version",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Read Secret"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Write a secret to HashiCorp Vault",
+        "direction": "Your app -> service (writes)",
+        "fields": "Secret Engine*, Secret Path*, Secret Data*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Write Secret"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a secret from HashiCorp Vault",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Secret Engine*, Secret Path*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Secret"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List secrets at a path in HashiCorp Vault",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Secret Engine*, Path",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Secrets"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://vault.example.com:8200",
+    "listPulls": "Secrets",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Secret",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to HashiCorp Vault to securely manage secrets. **Authentication Methods:** - **Token**: Use a Vault token directly - **AppRole**: Use Role ID and Secret ID for machine authentication Vault URL: The URL of your HashiCorp Vault instance (e.g., https://vault.example.com:8200) Authentication Method: Choose how to authenticate with Vault Vault Token: Your Vault authentication token Role ID: The Role ID for AppRole authentication Secret ID: The Secret ID for AppRole authentication AppRole Mount Path: The mount path of the AppRole auth method Namespace: Vault namespace (Enterprise feature, leave empty if not using) KV Secrets Engine Version: The version of the KV secrets engine"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Vault URL*, Authentication Method*, Vault Token, Role ID, Secret ID, AppRole Mount Path, Namespace, KV Secrets Engine Version*",
+    "whatItDoes": "HashiCorp Vault securely stores and manages secrets for software systems."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.freshdesk.com",
+  "category": "other",
+  "code": "freshdesk-mcp",
+  "docs_url": "https://nango.dev/docs/api-integrations/freshdesk-mcp",
+  "is_enabled": true,
+  "name": "FreshDesk (MCP)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Freshdesk",
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.freshdesk.com",
+    "appModules": "Support",
+    "auth_mode": "API_KEY",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.freshdesk.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your FreshDesk account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/mcp",
+        "headers": {
+          "accept": "application/json,text/event-stream",
+          "content-type": "application/json"
+        },
+        "method": "POST"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/freshdesk-mcp.png",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "freshdesk-mcp",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/freshdesk-mcp",
+    "setupInstructions": [
+      "Overview",
+      "To connect FreshDesk (MCP) with Nango you need:",
+      "1. API key \u2014 A long-lived key tied to  FreshDesk agent account.",
+      "2. Subdomain \u2014 The subdomain  FreshDesk account is reachable at.",
+      "This guide walks you through finding both.",
+      "Prerequisites",
+      "- A FreshDesk account with an agent you can generate an API key for",
+      "Instructions",
+      "Step 1: Finding  FreshDesk API key",
+      "1. Log in to  FreshDesk account.",
+      "2. Click  profile picture in the top-right corner and select Profile Settings.",
+      "3. Click View API Key on the right-hand side of that page to reveal  API key.",
+      "Step 2: Finding  FreshDesk domain",
+      "subdomain is the first part of the URL you use to access FreshDesk: https://.freshdesk.com.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  API key and subdomain:",
+      "1. Open the form where you need to authenticate with FreshDesk (MCP).",
+      "2. Enter both the API key and the subdomain in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to FreshDesk (MCP)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/freshdesk-mcp/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, FreshDesk Domain",
+    "whatItDoes": "Freshdesk is customer support ticketing software (MCP server)."
+  }
+}

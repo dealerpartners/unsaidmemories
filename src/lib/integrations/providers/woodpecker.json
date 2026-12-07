@@ -1,0 +1,283 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "woodpecker",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Woodpecker",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Cold email automation tool for sales teams to send personalized outreach campaigns",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-woodpecker",
+    "apPiece": "woodpecker",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/woodpecker",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties (data check); CRM & Contacts > Parties / Customers / Leads; Marketing & Social / CRM & Contacts Segments; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "To obtain your API key: 1. Log into your Woodpecker account 2. Go to Marketplace (top-right) \u2192 Integrations \u2192 API keys 3. Click **Create a key** 4. Copy the key and paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create/Update Prospect in Campaign; Create/Update Prospect; Blacklist Domain",
+    "canRead": "Get Prospect Responses; Find Prospect by Email",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsInstant": "Prospect Replied; Prospect Blacklisted; Prospect Opt-out; Prospect Bounced; Prospect Invalid; Prospect Autoreplied; Prospect Saved; Prospect Nonresponsive; Prospect Clicked a Link; Prospect Opened an Email; Prospect Interested; Prospect Maybe Later; Prospect Not Interested; Campaign Email Sent; Follow-up After Autoreply; Secondary Replied; Campaign Completed; Task Created; Task Done; Task Ignored",
+    "icon": "https://cdn.activepieces.com/pieces/woodpecker.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new prospect or updates existing prospect data in a campaign",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Email*, First Name, Last Name, Company, Website, LinkedIn URL, Tags, Job Title, Phone, Address, City, State, Country, Industry, Status, Snippets, Send After, Force Add, Import Batch Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create/Update Prospect in Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a new prospect or updates existing prospect in the global prospect list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Update Existing, First Name, Last Name, Company, Website, LinkedIn URL, Tags, Replace Tags, Job Title, Phone, Address, City, State, Country, Industry, Status, Snippets, Import Batch Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create/Update Prospect"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Add a domain to the blacklist to block sending to all prospects within that domain",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Blacklist Domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetch all responses from a specified prospect",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prospect ID*, Campaign",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Prospect Responses"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for a prospect by their email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*, Include Campaign Details",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Prospect by Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect replies to an email or their status is manually set to RESPONDED",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Replied"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect is added to the blacklist",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Blacklisted"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect opts out from receiving emails",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Opt-out"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an email to a prospect bounces",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Bounced"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect email is marked as invalid",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Invalid"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when an autoreply is detected from a prospect",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Autoreplied"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect is saved",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Saved"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect is marked as nonresponsive",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Nonresponsive"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect clicks a link in an email",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Clicked a Link"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect opens an email",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Opened an Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect is marked as interested",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Interested"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect is marked as maybe later",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Maybe Later"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a prospect is marked as not interested",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Prospect Not Interested"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a campaign email is sent to a prospect",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Campaign Email Sent"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a follow-up is scheduled after an autoreply",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Follow-up After Autoreply"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a secondary email address replies",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Secondary Replied"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a campaign is completed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Campaign Completed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is marked as done",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Done"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is ignored",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Ignored"
+      }
+    ],
+    "listPulls": "Prospect Responses",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Prospect by Email",
+    "setupInstructions": [
+      "To obtain your API key: 1. Log into your Woodpecker account 2. Go to Marketplace (top-right) \u2192 Integrations \u2192 API keys 3. Click **Create a key** 4. Copy the key and paste it here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "20",
+    "userFields": "API Key",
+    "whatItDoes": "Woodpecker is a cold-email outreach tool for sales teams."
+  }
+}

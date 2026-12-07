@@ -1,0 +1,365 @@
+{
+  "api_base_url": "https://api.github.com",
+  "category": "other",
+  "code": "github",
+  "docs_url": "https://nango.dev/docs/api-integrations/github",
+  "is_enabled": true,
+  "name": "GitHub (User OAuth)",
+  "notes": {
+    "actionsCount": "19",
+    "apAuthorizeUrl": "https://github.com/login/oauth/authorize",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Developer platform that allows developers to create, store, manage and share their code",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2 OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-github",
+    "apPiece": "github",
+    "apScopes": "admin:repo_hook admin:org repo gist",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/github",
+    "apTokenUrl": "https://github.com/login/oauth/access_token",
+    "apVersion": "0.12.0",
+    "appModules": "Marketing & Social; Tasks (pinned); Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Issue; Create Comment on Issue; Lock Issue; Unlock Issue; Raw GraphQL Query; Create Pull Request Review Comment; Create Commit Comment; Create Discussion Comment; Add Labels to Issue; Create Branch; Update Issue; Create Gist; Trigger Workflow Dispatch",
+    "canDelete": "Delete Branch",
+    "canRead": "Get Issue Information; Find Branch; Find Issue; Find User",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://github.com/login/oauth/authorize",
+      "baseUrl": "https://api.github.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://github.com/login/oauth/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Pull Request; New Star; New Issue; New Push; New Discussion; New Discussion Comment; New Branch; New Collaborator; New Label; New Milestone; New Release; New Commit; New Review Request; New Mention",
+    "howToGetClient": "GitHub > Settings > Developer settings > OAuth Apps > New OAuth App; set Authorization callback URL; generate a client secret.",
+    "icon": "https://cdn.activepieces.com/pieces/github.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Opens a new issue in a repository.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Title*, Description, Labels, Assignees",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets an issue's details by its number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Repository*, Issue Number*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue Information"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment to an issue or pull request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Issue Number*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment on Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Locks an issue so only collaborators can comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Issue Number*, Lock Reason",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Lock Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lets everyone comment on a locked issue again.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Issue Number*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Unlock Issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sends a GraphQL query or mutation to GitHub.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Query*, Variables",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Raw GraphQL Query"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Comments on one line of a pull request's diff.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Pull Request Number*, Commit SHA*, File Path*, Comment*, Position*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Pull Request Review Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Comments on a commit, or on one line of its diff.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Commit SHA*, Comment*, Markdown, File Path, Position",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Commit Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment to a repository discussion.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Discussion Number*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Discussion Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds labels to an issue and keeps the ones it has.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Issue*, Labels*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Labels to Issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a branch from an existing one.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Source Branch*, New Branch Name*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Branch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes a branch.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Repository*, Branch*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Branch"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Changes an issue's text, state, milestone, labels or assignees.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Repository*, Issue*, Markdown, Title, Description, State, State Reason, Milestone, Labels, Assignees",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Looks up a branch by its exact name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Repository*, Branch Name*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Find Branch"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds the first issue whose title matches your text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Repository*, Title*, State*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Issue"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Looks up a GitHub user by username.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Username*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a gist with one file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Description, Public, Filename*, File Content*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Gist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Starts a GitHub Actions workflow run, optionally waiting for it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Repository*, Workflow*, Branch or Tag*, Workflow Inputs, Wait for Completion, Wait Settings",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Trigger Workflow Dispatch"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers on any pull request activity: opened, edited, closed and more.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Pull Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when someone stars or unstars the repository.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Star"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers on any issue activity: opened, edited, closed and more.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers on every push, including tags and branch deletions.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Push"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers on any discussion activity: created, edited, answered and more.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Discussion"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a discussion comment is created, edited or deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Discussion Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a branch is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Branch"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when someone is added as a collaborator.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Collaborator"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a label is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a milestone is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Milestone"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a release or draft release is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Release"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers once for each new commit pushed to any branch.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Commit"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when anyone is asked to review a pull request.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Review Request"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when your account is @mentioned in an issue or PR comment.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Mention"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0 or API key",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0",
+      "API key"
+    ],
+    "lookupOnly": "Issue Information; Branch; Issue; User",
+    "nango": "github",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/github/callback",
+    "registerPortal": "https://github.com/settings/applications/new",
+    "setupInstructions": [
+      "Authenticate as a GitHub App installation. Calls are made by the App's bot identity (e.g. `app-name[bot]`). The App must be installed on the target repos with the permissions required by the actions you intend to run (e.g. Issues: Read & write, Contents: Read & write, Administration: Read & write for webhook triggers). App ID or Client ID: Either the numeric App ID (e.g. `12345`) or the Client ID (e.g. `Iv23li...`) of your GitHub App. The Client ID is recommended for new Apps. Found at Settings \u2192 Developer settings \u2192 GitHub Apps \u2192 your app. Installation ID: The installation ID for the org/user where the App is installed. Visible in the installation URL: `\u2026/installations/{id}`. Private Key: The PEM-encoded RSA private key generated for your GitHub App (paste the contents of the `.pem` file). Authenticate with a GitHub personal access token (classic or fine-grained). Generate one at Settings \u2192 Developer settings \u2192 Personal access tokens. Grant it the scopes/permissions required by the actions and triggers you intend to run (e.g. `repo` and `admin:repo_hook` for a classic token)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/github/how-to-register-your-own-github-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "14",
+    "userFields": "App ID or Client ID*, Installation ID*, Private Key*, Personal Access Token",
+    "whatItDoes": "GitHub is the world's largest platform for storing and collaborating on software code."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "coralogix",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Coralogix",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Technical & Automation",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-coralogix",
+    "apPiece": "coralogix",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/coralogix",
+    "apVersion": "0.2.5",
+    "appModules": "Support",
+    "authFields": [
+      {
+        "help": "Management API uses api.coralogix.com. Select ingestion region domain and provide both API keys.",
+        "label": "Coralogix Credentials"
+      },
+      {
+        "help": "Used for Coralogix management APIs (for example alert definitions, incidents, dashboards).",
+        "label": "Personal/Team API Key"
+      },
+      {
+        "help": "Used for Coralogix ingestion APIs (for example /logs/v1/singles). Find it in Settings \u2192 API Keys \u2192 Send Your Data.",
+        "label": "Send-Your-Data API Key"
+      },
+      {
+        "help": "Select your Coralogix regional domain for ingestion endpoints.",
+        "label": "Ingestion Region Domain"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Send Logs; Acknowledge Incidents; Resolve Incidents; Close Incidents; Assign Incidents; Enable / Disable Alert",
+    "canRead": "List Incidents; Get Incident By ID; Get Incident Events",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Alert Event",
+    "eventsPolled": "New Incident",
+    "icon": "https://cdn.activepieces.com/pieces/coralogix.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a single log to Coralogix Log Ingestion API.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Log Message*, Application Name*, Subsystem Name*, Severity, Category, Class Name, Computer Name, Method Name, Thread ID, Timestamp, High Resolution Timestamp",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Send Logs"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Retrieve a filtered list of Coralogix incidents.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status, Severity, Application Names, Subsystem Names, Page Size",
+        "kind": "Action",
+        "module": "Support",
+        "name": "List Incidents"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Acknowledge one or more Coralogix incidents by incident ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Incident IDs*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Acknowledge Incidents"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Mark one or more Coralogix incidents as resolved.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Incident IDs*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Resolve Incidents"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Close one or more Coralogix incidents (e.g. false positives or noise). Use Resolve for incidents that were actually fixed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Incident IDs*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Close Incidents"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Assign one or more Coralogix incidents to a specific user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Incident IDs*, Assign To (User ID)*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Assign Incidents"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Retrieve a Coralogix incident by its incident ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Incident ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Incident By ID"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Get related events for a specific incident.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Incident ID*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Incident Events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Enable or disable a Coralogix alert definition. Use this to mute alerts during maintenance windows.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID*, Enable Alert*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Enable / Disable Alert"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when Coralogix sends an alert-event webhook payload to this flow.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Alert Event"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when a new incident appears in Coralogix. Polls on a schedule \u2014 ideal for paging on-call, creating Jira tickets, or posting to Slack.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Incident"
+      }
+    ],
+    "listPulls": "Incidents",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Incident By ID; Incident Events",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Management API uses api.coralogix.com. Select ingestion region domain and provide both API keys. Personal/Team API Key: Used for Coralogix management APIs (for example alert definitions, incidents, dashboards). Send-Your-Data API Key: Used for Coralogix ingestion APIs (for example /logs/v1/singles). Find it in Settings \u2192 API Keys \u2192 Send Your Data. Ingestion Region Domain: Select your Coralogix regional domain for ingestion endpoints."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Personal/Team API Key*, Send-Your-Data API Key, Ingestion Region Domain*",
+    "whatItDoes": "Coralogix is a logging and observability platform for monitoring software systems."
+  }
+}

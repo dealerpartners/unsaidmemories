@@ -1,0 +1,74 @@
+{
+  "api_base_url": "https://${connectionConfig.extension}.teamtailor.com",
+  "category": "other",
+  "code": "teamtailor",
+  "docs_url": "https://nango.dev/docs/integrations/all/teamtailor",
+  "is_enabled": true,
+  "name": "Teamtailor",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.extension}.teamtailor.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.extension}.teamtailor.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Teamtailor account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Token token=${apiKey}",
+        "x-api-version": "20210218"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "candidates",
+    "howItConnects": "API key (user pastes a key)",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches a list of all candidates from  teamtailor account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "candidates"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "teamtailor",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/teamtailor",
+    "setupInstructions": [
+      "To connect Teamtailor, you need an API key from your Teamtailor account.",
+      "1. Log in to Teamtailor and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key, Teamtailor Domain.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/teamtailor",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "API Key, Teamtailor Domain",
+    "whatItDoes": "Teamtailor is recruiting software with career sites."
+  }
+}

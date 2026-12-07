@@ -1,0 +1,84 @@
+{
+  "api_base_url": "https://${connectionConfig.company}.namely.com/api",
+  "category": "payroll",
+  "code": "namely-pat",
+  "docs_url": "https://nango.dev/docs/integrations/all/namely-pat",
+  "is_enabled": true,
+  "name": "Namely (PAT)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.company}.namely.com/api",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.company}.namely.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Personal Access Token for your Namely account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "eventsPolled": "unified-employees",
+    "howItConnects": "API key (user pastes a key)",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches a list of current employees from Namely and maps them to the standard HRIS model",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "unified-employees"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "namely-pat",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/namely-pat",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Namely (PAT), you need:",
+      "1. Company Name -  company name, used to uniquely identify and access  organization's Namely instance.",
+      "2. Personal Access Token -  A key that grants secure access to the API, enabling authorized applications to interact with Namely resources and services.",
+      "This guide will walk you through finding  Company Name and generating  Personal Access Token within Namely.",
+      "Prerequisites:",
+      "- You must have an account with Namely.",
+      "- You must have access to the API menu in  Namely account. If you don't see it, contact  Namely administrator or client success manager to obtain the necessary permissions.",
+      "Instructions:",
+      "Step 1: Finding  Company Name",
+      "1. Log in to  Namely instance.",
+      "- Look at the URL in  browser's address bar.  Company Name is the text after https:// and before .namely.com. For example, if the URL in  address bar is https://example.namely.com,  Company Name is example.",
+      "Step 2: Generating  Personal Access Token",
+      "1. Log in to  Namely instance.",
+      "2. Click the Admin dropdown and select API.",
+      "3. Click the Personal Access Tokens tab, select New Access Token, enter a unique name, and click Create.",
+      "4.  Personal Access Token will be generated for you.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Company Name and Personal Access Token:",
+      "1. Open the form where you need to authenticate with Namely (PAT).",
+      "2. Enter  Company Name and Personal Access Token in their designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Namely (PAT)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/namely-pat/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "Personal Access Token, Company Name",
+    "whatItDoes": "Namely is HR, payroll and benefits software."
+  }
+}

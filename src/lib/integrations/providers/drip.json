@@ -1,0 +1,438 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "drip",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Drip",
+  "notes": {
+    "actionsCount": "33",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email and SMS marketing automation for e-commerce",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-drip",
+    "apPiece": "drip",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/drip",
+    "apVersion": "0.6.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Mailboxes; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Operations & Orders; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Drip API token. In Drip go to Settings \u2192 User Settings \u2192 API Token (https://www.getdrip.com/user/edit) and copy the token.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Apply a tag to subscriber; Add a subscriber to a campaign; Create or Update Subscriber; Create or Update Subscribers (Batch); Record Cart Activity; Record Custom Event; Record Order Activity; Remove Subscriber From Email Series; Remove Subscriber From Workflow; Remove Tag From Subscriber; Start Workflow for Subscriber",
+    "canDelete": "Delete Subscriber; Unsubscribe From All Emails",
+    "canRead": "Find Subscriber; Get Broadcast; Get Email Series; Get Conversion; Get Current User; Get Form; Get Workflow; List Accounts; List Broadcasts; List Email Series Subscribers; List Email Series; List Conversions; List Custom Fields; List Custom Event Names; List Forms; List Subscriber's Email Series; List Subscribers; List Tags; List Workflows",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Subscriber; Tag Applied; Completed Email Series; Custom Event Performed; Email Link Clicked; Removed From Email Series; Subscribed to Email Series; Subscriber Deleted; Subscriber Unsubscribed From All; Tag Removed",
+    "icon": "https://cdn.activepieces.com/pieces/drip.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Apply a tag to a subscriber",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Subscriber Email*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Apply a tag to subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a subscriber to a campaign (Email series)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Email Series Campaign*, Subscriber Email*, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add a subscriber to a campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create or Update Subscriber",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Subscriber Email*, Tags, Custom Fields, First Name, Last Name, Zip Code, Country, State, City, Phone, Address",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create or Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Creates or updates up to 1,000 subscribers in one request. Drip processes the batch in the background.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Subscribers*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create or Update Subscribers (Batch)"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Permanently deletes a subscriber and their history. This cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Account ID, Subscriber Email or ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Finds one subscriber by email address or Drip subscriber ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Subscriber Email or ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Gets one Single-Email Campaign (broadcast) by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Broadcast ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Broadcast"
+      },
+      {
+        "dataType": "Email",
+        "description": "Gets one Email Series Campaign by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Campaign ID*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Get Email Series"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one conversion goal by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Conversion ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Conversion"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets the Drip user who owns the API token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Gets one opt-in form by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Form ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Get Form"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one workflow by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Workflow ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Workflow"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Lists the Drip accounts this API token can access.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Accounts"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists Single-Email Campaigns (broadcasts) one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Status, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Broadcasts"
+      },
+      {
+        "dataType": "Email",
+        "description": "Lists the subscribers of one Email Series Campaign one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Campaign ID*, Subscription Status, Page, Results per Page",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Email Series Subscribers"
+      },
+      {
+        "dataType": "Email",
+        "description": "Lists Email Series Campaigns one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Status, Page, Results per Page",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "List Email Series"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists conversion goals one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Status, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Conversions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the custom field identifiers used in the Drip account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Custom Fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the custom event action names recorded in the Drip account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Custom Event Names"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Lists the opt-in forms in the Drip account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Forms"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists the Email Series Campaign subscriptions of one subscriber.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Subscriber Email or ID*, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Subscriber's Email Series"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists subscribers one page at a time, optionally filtered by status, tags or sign-up date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Status, Has Any of These Tags, Created After, Created Before, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Subscribers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Lists every tag used in the Drip account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists workflows one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID, Status, Page, Results per Page",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Workflows"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sends a cart created or updated event to Drip Shopper Activity, e.g. for abandoned-cart workflows.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Cart Action*, Cart ID*, Cart URL*, Customer Email, Drip Person ID, Provider*, New Person Status, Occurred At, Public Cart Number, Grand Total, Total Discounts, Currency, Items",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Record Cart Activity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Records a custom event (such as \"Logged in\") for a subscriber. Workflows and rules listening for it may run.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Subscriber Email or ID*, Event Action*, Properties, Occurred At",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Record Custom Event"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sends an order event (placed, updated, paid, fulfilled, refunded or canceled) to Drip Shopper Activity.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Order Action*, Order ID*, Customer Email, Drip Person ID, Provider*, New Person Status, Occurred At, Public Order Number, Grand Total, Total Discounts, Total Taxes, Total Shipping, Refund Amount, Currency, Order URL, Items",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Record Order Activity"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Removes a subscriber from one Email Series Campaign, or from all of them when no campaign ID is given.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Subscriber Email or ID*, Campaign ID",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Subscriber From Email Series"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Removes a subscriber from a workflow. Nothing happens if they are not on it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Workflow ID*, Subscriber Email or ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Subscriber From Workflow"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Removes a tag from a subscriber.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Subscriber Email or ID*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag From Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Starts a subscriber on an active workflow. The workflow may send emails.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID, Workflow ID*, Subscriber Email or ID*, First Name, Last Name, Address Line 1, Address Line 2, City, State / Region, Postal Code, Country, Phone, Your User ID, Time Zone, Custom Fields, Tags",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Start Workflow for Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribes a subscriber from all Drip mailings.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Account ID, Subscriber Email or ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe From All Emails"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a subscriber is created in your Drip account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a tag is applied.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Applied"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a subscriber completes an Email Series Campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Completed Email Series"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a custom event is recorded for a subscriber.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Custom Event Performed"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a subscriber clicks a link in a Drip email. Can be high volume.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Email Link Clicked"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a subscriber is removed from an Email Series Campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Removed From Email Series"
+      },
+      {
+        "dataType": "Email",
+        "description": "Triggers when a subscriber subscribes to an Email Series Campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes",
+        "name": "Subscribed to Email Series"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a subscriber is deleted from your Drip account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Deleted"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a subscriber unsubscribes from all mailings.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber Unsubscribed From All"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a tag is removed from a subscriber.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Removed"
+      }
+    ],
+    "keySource": "https://www.getdrip.com/user/edit",
+    "listPulls": "Accounts; Broadcasts; Email Series Subscribers; Email Series; Conversions; Custom Fields; Custom Event Names; Forms; Subscriber's Email Series; Subscribers; Tags; Workflows",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Subscriber; Broadcast; Email Series; Conversion; Current User; Form; Workflow",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Drip API token. In Drip go to Settings \u2192 User Settings \u2192 API Token (https://www.getdrip.com/user/edit) and copy the token."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "10",
+    "userFields": "API Key",
+    "whatItDoes": "Drip is email and SMS marketing automation for e-commerce brands."
+  }
+}

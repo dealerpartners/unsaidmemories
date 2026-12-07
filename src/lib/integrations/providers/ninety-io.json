@@ -1,0 +1,351 @@
+{
+  "api_base_url": "https://api.public.ninety.io",
+  "category": "other",
+  "code": "ninety-io",
+  "docs_url": "https://nango.dev/docs/api-integrations/ninety-io",
+  "is_enabled": true,
+  "name": "Ninety.io",
+  "notes": {
+    "actionsCount": 25,
+    "apiBaseUrl": "https://api.public.ninety.io",
+    "appModules": "Tasks (pinned)",
+    "auth_mode": "API_KEY",
+    "canCreate": "Record native to this service; Task / project; Teammate / role",
+    "canDelete": "Record native to this service; Task / project",
+    "canRead": "Record native to this service; Task / project; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.public.ninety.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Ninety.io Personal Access Token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/teams",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "issues; rocks; scorecard-kpis; teams; todos",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/ninety-io.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create an issue for a team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a milestone linked to a rock",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-milestone"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a rock assigned to the authenticated user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-rock"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a to-do (personal or team-based).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-todo"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete an issue.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Soft-delete a rock.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-rock"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a measurable's note for a period.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-scorecard-note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a measurable's score for a period.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-scorecard-score"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a to-do.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-todo"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single issue by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single milestone by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-milestone"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single rock by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-rock"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single to-do by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-todo"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Query issues with filtering by team, interval, and search text.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-issues"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Query rocks grouped by team with filtering and pagination.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-rocks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Query measurables (KPIs) with filtering.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-scorecard-kpis"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams visible to the authenticated user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Query to-dos (personal or team-based) with filtering options.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-todos"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Partially update an issue.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Partially update a milestone.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-milestone"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Partially update a rock.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-rock"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Partially update a to-do.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-todo"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create or update a measurable's note for a period.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "upsert-scorecard-note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create or update a measurable's score for a period.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "upsert-scorecard-score"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync issues.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync rocks (quarterly goals), including their nested milestones",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "rocks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync scorecard measurable (KPI) definitions.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "scorecard-kpis"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync teams visible to the connected user.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync to-dos (personal and team-based).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "todos"
+      }
+    ],
+    "loginType": "API key",
+    "nango": "ninety-io",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/ninety-io",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Ninety.io, you need a Personal Access Token (PAT). All API calls execute under  user identity and respect  in-app permissions.",
+      "Prerequisites",
+      "- A Ninety.io account on the Thrive subscription plan (Accelerate, Essentials, and Free plans don't include API access).",
+      "- An Owner, Admin, Coach, Manager, or Team Member role. Observers can't generate tokens.",
+      "Step 1: Generate a Personal Access Token",
+      "1. Click  name at the bottom of the left navigation.",
+      "2. Click User Settings.",
+      "3. Click Developer Settings.",
+      "4. Click Generate New Token in the top right.",
+      "5. Choose a Token Expiration Timeframe (default: 90 days).",
+      "6. Enter a Token Description (50-character limit) identifying the token's purpose.",
+      "7. Click Generate Token.",
+      "8. Copy and store the token securely immediately \u2014 Ninety.io displays the full token only once.",
+      "Treat  Personal Access Token like a password. Anyone with the token can call the API as you. Do not commit tokens to source control, share them in chat, or paste them publicly.",
+      "Step 2: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Ninety.io.",
+      "2. Enter  Personal Access Token in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Ninety.io."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/ninety-io/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 5,
+    "userFields": "Personal Access Token",
+    "whatItDoes": "Ninety.io runs EOS business meetings, goals (rocks) and scorecards."
+  }
+}

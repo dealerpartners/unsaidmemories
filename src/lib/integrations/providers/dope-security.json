@@ -1,0 +1,332 @@
+{
+  "api_base_url": "https://api.flightdeck.dope.security",
+  "category": "other",
+  "code": "dope-security",
+  "docs_url": "https://nango.dev/docs/api-integrations/dope-security",
+  "is_enabled": true,
+  "name": "dope.security",
+  "notes": {
+    "actionsCount": 25,
+    "apiBaseUrl": "https://api.flightdeck.dope.security",
+    "appModules": "System & Personal > Audit log",
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "Record native to this service; Teammate / role; Web page / search data",
+    "canDelete": "Record native to this service; Web page / search data",
+    "canRead": "Record native to this service; Teammate / role; Web page / search data",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.flightdeck.dope.security",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Flightdeck API Client ID from the dope console.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Flightdeck API Client Secret from the dope console.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.flightdeck.dope.security/v1/partner/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "custom-categories; endpoints; policies",
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "/logos/dope-security.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Web page / search data",
+        "description": "Add URLs to a custom category; rejects the entire request if any URL is invalid.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "add-custom-category-urls"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a custom category.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "create-custom-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a custom policy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "create-policy"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Delete one specific URL from a custom category",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "delete-custom-category-url"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove all URLs from a custom category.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "delete-custom-category-urls"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom category and its associated data.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "delete-custom-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete custom application bypasses by name and platform.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "delete-policy-application-bypasses"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Remove custom URL bypass entries from a policy by name.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "delete-policy-url-bypasses"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom policy.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "delete-policy"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a policy's application bypass entries, split by platform (mac/windows).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "get-policy-application-bypasses"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetch the users and groups a policy is assigned to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-policy-assignments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a policy's category and custom-category restrictions, with inheritance state.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "get-policy-content"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a policy's SSL inspection state and inheritance flag.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "get-policy-ssl-inspection"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Retrieve a policy's URL bypass entries (custom and default, with toggle state).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-policy-url-bypasses"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all custom categories.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "list-custom-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all URLs in a custom category.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "list-custom-category-urls"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List and search endpoints (managed devices) with filtering.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "list-endpoints"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all policies, paginated by name.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "list-policies"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace all URLs in a custom category",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "replace-custom-category-urls"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Upsert custom application bypasses, or toggle defaults, per platform.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "update-policy-application-bypasses"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update the users and groups a policy is assigned to (replaces lists; omit a list to preserve it).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-policy-assignments"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add user/group-level restriction overrides per category; replaces all existing exceptions for the categories/customCategories supplied.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-policy-exceptions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a policy's category restrictions (ALLOW/BLOCK/WARNING), or reset to base inheritance.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "update-policy-restrictions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set a custom SSL inspection state, or reset to inherit from the base policy (mutually exclusive).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "System & Personal > Audit log",
+        "name": "update-policy-ssl-inspection"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Update custom URL bypasses and toggle default URL bypass entries for a policy, or reset to base policy inheritance.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "update-policy-url-bypasses"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync custom categories and their URLs",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "System & Personal > Audit log",
+        "name": "custom-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync endpoints (managed devices)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "System & Personal > Audit log",
+        "name": "endpoints"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync policies.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "System & Personal > Audit log",
+        "name": "policies"
+      }
+    ],
+    "loginType": "Client credentials",
+    "nango": "dope-security",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/dope-security",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with dope.security, you will need:",
+      "1. Client ID - A unique identifier for  API client.",
+      "2. Client Secret - A secret key used alongside  Client ID to obtain access tokens.",
+      "This guide will walk you through creating API client credentials in the dope console.",
+      "Prerequisites",
+      "- You must have a dope.security account with admin access to the dope console.",
+      "Instructions",
+      "Step 1: Creating API client credentials",
+      "1. Log in to the dope console as an admin.",
+      "2. Go to Settings > API, then click + Generate.",
+      "3. Save the client \u2014 a Client ID and Client Secret will be generated for you.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  Client ID and Client Secret:",
+      "1. Open the form where you need to authenticate with dope.security.",
+      "2. Enter  Client ID and Client Secret in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to dope.security."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/dope-security/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "userFields": "Client ID, Client Secret",
+    "whatItDoes": "dope.security is a secure web gateway that protects devices while browsing."
+  }
+}

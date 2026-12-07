@@ -1,0 +1,158 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "alai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Alai",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Documents & Files",
+    "apDescription": "AI-powered presentation generation API. Create, export, and manage professional presentations from text.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-alai",
+    "apPiece": "alai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/alai",
+    "apVersion": "0.3.2",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": "Your Alai API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Generate Presentation; Export Presentation; Add Slide; Generate Speaker Notes; Upload Images",
+    "canDelete": "Delete Presentation; Delete Slide",
+    "canRead": "Get Generation; List Presentations; List Themes; List Vibes",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/alai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create a new AI-generated presentation from text.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Input Text*, Additional Instructions, Title, Slide Range, Tone, Content Mode, Text Density, Theme ID, Vibe ID, Language, Variants per Slide, Image IDs, Include AI Images, Include Web Images, Image Style, Image Style Instructions, Export Formats, Wait for Completion, Max Wait Time (seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Presentation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the status and result of a generation, slide, export or speaker-notes job.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Generation ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Generation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Export a presentation as a link, PDF and/or PowerPoint file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation ID*, Export Formats*, Wait for Completion, Max Wait Time (seconds)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Export Presentation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Generate a new slide and add it to an existing presentation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation ID*, Slide Content*, Additional Instructions, Slide Position, Slide Type, Include Images, Image Style, Variants, Wait for Completion, Max Wait Time (seconds)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Slide"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a presentation.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Presentation ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Presentation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List your presentations, newest first, optionally filtered by title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Title Contains, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Presentations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the themes you can use when generating a presentation.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Themes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the vibes (visual styles) you can use when generating a presentation.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Vibes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete one slide from a presentation.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Presentation ID*, Slide ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Slide"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate speaker notes for the slides of a presentation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation ID*, Slide IDs, Wait for Completion, Max Wait Time (seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Speaker Notes"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload up to 10 images (PNG, JPEG, WebP, GIF, AVIF or SVG, 10 MB each) to use in a new presentation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Images*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Images"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a request to any Alai API endpoint, e.g. /themes (Classic v1) or /modern/v1/ping. The API key is added for you.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.getalai.com",
+    "listPulls": "Presentations; Themes; Vibes",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Generation",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Alai API key: 1. Sign in at [app.getalai.com](https://app.getalai.com). 2. Open the account menu and choose **API**. 3. Click **Add new API key**, name it (for example \"Activepieces\") and copy the key. 4. Paste it below. API calls use the same AI credits as the Alai app. API Key: Your Alai API key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key*",
+    "whatItDoes": "Alai is an AI presentation maker that generates slide decks from a prompt or content."
+  }
+}

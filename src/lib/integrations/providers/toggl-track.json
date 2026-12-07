@@ -1,0 +1,447 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "toggl-track",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Toggl Track",
+  "notes": {
+    "actionsCount": "33",
+    "apCategory": "Operations",
+    "apDescription": "Toggl Track is a time tracking application that allows users to track their daily activities across different platforms. Works with classic Toggl Track and Toggl 2.0 accounts.",
+    "apLoginType": "CUSTOM_AUTH OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-toggl-track",
+    "apPiece": "toggl-track",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/toggl-track",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Marketing & Social / CRM & Contacts Segments; Tasks (pinned); Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Use this for classic Toggl Track accounts (track.toggl.com). 1. Log in to [Toggl Track](https://track.toggl.com). 2. Open your **Profile settings** (https://track.toggl.com/profile). 3. Scroll to **API Token** at the bottom of the page and copy it (a 32-character code).",
+        "label": "Toggl Track (Classic)"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Client; Create Project; Create Task; Create Tag; Create Time Entry; Start Time Entry; Stop Time Entry; Update Client; Update Project; Update Tag; Update Time Entry; Invite User to Organization; Add User to Project; Create Group",
+    "canDelete": "Delete Client; Delete Tag; Delete Time Entry; Delete Group",
+    "canRead": "Find User; Find Project; Find Task; Find Client; Find Tag; Find Time Entry; Get Client; Get Project; Get Time Entry; Get Current Time Entry; Search Detailed Report; List Workspaces; Get Workspace; List Organization Users",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.track.toggl.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Toggl Track account email, or your API token when using token-based Basic Auth.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Email or API token"
+        },
+        {
+          "description": "Your Toggl Track account password, or the literal text api_token when authenticating with an API token.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password or api_token"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v9/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Client; New Project; New Task; New Time Entry; New Tag",
+    "eventsPolled": "New or Updated Workspace; New Time Entry Started",
+    "icon": "https://cdn.activepieces.com/pieces/toggl-track.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new client in a workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Client Name*, External Reference, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Client"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project in a workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Project Name*, Client, Private, Billable, Is Template, External Reference, Project Color, Active, Auto Estimates, Estimated Hours, Hourly Rate, Fixed Fee, Start Date, End Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task under a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Project*, Task Name*, Estimated Seconds, External Reference, Active, Creator User ID",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new tag in the workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Tag Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Tag"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a new time entry in a workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Description, Start Time*, Duration (in seconds)*, Stop Time, Task, Project, Tags, Billable, Creator User ID",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Start a new time entry (live timer).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Description, Project, Tags, Billable, Task",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Start Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Stops the currently running time entry.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Stop Time Entry"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Find a user in a workspace by their name or email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Organization*, Name or Email, Active Users Only, Page Number, Items Per Page",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find a project in a workspace by its name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Project Name, Project Status, Billable Only, My Projects Only, Templates Only, Page Number, Items Per Page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find a task by name and status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Task Name, Project ID, Status, Page Number, Items Per Page, Sort Field, Sort Order, Start Date, End Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find a client by name or status in a workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Client Name, Status",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Client"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Find a tag by name in a workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Tag Name, Page Number, Items Per Page",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Tag"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Find time entries by description.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace, Description Contains, Start Date, End Date, Before Date, Since Timestamp, Include Meta Data, Include Sharing",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Find Time Entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a client by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Client*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Client"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the name, notes, or external reference of a client.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Client*, New Name, Notes, Clear Notes, External Reference",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Client"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a client from a workspace.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workspace*, Client*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Client"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a project by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update the settings of a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Project*, New Name, Client, Private, Billable, Active, Project Color, Estimated Hours, Hourly Rate, Start Date, End Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Rename a tag.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Tag*, New Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Permanently delete a tag from a workspace.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workspace*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Tag"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a time entry by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace, Time Entry ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get the time entry that is running right now, if any.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Current Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update a single time entry.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Time Entry ID*, Description, Clear Description, Start Time, Stop Time, Duration (in seconds), Project, Task, Tags, Clear Tags, Billable",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a time entry.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Workspace*, Time Entry ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete Time Entry"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Search all time entries of a workspace in a date range (detailed report).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Start Date*, End Date, Project IDs, User IDs, Client IDs, Description Contains, Page Size, Next Page Cursor",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Search Detailed Report"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the workspaces you belong to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Workspaces"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the details of a workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Workspace"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the members of an organization.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Organization*, Name or Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Organization Users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Invite someone by email to an organization and workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Workspace*, Email*, Workspace Admin",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Invite User to Organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a workspace member to a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Project*, User ID*, Project Manager",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add User to Project"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a group (team) in an organization.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Organization*, Workspace*, Group Name*, Member Organization User IDs, Emoji",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a group (team) from an organization.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Organization*, Workspace*, Group ID*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Group"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new client is created in a workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Client"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fires when a workspace is created or updated (Toggl only supports workspace updated events).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New or Updated Workspace"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a new project is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a new time entry is added (with optional project/task filter).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Time Entry"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a new time entry is started and is currently running.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Time Entry Started"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a new tag is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Tag"
+      }
+    ],
+    "keySource": "https://track.toggl.com",
+    "listPulls": "User; Project; Task; Tag; Detailed Report; Workspaces; Organization Users",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or API key",
+    "loginTypes": [
+      "Custom credentials",
+      "API key"
+    ],
+    "lookupOnly": "Client; Time Entry; Client; Project; Time Entry; Current Time Entry; Workspace",
+    "nango": "toggl",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Use this for classic Toggl Track accounts (track.toggl.com). 1. Log in to [Toggl Track](https://track.toggl.com). 2. Open your **Profile settings** (https://track.toggl.com/profile). 3. Scroll to **API Token** at the bottom of the page and copy it (a 32-character code). Use this for Toggl 2.0 accounts (focus.toggl.com). **API token** 1. Log in to [Toggl 2.0](https://focus.toggl.com). 2. Open **Settings** (https://focus.toggl.com/settings) and go to the **API token** section of your account settings. 3. Create a token and copy it. It starts with `toggl_sk_`. Tokens can expire, so create a new one and update this connection if requests start failing. **Organization ID** Open Toggl 2.0 in your browser and look at the address bar. The number after `/organizations/` is your organization ID (for example `https://focus.toggl.com/.../organizations/12345678/workspaces/...`). Note: Toggl 2.0 limits API requests per hour (30 on the Free plan, 240 on Starter, 600 on Premium). API Token: The Toggl 2.0 API token (starts with toggl_sk_). Organization ID: The number after /organizations/ in the Toggl 2.0 address bar."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/toggl",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "7",
+    "userFields": "Toggl Track (Classic), API Token*, Organization ID*",
+    "whatItDoes": "Toggl Track is a popular time-tracking app for teams."
+  }
+}

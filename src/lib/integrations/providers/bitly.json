@@ -1,0 +1,132 @@
+{
+  "api_base_url": "https://api-ssl.bitly.com",
+  "category": "ads",
+  "code": "bitly",
+  "docs_url": "https://nango.dev/docs/integrations/all/bitly",
+  "is_enabled": true,
+  "name": "Bitly",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Marketing & Social",
+    "apDescription": "URL shortening and link management platform with analytics.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-bitly",
+    "apPiece": "bitly",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bitly",
+    "apVersion": "0.2.3",
+    "appModules": "Marketing & Social",
+    "authFields": [
+      {
+        "help": "To get your Access Token: 1. Log in to your Bitly account. 2. Click your profile icon in the top right corner. 3. Go to **Profile Settings**. 4. Navigate to the **Developer settings** section. 5. Click on **API**. 6. Click the **Generate token** button and enter your password to get your access token.",
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Bitlink; Create QR Code; Update Bitlink",
+    "canDelete": "Archive Bitlink",
+    "canRead": "Get Bitlink Details",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://bitly.com/oauth/authorize",
+      "baseUrl": "https://api-ssl.bitly.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api-ssl.bitly.com/oauth/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Bitlink Created",
+    "howToGetClient": "Log in to Bitly > Developer settings > Register new app; finish registration from the email link; app gets Client ID and Client Secret.",
+    "icon": "https://cdn.activepieces.com/pieces/bitly.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Archive a Bitlink to stop redirects.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group*, Bitlink*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Archive Bitlink"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Shorten a long URL with optional customization.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Long URL*, Group*, Domain, Title, Tags, Force New Link, Mobile App ID, App URI Path, App Install URL, Install Type",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Bitlink"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Generate a customized QR code for a Bitlink.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group*, Destination Type*, Destination*, Title, Archive on Create, Style: Background Color, Style: Dot Pattern Color, Style: Dot Pattern Type, Corner 1 (Top-Left): Shape, Corner 1 (Top-Left): Inner Color, Corner 1 (Top-Left): Outer Color, Corner 2 (Top-Right): Shape, Corner 2 (Top-Right): Inner Color, Corner 2 (Top-Right): Outer Color, Corner 3 (Bottom-Right): Shape, Corner 3 (Bottom-Right): Inner Color, Corner 3 (Bottom-Right): Outer Color, Gradient: Style, Gradient: Color 1, Gradient: Color 2, Gradient: Angle (for Linear), Gradient: Exclude Corners, Frame: Type, Frame: Primary Color, Frame: Secondary Color, Frame: Background Color, Frame: Text, Branding: Logo Image GUID, Branding: Show Bitly Logo, Specs: Error Correction",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create QR Code"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve metadata for a Bitlink.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Group*, Bitlink*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Bitlink Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Modify properties of an existing Bitlink.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group*, Bitlink*, Title, Archived, Tags, App URI Path, App Install URL, Mobile OS, Install Type",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Bitlink"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new Bitlink is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Bitlink Created"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Bitlink Details",
+    "nango": "bitly",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/bitly/callback",
+    "registerPortal": "https://dev.bitly.com/docs/getting-started/authentication/",
+    "setupInstructions": [
+      "To get your Access Token: 1. Log in to your Bitly account. 2. Click your profile icon in the top right corner. 3. Go to **Profile Settings**. 4. Navigate to the **Developer settings** section. 5. Click on **API**. 6. Click the **Generate token** button and enter your password to get your access token. Access Token:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/bitly",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Access Token*",
+    "whatItDoes": "Bitly shortens links and tracks how many people click them."
+  }
+}

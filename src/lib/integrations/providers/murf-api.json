@@ -1,0 +1,92 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "murf-api",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Murf Api",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-murf-api",
+    "apPiece": "murf-api",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/murf-api",
+    "apVersion": "0.2.3",
+    "appModules": "Any screen (works on input you give it); Catalog & Design > Studio / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Enter your API key from https://murf.ai",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "List Voices; Translate Text; Voice Changer; Text to Speech",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/murf-api.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the list of available voices for text-to-speech",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Language*, Style",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Voices"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Translate one or more texts to the target language.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Language*, Texts*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Translate Text"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Convert an input audio file to a different voice using Murf Voice Changer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Language*, Voice*, File URL, Upload File, Output Format, Channel Type, Pitch, Rate, Encode Output as Base64",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Voice Changer"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Converts input text into speech using Murf AI.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Language*, Voice*, Text*, Audio Duration (seconds), Channel Type, Encode as Base64, Audio Format, Model Version, Multi Native Locale, Pitch, Rate, Style, Sample Rate, Variation, Word Durations as Original Text, Pronunciation Dictionary",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Text to Speech"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://murf.ai",
+    "listPulls": "Voices",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Translate Text; Voice Changer; Text to Speech",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your API key from https://murf.ai"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Murf AI is a text-to-speech voice generator."
+  }
+}

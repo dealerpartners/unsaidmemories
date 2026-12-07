@@ -1,0 +1,91 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "camb-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Camb Ai",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-camb-ai",
+    "apPiece": "camb-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/camb-ai",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Calendar / Mailboxes (meeting notes); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To get your API key, please follow these steps: 1. Log in to your [CAMB.AI Studio](https://camb.ai/studio/) account. 2. Navigate to your workspace's API Keys dashboard. 3. Create a new key if you haven't already. 4. Copy the API key and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Create Text-to-Sound; Create Text-to-Speech; Create Translation; Create Transcription",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/camb-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Convert input text into \u201csound effects\u201d using an AI model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Duration (seconds), Project Name, Project Description, Folder",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Text-to-Sound"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Convert text into speech using a specified voice, language, gender, and age group.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Source Language*, Voice*, Gender, Age, Project Name, Project Description, Folder",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Text-to-Speech"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Translate text from a source language to a target language.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text to Translate*, Source Language*, Target Language*, Formality, Gender, Audience Age, Project Name",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Translation"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Creates a task to process speech into readable text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source Language*, Media Source*, Media*, Project Name, Project Description, Folder",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Create Transcription"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://camb.ai/studio/",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Create Text-to-Sound; Create Text-to-Speech; Create Translation; Create Transcription",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key, please follow these steps: 1. Log in to your [CAMB.AI Studio](https://camb.ai/studio/) account. 2. Navigate to your workspace's API Keys dashboard. 3. Create a new key if you haven't already. 4. Copy the API key and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Camb.AI provides AI dubbing, voice cloning, and translation for audio and video."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "api_base_url": null,
+  "category": "ads",
+  "code": "customer-io",
+  "docs_url": "https://nango.dev/docs/api-integrations/customer-io",
+  "is_enabled": true,
+  "name": "Customer.io",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Create personalized journeys across all channels with our customer engagement platform.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-customer-io",
+    "apPiece": "customer-io",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/customer-io",
+    "apVersion": "0.5.2",
+    "appModules": "Marketing & Social",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Region"
+      },
+      {
+        "help": null,
+        "label": "Site ID"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      },
+      {
+        "help": null,
+        "label": "Bearer Token"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Event",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.customer.io",
+      "connectionFields": [
+        {
+          "description": "The region where your Customer.io instance is hosted.",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Subdomain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Customer.io Pipelines API key.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Reporting Event",
+    "icon": "https://cdn.activepieces.com/pieces/customer-io.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an event in Customer.io",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer identifier*, Event Name*, parameters, Body",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "CustomerIO Track Custom API Call (track.customer.io)",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Track Custom API Call"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "CustomerIO App Custom API Call (api.customer.io)",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "App Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires on a Customer.io reporting-webhook event (delivered, bounced, clicked, \u2026). Subscribe to only the event types you need, and optionally match a single campaign, action, or recipient domain so unrelated events never start a run.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Reporting Event"
+      }
+    ],
+    "keySource": "https://fly.customer.io/settings/api_credentials",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "customer-io",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Site ID:** Please log in and go to Settings, click [here](https://fly.customer.io/settings/api_credentials). **Tracking API Key:** Please log in and go to Settings, click [here](https://fly.customer.io/settings/api_credentials). **APP API Token:** Please log in and find it in Account Settings, click [here](https://fly.customer.io/settings/api_credentials?keyType=app). <br> Please note that the Track API Key and App API Key are different. You can read more about it [here](https://customer.io/docs/accounts-and-workspaces/managing-credentials/). Region: Site ID: API Key: Bearer Token:"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/customer-io",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Region*, Site ID*, API Key*, Bearer Token*",
+    "whatItDoes": "Customer.io is a messaging-automation platform that sends behavior-triggered emails, SMS, and push notifications."
+  }
+}

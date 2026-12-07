@@ -1,0 +1,180 @@
+{
+  "api_base_url": "https://generativelanguage.googleapis.com",
+  "category": "other",
+  "code": "google-gemini",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-gemini",
+  "is_enabled": true,
+  "name": "Google Gemini",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "AI & Media",
+    "apDescription": "Generate text, images, video and speech with Google Gemini.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-google-gemini",
+    "apPiece": "google-gemini",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-gemini",
+    "apVersion": "0.5.3",
+    "appModules": "Any screen (works on input you give it); Catalog & Design > Studio / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Generate Content; Generate Content with File Search",
+    "canRead": "Generate Content from Image; Chat with Gemini; Text to Speech; Create Video; Generate Image; List Models; Generate Embeddings; Count Tokens",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://generativelanguage.googleapis.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Gemini account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/models",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/google-gemini.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send a prompt to Gemini and get a text response.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Prompt*, Model*, Built-in Tool, Tool Settings",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Content"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Upload a file and have Gemini answer a prompt from it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Prompt*, Model*, File*, File Store Name*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Content with File Search"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Ask Gemini about an image and get a text response.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Image*, Model*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Content from Image"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Chat with Gemini, optionally remembering earlier messages.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Model*, Memory Key, Markdown",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Chat with Gemini"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Turn text into a spoken WAV audio file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Model*, Voice*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Text to Speech"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Generate a video from a text prompt using Google Veo models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Model*, Aspect Ratio*, Duration, Resolution, Start Image, End Image, People in Video",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Video"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate an image from a text prompt using a Gemini image model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Model*, Aspect Ratio, Image Size",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the models this API key can use, with limits where known.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Models"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Turns text into a list of numbers for search and similarity.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Model*, Task Type, Document Title, Vector Dimensions",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Embeddings"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Counts how many tokens a prompt will consume for a given Gemini model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Model*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Count Tokens"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://aistudio.google.com/app/apikey",
+    "listPulls": "Models; Generate Embeddings",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Generate Content from Image; Chat with Gemini; Text to Speech; Create Video; Generate Image; Count Tokens",
+    "nango": "google-gemini",
+    "nangoAuthMode": "API_KEY",
+    "onKeysList": "Yes - Section C (AI keys)",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Open [Google AI Studio](https://aistudio.google.com/app/apikey). 2. Click **Create API key** and copy the key. This piece uses Gemini's beta API, which Google may change at any time."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-gemini",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Gemini is Google's family of AI models for text, image, video, and speech generation."
+  }
+}

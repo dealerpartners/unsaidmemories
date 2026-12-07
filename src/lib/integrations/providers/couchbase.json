@@ -1,0 +1,101 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "couchbase",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Couchbase",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Data",
+    "apDescription": "NoSQL document database for modern applications",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-couchbase",
+    "apPiece": "couchbase",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/couchbase",
+    "apVersion": "0.1.8",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "Connect to your Couchbase cluster",
+        "label": "Connection String"
+      },
+      {
+        "help": "Couchbase connection string (e.g., couchbase://localhost or couchbases://cloud.couchbase.com)",
+        "label": "Username"
+      },
+      {
+        "help": "Username for authentication",
+        "label": "Password"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Insert Document; Upsert Document; Execute SQL++ Query",
+    "canDelete": "Delete Document",
+    "canRead": "Get Document",
+    "capability": "Data",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/couchbase.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Create a new document. Fails if document already exists.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bucket*, Scope, Collection, Document ID, Document*, Expiry (seconds), Durability Level, Timeout (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Insert Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create or update a document. Creates if it doesn't exist, updates if it does.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bucket*, Scope, Collection, Document ID, Document*, Expiry (seconds), Durability Level, Timeout (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upsert Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a document by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bucket*, Scope, Collection, Document ID*, Timeout (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Remove a document by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Bucket*, Scope, Collection, Document ID*, Durability Level, Timeout (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Document"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run a SQL++ (N1QL) query with optional vector search filters",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bucket*, Scope, SQL++ Query*, Query Arguments, Vector Filters, Vector Ordering, Limit, Offset, Scan Consistency, Timeout (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Execute SQL++ Query"
+      }
+    ],
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Document",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your Couchbase cluster Connection String: Couchbase connection string (e.g., couchbase://localhost or couchbases://cloud.couchbase.com) Username: Username for authentication Password: Password for authentication"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Connection String*, Username*, Password*",
+    "whatItDoes": "Couchbase is a NoSQL document database for applications."
+  }
+}

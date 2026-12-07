@@ -1,0 +1,77 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "flyte",
+  "docs_url": "https://nango.dev/docs/api-integrations/flyte",
+  "is_enabled": true,
+  "name": "Flyte",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The client ID of a service application registered in your identity provider for Flyte.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The client secret of that service application.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.tokenUrl}",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "loginType": "Client credentials",
+    "nango": "flyte",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/flyte",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Flyte, you need:",
+      "1. Flyte Host \u2014 the host of  Flyte instance.",
+      "2. Token Endpoint \u2014 the OAuth 2.0 token endpoint of the identity provider  instance uses.",
+      "3. Client ID and Client Secret \u2014 a service application registered in that identity provider.",
+      "Flyte delegates authentication to an external OIDC identity provider (Okta, Keycloak, Microsoft Entra ID, Google and others), so these come from whoever administers  Flyte instance.",
+      "Prerequisites",
+      "- A Flyte instance that accepts Authorization: Bearer tokens on its API.",
+      "Step 1: Find  Flyte host and token endpoint",
+      "1.  Flyte host is the endpoint in  Flyte config, without dns:/// or https://. For example, enter flyte.example.com for endpoint: dns:///flyte.example.com.",
+      "2. Open https:///.well-known/oauth-authorization-server in a browser. If  administrator has configured it, Flyte serves  identity provider's authorization server metadata there.",
+      "3. Copy the token_endpoint value without https://, for example my-company.okta.com/oauth2/default/v1/token. Nango adds https:// itself.",
+      "4. If that page returns an error, ask  Flyte administrator for the token endpoint of  identity provider. It usually looks like one of these:",
+      "- Okta: .okta.com/oauth2/default/v1/token",
+      "- Keycloak: /realms//protocol/openid-connect/token",
+      "- Microsoft Entra ID: login.microsoftonline.com//oauth2/v2.0/token",
+      "Step 2: Get client credentials",
+      "Ask the administrator of  Flyte instance for the client ID and client secret of a service application authorized to use the Flyte API. Client credentials applications are created in  identity provider, not in Flyte.",
+      "Step 3: Enter  details in the Connect UI",
+      "1. Open the form where you need to authenticate with Flyte.",
+      "2. Enter  Flyte Host, Token Endpoint, Client ID and Client Secret.",
+      "3. Submit the form, and you should be connected.",
+      "You are now connected to Flyte."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/flyte/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Flyte Host, Token Endpoint",
+    "whatItDoes": "Flyte orchestrates data and machine learning workflows."
+  }
+}

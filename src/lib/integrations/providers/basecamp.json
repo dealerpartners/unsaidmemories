@@ -1,0 +1,1081 @@
+{
+  "api_base_url": "https://3.basecampapi.com/${connectionConfig.accountId}",
+  "category": "other",
+  "code": "basecamp",
+  "docs_url": "https://nango.dev/docs/integrations/all/basecamp",
+  "is_enabled": true,
+  "name": "Basecamp",
+  "notes": {
+    "actionsCount": 102,
+    "apiBaseUrl": "https://3.basecampapi.com/${connectionConfig.accountId}",
+    "appModules": "Tasks (pinned); Files / My library",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Calendar event / booking; File / document; Meeting recording / transcript; Record native to this service; SMS / call / chat message; Social post / comment; Task / project; Teammate / role",
+    "canDelete": "Meeting recording / transcript; Record native to this service; Task / project",
+    "canRead": "Calendar event / booking; Contact / company / deal; File / document; Meeting recording / transcript; Record native to this service; SMS / call / chat message; Social post / comment; Task / project; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://launchpad.37signals.com/authorization/new",
+      "baseUrl": "https://3.basecampapi.com/${connectionConfig.accountId}",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {
+        "user-agent": "${connectionConfig.appDetails} || App (support@nango.dev)"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://launchpad.37signals.com/authorization/token",
+      "verify": null
+    },
+    "eventsPolled": "campfire-lines; card-table-cards; comments; documents; messages; people; projects; schedule-entries; todolists; todos; uploads",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/basecamp",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Archive a project.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "archive-project"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Archive any recording.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "archive-recording"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change a card table column's color.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "change-card-table-column-color"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Mark a to-do as completed.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "complete-todo"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a line (message) to a Campfire.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-campfire-line"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a card in a Card Table column.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-card-table-card"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new column on a Card Table.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-card-table-column"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a checklist step on a card table card.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-card-table-step"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a comment on any recording",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-comment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a document in a vault.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-document"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a message on a project message board.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-message"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a schedule entry on a project schedule",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-schedule-entry"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a to-do in a specific to-do list, resolving assignee/completion-subscriber emails to person IDs first.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-todo"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a group (section) within a to-do list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-todolist-group"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a to-do list under a project to-do set.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-todolist"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Replace an upload file with a new version.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-upload-version"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Attach a previously-staged file (from upload-attachment) into a vault as an Upload record.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-upload"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a sub-folder inside a vault.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-vault-folder"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a Campfire line.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-campfire-line"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Disable a project dock tool, removing it from the dock without deleting its content (reversible via enable-tool).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "disable-tool"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Enable a project's dock tool (e.g. Message Board, Docs & Files, Chat, Card Table, Calendar), adding it back to the dock.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "enable-tool"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the token owner's identity and the list of Basecamp accounts (and other 37signals products) the token can access.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "fetch-accounts"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fetch all to-do lists in a project's to-do set.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "fetch-todolists"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get details about the current Basecamp account (subscription plan, limits, trial status).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single Campfire line.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-campfire-line"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a project's Campfire (chat room).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-campfire"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single Card Table card.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-card-table-card"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single Card Table column.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-card-table-column"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a Basecamp card table (Kanban board) including its columns.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-card-table"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieve a single comment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-comment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a single document.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-document"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get a project's message board (the container for all its messages) and message count.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-message-board"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a single message.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-message"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the current token owner's account preferences (time zone, first day of week, time format).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-my-preferences"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the current token owner's own profile.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-my-profile"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single person's profile by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-person"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single project, including its dock (tool list) and team sample.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Get the audit-trail events for any recording",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "get-recording-events"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieve a single schedule entry.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-schedule-entry"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get a project's schedule (calendar).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-schedule"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single to-do.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-todo"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a single to-do list.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-todolist"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a project's to-do set and a summary list of its to-do lists.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-todoset"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a single dock tool (e.g. a project's Chat, Card Table, or Message Board tool object) by its ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-tool"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the version history of an upload's file content.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-upload-versions"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a single upload's metadata.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-upload"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a project's top-level vault (Docs & Files) or a sub-folder vault.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-vault"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List messages (lines) in a Campfire.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-campfire-lines"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List file uploads posted in a Campfire, newest first.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-campfire-uploads"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the cards in a Card Table column.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-card-table-cards"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List comments on any recording (to-do, message, document, upload, card, schedule entry, to-do list, etc).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-comments"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List documents in a vault.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-documents"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List messages on a project's message board",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-messages"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all people visible to the current user across the whole account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-people"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List people on the account who can be pinged (direct messaged).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-pingable-people"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List the people who have access to a specific project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-project-people"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List active projects visible to the current user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "List all recordings of a given type across one or more projects, account-wide.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "list-recordings-by-type"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List entries (events) on a project's schedule.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-schedule-entries"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the sub-groups (sections) within a to-do list.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-todolist-groups"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List active (non-completed) to-dos in a to-do list.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-todos"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List file uploads in a vault.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-uploads"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List sub-folders (nested vaults) inside a vault.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-vault-folders"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Move a card to a different column (and optionally a position within it).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "move-card-table-card"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Reposition a column within its Card Table.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "move-card-table-column"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Pin a message to the top of the message board.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "pin-message"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Remove the on-hold section from a card table column",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "remove-card-table-column-on-hold"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change the position of a step within its card.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "reposition-card-table-step"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change a to-do's position within its list, optionally moving it to a different to-do list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "reposition-todo"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Change a to-do list group's position within its parent to-do list.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "reposition-todolist-group"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change a to-do list's position within its to-do set.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "reposition-todolist"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change a dock tool's position in the project dock.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "reposition-tool"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add an on-hold section to a Card Table column (used to visually pause cards within a column).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "set-card-table-column-on-hold"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Mark a card table step as completed or uncompleted.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "set-card-table-step-completion"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Toggle whether clients can see a recording",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "set-recording-client-visibility"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Move a project to the trash (recoverable for 30 days, then auto-deleted).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "trash-project"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Move any recording (to-do, to-do list, message, document, upload, card, column, step, schedule entry, comment, etc.) to the account trash.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "trash-recording"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Restore a project from the archive or trash back to active.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "unarchive-project"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Restore an archived recording to active",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "unarchive-recording"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Mark a to-do as not completed.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "uncomplete-todo"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Unpin a message.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "unpin-message"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Unsubscribe the current user from notifications for a Card Table column.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "unwatch-card-table-column"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Edit a Campfire line's content.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-campfire-line"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a card's title, content, due date, or assignees.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-card-table-card"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a card table column title or description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-card-table-column"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a card step title, due date, or assignees.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-card-table-step"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Update a comment's content.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-comment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update a document title or content.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-document"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Update a message's subject, content, or category.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "update-message"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Grant, revoke, or create-and-grant people's access to a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project-access"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project's name, description, schedule dates, or access policy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update a schedule entry's summary, times, or other fields.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-schedule-entry"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Change whether a schedule includes due dates from to-dos, cards, and steps.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-schedule"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a to-do's content, description, dates, or assignees.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-todo"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Rename a to-do list or change its description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-todolist"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rename a dock tool.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-tool"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update a Basecamp upload metadata (base_name and description) without replacing the file content.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-upload"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Rename a vault folder.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-vault-folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload raw file bytes to Basecamp blob storage and get back an attachable_sgid",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-attachment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file directly into a Campfire as a chat attachment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-campfire-file"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Subscribe the current user to notifications for a Card Table column.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "watch-card-table-column"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync chat lines across all known projects' Campfires.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "campfire-lines"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync Kanban cards across all known projects' Card Tables.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "card-table-cards"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Sync comments across all known recordings",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "comments"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync documents across all known projects vaults including sub-folders",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "documents"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync messages across all known project message boards",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "messages"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync people (account-wide, not scoped to any one project)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "people"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync projects.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync schedule entries (calendar events) across all known projects",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "schedule-entries"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync to-do lists across all known projects to-do sets.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "todolists"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Syncs to-dos from Basecamp for the specified projects",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "todos"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync file uploads across all known projects vaults including sub-folders.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "uploads"
+      }
+    ],
+    "keySource": "https://3.basecamp.com/",
+    "loginType": "OAuth sign-in",
+    "nango": "basecamp",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/basecamp",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Basecamp, you need:",
+      "1. Account ID - This is a unique identifier to  Basecamp account.",
+      "This guide will walk you through obtaining  Account ID within Basecamp.",
+      "Prerequisites:",
+      "- You must have an account with Basecamp.",
+      "Instructions:",
+      "Step 1: Finding  Account ID",
+      "1. Login to  Basecamp (https://3.basecamp.com/) account. On you address bar, The URL will be similar to: https://3.basecamp.com/5899981.  account Id is the text after .com/, which in this case would be 5899981.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  Account ID:",
+      "1. Open the form where you need to authenticate with Basecamp.",
+      "2. Enter  Account ID in the respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Basecamp."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/basecamp/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 11,
+    "userFields": "Account ID",
+    "whatItDoes": "Basecamp is project management and team communication software."
+  }
+}

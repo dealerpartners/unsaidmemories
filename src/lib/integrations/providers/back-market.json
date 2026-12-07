@@ -1,0 +1,90 @@
+{
+  "api_base_url": "https://${connectionConfig.platform}",
+  "category": "other",
+  "code": "back-market",
+  "docs_url": "https://nango.dev/docs/api-integrations/back-market",
+  "is_enabled": true,
+  "name": "Back Market",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.platform}",
+    "appModules": "Operations & Orders; Catalog & Design > Products / Listings / SKUs",
+    "auth_mode": "API_KEY",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.platform}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API token generated from the Integrations page.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "accept-language": "${connectionConfig.countryCode}",
+        "authorization": "Basic ${apiKey}",
+        "user-agent": "${connectionConfig.userAgent}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/ws/listings",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/back-market.png",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "back-market",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/back-market",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Back Market, you will need:",
+      "1. Platform \u2014 The regional Back Market platform  seller account operates on",
+      "2. API Token \u2014 The token generated from the Integrations page of  Back Market Back Office",
+      "This guide will walk you through obtaining each of these values.",
+      "Back Market also requires a Country Code and a User-Agent on every API request. These are integration-level settings  app configures, not something the seller provides here \u2014 see [Back Market](/api-integrations/back-market) for details.",
+      "Prerequisites",
+      "- An approved Back Market seller account",
+      "- Access to  Back Market Back Office",
+      "Instructions",
+      "Step 1: Choosing  platform",
+      "Back Market operates three separate platforms, each with its own domain, seller account, and API token \u2014 and each has a separate preprod (sandbox) environment for testing:",
+      "| Platform | Countries | Production domain | Preprod domain |",
+      "| --- | --- | --- | --- |",
+      "| EU | France, Belgium, Spain, Germany, Austria, Italy, United Kingdom, Netherlands, Portugal, Ireland, Greece, Slovakia, Sweden | www.backmarket.fr | preprod.backmarket.fr |",
+      "| US / NA | United States | www.backmarket.com | preprod.backmarket.com |",
+      "| AP | Japan, Australia | www.backmarket.co.jp | preprod.backmarket.co.jp |",
+      "Pick the domain matching both the platform  seller account was created on and the environment (production or preprod) you're connecting to. A token generated on one platform or environment does not work on another.",
+      "Step 2: Generating  API token",
+      "1. Log in to  Back Market Back Office and go to Options \u2192 Integrations (https://www.backmarket.fr/bo-seller/onboarding/options/integrations for the EU platform \u2014 swap the domain for  platform).",
+      "2. Click Add new integration.",
+      "3. For the integration type, choose Other integration.",
+      "4. Click Confirm to generate  API key.",
+      "5. Copy the generated API token. It's a Basic-auth token.",
+      "The token is shown only once. Store it securely and never expose it in client-side code, logs, or URLs.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Back Market.",
+      "2. Select  Platform.",
+      "3. Enter  API Token.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Back Market.",
+      "---"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/back-market/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Token, Back Market Platform",
+    "whatItDoes": "Back Market is a marketplace for refurbished electronics."
+  }
+}

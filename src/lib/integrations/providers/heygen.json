@@ -1,0 +1,177 @@
+{
+  "api_base_url": "https://api2.heygen.com",
+  "category": "other",
+  "code": "heygen",
+  "docs_url": "https://nango.dev/docs/api-integrations/heygen",
+  "is_enabled": true,
+  "name": "HeyGen",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "AI & Media",
+    "apDescription": "Generate and manage AI avatar videos using HeyGen.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-heygen",
+    "apPiece": "heygen",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/heygen",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Catalog & Design > Studio / My library; Files / My library",
+    "authFields": [
+      {
+        "help": "You can obtain your API key by navigating to your Space Settings in HeyGen App.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Video from Template; Retrieve Sharable Video URL; Upload an Asset; Translate Video",
+    "canRead": "Retrieve Translated Video Status; Retrieve Video Status; List Avatars; List Voices; List Videos",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.heygen.com/oauth/authorize",
+      "baseUrl": "https://api2.heygen.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api2.heygen.com/v1/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Avatar Video Event (Success); New Avatar Video Event (Fail)",
+    "howToGetClient": "Request OAuth access: 1. Submit HeyGen's Integration Intake form to apply to become a HeyGen Integration partner. 2. The Partnerships team will review your submission and get in touch. 3. After approval, request an OAuth app and use your redirect URI as your redirect URI. 4. You will then receive your Client ID for use with Nango. When configuring the integration in Nango, you can use a placeholder value (e.g. x) for Client Secret, since HeyGen uses PKCE and the client secret is not used during the OAuth flow. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/heygen.png",
+    "integrationPoints": [
+      {
+        "dataType": "Image / video / audio",
+        "description": "Create a video using a selected template.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template*, Video Title*, Enable Captions, Include GIF Preview, Enable Public Sharing, Folder, Brand Voice, Callback URL, Video Width, Video Height, Template Varriables",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Video from Template"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Retrieves the status of a translated video.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Video ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Retrieve Translated Video Status"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Retrieve the status and details of a video using its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Video ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Retrieve Video Status"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Generates a public URL for a video, allowing it to be shared and accessed publicly.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Video ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Retrieve Sharable Video URL"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload media files (images, videos, or audio) to HeyGen. Supports JPEG, PNG, MP4, WEBM, and MPEG files.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload an Asset"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Translate a video into 175+ languages with natural voice and lip-sync.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Video URL*, Title, Supported Language*, Translate Audio Only, Number of Speakers, Brand Voice, Callback ID, Callback URL",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Translate Video"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Retrieve a list of all available avatars.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Avatars"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a list of all available voices.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Voices"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Retrieve a list of all generated videos.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Videos"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Triggers when a video is generated successfully.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "New Avatar Video Event (Success)"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Triggers when a video generation process fails.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "New Avatar Video Event (Fail)"
+      }
+    ],
+    "listPulls": "Avatars; Voices; Videos",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Translated Video Status; Video Status",
+    "nango": "heygen",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/heygen/callback",
+    "registerPortal": "https://docs.heygen.com/docs/heygen-oauth",
+    "setupInstructions": [
+      "You can obtain your API key by navigating to your Space Settings in HeyGen App."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/heygen/how-to-register-your-own-heygen-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "HeyGen generates AI avatar videos from text, used for marketing and training."
+  }
+}

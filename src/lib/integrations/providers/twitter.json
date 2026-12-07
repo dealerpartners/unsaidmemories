@@ -1,0 +1,96 @@
+{
+  "api_base_url": "https://api.twitter.com",
+  "category": "ads",
+  "code": "twitter",
+  "docs_url": "https://nango.dev/docs/integrations/all/twitter",
+  "is_enabled": true,
+  "name": "Twitter (v1)",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Post tweets and replies on X, formerly Twitter.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-twitter",
+    "apPiece": "twitter",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/twitter",
+    "apVersion": "0.6.0",
+    "appModules": "Mailboxes; Marketing & Social",
+    "authFields": [
+      {
+        "help": "Found under Keys and tokens, next to API Key and Secret.",
+        "label": "API Key"
+      },
+      {
+        "help": "Found under Keys and tokens, next to API Key and Secret.",
+        "label": "API Key Secret"
+      },
+      {
+        "help": "Found under Keys and tokens, next to Access Token and Secret.",
+        "label": "Access Token"
+      },
+      {
+        "help": "Found under Keys and tokens, next to Access Token and Secret.",
+        "label": "Access Token Secret"
+      }
+    ],
+    "auth_mode": "OAUTH1",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Tweet; Create Reply",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH1",
+      "authorizationUrl": "https://api.twitter.com/oauth/authorize",
+      "baseUrl": "https://api.twitter.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.twitter.com/oauth/access_token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "howToGetClient": "X Developer Portal > Project & App > User authentication settings: OAuth 2.0, Web App, callback URI. Paid API tier needed for most write/read volume.",
+    "icon": "https://cdn.activepieces.com/pieces/twitter.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Post a new tweet from the connected X account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Text*, Media 1, Media 2, Media 3",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Tweet"
+      },
+      {
+        "dataType": "Email",
+        "description": "Post a reply to an existing tweet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Tweet ID*, Text*, Media 1, Media 2, Media 3",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Reply"
+      }
+    ],
+    "keySource": "https://developer.x.com/en/portal/projects-and-apps",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "twitter-v2",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/twitter/callback",
+    "registerPortal": "https://developer.x.com/en/portal/dashboard",
+    "setupInstructions": [
+      "To connect, create keys for your app in the X Developer Portal: 1. Open the [X Developer Portal](https://developer.x.com/en/portal/projects-and-apps) and select your app. It must belong to a Project. 2. On the **Settings** tab, under **User authentication settings**, click **Set up**. Choose **Read and write** for App permissions and **Native App** for Type of App, enter your website URL, and set the Callback URI to that URL followed by `/redirect`. 3. On the **Keys and tokens** tab, regenerate **API Key and Secret** and **Access Token and Secret**, and paste the four values below. Do step 2 before step 3: an Access Token generated earlier keeps the old permission level. API Key: Found under Keys and tokens, next to API Key and Secret. API Key Secret: Found under Keys and tokens, next to API Key and Secret. Access Token: Found under Keys and tokens, next to Access Token and Secret. Access Token Secret: Found under Keys and tokens, next to Access Token and Secret."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/twitter-v2/how-to-register-your-own-twitter-v2-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "API Key*, API Key Secret*, Access Token*, Access Token Secret*",
+    "whatItDoes": "X (formerly Twitter) is the social network; this connector posts tweets and replies."
+  }
+}

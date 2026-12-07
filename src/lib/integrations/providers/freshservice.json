@@ -1,0 +1,276 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "freshservice",
+  "docs_url": "https://nango.dev/docs/integrations/all/freshservice",
+  "is_enabled": true,
+  "name": "Freshservice",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Sales & Customers",
+    "apDescription": "IT service management software for ticketing, asset management, and IT operations.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-freshservice",
+    "apPiece": "freshservice",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/freshservice",
+    "apVersion": "0.2.5",
+    "appModules": "Support; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your **Freshservice** account as an agent. 2. Click your **profile picture** in the top-right corner. 3. Go to **Profile Settings**. 4. Your API key is displayed on the right side of the page. For the domain, enter only the subdomain. For example, if your URL is **mycompany.freshservice.com**, enter **mycompany**.",
+        "label": "Freshservice Domain"
+      },
+      {
+        "help": "Your Freshservice subdomain (e.g., \"mycompany\" from mycompany.freshservice.com).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Ticket; Add Note to Ticket; Create Requester; Request Ticket Approval; Create Change; Update Change; Add Note to Change; Create Change Task; Update Change Task",
+    "canDelete": "Delete Change; Delete Change Task",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.freshservice.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Freshservice account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Freshservice subdomain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API Key of your Freshservice account",
+          "name": "username",
+          "required": true,
+          "secret": true,
+          "title": "API key"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/tickets",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Ticket; Updated Ticket; New Requester; Updated Requester; New Change; Updated Change; New Change Task; Updated Change Task",
+    "icon": "https://cdn.activepieces.com/pieces/freshservice.png",
+    "integrationPoints": [
+      {
+        "dataType": "Support ticket",
+        "description": "Creates a new ticket in Freshservice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Description*, Requester*, Status*, Priority*, Source, Urgency, Impact, Type, Agent, Department, Group, Category, Sub Category, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Adds a private or public note to an existing ticket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, Note Content*, Private Note",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Add Note to Ticket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new requester (end user) in Freshservice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Email*, Last Name, Job Title, Work Phone, Mobile Phone, Department, Custom Fields",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Requester"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Requests approval for a ticket from a specified agent.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Ticket*, Agent*, Approval Type",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Request Ticket Approval"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new change request in Freshservice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject*, Requester*, Description, Agent, Group, Department, Priority*, Impact, Status, Risk, Change Type, Planned Start Date, Planned End Date, Category, Sub Category, Item Category, Custom Fields",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Change"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing change request in Freshservice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Change*, Subject, Description, Requester, Agent, Group, Department, Priority*, Impact, Status, Risk, Change Type, Planned Start Date, Planned End Date, Category, Sub Category, Item Category, Custom Fields",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Change"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a change request from Freshservice.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Change*",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Delete Change"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a private or public note to an existing change request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Change*, Note Content*, Private Note",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Add Note to Change"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task on a change request in Freshservice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Change*, Title*, Description, Agent, Group, Task Status, Due Date, Notify Before (seconds)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Change Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates an existing task on a change request in Freshservice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Change*, Task ID*, Title, Description, Agent, Group, Task Status, Due Date, Notify Before (seconds)",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Change Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes a task from a change request in Freshservice.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Change*, Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Change Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when a new ticket is created in Freshservice.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Ticket"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Triggers when an existing ticket is updated in Freshservice.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Updated Ticket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new requester (user) is created in Freshservice.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Requester"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing requester is updated in Freshservice.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Updated Requester"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new change request is created in Freshservice.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Change"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing change request is updated in Freshservice. Note: newly created changes may also fire this trigger because their updated_at matches created_at.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Updated Change"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created on a specific change request.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Change Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task on a specific change request is updated. Note: newly created tasks may also fire this trigger because their updated_at matches created_at.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Change Task"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/freshservice-mcp/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "freshservice-mcp",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your **Freshservice** account as an agent. 2. Click your **profile picture** in the top-right corner. 3. Go to **Profile Settings**. 4. Your API key is displayed on the right side of the page. For the domain, enter only the subdomain. For example, if your URL is **mycompany.freshservice.com**, enter **mycompany**. Freshservice Domain: Your Freshservice subdomain (e.g., \"mycompany\" from mycompany.freshservice.com). API Key: Your Freshservice API key from Profile Settings."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/freshservice-mcp",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "8",
+    "userFields": "Freshservice Domain*, API Key*",
+    "whatItDoes": "Freshservice is IT service-management software for IT help desks and asset management."
+  }
+}

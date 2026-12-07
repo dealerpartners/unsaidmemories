@@ -1,0 +1,166 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "insightly",
+  "docs_url": "https://nango.dev/docs/integrations/all/insightly",
+  "is_enabled": true,
+  "name": "Insightly",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Sales & Customers",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-insightly",
+    "apPiece": "insightly",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/insightly",
+    "apVersion": "0.1.8",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Enter your Insightly API key. You can find this in your Insightly account under User Settings > API Keys.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Record; Update Record",
+    "canDelete": "Delete Record",
+    "canRead": "Get Record; Find Records",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.${connectionConfig.pod}.insightly.com",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your Insightly account",
+          "name": "pod",
+          "required": true,
+          "secret": false,
+          "title": "Insightly Domain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Insightly API key",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": false,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3.1/Contacts",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Record; Updated Record",
+    "eventsPolled": "Deleted Record",
+    "icon": "https://cdn.activepieces.com/pieces/insightly.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new record in a specified Insightly object (Contact, Lead, Opportunity, etc.)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pod*, Object Type*, Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing record's fields in a specified Insightly object",
+        "direction": "Your app -> service (writes)",
+        "fields": "Pod*, Object Type*, Record ID*, Fields*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a record by ID from a specified Insightly object",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Pod*, Object Type*, Record ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a record by ID from a specified Insightly object",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Pod*, Object Type*, Record ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find records in a specified Insightly object",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Pod*, Object Type*, Field Name*, Field Value*, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a new record is created in Insightly (requires webhook setup)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an existing record is updated in Insightly (requires webhook setup)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a record is deleted from Insightly",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Deleted Record"
+      }
+    ],
+    "listPulls": "Records",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Record",
+    "nango": "insightly",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Insightly API key. You can find this in your Insightly account under User Settings > API Keys."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/insightly",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Insightly is a CRM and project-management tool for small and mid-size businesses."
+  }
+}

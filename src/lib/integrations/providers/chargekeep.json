@@ -1,0 +1,143 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "chargekeep",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Chargekeep",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Finance",
+    "apDescription": "Easy-to-use recurring and one-time payments software for Stripe & PayPal",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-chargekeep",
+    "apPiece": "chargekeep",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/chargekeep",
+    "apVersion": "0.4.0",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs",
+    "authFields": [
+      {
+        "help": "Select the base environment URL",
+        "label": "Base URL"
+      },
+      {
+        "help": "Enter the API Key",
+        "label": "Secret API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add or Update Contact; Add or Update Contact (Extended); Add or Update Subscription; Create Invoice; Create Product",
+    "canRead": "Get Contact Details",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Lead; New Payment; New Subscription",
+    "icon": "https://cdn.activepieces.com/pieces/chargekeep.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a contact, or updates it when it matches an existing one.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Type*, Match Existing Contact, Contact ID, Full Name, Prefix, First Name, Middle Name, Last Name, Nick Name, Suffix, Gender, Date of Birth, Bank Code, SSN, Company Name, Job Title, Industry, Work Email, Personal Email, Other email, Work Phone, Home Phone, Mobile Phone, Website, LinkedIn, Photo URL, Street, Address 2, City, State Name, State Code, Zip Code, Country Name, Country Code, Content, Profile Summary, notes, Follow Up Date, Assigned User, Deal Amount, Source Code, Channel Code, Affiliate Code, Referer URL, Entry URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add or Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds or updates a contact (extended version)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Match Existing Contact, Override Lists, Ignore Invalid Values, Contact ID, Contact XREF, Contact Type*, Create User, Send Welcome Email, User Password, Prefix, First Name, Middle Name, Last Name, Nick Name, Suffix, Gender, Date of Birth, Bank Code, SSN, Driving License, Driving License State, Is Active Military Duty, Is US Citizen, Preferred Time of Day, Person Affiliate Code, Personal Email, Alternative Personal email, Other Personal email, Work Email, Alternative Work Email, Other Work Email, Mobile Phone, Mobile Phone Ext, Home Phone, Home Phone Ext, Work Phone, Work Phone Ext, Work Phone 2, Work Phone 2 Ext, Home Street, Address 2, City, State Name, State Code, ZIP Code, Country Name, Country Code, Work Street, Address 2, City, State Name, State Code, ZIP Code, Country Name, Country Code, Website, LinkedIn, Photo URL, Facebook, Instagram, Twitter, Google Reviews, AngelList, Zoom, Content, Profile Summary, Notes, Follow Up Date, Assigned User, Deal Amount, Custom Field 1, Custom Field 2, Custom Field 3, Custom Field 4, Custom Field 5, Company Name, Organization Type, Is Employed, Job Title, Employment Start Date, Employee Count, Date Founded, EIN, Annual Revenue, Industry, Company Phone, Company Phone Extension, Company Fax Number, Company Email, Company Website, Company Facebook, Company LinkedIn, Company Instagram, Company Twitter, Company Google Reviews, Company Crunchbase, Company BBB URL, Company Zoom, Company Calendly, Company Logo URL, Company Affiliate Code, Company Street, Address 2, City, State Name, State Code, Company Zip Code, Company Country Name, Company Country Code, Source Code, Channel Code, Affiliate Code, Campaign ID, Google Click ID, Referer URL, Applicant ID, Application ID, IP Address, User Agent, Site ID, Site URL, Date Created, Entry URL, Lead Stage Name, Star, Rating, UTM Source, UTM Medium, UTM Campaign, UTM Term, UTM Content, UTM Keyword, UTM AdGroup, UTM Name, Request Custom Field 1, Request Custom Field 2, Request Custom Field 3, Request Custom Field 4, Request Custom Field 5, Product Code, Product Payment Period Type, System Type, Code, Name, Level, Start Date, End Date, Amount, Product Code, Product Payment Period Type, System Type, Code, Name, Level, Start Date, End Date, Amount, Product Code, Product Payment Period Type, System Type, Code, Name, Level, Start Date, End Date, Amount",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add or Update Contact (Extended)"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Adds a product subscription to a contact, or replaces the existing one for that product.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID, Product ID, External Contact ID, Product Code*, Payment Period Type*, Is it Recurring Billing",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Add or Update Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new invoice in the CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID, External Contact ID, Status*, Invoice No.*, Date of the Invoice, Due Date of the Invoice*, Currency Id*, Grand Total, Discount Total, Shipping Total, Tax Total, Billing Company, First Name, Last Name, Phone, Email, Country Id, State Id, State Name, City, Zip, Billing Address 1, Billing Address 2, Shipping Company, First Name, Last Name, Phone, Email, Country Id, State Id, State Name, City, Zip, Shipping Address 1, Shipping Address 2, Invoice Note, Invoice Description*, Quantity*, Rate, Total Item Price, Commissionable Amount, Unit Id, Product Code, Description, Sort Order, Transaction Date, Transaction Description, Amount, Gateway Name, Gateway Transaction Id, Historical Data",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Invoice"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates a product in the CRM, or updates the product with the same SKU.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product Type*, Product Name*, SKU*, Description, Description HTML, Logo Url, Group Name, Price, Currency Id, Unit, Payment Cycle, Subscription fee, No of cycles, Signup fee, Custom Period Type, Custom No of Period, Trial Days, Grace Period Count",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a contact by ID, XREF, affiliate code, user ID or user email.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact Id, Contact Xref, Affiliate Code, User Id, User Email",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact Details"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new payment is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a subscription is created or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Subscription"
+      }
+    ],
+    "keySource": "https://crm.chargekeep.com",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Contact Details",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your ChargeKeep API key: 1. Sign in to https://crm.chargekeep.com (or https://beta.chargekeep.com) with an admin account. 2. Open the admin settings and find the API keys page. 3. Create a key and paste it below. Pick the Base URL of the site you signed in to. Base URL: Select the base environment URL Secret API Key: Enter the API Key"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "Base URL*, Secret API Key*",
+    "whatItDoes": "ChargeKeep is payment-page and recurring-billing software built on Stripe and PayPal."
+  }
+}

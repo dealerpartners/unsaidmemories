@@ -1,0 +1,225 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "teable",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Teable",
+  "notes": {
+    "actionsCount": "17",
+    "apAuthorizeUrl": "https://app.teable.ai/api/oauth/authorize",
+    "apCategory": "Data",
+    "apDescription": "No-code database built on PostgreSQL",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-teable",
+    "apPiece": "teable",
+    "apScopes": "base|read base|read_all table|read table|create field|read field|create view|read record|read record|create record|update record|delete record|comment",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/teable",
+    "apTokenUrl": "https://app.teable.ai/api/oauth/access_token",
+    "apVersion": "0.3.2",
+    "appModules": "Files / My library; Marketing & Social",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Record; Create Records; Update Record; Update Records; Upload Attachment; Create Table; Create Field; Add Comment",
+    "canDelete": "Delete Record; Delete Records",
+    "canRead": "List Records; Get Record; List Bases; List Tables; List Fields; List Views",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Record; Updated Record",
+    "howToGetClient": "Teable Settings > OAuth Apps > New OAuth App; name, homepage, callback URL, scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/teable.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new record in a Teable table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates multiple records in a Teable table in one call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Records*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves records from a table with optional filtering, search, and sorting, paging through results automatically.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table*, View, Filter, Search, Order By, Cell Format, Max Records, Skip, Selected Record IDs",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single record from a table by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table*, Record*, Cell Format",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing record in a Teable table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Record*, Fields*, Fields to Clear",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates multiple records in a Teable table in one call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Records*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a record from a Teable table by its ID.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Base*, Table*, Record*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes multiple records from a Teable table by their IDs.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Base*, Table*, Record IDs*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Records"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file as an attachment to a field in a Teable record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Record*, Attachment Field*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Attachment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all bases the connection has access to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Bases"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all tables in a base.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Tables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all fields of a table.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists all views of a table.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Base*, Table*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Views"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new table in a base.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Name*, Description",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a new field (column) to a table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Name*, Type*, Description, Options",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Field"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds a comment to a record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Base*, Table*, Record*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is created in a table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record is created or modified. The table must have a \"Last modified time\" field that shows the time.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated Record"
+      }
+    ],
+    "keySource": "https://app.teable.ai",
+    "listPulls": "Records; Bases; Tables; Fields; Views",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Record",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://app.teable.ai/setting/oauth-app",
+    "setupInstructions": [
+      "Authenticate using a Teable Personal Access Token. Also use this option for self-hosted instances. To obtain your token: 1. Log in to your Teable account. 2. Click your profile icon (top-right corner). 3. Go to **Settings** > **Personal Access Token**. 4. Click **New Token**, set a name and the required scopes. 5. Copy and save the generated token. Personal Access Token: Your Teable personal access token. Base URL: Teable Cloud: https://app.teable.ai \u2014 for self-hosted, enter your instance origin, e.g. https://teable.example.com."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "Personal Access Token*, Base URL",
+    "whatItDoes": "Teable is a no-code database built on PostgreSQL."
+  }
+}

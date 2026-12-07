@@ -1,0 +1,138 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "amazon-redshift",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Amazon Redshift",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Data",
+    "apDescription": "Fully managed cloud data warehouse from AWS.",
+    "apLoginType": "CUSTOM_AUTH OR OIDC",
+    "apPackage": "@activepieces/piece-amazon-redshift",
+    "apPiece": "amazon-redshift",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/amazon-redshift",
+    "apVersion": "0.0.2",
+    "appModules": "Dashboard & Analytics / Reports",
+    "authFields": [
+      {
+        "help": "The endpoint without the port and database.",
+        "label": "Username & Password"
+      },
+      {
+        "help": "Usually 5439.",
+        "label": "Host"
+      },
+      {
+        "help": "The database to connect to. New Redshift databases are named \"dev\".",
+        "label": "Port"
+      },
+      {
+        "help": "The database user to sign in as.",
+        "label": "Database"
+      },
+      {
+        "help": "The password for that user.",
+        "label": "Username"
+      },
+      {
+        "help": "Encrypt the connection and verify the server certificate. Keep it on unless your cluster has SSL turned off.",
+        "label": "Password"
+      },
+      {
+        "help": null,
+        "label": "Enable SSL"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Insert Rows; Update Rows; Run Query",
+    "canDelete": "Delete Rows",
+    "canRead": "Find Rows",
+    "capability": "Data",
+    "customApiCall": "No",
+    "eventsPolled": "New Row; New or Updated Row",
+    "icon": "https://cdn.activepieces.com/pieces/amazon-redshift.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Inserts one or more rows into a table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Rows*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Insert Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates every row where a column equals a value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Search Column*, Search Value*, New Values*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Update Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes every row where a column equals a value.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Search Column*, Search Value*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Delete Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds rows where a column equals a value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Search Column, Search Value, Limit*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Find Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs one SQL statement.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Query*, Arguments",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Run Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is added to a table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a row is added or its timestamp column changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "New or Updated Row"
+      }
+    ],
+    "keySource": "https://console.aws.amazon.com/redshiftv2/",
+    "listPulls": "Rows",
+    "loginType": "Custom credentials or OIDC",
+    "loginTypes": [
+      "Custom credentials",
+      "OIDC"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect straight to your cluster or Serverless workgroup with a database user. **Where to find the values:** 1. Open the [Amazon Redshift console](https://console.aws.amazon.com/redshiftv2/). 2. Open your cluster (or **Serverless** \u2192 your workgroup) and copy the **Endpoint**. It looks like `my-workgroup.123456789012.us-east-1.redshift-serverless.amazonaws.com:5439/dev`: the part before `:` is the **Host**, the number is the **Port** and the part after `/` is the **Database**. 3. Use the admin user, or a database user created with `CREATE USER`. The cluster must accept connections from Activepieces: turn on **Publicly accessible** and allow port 5439 in its security group. For a private cluster, use the IAM Role connection instead. Host: The endpoint without the port and database. Port: Usually 5439. Database: The database to connect to. New Redshift databases are named \"dev\". Username: The database user to sign in as. Password: The password for that user. Enable SSL: Encrypt the connection and verify the server certificate. Keep it on unless your cluster has SSL turned off. Connect through the Redshift Data API with an IAM role. No password or open port is needed, so this works for"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "userFields": "Host*, Port*, Database*, Username*, Password*, Enable SSL*, Role ARN*, Region*, Database*, Workgroup Name (Serverless), Cluster Identifier (provisioned), Database User (provisioned, optional), Secrets Manager ARN (optional)",
+    "whatItDoes": "Amazon Redshift is Amazon's cloud data warehouse used by companies to store and analyze large amounts of business data."
+  }
+}

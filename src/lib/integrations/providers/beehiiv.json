@@ -1,0 +1,195 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "beehiiv",
+  "docs_url": "https://nango.dev/docs/integrations/all/beehiiv",
+  "is_enabled": true,
+  "name": "Beehiiv",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Marketing & Social",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-beehiiv",
+    "apPiece": "beehiiv",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/beehiiv",
+    "apVersion": "0.5.0",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Marketing & Social; Marketing & Social / CRM & Contacts Segments; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Sign in to beehiiv. 2. Open **Settings** and select **API** under Workspace Settings. 3. Click **Create New API Key**, name it, and copy the key (it is shown only once).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Subscription; Update Subscription; Add Subscription to Automation",
+    "canDelete": "Delete Subscription",
+    "canRead": "List Subscriptions; List Automations; List Posts",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.beehiiv.com/v2/publications/${connectionConfig.publicationId}",
+      "connectionFields": [
+        {
+          "description": "The prefixed ID of the publication object",
+          "name": "publicationId",
+          "required": true,
+          "secret": false,
+          "title": "Publication Id"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Beehiiv account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/posts",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Post Sent; User Unsubscribes; New Subscription Confirmation; New Subscriber Created",
+    "icon": "https://cdn.activepieces.com/pieces/beehiiv.png",
+    "integrationPoints": [
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a new subscription.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Publication*, Email*, Reactivate Existing, Send Welcome Email, UTM Source, UTM Medium, UTM Campaign, Referring Site, Referral Code, Subscription Tier, Custom Fields, Stripe Customer ID, Double Opt-in Override, Premium Tier IDs, Automation IDs",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update an existing subscription. Fields you leave empty are not changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Publication*, Subscription ID*, Subscription Tier, Stripe Customer ID, Unsubscribe, Custom Fields",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Permanently deletes a subscription from a Beehiiv publication.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Publication*, Subscription ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Delete Subscription"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieves subscriptions for a Beehiiv publication. With Limit and Cursor empty it returns every match (up to 5,000); set Limit or Cursor to get one page with a next cursor.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Publication*, Status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Subscriptions"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Adds an existing subscription to an automation. The automation must have an active \"Add by API\" trigger.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Publication*, Automation ID*, Subscription Email, Subscription ID, Double Opt-in Override",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Add Subscription to Automation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the automations of a publication. With Limit and Page empty it returns all of them; otherwise it returns only the requested page.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Publication*, Limit, Page",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Automations"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieves posts of a publication, newest first by default. With Limit and Page empty it returns all matching posts (up to 10,000, or 1,000 when content is expanded); otherwise it returns only the requested page with paging info.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Publication*, Expand Results, Audience*, Platform*, Status*, Content Tags, Slugs, Order By, Direction, Limit, Page",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Posts"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is sent or published in the selected publication. Requires a paid beehiiv plan (Lite allows 3 webhooks in total).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Post Sent"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a subscriber unsubscribes or is deleted from the publication (Unsubscribe Source is empty for deletions). Requires a paid beehiiv plan.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "User Unsubscribes"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when a new subscriber confirms their subscription. Requires a paid beehiiv plan.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Subscription Confirmation"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a new subscriber is created (before email confirmation). Also fires for subscribers added through the API, so a flow that creates subscribers from this trigger can loop. Requires a paid beehiiv plan.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Subscriber Created"
+      }
+    ],
+    "listPulls": "Subscriptions; Automations; Posts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "beehiiv",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Sign in to beehiiv. 2. Open **Settings** and select **API** under Workspace Settings. 3. Click **Create New API Key**, name it, and copy the key (it is shown only once)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/beehiiv",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "4",
+    "userFields": "API Key",
+    "whatItDoes": "Beehiiv is a newsletter platform for creators and media businesses to grow and monetize email newsletters."
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "iloveapi",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Iloveapi",
+  "notes": {
+    "actionsCount": "35",
+    "apCategory": "Documents & Files",
+    "apDescription": "Compress, merge, split, convert, OCR, watermark, protect and sign PDFs and images using iLovePDF / iLoveIMG / iLoveSign.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-iloveapi",
+    "apPiece": "iloveapi",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/iloveapi",
+    "apVersion": "0.1.1",
+    "appModules": "Any screen (works on input you give it); CRM & Contacts > Parties (data check); Catalog & Design > Studio / My library; Files / My library; Tasks (pinned); Website / CMS",
+    "authFields": [
+      {
+        "help": "To get your project public key: 1. Sign up or log in at https://developer.ilovepdf.com/ 2. Open your project on the developer dashboard 3. Copy the **Project public key** (starts with \\`project_public_\\`) 4. Paste it here Only the public key is required. Tokens are issued automatically per request.",
+        "label": "Project Public Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Signature Request; Send Signer Reminder; Increase Expiration Days",
+    "canDelete": "Void Signature",
+    "canRead": "Compress PDF; Merge PDF; Split PDF; PDF to JPG; JPG to PDF; Office to PDF; HTML to PDF; OCR PDF; Watermark PDF; Protect PDF; Unlock PDF; Add Page Numbers to PDF; Rotate PDF; Extract Text from PDF; Repair PDF; Convert PDF to PDF/A; Validate PDF/A; Compress Image; Resize Image; Crop Image; Convert Image; Upscale Image; Remove Image Background; Watermark Image; Rotate Image; List Signature Requests; Get Signature Status; Get Signer Info; Download Signed Files; Download Audit Trail",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsInstant": "Task Completed; Task Failed; Signature Created; Signature Sent; Signature Completed; Signature Declined; Signature Expired; Signature Voided; Signer Viewed Document; Signer Signed; Signer Declined",
+    "icon": "https://cdn.activepieces.com/pieces/iloveapi.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Reduce the size of a PDF file using iLoveAPI.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Compression Level, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Compress PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Combine multiple PDF files into a single document, in the order provided.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF Files*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Merge PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Split a PDF by page ranges, fixed page batches, removed pages, or target file size.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Split Mode*, Ranges, Fixed Range Size, Remove Pages, File Size (MB), Merge results back into one PDF, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Split PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert PDF pages to JPG images, or extract images embedded in the PDF.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Mode, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "PDF to JPG"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert one or more images (JPG/PNG) into a PDF document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Images*, Orientation, Margin (px), Page Size, Merge into single PDF, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "JPG to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert Office documents (DOCX, XLSX, PPTX, ODT, etc.) to PDF.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Office File*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Office to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert a publicly accessible web page URL into a PDF.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page URL*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "HTML to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Run OCR on a PDF to make scanned documents searchable. Supports 100+ languages.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, OCR Languages, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "OCR PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Stamp a text or image watermark across pages of a PDF.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Watermark Mode*, Text, Watermark Image, Pages, Vertical Position, Horizontal Position, Rotation (degrees), Transparency (%), Mosaic, Layer, Font (text mode), Font Size (text mode), Font Color (text mode), Font Style (text mode), Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Watermark PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Add a password to a PDF document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Password*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Protect PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Remove the password from a PDF (you must know the current password).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Current Password*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Unlock PDF"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Stamp page numbers onto a PDF, with control over position and styling.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Pages, Starting Number, Skip First Page (Cover), Facing Pages (book mode), Vertical Position, Horizontal Position, Number Format, Font, Font Size, Font Color, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Add Page Numbers to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Rotate every page of a PDF by 90, 180, or 270 degrees.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Rotation*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Rotate PDF"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extract plain or detailed text (with positions and font metadata) from a PDF.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Detailed Output, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Text from PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Attempt to fix a damaged or corrupted PDF file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Repair PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert a PDF into an archival PDF/A document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Conformance Level, Allow Downgrade, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert PDF to PDF/A"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Check whether a PDF conforms to a PDF/A level.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "PDF File*, Conformance Level, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Validate PDF/A"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Reduce the file size of a JPG, PNG, SVG or GIF image.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Compression Level, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Compress Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Resize an image by exact pixels or by percentage.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Resize Mode*, Width (px), Height (px), Keep Aspect Ratio, Percentage, Do Not Enlarge Smaller Images, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Resize Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Crop an image to a rectangle given in pixels.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Width (px)*, Height (px)*, X Offset (px), Y Offset (px), Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Crop Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Convert an image to JPG, PNG, GIF, animated GIF or HEIC.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Target Format*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Convert Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Enlarge an image 2x or 4x with AI upscaling.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Scale*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Upscale Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Remove the background from a photo and return a PNG with transparency.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Remove Image Background"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Stamp a logo or picture as a watermark on an image.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Watermark Image*, Position, Width (% of image width), Height (% of image height), Rotation (degrees), Opacity (%), Mosaic, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Watermark Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Rotate an image by 90, 180 or 270 degrees.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Image*, Rotation*, Output Filename, Packaged ZIP Filename, Processing Region, Webhook URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Rotate Image"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Send one or more PDF documents for electronic signature, with custom signers and signature placeholders.",
+        "direction": "Your app -> service (writes)",
+        "fields": "PDF Files*, Signers*, Signature Elements, Brand Name, Language, Email Subject, Email Message, Expiration (days), Sign in Order, Auto Reminders, Reminder Frequency (days), Processing Region, Certified Signature",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Signature Request"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the signature requests of this project, one page at a time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Per Page",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Signature Requests"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Look up the current status of a signature request, including each signer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Requester Token*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Signature Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Look up one signer of a signature request by the signer token.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Signer Token*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Signer Info"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Email a reminder to signers who have not yet completed the signature. Limited to 2 calls per day.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Requester Token*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Send Signer Reminder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Cancel an in-progress signature request. The document becomes inaccessible to all signers.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Requester Token*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Void Signature"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Extend the expiration of a signature request by a number of days. Total cannot exceed 130 days from now.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Requester Token*, Additional Days*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Increase Expiration Days"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download the signed PDF (or ZIP if multiple files). The signature must be in \"completed\" status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Requester Token*, Server, Output File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Signed Files"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Download the audit-trail PDF for a completed signature request. Useful for compliance and dispute resolution.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Requester Token*, Server, Output File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download Audit Trail"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a processing task finishes successfully. Optionally filter by tool.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Completed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a processing task fails. Optionally filter by tool.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Failed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new signature request is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signature Created"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a signature request is sent to all receivers.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signature Sent"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when every signer has finished. Use this to drive contract-completion automations.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signature Completed"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a signer or validator declines the signature request.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signature Declined"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a signature request reaches its expiration date.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signature Expired"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when the requester cancels an in-progress signature.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signature Voided"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when an individual receiver opens the document.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signer Viewed Document"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an individual signer completes their signature.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signer Signed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an individual signer declines to sign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Signer Declined"
+      }
+    ],
+    "keySource": "https://developer.ilovepdf.com/",
+    "listPulls": "Merge PDF; JPG to PDF; Rotate PDF; Signature Requests; Signed Files",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Compress PDF; Split PDF; PDF to JPG; Office to PDF; HTML to PDF; Watermark PDF; Protect PDF; Unlock PDF; Add Page Numbers to PDF; Extract Text from PDF; Repair PDF; Convert PDF to PDF/A; Validate PDF/A; Compress Image; Resize Image; Crop Image; Convert Image; Upscale Image; Remove Image Background; Watermark Image; Rotate Image; Signature Status; Signer Info; Audit Trail",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "OCR PDF",
+    "setupInstructions": [
+      "To get your project public key: 1. Sign up or log in at https://developer.ilovepdf.com/ 2. Open your project on the developer dashboard 3. Copy the **Project public key** (starts with `project_public_`) 4. Paste it here Only the public key is required. Tokens are issued automatically per request."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "11",
+    "userFields": "Project Public Key",
+    "whatItDoes": "iLoveAPI (from iLovePDF) compresses, merges, converts, OCRs, and signs PDFs and images."
+  }
+}

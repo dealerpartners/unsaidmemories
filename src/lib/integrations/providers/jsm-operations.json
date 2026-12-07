@@ -1,0 +1,221 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "jsm-operations",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Jsm Operations",
+  "notes": {
+    "actionsCount": "16",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Opsgenie alerts in Jira Service Management: create, acknowledge, close and route on-call alerts, and see who is on call.",
+    "apLoginType": "BASIC_AUTH OR CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-jsm-operations",
+    "apPiece": "jsm-operations",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/jsm-operations",
+    "apVersion": "0.0.2",
+    "appModules": "Mailboxes / Messages; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Use this for every action. It connects with your Atlassian email and an API token. 1. Open [API tokens](https://id.atlassian.com/manage-profile/security/api-tokens) and click **Create API token** (not \"with scopes\"). 2. Copy the token and paste it below with the email you sign in with. 3. Enter your site URL, like https://your-company.atlassian.net. The account needs access to JSM Operations (alerts, teams and schedules) on that site.",
+        "label": "Atlassian Account"
+      },
+      {
+        "help": "Your Atlassian Cloud site address.",
+        "label": "Site URL"
+      },
+      {
+        "help": "The email address of the Atlassian account.",
+        "label": "Email"
+      },
+      {
+        "help": "An unscoped API token from id.atlassian.com.",
+        "label": "API Token"
+      },
+      {
+        "help": "Leave empty to look it up from the site URL.",
+        "label": "Cloud ID"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Alert; Acknowledge Alert; Unacknowledge Alert; Add Note to Alert; Add Tags to Alert; Remove Tags from Alert; Assign Alert; Add Responder to Alert; Escalate Alert; Snooze Alert; Update Alert",
+    "canDelete": "Close Alert",
+    "canRead": "Get Alert; Find Alerts; Get Who Is On Call",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Alert",
+    "icon": "https://cdn.simpleicons.org/jira",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new alert and route it to teams, users or schedules.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*, Description, Priority, Alias, Responder Teams, Responder Users, Responder Schedules, Responder Escalations, Responders by Name (API Key Connections), Tags, Entity, Source, Note, Extra Properties, Custom Actions, Created By",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get one alert by its ID or alias.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Alert ID or Alias*, Identify Alert By*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search alerts with a JSM Operations search query.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query, Sort By, Order, Max Results, Skip",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Find Alerts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Acknowledge an alert so responders know someone is on it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Note, Done By, Source",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Acknowledge Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Put an acknowledged alert back to open.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Unacknowledge Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Close an alert once the problem is resolved.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Note, Done By, Source",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Close Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a note to an alert.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Note*, Added By, Source",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Add Note to Alert"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add one or more tags to an alert.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Tags*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tags to Alert"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove one or more tags from an alert.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Tags*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tags from Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Make a user the owner of an alert. Not available on the JSM Free plan.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Assignee*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Assign Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a team, user, schedule or escalation as a responder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Responder Type*, Responder*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Add Responder to Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Escalate an alert to the next level of an escalation policy.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Escalation*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Escalate Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Pause notifications for an alert until a set time. Not on JSM Free.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, Snooze Until*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Snooze Alert"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change the message, description or priority of an alert.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Alert ID or Alias*, Identify Alert By*, New Message, New Description, Priority",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Alert"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Get who is on call for a schedule, now or at a given time.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Schedule*, At Time",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Who Is On Call"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Call any JSM Operations endpoint with this connection.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new alert is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Alert"
+      }
+    ],
+    "keySource": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "listPulls": "Alerts",
+    "loginType": "Username & password or Custom credentials",
+    "loginTypes": [
+      "Username & password",
+      "Custom credentials"
+    ],
+    "lookupOnly": "Alert; Who Is On Call",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Use this for every action. It connects with your Atlassian email and an API token. 1. Open [API tokens](https://id.atlassian.com/manage-profile/security/api-tokens) and click **Create API token** (not \"with scopes\"). 2. Copy the token and paste it below with the email you sign in with. 3. Enter your site URL, like https://your-company.atlassian.net. The account needs access to JSM Operations (alerts, teams and schedules) on that site. Site URL: Your Atlassian Cloud site address. Email: The email address of the Atlassian account. API Token: An unscoped API token from id.atlassian.com. Cloud ID: Leave empty to look it up from the site URL. Use this to create, acknowledge and close alerts or add notes with an integration API key. Other actions and the trigger need an Atlassian Account connection. - **JSM Operations:** open **Operations > Integrations**, add an **API** integration, copy its API key, and enter `jsm` as the API host. - **Opsgenie:** open **Settings > Integrations**, add an **API** integration, and copy its API key. Enter `us` as the API host, or `eu` if your Opsgenie address contains \"eu\"."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Site URL*, Email*, API Token*, Cloud ID, Username, Password",
+    "whatItDoes": "Jira Service Management Operations (formerly Opsgenie) manages on-call alerts and incidents."
+  }
+}

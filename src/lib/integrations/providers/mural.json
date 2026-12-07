@@ -1,0 +1,537 @@
+{
+  "api_base_url": "https://app.mural.co",
+  "category": "other",
+  "code": "mural",
+  "docs_url": "https://nango.dev/docs/integrations/all/mural",
+  "is_enabled": true,
+  "name": "Mural",
+  "notes": {
+    "actionsCount": 51,
+    "apiBaseUrl": "https://app.mural.co",
+    "appModules": "Files / My library",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Campaign / audience / subscriber; Design / mockup; File / document; Record native to this service; SMS / call / chat message; Teammate / role",
+    "canDelete": "Campaign / audience / subscriber; File / document; Record native to this service",
+    "canRead": "Campaign / audience / subscriber; Design / mockup; File / document; Image / video / audio; Record native to this service; SMS / call / chat message; Teammate / role; Web page / search data",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.mural.co/api/public/v1/authorization/oauth2",
+      "baseUrl": "https://app.mural.co",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.mural.co/api/public/v1/authorization/oauth2/token",
+      "verify": null
+    },
+    "eventsPolled": "mural-widgets; murals; rooms",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/mural",
+    "integrationPoints": [
+      {
+        "dataType": "Design / mockup",
+        "description": "Create a new mural pre-populated with a template layout/content.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "create-mural-from-template"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new tag on a mural.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-mural-tag"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new, empty mural inside a room.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-mural"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a folder inside a room, to further organize murals.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-room-folder"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a room in a workspace.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-room"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create one or more shape widgets on a mural canvas.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-shapes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create one or more sticky notes on a mural's canvas. Requires x/y position and a shape; everything else has sensible defaults.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-sticky-notes"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create one or more text box widgets on a mural.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-text-boxes"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Permanently delete a tag from a mural.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-mural-tag"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a single widget from a mural, regardless of its type.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-mural-widget"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a mural. HARD delete - no recycle bin, no restore.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-mural"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a folder inside a room.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-room-folder"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Safely delete a room, refusing to cascade-delete its murals unless explicitly confirmed.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-room-safely"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a room and every mural it currently contains.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-room"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Composite: duplicate an existing mural into a target room identified by name, creating that room first if it does not exist.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "duplicate-mural-into-room"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Duplicate an existing mural, including its widgets, into a target room with a new title.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "duplicate-mural"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Start an export of a mural to a downloadable file and return the export job id.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "export-mural"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Find a room by exact name in a workspace (creating it if missing), then create a mural inside it.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "find-or-create-room-and-create-mural"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the profile of the user this connection authenticates as.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-current-user"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Check the status of a previously-started mural export and get its (time-limited) download URL once ready.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "get-mural-export"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "COMPOSITE: get a mural full picture in one call - its own metadata, every widget on its canvas, its tags, and its member list.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "get-mural-full-content"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a single tag from a mural by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-mural-tag"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single widget by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-mural-widget"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single mural's full details by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-mural"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single room by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-room"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single workspace by ID, including who created it.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-workspace"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Invite one or more people (by email) to a specific mural with a view or edit permission level.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "invite-mural-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Invite one or more people (by email) to join a room.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "invite-room-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the members and guests who have access to a specific mural, including facilitator and owner permission flags.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-mural-members"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List the tags defined on a mural.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-mural-tags"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List every widget (sticky note, text, shape, image, etc.) on a mural canvas.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-mural-widgets"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List only the open rooms in a workspace (rooms any workspace member can join, as opposed to invitation-only private rooms).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-open-rooms"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the murals most recently opened by the authenticated user in a workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-recent-murals"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List templates this connection's user has recently used in a workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "list-recent-templates"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the folders that exist inside a room.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-room-folders"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the members who have access to a room.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-room-members"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the murals that live directly inside a specific room.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-room-murals"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List every mural across an entire workspace (all rooms).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workspace-murals"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List every room (folder/container) in a workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workspace-rooms"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the mural templates available to a workspace, including Mural's default/shared library.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workspace-templates"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the workspaces this connection can access (top-level org units in Mural's object model).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-workspaces"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search murals in a workspace by title, optionally scoped to a room.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "search-murals"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search rooms in a workspace by name.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "search-rooms"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Full-text search for templates by name, scoped to a workspace.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "search-templates"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a mural member's facilitator permission flag.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-mural-member-permissions"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a tag's text or color.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-mural-tag"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a mural's title, background color, or dimensions. Partial merge.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-mural"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a room name or description (partial merge).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-room"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Update an existing shape widget's position, size, text, or style.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "update-shape"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing sticky note in a mural.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-sticky-note"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Update an existing text widget on a mural.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "update-text-box"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync every widget across every mural in the workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "mural-widgets"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync every mural in the workspace (title, room, status, sharing/visitor settings, timestamps).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "murals"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync every room in every accessible Mural workspace.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "rooms"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "mural",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/mural",
+    "setupInstructions": [
+      "Mural connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Mural window opens. Sign in with the Mural account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/mural",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "whatItDoes": "Mural is an online whiteboard for collaboration."
+  }
+}

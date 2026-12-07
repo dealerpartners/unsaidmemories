@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "bugsnag",
+  "docs_url": "https://nango.dev/docs/api-integrations/bugsnag",
+  "is_enabled": true,
+  "name": "Bugsnag",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools); System & Personal > Notifications",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your BugSnag personal auth token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Auth Token"
+        }
+      ],
+      "headers": {
+        "authorization": "token ${apiKey}",
+        "x-version": "${connectionConfig.version} || 2"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/user/organizations?per_page=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "bugsnag",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/bugsnag",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Bugsnag, you need:",
+      "1. API Host \u2014 the Bugsnag API host that matches  dashboard.",
+      "2. Personal Auth Token \u2014 a token generated in  Bugsnag account.",
+      "This guide will show you how to get them.",
+      "Prerequisites",
+      "- A Bugsnag account with access to the organization you want to connect.",
+      "Step 1: Find  API host",
+      "Look at the address of the Bugsnag dashboard you log in to and pick the matching API host:",
+      "| Dashboard | API host |",
+      "| --- | --- |",
+      "| app.bugsnag.com | api.bugsnag.com |",
+      "| app.bugsnag.smartbear.com | api.bugsnag.smartbear.com |",
+      "| On-premise install on -domain | api.-domain |",
+      "Enter the host only, without https://. Use the host of the dashboard where you generate the token in the next step.",
+      "Step 2: Generate a personal auth token",
+      "1. Log in to  Bugsnag dashboard.",
+      "2. Open Settings > My account > Personal auth tokens, then click Generate new token.",
+      "3. Enter a description for the token, select  organization, and click Generate token.",
+      "4. Copy the token. Bugsnag shows it only once.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Bugsnag.",
+      "2. Enter  API Host and Personal Auth Token in the designated fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Bugsnag."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/bugsnag/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Personal Auth Token, API Host",
+    "whatItDoes": "Bugsnag monitors app errors and crashes."
+  }
+}

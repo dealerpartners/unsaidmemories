@@ -1,0 +1,75 @@
+{
+  "api_base_url": "https://api.notion.com/scim",
+  "category": "other",
+  "code": "notion-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/notion-scim",
+  "is_enabled": true,
+  "name": "Notion (SCIM API)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Notion",
+    "apiBaseUrl": "https://api.notion.com/scim",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.notion.com/scim",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Notion scim account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/notion-scim.svg",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "notion-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/notion-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Notion, you need one key piece of information:",
+      "1. API Key - A unique identifier for  application on Notion.",
+      "This guide will walk you through finding or creating those credentials within Notion.",
+      "Prerequisites:",
+      "- You must set up an Enterprise account with Notion.",
+      "- The logged in user must be the workspace owner.",
+      "Important: Only workspace owners can generate and view SCIM API tokens.",
+      "Step 1: Finding  SCIM API Key (token)",
+      "1. Log into  Enterprise Notion account and navigate to Settings & members > Identity & provisioning > SCIM Configuration",
+      "2. To generate an API key, navigate to the +Add token button",
+      "Important: Copy and store  API Token securely.",
+      "Step 2: Connect  Notion Account",
+      "To authenticate using  API credentials, navigate to the Notion authentication form.",
+      "Enter  credentials as follows:",
+      "- API Key:  API Key",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/notion-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Notion SCIM provisions Notion users."
+  }
+}

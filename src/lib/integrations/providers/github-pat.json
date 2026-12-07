@@ -1,0 +1,645 @@
+{
+  "api_base_url": "https://api.github.com",
+  "category": "other",
+  "code": "github-pat",
+  "docs_url": "https://nango.dev/docs/integrations/all/github-pat",
+  "is_enabled": true,
+  "name": "Github (Personal Access Token)",
+  "notes": {
+    "actionsCount": 53,
+    "activepiecesMatch": "GitHub",
+    "apiBaseUrl": "https://api.github.com",
+    "appModules": "Tasks (pinned); System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "canCreate": "Campaign / audience / subscriber; Email; File / document; Record native to this service; Social post / comment; Task / project; Teammate / role",
+    "canDelete": "File / document; Record native to this service",
+    "canRead": "Campaign / audience / subscriber; Email; Employee / candidate / time; File / document; Record native to this service; SMS / call / chat message; Task / project; Teammate / role; Website / CMS content",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.github.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Personal Access Token to your Github account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Personal Access Token"
+        }
+      ],
+      "headers": {
+        "accept": "application/vnd.github+json",
+        "authorization": "Bearer ${apiKey}",
+        "x-github-api-version": "${connectionConfig.version} || 2022-11-28"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/user",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "list-files; commits; issues; pull-requests; releases; repositories; repository-files; workflow-runs",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/github-pat.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Lists all the files of a Github repo given a specific branch",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "list-files"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new comment on an issue or pull request discussion thread",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "add-issue-comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a branch ref from an existing commit SHA",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-branch"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Open a new GitHub issue in a repository.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a repository label with name, color, and description",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-label"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a new file or update existing repository contents in a branch.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-or-update-file"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Open a pull request from one branch into another.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-pull-request"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Publish a Git tag release for a repository.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-release"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Request reviewers or teams on an open pull request",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-review-request"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create an annotated Git tag object for a commit or object SHA.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-tag-object"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a file from a repository branch.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-file"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a repository label by name",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-label"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a release by release ID.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-release"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve branch metadata and protection status.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-branch"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a commit with changed files and stats",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-commit"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a file or directory entry from repository contents.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-file-contents"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fetch a single issue or pull request issue record by number.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-issue"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get the API endpoint URL for a workflow job log download. Due to Nango proxy limitations with 302 redirects, this returns the API endpoint rather than the actual download URL.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-job-logs-download-url"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single repository label by name.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-label"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a single pull request by number.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-pull-request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single release by release ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-release"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve repository metadata, visibility, default branch, and owner info.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-repository"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a pull request review by review ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-review"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a tag ref or branch-style Git reference",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-tag-ref"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a workflow run with status and conclusion details.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-workflow-run"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve metadata for a GitHub Actions workflow.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-workflow"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List branches for a repository with optional pagination and protected filtering.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-branches"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List commits for a repository or branch with common filters",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-commits"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List comments attached to an issue or pull request thread",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-issue-comments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List repository issues with state, assignee, label, and pagination filters.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-issues"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List repository labels with pagination",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-labels"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List files changed by a pull request",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-pull-request-files"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List reviews submitted on a pull request",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-pull-request-reviews"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List pull requests for a repository with state and branch filters",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-pull-requests"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List assets uploaded to a repository release.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-release-assets"
+      },
+      {
+        "dataType": "Email",
+        "description": "List published and draft releases for a repository.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "list-releases"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List jobs in a workflow run attempt",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-workflow-jobs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List workflow runs for a repository or a specific workflow",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-workflow-runs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List GitHub Actions workflows configured in a repository.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-workflows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Merge an open pull request using the selected merge method.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "merge-pull-request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Rerun a completed or failed workflow run.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "rerun-workflow-run"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Search file contents across indexed GitHub repositories using code-search qualifiers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "search-code"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Search commits across indexed repositories by message, author, or metadata qualifiers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "search-commits"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search issues and pull requests across indexed repositories using GitHub's issue-search qualifiers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "search-issues-and-pull-requests"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for labels within a specific repository by name or description.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "search-labels"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search public and accessible repositories using GitHub's repository-search qualifiers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "search-repositories"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Search GitHub topics (the tagging/categorization objects behind repository topic pages).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "search-topics"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search GitHub user and organization accounts using user-search qualifiers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "search-users"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a pull request review with approval, comment, or change request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "submit-pull-request-review"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Trigger a GitHub Actions workflow_dispatch run for a workflow file or ID",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "trigger-workflow-dispatch"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Edit an issue's title, body, state, assignees, labels, or milestone.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a repository label's name, color, or description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-label"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Edit a pull request's title, body, base branch, or state.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-pull-request"
+      },
+      {
+        "dataType": "Email",
+        "description": "Edit release metadata such as name, notes, or draft state.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "update-release"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync commits for repositories and branches in scope",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "commits"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync issues for one or more GitHub repositories with incremental updates based on issue activity",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "issues"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync pull requests for one or more GitHub repositories, including status, branches, and merge state.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "pull-requests"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync releases for one or more GitHub repositories.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "releases"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync repositories visible to the authenticated GitHub user or installation.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "repositories"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync file metadata for a specific repository branch using the Git trees API recursively",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "repository-files"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync GitHub Actions workflow runs for one or more repositories.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "workflow-runs"
+      }
+    ],
+    "keySource": "http://github.com/",
+    "loginType": "API key",
+    "nango": "github-pat",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/github-pat",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Github (Personal Access Token), you need:",
+      "1. Personal Access Token - A key that grants Nango permission to interact with Github's APIs resources and services.",
+      "This guide will walk you through obtaining  Personal Access Token within Github.",
+      "Prerequisites:",
+      "- You must have an account with Github.",
+      "Instructions:",
+      "Step 1: Finding  Personal Access Token",
+      "GitHub provides two types of tokens for authentication: Classic Personal Access Tokens (PATs) and Fine-Grained Personal Access Tokens. This guide will focus on generating Fine-grained PATs as Github recommends this over the other since it provides better security.",
+      "1. Log in to  Github (http://github.com/) account.",
+      "2. In the upper-right corner of any page on GitHub, click  profile photo, then click  Settings.",
+      "3. In the left sidebar, click  Developer settings.",
+      "4. In the left sidebar, under Personal access tokens, click Fine-grained tokens.",
+      "5. Click Generate new token.",
+      "6. Under Token name, enter a name for the token.",
+      "7. Under Expiration, select an expiration for the token. Infinite lifetimes are allowed but may be blocked by a maximum lifetime policy set by  organization or enterprise owner.",
+      "Optionally, under Description, add a note to describe the purpose of the token",
+      "8. Under Resource owner, select a resource owner. The token will only be able to access resources owned by the selected resource owner.",
+      "Optionally, if the resource owner is an organization that requires approval for fine-grained personal access tokens, below the resource owner, in the box, enter a justification for the request.",
+      "9. Under Repository access, select which repositories you want the token to access.",
+      "10. If you selected Only select repositories in the previous step, under the Selected repositories dropdown, select the repositories that you want the token to access.",
+      "11. Under Permissions, select which permissions to grant the token.",
+      "12. Click Generate token.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  Personal Access Token:",
+      "1. Open the form where you need to authenticate with Github (Personal Access Token).",
+      "2. Enter  Personal Access Token in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Github (Personal Access Token)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/github-pat/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 8,
+    "userFields": "Personal Access Token",
+    "whatItDoes": "GitHub hosts code repositories, issues and pull requests (personal access token)."
+  }
+}

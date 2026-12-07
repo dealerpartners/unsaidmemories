@@ -1,0 +1,179 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "talkable",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Talkable",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Referral marketing programs that drive revenue",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-talkable",
+    "apPiece": "talkable",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/talkable",
+    "apVersion": "0.3.3",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Talkable site ID"
+      },
+      {
+        "help": null,
+        "label": "API key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Update person; Create purchase; Create batch of purchases; Create event; Create batch of events; Refund purchase/event; Share and claim offer",
+    "canDelete": "Anonymize person; Unsubscribe person; Update referral status",
+    "canRead": "Find person; Find coupon; Get loyalty actions",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/talkable.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find person by email",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Person email*, Scope*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find person"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find coupon code",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Coupon code*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find coupon"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update person by email",
+        "direction": "Your app -> service (writes)",
+        "fields": "Person email*, Person first name, Person last name, Person phone number, Person username, Customer ID, Custom properties, Opt-in status, Unsubscribe status, Unsubscribed date",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Anonymize person by email",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Person email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Anonymize person"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe person by email",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Person email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe person"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create purchase in Talkable",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Order number*, Subtotal*, First name, Last name, Username, Customer id, Custom properties, Phone number, Campaign tags, Sharing channels, IP address, UUID, Created at, Traffic source, Coupon codes, Currency iso code, Custom field, Shipping address, Shipping zip, Items",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create purchase"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create batch of purchases in Talkable",
+        "direction": "Your app -> service (writes)",
+        "fields": "Create offers, Purchases",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create batch of purchases"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create event in Talkable",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Event category*, Event number*, Subtotal*, First name, Last name, Username, Customer id, Custom properties, Phone number, Campaign tags, Sharing channels, IP address, UUID, Created at, Traffic source, Coupon codes, Currency iso code, Custom field, Shipping address, Shipping zip, Items",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create batch of events in Talkable",
+        "direction": "Your app -> service (writes)",
+        "fields": "Create offers, Events",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create batch of events"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Mark origin as refund",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order or event number*, Refund subtotal, Refunded date",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Refund purchase/event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get array of loyalty actions",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Person email*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get loyalty actions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "You can void or approve referral",
+        "direction": "Your app -> service (writes)",
+        "fields": "Order or event number*, Status*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update referral status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Using this action, you can share and get a friend's reward",
+        "direction": "Your app -> service (writes)",
+        "fields": "Advocate email*, Friend email*, Campaign tag*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Share and claim offer"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://www.talkable.com/login",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "person; coupon; loyalty actions",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Follow these steps: 1. **Log in to your Talkable account:** Open Talkable https://www.talkable.com/login. 2. **Enter the Talkable site slug and API key:** Go to **All site Settings** > **API Settings**, and copy Site ID and API key. Talkable site ID: API key:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Talkable site ID*, API key*",
+    "whatItDoes": "Talkable runs customer referral programs."
+  }
+}

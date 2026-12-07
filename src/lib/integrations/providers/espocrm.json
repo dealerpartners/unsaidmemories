@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}/api",
+  "category": "commerce_channel",
+  "code": "espocrm",
+  "docs_url": "https://nango.dev/docs/api-integrations/espocrm",
+  "is_enabled": true,
+  "name": "EspoCRM",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}/api",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your EspoCRM API user.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/App/user",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://www.espocrm.com/cloud-registration/",
+    "loginType": "API key",
+    "nango": "espocrm",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/espocrm",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with EspoCRM, you need:",
+      "1. EspoCRM Host \u2014 the host of  EspoCRM instance, for example crm.example.com.",
+      "2. API Key \u2014 the API key of an EspoCRM API user.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- An EspoCRM instance, self-hosted or on EspoCRM Cloud (https://www.espocrm.com/cloud-registration/). EspoCRM Cloud offers a 30-day free trial.",
+      "- An administrator account on that instance. API users are created under Administration.",
+      "Step 1: Find  EspoCRM host",
+      "1. Open  EspoCRM instance in  browser.",
+      "2. Copy the host from the address bar, without https:// or any path. On EspoCRM Cloud it looks like company.espocloud.com; on a self-hosted install it is  own domain, such as crm.example.com.",
+      "Step 2: Create a role for the API user",
+      "An API user can only access what its role allows, so create a role that covers the data  integration needs.",
+      "1. In EspoCRM, open Administration and, under Users, click Roles.",
+      "2. Create a new role and enter a Name.",
+      "3. Under Scope Level, set Access to enabled for each entity the integration needs (for example Accounts and Contacts), and choose the Create, Read, Edit and Delete levels it should have.",
+      "4. Click Save.",
+      "Step 3: Create an API user",
+      "1. Go back to Administration and, under Users, click API Users, then click Create API User.",
+      "2. Enter a User Name and select the role from Step 2 under Roles.",
+      "3. Leave Authentication Method set to API Key, then click Save.",
+      "4. On the API user's detail view, click the copy button next to API Key to copy the key.",
+      "Step 4: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with EspoCRM.",
+      "2. In EspoCRM Host, enter  host from Step 1 (for example, crm.example.com).",
+      "3. In API Key, paste the API key from Step 3.",
+      "4. Submit the form. Nango checks the API key with  EspoCRM instance before saving the connection.",
+      "You are now connected to EspoCRM."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/espocrm/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, EspoCRM Host",
+    "whatItDoes": "EspoCRM is an open-source CRM."
+  }
+}

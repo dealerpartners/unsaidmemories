@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://app.jiminny.${connectionConfig.region}/customer/api",
+  "category": "other",
+  "code": "jiminny",
+  "docs_url": "https://nango.dev/docs/api-integrations/jiminny",
+  "is_enabled": true,
+  "name": "Jiminny",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://app.jiminny.${connectionConfig.region}/customer/api",
+    "appModules": "Calendar / Mailboxes (meeting notes)",
+    "auth_mode": "API_KEY",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.jiminny.${connectionConfig.region}/customer/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Jiminny API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "jiminny",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/jiminny",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Jiminny, you will need:",
+      "1. Region \u2013 Whether  Jiminny account is hosted in the EU (eu) or US (com).",
+      "2. API Key \u2013 A key that grants Nango permission to interact with the Jiminny API on  behalf.",
+      "This guide explains how to obtain both from Jiminny.",
+      "Prerequisites",
+      "- An active Jiminny account with Admin or Owner role.",
+      "Instructions",
+      "Step 1: Find  region",
+      "region is determined by the domain you use to log in to Jiminny:",
+      "- If  Jiminny URL is https://app.jiminny.eu/... \u2192  region is eu",
+      "- If  Jiminny URL is https://app.jiminny.com/... \u2192  region is com",
+      "Check the URL in  browser when logged into Jiminny if you are unsure.",
+      "Step 2: Generate an API key",
+      "1. Log in to  Jiminny account.",
+      "2. Click  profile or organization name to open Org Settings.",
+      "3. Navigate to General \u2192 API Key.",
+      "4. Click Generate (or Regenerate if a key already exists) to create a new API key.",
+      "5. Copy the key immediately \u2014 it may not be shown again after you navigate away.",
+      "Only users with Admin or Owner role can generate an API key. If you do not see the API Key option, contact  Jiminny administrator.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Jiminny.",
+      "2. Select  Region (eu or com) from the dropdown.",
+      "3. Enter  API Key in the API Key field.",
+      "4. Submit the form to complete authentication.",
+      "You are now connected to Jiminny."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/jiminny/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Region",
+    "whatItDoes": "Jiminny records and analyzes sales calls."
+  }
+}

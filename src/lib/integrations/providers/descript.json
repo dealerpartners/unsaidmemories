@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "descript",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Descript",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "AI & Media",
+    "apDescription": "AI-powered video and podcast editor. Import media, run AI edits with Underlord, and publish.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-descript",
+    "apPiece": "descript",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/descript",
+    "apVersion": "0.1.3",
+    "appModules": "Any screen (works on input you give it); Catalog & Design > Studio / My library; Tasks (pinned); Workspace > Staff",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Import Media; Agent Edit (Underlord); Publish Project",
+    "canRead": "Get Job Status; List Projects; Get Project",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "eventsPolled": "Job Completed",
+    "icon": "https://cdn.activepieces.com/pieces/descript.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Imports a media file from a URL into a new or existing Descript project and optionally creates a composition.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Existing Project, New Project Name, Project Folder, Team Access, Media File Name*, Media URL*, Transcription Language, Composition Name, Composition Width (px), Composition Height (px), Callback URL",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Import Media"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Use Descript's AI agent \"Underlord\" to edit an existing project or create a new one with a natural language prompt.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Mode*, Project, New Project Name, Team Access, Composition, Prompt*, AI Model, Callback URL",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Agent Edit (Underlord)"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Publishes a composition from a project to create a shareable link and a downloadable export file.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Composition, Output Type, Video Resolution, Share Access Level, Callback URL",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Publish Project"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieves the current status of a Descript background job (import, agent edit, or publish). Use the job_id returned by any job-creation action.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Status"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Returns projects in your Descript Drive. Supports filtering by name, date, and creator.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Filter, Created By, Sort By, Sort Direction, Created After, Created Before, Updated After, Updated Before",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves details for a Descript project including its compositions and media files.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a Descript background job (import, agent edit, or publish) finishes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Job Completed"
+      }
+    ],
+    "listPulls": "Projects",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Job Status; Project",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To create an API token: 1. Open **Settings** in Descript. 2. Select **API tokens** from the sidebar. 3. Click **Create token**, give it a name, select a Drive, and click **Create token**. 4. Copy the token and paste it here \u2014 you can only view it once."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Token",
+    "whatItDoes": "Descript is an AI video and podcast editor where you edit media by editing the transcript."
+  }
+}

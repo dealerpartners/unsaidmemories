@@ -1,0 +1,696 @@
+{
+  "api_base_url": "https://${connectionConfig.environmentUrl}",
+  "category": "other",
+  "code": "microsoft-dynamics-365-finance-and-operations-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/microsoft-dynamics-365-finance-and-operations-cc",
+  "is_enabled": true,
+  "name": "Microsoft Dynamics 365 Finance and Operations (Client Credentials)",
+  "notes": {
+    "actionsCount": 53,
+    "apiBaseUrl": "https://${connectionConfig.environmentUrl}",
+    "appModules": "Accounting & Finance; Operations & Orders; Connected Suppliers",
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "Bank / ledger transaction; Bill / vendor expense; Contact / company / deal; Order / fulfillment; Record native to this service; SMS / call / chat message",
+    "canDelete": "Bank / ledger transaction; Email; SMS / call / chat message",
+    "canRead": "Bank / ledger transaction; Bill / vendor expense; Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Order / fulfillment; Product / inventory; Record native to this service; SMS / call / chat message; Tax / 1099 / contractor",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environmentUrl}",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://login.microsoftonline.com/${connectionConfig.tenantId}/oauth2/v2.0/token",
+      "verify": null
+    },
+    "eventsPolled": "customer-payment-journals; customers; free-text-invoices; ledger-journals; legal-entities; main-accounts; purchase-order-lines; purchase-orders; released-products; sales-order-lines; sales-orders; sales-quotations; vendor-payment-journals; vendors; warehouses; workers",
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a free text invoice header",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "create-free-text-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Create a general ledger journal header",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "create-ledger-journal"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Create a purchase order header.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "create-purchase-order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Create a sales order header",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "create-sales-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a sales quotation header",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "create-sales-quotation"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Create a vendor",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "create-vendor"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Delete a draft (unposted) free text invoice header.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "delete-free-text-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Delete a draft (unposted) general ledger journal header.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "delete-ledger-journal"
+      },
+      {
+        "dataType": "Email",
+        "description": "Delete a draft sales quotation header.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "delete-sales-quotation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer payment journal header.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer-payment-journal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a customer.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-customer"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a free text invoice header",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-free-text-invoice"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Retrieve a general ledger journal header.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "get-ledger-journal"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Retrieve a purchase order header.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "get-purchase-order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a released product",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-released-product"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve a sales order header.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "get-sales-order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a sales quotation header.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "get-sales-quotation"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Retrieve a vendor payment journal header.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "get-vendor-payment-journal"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Retrieve a vendor.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "get-vendor"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List charts of accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-chart-of-accounts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List currencies configured for the tenant.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-currencies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer groups (used as CustomerGroupId on customers).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer payment journal lines, optionally scoped to a parent journal.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-payment-journal-lines"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer (AR) payment journal headers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-payment-journals"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customer payment methods.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customer-payment-methods"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List customers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-customers"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List free text invoice lines, optionally scoped to a parent invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-free-text-invoice-lines"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List free text (miscellaneous) customer invoice headers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-free-text-invoices"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List general ledger journal lines, optionally scoped to a parent journal.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-journal-lines"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "List general ledger journal headers",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "list-ledger-journals"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List legal entities (companies/data areas).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-legal-entities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List general ledger main accounts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-main-accounts"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List payment terms.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-payment-terms"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List purchase order lines, optionally scoped to a parent purchase order.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-purchase-order-lines"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List purchase order headers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-purchase-orders"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List released products (items)",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-released-products"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List sales order lines, optionally scoped to a parent sales order.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-sales-order-lines"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "List sales order headers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "list-sales-orders"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List sales quotation lines, optionally scoped to a parent quotation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-sales-quotation-lines"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List sales quotation headers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-sales-quotations"
+      },
+      {
+        "dataType": "Tax / 1099 / contractor",
+        "description": "List sales tax groups.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Contractors / 1099s",
+        "name": "list-tax-groups"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List units of measure.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-units-of-measure"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List vendor groups (used as VendorGroupId on vendors).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-vendor-groups"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List vendor payment journal lines, optionally scoped to a parent journal.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-vendor-payment-journal-lines"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List vendor (AP) payment journal headers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-vendor-payment-journals"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List vendors.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-vendors"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List warehouses.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "list-warehouses"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List workers (employees).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-workers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Update a purchase order header",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "update-purchase-order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Update a sales order header.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "update-sales-order"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Update a vendor.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "update-vendor"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customer (AR) payment journal headers",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customer-payment-journals"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync customers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "customers"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync free text (miscellaneous) customer invoice headers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "free-text-invoices"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Sync general ledger journal headers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "ledger-journals"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync legal entities (companies/data areas).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "legal-entities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync general ledger main accounts",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "main-accounts"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Sync purchase order lines.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "purchase-order-lines"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Sync purchase order headers",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "purchase-orders"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync released products (items).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "released-products"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync sales order lines.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "sales-order-lines"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Sync sales order headers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "sales-orders"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync sales quotation headers",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "sales-quotations"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Sync vendor (AP) payment journal headers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "vendor-payment-journals"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Sync vendors.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "vendors"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync warehouses.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "warehouses"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync workers (employees)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "workers"
+      }
+    ],
+    "keySource": "https://aad.portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview",
+    "loginType": "Client credentials",
+    "nango": "microsoft-dynamics-365-finance-and-operations-cc",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/microsoft-dynamics-365-finance-and-operations-cc",
+    "setupInstructions": [
+      "Overview",
+      "To connect Microsoft Dynamics 365 Finance and Operations (Client Credentials) in Nango, you need to provide:",
+      "1. Tenant ID \u2014 The unique identifier for  organization that uses Microsoft services.",
+      "2. Environment URL \u2014 The domain of  Finance and Operations environment.",
+      "3. Client ID \u2014 The unique identifier that Azure assigns to  application when it's registered.",
+      "4. Client Secret \u2014 A unique string that enables the application to access Microsoft Dynamics 365 Finance and Operations without a signed-in user.",
+      "This guide will walk you through generating and finding these credentials within Azure.",
+      "Prerequisites",
+      "- You must have an active Microsoft Entra ID (Azure AD) account with access to a Finance and Operations environment, and permission to grant admin consent for application permissions.",
+      "Step 1: Finding  Tenant ID",
+      "1.  Tenant ID can be found in the Tenant ID field on the Overview page (https://aad.portal.azure.com/view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview) within  Azure account.",
+      "Step 2: Finding  Environment URL",
+      "Sign in to  Finance and Operations environment, then copy its domain from the browser's address bar \u2014 everything after https:// and before the first / (for example, mycompany.operations.dynamics.com).",
+      "Step 3: Generating  Client ID",
+      "1. Navigate to the Azure portal home page (https://portal.azure.com/home) and sign in using the credentials of an administrator.",
+      "2. Select App registrations.",
+      "3. Select New registration.",
+      "4. In the Register an application section, enter a meaningful application name to display to users. Select who can use this application based on  environment and click Register.",
+      "5. Once you have registered  application,  Client ID will be displayed in the Application (client) ID field within the Essentials.",
+      "Step 4: Generating  Client Secret",
+      "1. After registering a new app in the [step above](step-3-generating--client-id), navigate to Certificates & secrets under Manage, and click New client secret.",
+      "2. A pop-up modal will appear, prompting you to enter  secret's Description and Expires values. Fill these then click on Add.",
+      "3. Once completed,  Client Secret will be generated. This value can be found in the Value field within the Client Secrets table.",
+      "4. After generating the Client Secret, you must grant the registered application the necessary permissions. Navigate to API permissions, select Add a permission, select APIs my organization uses, and search for Microsoft Dynamics ERP (app ID URI Microsoft.ERP).",
+      "5. From the displayed list, choose Application permissions (not Delegated permissions \u2014 there is no signed-in user in this flow), select the required permissions, click Add permissions, then select Grant admin consent for [tenant].",
+      "Step 5: Registering the application inside Finance and Operations",
+      "1. Sign in to  Finance and Operations environment as an administrator.",
+      "2. In the search bar, search for Microsoft Entra ID applications and open it.",
+      "3."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft-dynamics-365-finance-and-operations-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 16,
+    "userFields": "Tenant ID, Environment URL",
+    "whatItDoes": "Microsoft Dynamics 365 Finance and Operations is enterprise ERP."
+  }
+}

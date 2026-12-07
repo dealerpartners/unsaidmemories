@@ -1,0 +1,83 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "influencers-club",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Influencers Club",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Connect to Influencers.club to enrich and find influencers for your marketing campaigns.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-influencers-club",
+    "apPiece": "influencers-club",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/influencers-club",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties (data check); Marketing & Social",
+    "authFields": [
+      {
+        "help": "API Key for Influencers Club",
+        "label": "Influencers Club API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Enrich Creator by Email; Enrich Creator Social Profile by Handle",
+    "canRead": "Find Similar Creator",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/influencers-club.png",
+    "integrationPoints": [
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Enrich creator data by email address with advanced mode including all social medias and full profile stats",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Exclude Platforms, Minimum Followers",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Creator by Email"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Enrich creator data by social media handle with full mode including all connected platforms and detailed stats",
+        "direction": "Your app -> service (writes)",
+        "fields": "Handle*, Platform*, Include Lookalikes, Email Requirement",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Enrich Creator Social Profile by Handle"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find creators similar to a given creator handle or profile URL with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Platform*, Filter Key*, Filter Value*, Results Limit, Follower Count Range, Engagement Percentage Range, Verified Only, Exclude Private Profiles",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Similar Creator"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Similar Creator",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API Key for Influencers Club"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Influencers Club API Key",
+    "whatItDoes": "Influencers.club finds and enriches social media influencer profiles."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "api_base_url": "https://api.tavily.com",
+  "category": "other",
+  "code": "tavily",
+  "docs_url": "https://nango.dev/docs/api-integrations/tavily",
+  "is_enabled": true,
+  "name": "Tavily",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Data",
+    "apDescription": "Search engine tailored for AI agents.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-tavily",
+    "apPiece": "tavily",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/tavily",
+    "apVersion": "0.3.3",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Search; Extract Content",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.tavily.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Tavily API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "content-type": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/usage",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/tavily.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for data based on a query.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Search Depth, Topic, Days, Time Range, Maximum Results, Include Images, Include Image Descriptions, Include Answer, Include Raw Content, Include Domains, Exclude Domains",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Retrieve raw web content from specified URLs.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "URLs*, Include Images",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Content"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://tavily.com/",
+    "listPulls": "Search",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Extract Content",
+    "nango": "tavily",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Follow these steps to obtain your Tavily API Key: 1. Visit [tavily](https://tavily.com/) and create an account. 2. Log in and navigate to your dashboard. 3. Locate and copy your API key from the dashboard."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/tavily",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Tavily is a search engine built specifically for AI agents."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "api_base_url": "${connectionConfig.audience}",
+  "category": "payroll",
+  "code": "beeline-vms",
+  "docs_url": "https://nango.dev/docs/api-integrations/beeline-vms",
+  "is_enabled": true,
+  "name": "Beeline VMS",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "${connectionConfig.audience}",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "${connectionConfig.audience}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Client ID issued by your Beeline Customer Operations Manager (COM).",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Client Secret issued alongside your Client ID.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {
+        "accept": "application/json"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://integrations.${connectionConfig.authHost}.beeline.com/oauth/token",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "loginType": "Client credentials",
+    "nango": "beeline-vms",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/beeline-vms",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Beeline VMS, you will need:",
+      "1. Client ID \u2013 identifies  app to Beeline's authorization server",
+      "2. Client Secret \u2013 authenticates  app when requesting an access token",
+      "3. Authorization Server Region and Audience \u2013 which Beeline API product and region  credentials were granted access to",
+      "4. Client Site ID \u2013 issued alongside  Client ID and Client Secret",
+      "This guide walks you through obtaining these values.",
+      "Prerequisites",
+      "-  organization must be registered with Beeline.",
+      "Instructions",
+      "Step 1: Getting  credentials from Beeline",
+      "Beeline API access isn't self-service. Contact  Beeline Customer Operations Manager (COM) to open a change request scoping  needs \u2014 Beeline uses this to determine which API solution applies to you. Once scoped, Beeline's Integrations team creates  credentials and securely transmits  Client ID, Client Secret, and Client Site ID to you.",
+      "Store  Client ID and Client Secret securely \u2014 they are private credentials.",
+      "Confirm with  COM which Beeline API product  Client ID was granted access to (Client APIs, Bulk Data Client Onboarding, Bulk Data Worker, or Bulk Data Reporting) and whether it's on the US or EU region \u2014 you'll need both for the next step.",
+      "Step 2: Choosing  Region and Audience",
+      "Beeline authenticates with Auth0-style client_credentials: the Audience you request determines which API product  access token is valid for, and it's also the base URL you call that API at. The Authorization Server Region is separate \u2014 it's always one of two values, matching whichever region  Audience is on.",
+      "| Region | Authorization Server Region |",
+      "| ------ | ---------------------------- |",
+      "| US     | auth                        |",
+      "| EU     | eu-auth                     |",
+      "Select the Audience matching  API product and region:",
+      "| API product | US Audience | EU Audience |",
+      "| ----------- | ----------- | ----------- |",
+      "| Client APIs (general VMS resources \u2014 Worker, Assignment, Invoice, SOW, etc.) | https://client.beeline.com/api | https://client-eu.beeline.com/api |",
+      "| Bulk Data Client Onboarding API | https://edge.beeline.com/client-onboarding | https://edge-eu.beeline.com/client-onboarding |",
+      "| Bulk Data Worker API | https://edge.beeline.com/worker | https://edge-eu.beeline.com/worker |",
+      "| Bulk Data Reporting API | not published | https://edge-eu.beeline.com/reporting |",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Client ID, Client Secret, and Client Site ID:",
+      "1. Open the form where you need to connect Beeline VMS.",
+      "2. Enter  Client ID and Client Secret in their respective fields.",
+      "3. Select Authorization Server Region and Audience from the tables above.",
+      "4. Enter  Client Site ID.",
+      "5. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Beeline VMS."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/beeline-vms/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Authorization Server Region, Audience, Client Site ID",
+    "whatItDoes": "Beeline is a vendor management system for hiring contractors and contingent workers."
+  }
+}

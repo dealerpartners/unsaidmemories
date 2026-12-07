@@ -1,0 +1,99 @@
+{
+  "api_base_url": "https://api.elevenlabs.io",
+  "category": "other",
+  "code": "elevenlabs",
+  "docs_url": "https://nango.dev/docs/integrations/all/elevenlabs",
+  "is_enabled": true,
+  "name": "Eleven Labs",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "AI & Media",
+    "apDescription": "AI Voice Generator & Text to Speech",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-elevenlabs",
+    "apPiece": "elevenlabs",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/elevenlabs",
+    "apVersion": "0.4.2",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Use according URL in Custom API Call pieces",
+        "label": "Region"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Text to Speech",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.elevenlabs.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your ElevenLabs account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "xi-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/user",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/elevenlabs.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Convert text to speech using Elevenlabs",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model, Voice*, Text*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Text to Speech"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Check [Elevenlabs API reference](https://elevenlabs.io/docs/api-reference/introduction) for the list of available endpoints.",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Text to Speech",
+    "nango": "elevenlabs",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Follow these instructions to get your API Key: 1. Visit your Elevenlabs dashboard. 2. Once there, click on your account in the bottom left corner. 3. Press Profile + API Key. 4. Create or copy your API Key. Enable the permissions for every area you plan to use: user, text to speech, speech to speech, voices, models, history, dubbing, Audio Native, pronunciation dictionaries, and Conversational AI (agents, tests, conversations, knowledge base, tools and secrets). An action whose area is not enabled on the key returns a permission error from ElevenLabs. Region: Use according URL in Custom API Call pieces API Key:"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/elevenlabs",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Region*, API Key*",
+    "whatItDoes": "ElevenLabs is the leading AI voice generator for lifelike text-to-speech and voice cloning."
+  }
+}

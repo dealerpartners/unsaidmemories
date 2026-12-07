@@ -1,0 +1,118 @@
+{
+  "api_base_url": "https://${connectionConfig.resource}.greenhouse.io",
+  "category": "other",
+  "code": "greenhouse-basic",
+  "docs_url": "https://nango.dev/docs/integrations/all/greenhouse-basic",
+  "is_enabled": true,
+  "name": "Greenhouse (Basic Auth)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Greenhouse",
+    "apiBaseUrl": "https://${connectionConfig.resource}.greenhouse.io",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "BASIC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.resource}.greenhouse.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your Greenhouse account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API key"
+        },
+        {
+          "description": "Password",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/candidates/",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "applications; candidates; jobs",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/greenhouse-basic.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches a list of all organization's applications from greenhouse",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "applications"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches a list of all organization's candidates from greenhouse",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "candidates"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches a list of all organization's jobs from greenhouse",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "jobs"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "greenhouse-basic",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/greenhouse-basic",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Greenhouse (Basic Auth), you need:",
+      "1. Greenhouse API Domain - This is the domain to the Greenhouse API product you would wish to connect to.",
+      "2. API Key -  Greenhouse API Key.",
+      "This guide will walk you through finding or generating these credentials within Greenhouse.",
+      "Prerequisites:",
+      "- You must have an account with Greenhouse.",
+      "Step 1: Finding  Greenhouse API Domain",
+      "-  API domain refers to the base domain for the specific Greenhouse API product you\u2019re using. For the Harvest API, this is harvest.",
+      "Step 2: Generating  Greenhouse API Key",
+      "1. Log into  Greenhouse account and click the Configure \u2699\ufe0f icon on  navigation bar, then click Dev Center.",
+      "2. Click API Credential Management.",
+      "3. Click Create New API Key.",
+      "4. Make the following selections:",
+      "- API type: Job board (This is the Greenhouse API product you\u2019re using)",
+      "- Description: Give  API Key a descriptive name",
+      "5. When finished, click Manage permissions, or click Create to generate the API Key and automatically assign it the appropriate permissions required by the integration.",
+      "6. After the key is created, click Copy. Paste the API Key in a secure location.",
+      "7. Click I have stored the API Key to finish generating  API Key",
+      "Step 3: Connect  Greenhouse Account",
+      "Once you have  Greenhouse API Domain and API Key:",
+      "1. Open the form where you need to authenticate with Greenhouse (Basic auth).",
+      "2. Enter  Greenhouse API Domain and API Key in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Greenhouse (Basic Auth)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/greenhouse-basic/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 3,
+    "userFields": "API key, Greenhouse API Domain",
+    "whatItDoes": "Greenhouse is applicant tracking software."
+  }
+}

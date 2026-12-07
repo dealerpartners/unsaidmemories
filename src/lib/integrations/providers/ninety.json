@@ -1,0 +1,201 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "ninety",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Ninety",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Operations",
+    "apDescription": "Run the EOS operating system in Ninety: to-dos, issues, rocks, milestones and the scorecard",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-ninety",
+    "apPiece": "ninety",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/ninety",
+    "apVersion": "0.1.2",
+    "appModules": "Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Generate a token in Ninety under **Settings > Developer Settings**. The public API is part of Ninety's Thrive plan, and the token carries its owner's permissions \u2014 every step only ever sees the teams and records that user can see.",
+        "label": "Personal Access Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create To-Do; Update To-Do; Create Issue; Update Issue; Create Rock; Update Rock; Create Milestone; Set Measurable Score",
+    "canRead": "Find To-Dos; Find Issues; Find Rocks; Find Measurables; List Teams",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New To-Do; New Issue; New Rock",
+    "icon": "https://cdn.activepieces.com/pieces/ninety.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Add a to-do to a Ninety team or to your personal list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Team, Owner, Due Date, Description, Repeat",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create To-Do"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change a to-do, or mark it complete or archived",
+        "direction": "Your app -> service (writes)",
+        "fields": "To-Do ID*, Title, Description, Due Date, Team, Owner, Completed, Archived, Repeat",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update To-Do"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search Ninety to-dos by team, owner, status, text or due date",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Scope, Owners, Completed, Archived, Search Text, Exact Title, Due On Or After, Due On Or Before, Sort By, Order, Page, Page Size",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find To-Dos"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Raise an issue on a Ninety team issues list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Team*, Term, Priority, Owner, Description",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change an issue, move it between terms, or solve it",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue ID*, Title, Team, Term, Priority, Completed, Description",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search Ninety issues by team, term or text",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Term, Search Text, Sort By, Order, Page, Page Size",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Issues"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set a quarterly rock for a Ninety team",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Team*, Due Date*, Status*, Level*, Quarter*, Description, Planning Horizon, Additional Teams, Follow This Rock",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Rock"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change a rock, move its status, or archive it",
+        "direction": "Your app -> service (writes)",
+        "fields": "Rock ID*, Title, Status, Level, Quarter, Due Date, Team, Owner, Description, Planning Horizon, Additional Teams, Unshare From Additional Teams, Archived",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Rock"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search Ninety rocks by team, owner, status or quarter horizon",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Owner, Status, Level, Planning Horizon, Archived, Search Text, Sort By, Order, Page, Page Size",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Rocks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a milestone step to an existing rock",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team*, Rock*, Title*, Due Date*, Description",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Milestone"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search the Ninety scorecard for measurables",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team, Owners, Cadence, Title Contains, Owner Name Contains, Search Text, Unowned Only, Sort By, Order, Page, Page Size",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Measurables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Record the number for one scorecard period",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team, Measurable*, Value*, Period Start Date*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Set Measurable Score"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the Ninety teams this connection can see",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Teams"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a to-do is created in Ninety",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New To-Do"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when an issue is raised in Ninety",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Issue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a rock is created in Ninety",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Rock"
+      }
+    ],
+    "listPulls": "To-Dos; Issues; Rocks; Measurables; Teams",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Generate a token in Ninety under **Settings > Developer Settings**. The public API is part of Ninety's Thrive plan, and the token carries its owner's permissions \u2014 every step only ever sees the teams and records that user can see."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "Personal Access Token",
+    "whatItDoes": "Ninety helps companies run the EOS business operating system (rocks, to-dos, issues)."
+  }
+}

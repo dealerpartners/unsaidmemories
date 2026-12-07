@@ -1,0 +1,66 @@
+{
+  "api_base_url": "https://${connectionConfig.fhirHost}",
+  "category": "other",
+  "code": "modmed-fhir",
+  "docs_url": "https://nango.dev/docs/api-integrations/modmed-fhir",
+  "is_enabled": true,
+  "name": "ModMed (FHIR)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.fhirHost}",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.fhirHost}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "",
+          "name": "assertion",
+          "required": true,
+          "secret": false,
+          "title": "assertion"
+        }
+      ],
+      "headers": {
+        "accept": "application/fhir+json"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://sso.ema.md/auth/realms/fhir/protocol/openid-connect/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://mm-fhir-endpoint-display.prod.fhir.ema-api.com/",
+    "loginType": "Two-step token exchange",
+    "nango": "modmed-fhir",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/modmed-fhir",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with the ModMed Certified FHIR API, you need:",
+      "1. FHIR Host \u2014 the host of the practice's Certified FHIR endpoint. Nango uses it as the base for all proxied API calls.",
+      "This guide will show you how to obtain  FHIR Host.",
+      "Prerequisites",
+      "- You've set up the integration's Client ID, Key ID, Private Key, and Scope in Nango \u2014 see the [setup guide](/api-integrations/modmed-fhir/how-to-register--own-modmed-fhir-app).",
+      "- A practice admin has added  developer app's Client ID to their practice.",
+      "Step 1: Finding  FHIR Host",
+      "Each ModMed practice has its own Certified FHIR endpoint. Look up the practice in ModMed's FHIR endpoint directory (https://mm-fhir-endpoint-display.prod.fhir.ema-api.com/). Endpoints follow the format https://..prod.fhir.ema-api.com/fhir/r4/.",
+      "Enter only the host \u2014 without https:// or the /fhir/r4/ path, e.g. acme.mmi.prod.fhir.ema-api.com.",
+      "Step 2: Enter  FHIR Host in the Connect UI",
+      "Once you have it:",
+      "1. Open the form where you need to authenticate with ModMed (FHIR).",
+      "2. Enter  FHIR Host in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to ModMed (FHIR)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/modmed-fhir/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "FHIR Host",
+    "whatItDoes": "ModMed health records (FHIR patient data access)."
+  }
+}

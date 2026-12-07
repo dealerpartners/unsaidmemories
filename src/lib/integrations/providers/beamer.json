@@ -1,0 +1,130 @@
+{
+  "api_base_url": "https://api.getbeamer.com",
+  "category": "ads",
+  "code": "beamer",
+  "docs_url": "https://nango.dev/docs/api-integrations/beamer",
+  "is_enabled": true,
+  "name": "Beamer",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Engage users with targeted announcements",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-beamer",
+    "apPiece": "beamer",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/beamer",
+    "apVersion": "0.2.2",
+    "appModules": "Marketing & Social",
+    "authFields": [
+      {
+        "help": "API key acquired from your Beamer settings",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Beamer Post ; Create New Feature Request ; Create a new comment; Create a new vote",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.getbeamer.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Beamer API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "beamer-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v0/ping",
+        "headers": {},
+        "method": "POST"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Beamer Post",
+    "icon": "https://cdn.activepieces.com/pieces/beamer.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a new post in Beamer",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Description*, Category*, Show In Widget , Show In Standalone  , Enable Feedback, Enable Reactions, Enable Social share, Enable Auto open, Enable Push Notifications, User Email*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Beamer Post"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create New Feature Request",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Description*, Visibility*, Category*, Status*, User Email*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create New Feature Request"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Create a new comment for a Feature request",
+        "direction": "Your app -> service (writes)",
+        "fields": "ID*, User ID, Text*, User Email",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create a new comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new vote on a feature request",
+        "direction": "Your app -> service (writes)",
+        "fields": "Feature ID*, User Firstname, User Email",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create a new vote"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when new post is found in your beamer account",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Beamer Post"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/beamer/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "beamer",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API key acquired from your Beamer settings"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/beamer",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Beamer shows in-app announcement feeds and changelogs to a product's users."
+  }
+}

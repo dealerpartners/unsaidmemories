@@ -1,0 +1,80 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.hex.tech/api",
+  "category": "other",
+  "code": "hex",
+  "docs_url": "https://nango.dev/docs/api-integrations/hex",
+  "is_enabled": true,
+  "name": "Hex",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.hex.tech/api",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.hex.tech/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Hex API Token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/hex.png",
+    "iconSource": "mixed",
+    "keySource": "https://app.hex.tech",
+    "loginType": "API key",
+    "nango": "hex",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/hex",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Hex, you will need:",
+      "1. Subdomain \u2013  Hex subdomain.",
+      "2. API Token \u2013 A personal access token or workspace token that grants Nango permission to interact with the Hex API on  behalf.",
+      "This guide explains how to obtain both from Hex.",
+      "Prerequisites",
+      "- An active Hex account with Editor or higher role (for personal access tokens), or Admin role (for workspace tokens).",
+      "Instructions",
+      "Step 1: Creating  API token",
+      "1. Log in to  Hex (https://app.hex.tech) account.",
+      "2. Click the settings button.",
+      "3. Click the API Keys button.",
+      "4. Choose the token type, click New Token, and fill in the form.",
+      "- Personal access tokens (prefix hxtp_) inherit  own permissions and require an expiration date.",
+      "- Workspace tokens (prefix hxtw_) are managed by admins, can be set to never expire, and support different permission scopes.",
+      "5. Copy the token immediately \u2014 it is shown once upon creation and cannot be retrieved later.",
+      "Step 2: Finding  subdomain",
+      "subdomain is the part before .hex.tech in the URL you use to access Hex:",
+      "- Standard accounts \u2192 app ( Hex URL is https://app.hex.tech)",
+      "- EU multi-tenant \u2192 eu ( Hex URL is https://eu.hex.tech)",
+      "- Single-tenant or HIPAA \u2192  custom subdomain, e.g. atreides ( Hex URL is https://atreides.hex.tech)",
+      "If you are unsure, check the URL in  browser when logged into Hex.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Hex.",
+      "2. Enter  Subdomain in the Subdomain field.",
+      "3. Enter  API Token in the API Token field.",
+      "4. Submit the form to complete authentication.",
+      "You are now connected to Hex."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/hex/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Token, Subdomain",
+    "whatItDoes": "Hex is a collaborative data analytics and notebook platform."
+  }
+}

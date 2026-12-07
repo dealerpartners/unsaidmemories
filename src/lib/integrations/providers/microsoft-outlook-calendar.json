@@ -1,0 +1,87 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-outlook-calendar",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Outlook Calendar",
+  "notes": {
+    "actionsCount": "4",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Calendar software by Microsoft",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-outlook-calendar",
+    "apPiece": "microsoft-outlook-calendar",
+    "apScopes": "User.Read Calendars.ReadWrite offline_access openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-outlook-calendar",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.4.1",
+    "appModules": "Calendar",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create a new event in a calendar",
+    "canDelete": "Delete an event in a calendar",
+    "canRead": "List events in a calendar",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-outlook-calendar.png",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a new event in a calendar",
+        "direction": "Your app -> service (writes)",
+        "fields": "Calendar*, Title of the event*, Start date time of the event*, End date time of the event, Timezone*, Location",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create a new event in a calendar"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete an event in a calendar",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Calendar*, Event ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete an event in a calendar"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List events in a calendar",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Calendar*, Filter",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "List events in a calendar"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "events in a calendar",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "outlook",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/outlook/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/outlook/how-to-register-your-own-outlook-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "Outlook Calendar is Microsoft's calendar for scheduling events and meetings."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.service}.${connectionConfig.region}.amazonaws.com",
+  "category": "other",
+  "code": "aws-multi-service",
+  "docs_url": "https://nango.dev/docs/api-integrations/aws-multi-service",
+  "is_enabled": true,
+  "name": "AWS Multi-Service",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.service}.${connectionConfig.region}.amazonaws.com",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "BASIC",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.service}.${connectionConfig.region}.amazonaws.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Access Key ID.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "AWS Access Key ID"
+        },
+        {
+          "description": "Your Secret Access Key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "AWS Secret Access Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${awsSigV4(${credentials.username}, ${credentials.password}, ${connectionConfig.region}, ${connectionConfig.service}, ${connectionConfig.service}.${connectionConfig.region}.amazonaws.com)}",
+        "x-amz-date": "${now:YYYYMMDDTHHmmss[Z]}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "loginType": "Username and password / API token",
+    "nango": "aws-multi-service",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/aws-multi-service",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with AWS Multi-Service, you will need:",
+      "1. Access Key ID - A unique identifier that specifies the IAM user or role making the request.",
+      "2. Secret Access Key - A confidential key used to sign API requests made to AWS services.",
+      "This guide will walk you through finding these credentials within AWS.",
+      "Developer settings \u2014 the AWS Service (e.g. s3, athena, inspector2) and Region (e.g. us-east-1) are configured by the developer when setting up the integration in Nango, not by the end user. Each integration targets a single service and region. End users only need to provide their Access Key ID and Secret Access Key.",
+      "Prerequisites:",
+      "- You must have a registered account with AWS.",
+      "- The IAM user must have permissions for the AWS service targeted by this integration.",
+      "Instructions:",
+      "Step 1: Finding  access keys",
+      "1. Log in to  AWS IAM console.",
+      "2. In the navigation bar on the upper right, select  user name, and then select Security credentials.",
+      "3. In the Access keys section, click Create access key. If you already have two access keys, this button is deactivated and you must delete an access key before you can create a new one.",
+      "4. On the Access key best practices & alternatives page, choose  use case to learn about additional options which can help you avoid creating a long-term access key. If you determine that  use case still requires an access key, click Other and then click Next.",
+      "5. Once you are done, a pair of both Access and Secret Access keys will be generated.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  keys:",
+      "1. Open the form where you need to authenticate with AWS.",
+      "2. Enter the Access Key ID and Secret Access Key in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to AWS Multi-Service."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/aws-multi-service/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "AWS Access Key ID, AWS Secret Access Key, AWS Service, Region",
+    "whatItDoes": "AWS Multi-Service gives access to many Amazon Web Services APIs with one login."
+  }
+}

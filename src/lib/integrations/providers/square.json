@@ -1,0 +1,352 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "square",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Square",
+  "notes": {
+    "actionsCount": "28",
+    "apAuthorizeUrl": "https://connect.squareup.com/oauth2/authorize",
+    "apCategory": "Finance",
+    "apDescription": "Payment solutions for every business",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-square",
+    "apPiece": "square",
+    "apScopes": "MERCHANT_PROFILE_READ CUSTOMERS_READ CUSTOMERS_WRITE ITEMS_READ ITEMS_WRITE ORDERS_READ ORDERS_WRITE PAYMENTS_READ PAYMENTS_WRITE INVENTORY_READ INVENTORY_WRITE EMPLOYEES_READ",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/square",
+    "apTokenUrl": "https://connect.squareup.com/oauth2/token",
+    "apVersion": "1.0.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders; Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "Production.Application ID, Production.Application Secret",
+    "canCreate": "Create Customer; Update Customer; Create Catalog Item; Update Item Price; Adjust Inventory; Set Inventory Count; Create Order; Record Cash or External Payment; Create Payment Link",
+    "canDelete": "Delete Customer; Delete Catalog Item; Complete or Cancel Order; Refund Payment",
+    "canRead": "Get Business Profile; List Locations; List Team Members; Find Customers; Get Customer; Search Catalog Items; Get Catalog Item; Get Inventory Count; Get Order; Search Orders; Get Payment; List Payments; Get Refund; List Refunds",
+    "capability": "Finance",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Order; Order Updated; New Customer; Customer Updated; New Payment",
+    "howToGetClient": "Sign in to the Developer Console and create an application: 1. Sign in to the Square Developer Console and navigate to the apps section. 2. Click the + button to create a new application. 3. Enter a name for your application, then submit. 4. Select the products you wish to integrate with and the audience for the application. 5. Click Complete to finish registering your application. Switch to Production and get your credentials: 1. At the top of the page, ensure the Production toggle is on (not Sandbox) so you retrieve production client credentials. 2. In the Production.Redirect URL section, update your Redirect URL: your redirect URI. 3. Copy your Production.Application ID (Client ID) and Production.Application Secret (Client Secret). You will need these when configuring your integration in Nango. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/square.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets the connected Square business: name, country, currency and main location.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Business Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the business locations (stores) of the Square account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Locations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Lists staff members of the Square account. Needs a connection created or reconnected with piece version 1.0.0 or later.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location ID, Status, Limit, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Team Members"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Adds a customer profile to the Square Customer Directory.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name, Last Name, Company, Nickname, Email, Phone, Birthday, Note, Reference ID, Address Line 1, Address Line 2, City, State / Region, Postal Code, Country, Idempotency Key",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Searches customers by email, phone, reference ID or creation date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email, Phone, Reference ID, Match, Created After, Created Before, Limit, Cursor",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets a customer profile.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Changes fields on a customer profile. Empty fields keep their current value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, First Name, Last Name, Company, Nickname, Email, Phone, Birthday, Note, Reference ID, Address Line 1, Address Line 2, City, State / Region, Postal Code, Country, Fields to Clear",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently deletes a customer profile.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Customer*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Finds products and services in the Square catalog by name, category or location.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Text, Category ID, Location ID, Limit, Cursor",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Search Catalog Items"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Gets a catalog item with its variations and prices.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Item or Variation ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Catalog Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Adds a product or service with one price to the Square catalog.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Category, Variation Name, Price, Currency, SKU, Idempotency Key",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Catalog Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Changes the price, SKU or name of an item variation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Item*, Variation*, New Price, Currency, New SKU, New Variation Name",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Update Item Price"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Permanently deletes a catalog item (with all its variations) or a single variation.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Item or Variation ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete Catalog Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Gets the stock count of an item variation. Needs a connection created or reconnected with piece version 1.0.0 or later.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Item*, Variation*, Location",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Inventory Count"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Adds or removes stock for an item variation. Needs a connection created or reconnected with piece version 1.0.0 or later.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Item*, Variation*, Location*, Reason*, Quantity*, Idempotency Key",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Adjust Inventory"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sets the in-stock count of an item variation after a stock take. Needs a connection created or reconnected with piece version 1.0.0 or later.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Item*, Variation*, Location*, Quantity In Stock*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Set Inventory Count"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Creates an open order (no payment is taken).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Location, Customer, Line Items*, Reference ID, Idempotency Key",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Gets an order with its line items and totals.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Finds orders by location, state, customer and creation date, newest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location, States, Customer, Created After, Created Before, Limit, Cursor",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Search Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Marks an open order as completed or canceled.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Order ID*, New State*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Complete or Cancel Order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Gets a payment with its amount, status and card summary.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Payment ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Lists payments in a time range, newest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location ID, Created After, Created Before, Limit, Cursor",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Payments"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Records money you received outside Square (cash, check, bank transfer, another app). Never charges a card. Needs a connection created or reconnected with piece version 1.0.0 or later.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Payment Type*, Amount*, Currency, External Type, External Source, Location ID, Order ID, Customer ID, Reference ID, Note, Idempotency Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Record Cash or External Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Refunds all or part of a payment. Card refunds send real money back to the buyer and cannot be undone. Needs a connection created or reconnected with piece version 1.0.0 or later.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Payment ID*, Amount to Refund*, Reason, Idempotency Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Refund Payment"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Gets a refund and its status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Refund ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Refund"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Lists refunds in a time range, newest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location ID, Status, Created After, Created Before, Limit, Cursor",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Refunds"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Creates a Square checkout link for a fixed amount that you can send to a buyer. Needs a connection created or reconnected with piece version 1.0.0 or later.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Location, Item Name*, Amount*, Currency, Description, Payment Note, Redirect URL, Idempotency Key",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Create Payment Link"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggered when a new order is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggered when an order is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Order Updated"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when a customer is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggered when a customer is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Customer Updated"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggered when a new payment is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Payment"
+      }
+    ],
+    "listPulls": "Locations; Team Members; Customers; Catalog Items; Orders; Payments; Refunds",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Business Profile; Customer; Catalog Item; Inventory Count; Order; Payment; Refund",
+    "nango": "squareup",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/squareup/callback",
+    "registerPortal": "https://developer.squareup.com/apps",
+    "setupInstructions": [
+      "Sign in with the Square seller account you want to automate (production accounts only). Connections created before piece version 1.0.0 do not have the payment, inventory and team permissions: reconnect Square to use those actions."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/squareup/how-to-register-your-own-squareup-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "5",
+    "whatItDoes": "Square provides point-of-sale systems and payment processing for in-person and online businesses."
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "api_base_url": "https://api.dynatrace.com",
+  "category": "other",
+  "code": "dynatrace-oauth",
+  "docs_url": "https://nango.dev/docs/api-integrations/dynatrace-oauth",
+  "is_enabled": true,
+  "name": "Dynatrace (OAuth)",
+  "notes": {
+    "actionsCount": 42,
+    "apiBaseUrl": "https://api.dynatrace.com",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "Contact / company / deal; Record native to this service; Teammate / role",
+    "canDelete": "Contact / company / deal; Record native to this service; Teammate / role",
+    "canRead": "Contact / company / deal; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.dynatrace.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Dynatrace OAuth client ID.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Dynatrace OAuth client secret.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://sso.dynatrace.com/sso/oauth2/token",
+      "verify": null
+    },
+    "eventsPolled": "account-policies; environments; groups; platform-tokens; service-users; users",
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "/logos/dynatrace-oauth.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a user to one or more groups, leaving their existing group memberships untouched.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-user-to-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add one or more direct permissions to a group, without affecting existing ones.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-group-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Grant a policy's access to one or more groups.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "bind-policy-to-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create one or more new user groups",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new platform token scoped to a specific environment, for use against Dynatrace's environment-level Platform APIs.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-platform-token"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new custom access policy at the account level.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new service user (API-only identity, no login/human access).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-service-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Invite/create a new user in this account by email",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a user group.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Revoke/delete a platform token.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-platform-token"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a custom account-level policy.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a service user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-service-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a user from this account.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the directly-assigned permissions on a group",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-group-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List just the policy uuids bound to one specific group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-group-policy-bindings"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List which groups a specific policy is bound to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-policy-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single policy's full definition (statementQuery) by uuid, at either account or global level.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a single service user by uid.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-service-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a single user's full details including their group memberships.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Query the account-level audit log (IAM changes: user/group/policy/permission create-update-delete events).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-account-audit-logs"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get the account's assigned resource limits (users, groups, permissions, platform tokens) and current usage against each.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-account-limits"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List custom access policies defined directly at this account level (excludes Dynatrace built-in/global policies).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-account-policies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List Dynatrace Managed clusters associated with this account (empty for SaaS-only accounts).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-clusters"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the monitoring environments (tenants) that belong to this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-environments"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List Dynatrace's built-in, platform-wide policies (e.g. 'Admin User', 'AppEngine - Admin') available to bind at any account or environment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-global-policies"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the users belonging to a specific group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-members"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user groups in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List platform (OAuth-adjacent) tokens issued in this account, used to authenticate against environment-level Dynatrace Platform APIs.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-platform-tokens"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List every policy-to-group binding at this account level in one call.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-policy-bindings"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List service (non-human, API-only) users in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-service-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users in this Dynatrace account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove one specific direct permission from a group.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-group-permission"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove a user from one or more specific groups without affecting other memberships.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-user-from-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Replace a group's entire direct-permission list in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "set-group-permissions"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Replace a group's entire set of bound policies in one call.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "set-group-policies"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Replace a user's entire group membership list in one call (removes them from any group not included).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "set-user-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove one group's binding to a specific policy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "unbind-policy-from-group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a group's name/description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change a platform token's expiration date.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-platform-token-expiration"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Activate or deactivate a platform token without deleting it.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-platform-token-status"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an existing account-level policy's name/description/statementQuery",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a service user's name/description.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-service-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync custom access policies defined at this account level (excludes Dynatrace built-in/global policies).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "account-policies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync the monitoring environments (tenants) belonging to this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "environments"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync user groups in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync platform token metadata (never the plaintext secret, which is only ever returned once at creation) issued in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "platform-tokens"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync service (API-only) users in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "service-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users in this Dynatrace account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "keySource": "https://myaccount.dynatrace.com",
+    "loginType": "Client credentials",
+    "nango": "dynatrace-oauth",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/dynatrace-oauth",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Dynatrace using OAuth, you need:",
+      "1. Account UUID -  Dynatrace account identifier.",
+      "2. Client ID -  Dynatrace OAuth client ID.",
+      "3. Client Secret -  Dynatrace OAuth client secret.",
+      "This guide walks you through creating an OAuth client in Dynatrace and connecting  account.",
+      "Prerequisites",
+      "- Access to Dynatrace Account Management (https://myaccount.dynatrace.com)",
+      "- Permission to manage OAuth clients (requires Identity & access management admin rights)",
+      "Instructions",
+      "Step 1: Find  account UUID",
+      "1. Go to Dynatrace Account Management (https://myaccount.dynatrace.com).",
+      "2. If you have more than one account, select the account you want to connect.",
+      "3.  account UUID is visible in the URL: https://myaccount.dynatrace.com/account/home?account-uuid={accountUuid}",
+      "Step 2: Create an OAuth client",
+      "1. In Account Management, go to Identity & access management > OAuth clients.",
+      "2. Select Create client.",
+      "3. Fill in the form:",
+      "- Owner email: the email of the user who owns the client.",
+      "- Description: describe what service will use this client and why.",
+      "- Permissions: select the scopes this client needs. Tokens generated by the client can only use the scopes granted here. Common scopes include:",
+      "- account-uac-read / account-uac-write \u2014 user and group management",
+      "- app-engine:apps:run \u2014 run apps on AppEngine",
+      "- storage:buckets:read / storage:logs:read \u2014 read logs and storage",
+      "4. Select Create client.",
+      "5. Copy the Client ID and Client Secret from the generated credentials dialog.",
+      "The client secret is shown only once. Copy it immediately and store it in  organization's secure vault \u2014 it cannot be retrieved after you close the dialog. If lost, you must create a new client.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Dynatrace.",
+      "2. Enter  Account UUID, Client ID and Client Secret in their respective fields.",
+      "3. Submit the form to authenticate.",
+      "You are now connected to Dynatrace."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/dynatrace-oauth/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 6,
+    "userFields": "Client ID, Client Secret, Account UUID",
+    "whatItDoes": "Dynatrace monitors application performance and infrastructure."
+  }
+}

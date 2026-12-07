@@ -1,0 +1,65 @@
+{
+  "api_base_url": "https://${connectionConfig.interconnectUrl}/api",
+  "category": "other",
+  "code": "epic",
+  "docs_url": "https://nango.dev/docs/api-integrations/epic",
+  "is_enabled": true,
+  "name": "Epic (FHIR)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.interconnectUrl}/api",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "TWO_STEP",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.interconnectUrl}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "",
+          "name": "assertion",
+          "required": true,
+          "secret": false,
+          "title": "assertion"
+        }
+      ],
+      "headers": {
+        "accept": "application/fhir+json"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.interconnectUrl}/oauth2/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/epic.svg",
+    "iconSource": "mixed",
+    "loginType": "Two-step token exchange",
+    "nango": "epic",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/epic",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Epic, you need:",
+      "1. Interconnect Server URL \u2014 Epic builds both the OAuth2 token endpoint (/oauth2/token) and the FHIR API base (/api) off this value, so Nango derives both automatically.",
+      "This guide will walk you through finding  Interconnect Server URL. Client ID, Key ID, Private Key, and Scope are registered once on the integration itself, not per connection \u2014 see [How to register  own Epic app](/api-integrations/epic/how-to-register--own-epic-app) if you haven't done that yet.",
+      "Prerequisites",
+      "- The health system has activated/installed  app from Epic's App Market, and their Epic administrator has mapped  Client ID to a local account.",
+      "Step 1: Finding  Interconnect Server URL",
+      "Epic (or the health system's IT/Epic team) provides this when the health system activates  app from the App Market \u2014 it's specific to that health system's Epic environment, e.g. fhir.epic.com/interconnect-fhir-oauth.",
+      "Step 2: Enter  Interconnect Server URL in the Connect UI",
+      "Once you have it:",
+      "1. Open the form where you need to authenticate with Epic.",
+      "2. Enter  Interconnect Server URL in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Epic."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/epic/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Interconnect Server URL",
+    "whatItDoes": "Epic is electronic health records software; FHIR gives patient data access."
+  }
+}

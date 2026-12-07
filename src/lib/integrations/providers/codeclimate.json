@@ -1,0 +1,85 @@
+{
+  "api_base_url": "https://${connectionConfig.domain}",
+  "category": "other",
+  "code": "codeclimate",
+  "docs_url": "https://nango.dev/docs/integrations/all/codeclimate",
+  "is_enabled": true,
+  "name": "Code Climate",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.domain}",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.domain}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Code Climate account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "accept": "application/vnd.api+json",
+        "authorization": "Token token=${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/user",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/codeclimate",
+    "keySource": "https://codeclimate.com/",
+    "loginType": "API key",
+    "nango": "codeclimate",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/codeclimate",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with CodeClimate, you will need:",
+      "1. API Key - A key that grants Nango permission to interact with CodeClimate's API resources and services.",
+      "2. Domain URL - The API endpoint for  CodeClimate instance.",
+      "This guide will walk you through generating the API Key and obtaining the Domain URL.",
+      "Prerequisites:",
+      "- You should have a registered account with CodeClimate. Create one on CodeClimate's website (https://codeclimate.com/).",
+      "- Permission to generate an API Key.",
+      "Step 1: Obtaining the Domain URL",
+      "- If you are using the cloud version,  domain URL is:",
+      "api.codeclimate.com",
+      "- If you are using the on-premise version,  domain URL follows this format:",
+      "{host-name}/api",
+      "Step 2: Creating an API Key",
+      "1. From  Code Climate dashboard, hover over  profile icon in the top right corner. Click on User Settings.",
+      "4. In the right sidebar menu, select API Access.",
+      "5. Click on Generate new token in the top right corner.",
+      "6. Enter a relevant description for the token and then click Generate token to create the API Key.",
+      "8. The generated token will be displayed on the screen. Copy and store it securely, as it will not be visible again after you leave the page.",
+      "Note: Ensure you store this key securely, as it will not be visible again after leaving the API Key page.",
+      "Step 3: Connect  CodeClimate Account",
+      "To authenticate using  API credentials, navigate to the CodeClimate authentication form in Nango.",
+      "Enter  credentials as follows:",
+      "- API Key: Paste  API Key from CodeClimate.",
+      "- Domain URL: Enter the appropriate domain URL (api.codeclimate.com for cloud users or {host-name}/api for on-premise users).",
+      "Click Connect to complete the authentication.",
+      "Note: Ensure that you enter the credentials exactly as generated to avoid authentication errors."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/codeclimate/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Domain",
+    "whatItDoes": "Code Climate measures code quality and engineering team metrics."
+  }
+}

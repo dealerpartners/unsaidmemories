@@ -1,0 +1,156 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "lightfunnels",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Lightfunnels",
+  "notes": {
+    "actionsCount": "10",
+    "apAuthorizeUrl": "https://app.lightfunnels.com/admin/oauth",
+    "apCategory": "Commerce & Web",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-lightfunnels",
+    "apPiece": "lightfunnels",
+    "apScopes": "products,orders,customers,funnels",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/lightfunnels",
+    "apTokenUrl": "https://services.lightfunnels.com/oauth/access",
+    "apVersion": "0.1.7",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs; Operations & Orders",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Product; Create Customer",
+    "canDelete": "Cancel Order",
+    "canRead": "List Products; Get Product; Get Order; List Orders; Get Customer; List Customers; Get Funnel",
+    "capability": "Commerce & Web",
+    "customApiCall": "No",
+    "eventsInstant": "New Order; New Lead",
+    "howToGetClient": "Create an app in the Lightfunnels partner/developer dashboard; app settings show Client ID and Secret.",
+    "icon": "https://cdn.activepieces.com/pieces/lightfunnels.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a list of all products",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, After Cursor, Query",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Products"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a specific product by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a new product",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Price*, Description, Compare at Price, SKU, Options*, Variants*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve a specific order by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Order ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Retrieve a list of orders",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, After Cursor, Query",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Orders"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Cancel an order",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Order ID*, Reason*, Notify Customer, Refund",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Cancel Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new customer",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email*, Phone*, Accepts Marketing*, Tags*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a specific customer by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a list of customers",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, After Cursor, Query",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Customers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a specific funnel by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Funnel ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Funnel"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a new order is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Order"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead subscribes",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead"
+      }
+    ],
+    "listPulls": "Products; Orders; Customers",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Product; Order; Customer; Funnel",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://developer.lightfunnels.com/authentication",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "whatItDoes": "Lightfunnels is a funnel builder for e-commerce stores."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "api_base_url": "https://getcody.ai/api",
+  "category": "other",
+  "code": "cody",
+  "docs_url": "https://nango.dev/docs/api-integrations/cody",
+  "is_enabled": true,
+  "name": "Cody",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "AI & Media",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-cody",
+    "apPiece": "cody",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cody",
+    "apVersion": "0.3.2",
+    "appModules": "Any screen (works on input you give it); Files / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Visit your Cody AI API Keys page to retrieve the API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Document From Text; Upload File to Knowledge Base; Send Message; Create Conversation",
+    "canRead": "Find Bot; Find Conversation",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://getcody.ai/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Cody API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/bots",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/cody.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Upload text content to create a new document within the Cody knowledge base.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder*, Document Name*, Content*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Document From Text"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Add a file directly into a specific folder in the knowledge base.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Knowledge Base"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send your message and receive the AI-generated response.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Creates a new conversation with a bot.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bot*, Conversation Name*, Document IDs (Focus Mode)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a bot based on its name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bot Name*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Find Bot"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Finds a conversation based on its name and/or the bot it belongs to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bot, Conversation Name",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Conversation"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/cody/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Bot; Conversation",
+    "nango": "cody",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Visit your Cody AI API Keys page to retrieve the API key."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/cody",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Cody is an AI assistant trained on a business's knowledge base."
+  }
+}

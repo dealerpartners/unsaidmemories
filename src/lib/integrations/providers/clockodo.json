@@ -1,0 +1,377 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "clockodo",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Clockodo",
+  "notes": {
+    "actionsCount": "33",
+    "apCategory": "Operations",
+    "apDescription": "Time tracking made easy",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-clockodo",
+    "apPiece": "clockodo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/clockodo",
+    "apVersion": "0.2.10",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Tasks (pinned); Workspace > Staff; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "The email of your clockodo user",
+        "label": "E-Mail"
+      },
+      {
+        "help": "Your api token (can be found in profile settings)",
+        "label": "API-Token"
+      },
+      {
+        "help": "Your company name or app name",
+        "label": "Company Name"
+      },
+      {
+        "help": "A contact email for your company or app",
+        "label": "Company E-Mail"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Entry; Update Entry; Create Customer; Update Customer; Create Project; Update Project; Create Service; Update Service; Create User; Update User; Create Absence; Update Absence",
+    "canDelete": "Delete Entry; Delete Customer; Delete Project; Delete Service; Delete User; Delete Absence",
+    "canRead": "Get Entry; Get Entries; Get Customer; Get Customers; Get Project; Get Projects; Get Service; Get Services; Get Team; Get Teams; Get User; Get Users; Get Absence; Get Absences",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Entry; New Absence Enquiry",
+    "icon": "https://cdn.activepieces.com/pieces/clockodo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates an entry in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Project, Service*, Start Time*, End Time*, Description, Hourly Rate, User",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single entry from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entry ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches entries from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date*, End Date*, Customer ID Filter, Customer ID Filter, Project ID Filter, Service ID Filter, Billable, Billed, Enhanced List, Page",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Entries"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an entry in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Entry ID*, Customer, Project, Service, Start Time, End Time, Description, User",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an entry in clockodo",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Entry ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete Entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a customer in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Number, Active, Billable, Note, Color",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves a single customer from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates a customer in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Name, Number, Active, Billable, Note, Color",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches customers from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Active Filter, Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deletes a customer in clockodo",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Customer*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Customer"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a project in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Customer*, Number, Active, Billable, Budget, Budget in hours?, Soft Budget, Note",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieves a single project from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fetches projects from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID Filter, Active Filter, Page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates a project in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Customer, Name, Number, Active, Billable, Budget, Budget in hours?, Soft Budget, Note, Completed, Billed Amount, Billing Complete",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes a project in clockodo",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a service in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Number, Active, Note",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Service"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single service from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Service*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Service"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates a service in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Service*, Name, Number, Active, Note",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Service"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches services from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Services"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes a service in clockodo",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Service*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete Service"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves a single team from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches teams from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieves a single user from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches users from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a user in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, E-Mail*, Role*, Number, Team, Language, Wage Type, Can see absences, Can manage absences, Can add customers",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Updates a user in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "User*, Name, E-Mail, Role, Number, Active, Team, Language, Wage Type, Can see absences, Can manage absences, Can add customers",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Update User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a user in clockodo",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a absence in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Start Date*, End Date*, Type*, User, Half Days, Approved, Note, Sick Note",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Absence"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single absence from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Absence ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Absence"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an absence in clockodo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Absence ID*, Start Date, End Date, Type, Status, Half Days, Note, Sick Note",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Absence"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetches absences from clockodo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Year*, User",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Absences"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an absence in clockodo",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Absence ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete Absence"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new time entry is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Entry"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new absence enquiry is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Absence Enquiry"
+      }
+    ],
+    "listPulls": "Entries; Customers; Projects; Services; Teams; Users",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Entry; Customer; Project; Service; Team; User; Absence; Absences",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "E-Mail: The email of your clockodo user API-Token: Your api token (can be found in profile settings) Company Name: Your company name or app name Company E-Mail: A contact email for your company or app"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "E-Mail*, API-Token*, Company Name*, Company E-Mail*",
+    "whatItDoes": "Clockodo is German time-tracking software for logging work hours."
+  }
+}

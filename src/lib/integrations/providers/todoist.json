@@ -1,0 +1,116 @@
+{
+  "api_base_url": "https://api.todoist.com",
+  "category": "other",
+  "code": "todoist",
+  "docs_url": "https://nango.dev/docs/integrations/all/todoist",
+  "is_enabled": true,
+  "name": "Todoist",
+  "notes": {
+    "actionsCount": "5",
+    "apAuthorizeUrl": "https://todoist.com/oauth/authorize",
+    "apCategory": "Operations",
+    "apDescription": "To-do list and task manager",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-todoist",
+    "apPiece": "todoist",
+    "apScopes": "data:read_write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/todoist",
+    "apTokenUrl": "https://todoist.com/oauth/access_token",
+    "apVersion": "0.6.4",
+    "appModules": "Tasks (pinned)",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Task; Update Task; Mark Task as Completed",
+    "canRead": "Find Task",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://todoist.com/oauth/authorize",
+      "baseUrl": "https://api.todoist.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://todoist.com/oauth/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "Task Completed",
+    "howToGetClient": "Todoist App Management Console > Create a new app; set OAuth redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/todoist.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Add a task to a Todoist project or your Inbox.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project, Section, Title*, Description, Labels, Priority, Due Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Change the title, details, labels, priority or due date of a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Markdown, Title, Description, Labels, Priority, Due Date",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find an open task by its exact title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Title*, Project",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Complete a task. A recurring task moves to its next date.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Mark Task as Completed"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a task is marked complete.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Completed"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Task",
+    "nango": "todoist",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/todoist/callback",
+    "registerPortal": "https://developer.todoist.com/appconsole.html",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/todoist",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "Todoist is a popular to-do list and task manager."
+  }
+}

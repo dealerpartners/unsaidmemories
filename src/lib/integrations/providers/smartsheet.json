@@ -1,0 +1,173 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "smartsheet",
+  "docs_url": "https://nango.dev/docs/api-integrations/smartsheet",
+  "is_enabled": true,
+  "name": "Smartsheet",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Operations",
+    "apDescription": "Dynamic work execution platform for teams to plan, capture, manage, automate, and report on work at scale.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-smartsheet",
+    "apPiece": "smartsheet",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/smartsheet",
+    "apVersion": "0.1.11",
+    "appModules": "Files / My library; Marketing & Social; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": null,
+        "label": "Access Token"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Row to Sheet; Update Row; Attach File to Row",
+    "canRead": "Find Row; List Row Attachments; Find Sheet(s)",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.app_host}/b/authorize || https://app.smartsheet.com/b/authorize",
+      "baseUrl": "https://api.${connectionConfig.domain}",
+      "connectionFields": [
+        {
+          "description": "The app host used for authorization.",
+          "name": "app_host",
+          "required": true,
+          "secret": false,
+          "title": "App Host"
+        },
+        {
+          "description": "The domain where your account is hosted.",
+          "name": "domain",
+          "required": true,
+          "secret": false,
+          "title": "Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.${connectionConfig.domain}/2.0/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Row Added; Row Updated; New Attachment Added; New Comment Added",
+    "howToGetClient": "Create an account and register for developer tools: Create a new app: 1. Log in to your Smartsheet account, click your account icon, then select Developer Tools. 2. Click Create New App and complete all required fields. For App Redirect URL, enter your redirect URI. 3. Click Save. Copy the App client id and App secret \u2014 you'll need them when configuring your integration in Nango. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/smartsheet.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Adds new row to a sheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sheet*, Cells*, Add Row to Top or Bottom*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Row to Sheet"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing row.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sheet*, Row*, Cells*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Row"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds a file attachment to a row.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sheet*, Row*, Attachment Type*, File, URL, Attachment Name, Attachment Sub Type, MIME Type",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Attach File to Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds rows in a specific sheet or across all accessible sheets using text queries with advanced filtering options.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Scope*, Sheet, Search Query*, Search Scopes, Include Favorite Flags, Modified Since, Max Results, Filter by Object Types",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Row"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get all attachments for a specific row in a Smartsheet, including row and discussion-level attachments with comprehensive pagination and filtering options",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sheet*, Row*, Include All Results, Page Number, Page Size, Filter by Attachment Type, Filter by Parent Type, Minimum File Size (KB), Maximum File Size (KB)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Row Attachments"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fetches existings sheets matching provided filter criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sheet Name Filter, Exact Name Match, Include All Results, Page Number, Page Size, Access API Level, Filter by Access Level, Modified Since, Include Sheet Version, Include Source Information, Numeric Dates, Created Date Range, Sort Results By",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Sheet(s)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Row Added"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing row is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Row Updated"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a new attachment is added to a row or sheet.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Attachment Added"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new comment is added to a discussion on a sheet.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment Added"
+      }
+    ],
+    "listPulls": "Row; Row Attachments; Sheet(s)",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "nango": "smartsheet",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/smartsheet/callback",
+    "registerPortal": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+    "setupInstructions": [
+      "To obtain your Smartsheet access token: 1. Sign in to your Smartsheet account. 2. Click on your profile picture in the top right corner. 3. Select **Personal Settings** from the dropdown menu. 4. In the left panel, click **API Access**. 5. Click **Generate new access token**. 6. Enter a name for your token (e.g., \"Activepieces Integration\"). 7. Click **OK** to generate the token.. 8. Copy the access token and paste it into the connection field."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/smartsheet/how-to-register-your-own-smartsheet-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Access Token",
+    "whatItDoes": "Smartsheet is a spreadsheet-style work-management platform for enterprise projects."
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname} || https://${connectionConfig.subdomain}.okta.com",
+  "category": "other",
+  "code": "okta-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/okta-cc",
+  "is_enabled": true,
+  "name": "Okta (Client Credentials)",
+  "notes": {
+    "actionsCount": 64,
+    "activepiecesMatch": "Okta",
+    "apiBaseUrl": "https://${connectionConfig.hostname} || https://${connectionConfig.subdomain}.okta.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "AI text / analysis; Record native to this service; Teammate / role",
+    "canDelete": "Record native to this service; Teammate / role",
+    "canRead": "Product / inventory; Record native to this service; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname} || https://${connectionConfig.subdomain}.okta.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Client ID of your Okta API Services application",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The private JWK JSON (including kid, kty, n, e, d, p, q, dp, dq, qi) whose public key is registered in your Okta API Services application",
+          "name": "client_private_key",
+          "required": true,
+          "secret": true,
+          "title": "Private Key (JWK)"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/oauth2/v1/token || https://${connectionConfig.subdomain}.okta.com/oauth2/v1/token",
+      "verify": null
+    },
+    "eventsPolled": "application-users; applications; authorization-servers; factors; group-memberships; groups; policies; role-assignments; schemas; system-log-events; users",
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "/logos/okta-cc.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Activate an application.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "activate-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Activate a group membership rule so it starts evaluating users.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "activate-group-rule"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Activate a user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "activate-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a group.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add a user to a group",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "add-user-group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assign a group to an application.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-group-to-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assign an admin role to a user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-role-to-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Assign a user to an application.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "assign-user-to-application"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an application (e.g. a bookmark app for basic SSO tiles)",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-application"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a custom OAuth scope on an authorization server",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-authorization-server-scope"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a group membership rule.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-group-rule"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a rule under a policy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-policy-rule"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a policy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deactivate an application.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "deactivate-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deactivate a user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "deactivate-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an application.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-application"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom OAuth scope from an authorization server.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-authorization-server-scope"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unenroll (delete) a factor from a user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-factor"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a group membership rule.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-group-rule"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a group.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a policy.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Permanently delete a deactivated user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Enroll a factor for a user",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "enroll-factor"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Expire a user's current password, forcing a change on next login.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "expire-password"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an application.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-application"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an authorization server",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-authorization-server"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single enrolled factor for a user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-factor"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a policy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-policy"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve the JSON schema for a user type.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-schema"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List groups assigned to an application.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-application-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users assigned to an application",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-application-users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List applications",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-applications"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the authenticator types configured at the org level.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-authenticators"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the token claims defined on an authorization server.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-authorization-server-claims"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the OAuth scopes defined on an authorization server.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-authorization-server-scopes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List authorization servers.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-authorization-servers"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List the factor types available for a specific user to enroll.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-factor-catalog"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List enrolled factors for a user",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-factors"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List applications assigned to a group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-applications"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the admin roles assigned to a group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List group membership rules.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-rules"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users in a group",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List groups.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-groups"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List policies of a given type.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-policies"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the rules under a policy",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-policy-rules"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List system log events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-system-log"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the groups a user belongs to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List the admin roles assigned to a user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-roles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user types/schemas.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unassign a group from an application.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-group-from-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove an admin role assignment from a user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-role-from-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unassign a user from an application.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-user-from-application"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove a user from a group",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "remove-user-group"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a one-time password reset token/link for a user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "reset-password"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Suspend an active user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "suspend-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Unlock a user with a LOCKED_OUT status.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "unlock-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Return a suspended user to ACTIVE.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "unsuspend-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a group.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add or update a custom attribute on a user schema.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user-schema"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync application assignments",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "application-users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync applications.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "applications"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync authorization servers.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "authorization-servers"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync user factors.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "factors"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync group membership",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "group-memberships"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync groups.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "groups"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync policies.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "policies"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync admin role assignments for users and groups.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "role-assignments"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync user schemas/types.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "schemas"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync system log events.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "system-log-events"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "keySource": "https://developer.okta.com/signup/",
+    "loginType": "Client credentials",
+    "nango": "okta-cc",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/okta-cc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Okta using Client Credentials, you need the following:",
+      "1. Client ID - A unique identifier for  Okta API Services application.",
+      "2. Private Key (JWK) - The RSA private key in JSON Web Key format, whose public key is registered in  Okta application.",
+      "3. Okta Domain - The full hostname of  Okta organization (e.g. dev-12345678.okta.com).",
+      "4. Scopes - A space-separated list of Okta Management API scopes (e.g. okta.users.read okta.users.manage).",
+      "This guide will walk you through creating an API Services application in Okta with private_key_jwt authentication.",
+      "Prerequisites:",
+      "- You must have an Okta account. Sign up for a free developer account at developer.okta.com (https://developer.okta.com/signup/).",
+      "Step 1: Creating  Okta API Services application",
+      "1. Log in to  Okta Admin Console (https://login.okta.com/).",
+      "2. In the left sidebar, navigate to Applications > Applications.",
+      "3. Click Create App Integration.",
+      "4. Select API Services as the sign-in method and click Next.",
+      "5. Give  application a name and click Save.",
+      "6. On the application's General tab, find  Client ID \u2014 you will need it in the final step.",
+      "7. Set Client authentication to Public key / Private key. okta.* scopes are only supported with this authentication method.",
+      "8. Disable Proof of possession (DPoP) \u2014 it is not supported by Nango.",
+      "The application must be created as API Services.",
+      "Step 2: Generating and registering  RSA key pair",
+      "Use Okta key generator",
+      "Okta can generate the RSA key pair for you directly in the Admin Console:",
+      "1. In the Admin Console, open  API Services application.",
+      "2. Go to the General tab and scroll to the PUBLIC KEYS section.",
+      "3. Click Add Key, then select Generate new key.",
+      "4. Click Save \u2014 Okta generates the key pair and displays the Private Key (JWK) once.",
+      "5. Copy and save the private key JSON immediately \u2014 it will not be shown again.",
+      "6. The public key is automatically registered with  application.",
+      "Copy the private JWK before closing the dialog. Paste it into the Private Key field in the Nango Connect UI in the final step.",
+      "Create  own key",
+      "Okta uses private_key_jwt for API Services apps. You generate an RSA key pair, register the public JWK with Okta, and provide the private JWK to Nango.",
+      "Generate a private JWK using the following Node.js script (requires Node.js 18+):",
+      "javascript",
+      "const { generateKeyPairSync } = require('crypto');",
+      "const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });",
+      "const privateJwk = privateKey.export({ format: 'jwk' });",
+      "const publicJwk  = publicKey.export({ format: 'jwk' });",
+      "// Assign a kid \u2014 must match between private and public JWK",
+      "const kid = require('crypto').randomUUID();",
+      "privateJwk.kid = kid;",
+      "publicJwk.kid  = kid;",
+      "console.log('=== PUBLIC JWK (upload to Okta) ===');",
+      "console.log(JSON.stringify(publicJwk, null, 2));",
+      "console.log('\\n=== PRIVATE JWK (paste into Nango) ===');",
+      "console.log(JSON.stringify(privateJwk));",
+      "Register the public JWK in Okta:",
+      "1. In the Admin C"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/okta-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 11,
+    "userFields": "Client ID, Private Key (JWK), Okta Domain, Scopes",
+    "whatItDoes": "Okta is identity and single sign-on for companies."
+  }
+}

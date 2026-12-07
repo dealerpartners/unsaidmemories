@@ -1,0 +1,482 @@
+{
+  "api_base_url": null,
+  "category": "email",
+  "code": "convertkit",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Convertkit",
+  "notes": {
+    "actionsCount": "36",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Email marketing for creators",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-convertkit",
+    "apPiece": "convertkit",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/convertkit",
+    "apVersion": "0.4.2",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Catalog & Design > Products / Listings / SKUs; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Enter your API Secret key. In Kit, go to Settings > Developer, open the V3 Key section and copy the API Secret.",
+        "label": "API Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Update Subscriber; Add Webhook; Create Custom Field; Custom Fields: Update Field; Create Broadcast; Update Broadcast; Add Subscriber To Form; Add Subscriber To Sequence; Create Tag; Tag Subscriber; Remove Tag From Subscriber By Email; Remove Tag From Subscriber By Id; Create Purchase; Create Multiple Purchases",
+    "canDelete": "Unsubscribe Subscriber; Delete Webhook; Custom Fields: Delete Field; Delete Broadcast",
+    "canRead": "Get Subscriber By Id; Get Subscriber By Email; List Subscribers; List Tags By Email; List Tags By Subscriber Id; List Custom Fields; List Broadcasts; Get Broadcast; Broadcast Stats; List Forms; List Form Subscriptions; List Sequences; List Subscriptions To Sequence; List Tags; List Subscriptions To Tag; List Purchases; Get Purchase By Id",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Tag added to subscriber; Tag removed from subscriber; Subscriber activated; Subscriber unsubscribed; Subscriber bounced; Subscriber complained; Form subscribed; Sequence subscribed; Sequence completed; Link clicked; Product purchased; Purchase created",
+    "icon": "https://cdn.activepieces.com/pieces/convertkit.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns data for a single subscriber",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subscriber ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Subscriber By Id"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns data for a single subscriber",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Subscriber By Email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns a list of all subscribers",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Sort Order*, Sort Field, From, To, Updated From, Updated To, Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Subscribers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a subscriber",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber ID*, Email, First Name, Custom Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe a subscriber",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns a list of all subscribed tags",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags By Email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns a list of all subscribed tags",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subscriber ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags By Subscriber Id"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a webhook automation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Target URL*, Event*, Event Parameter",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a webhook automation",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Webhook Id*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns a list of all custom fields",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Custom Fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new custom field",
+        "direction": "Your app -> service (writes)",
+        "fields": "Fields*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Custom Field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a custom field",
+        "direction": "Your app -> service (writes)",
+        "fields": "Custom Label*, New Label*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Custom Fields: Update Field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom field",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Custom Label*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Custom Fields: Delete Field"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List all broadcasts",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Broadcasts"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new broadcast",
+        "direction": "Your app -> service (writes)",
+        "fields": "Content, Description, Email Address, Email Layout Template, Public, Published At, Send At, Subject, Thumbnail Alt, Thumbnail Url",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Broadcast"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get a broadcast",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Broadcast Id*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Broadcast"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a broadcast",
+        "direction": "Your app -> service (writes)",
+        "fields": "Broadcast Id*, Content, Description, Email Address, Email Layout Template, Public, Published At, Send At, Subject, Thumbnail Alt, Thumbnail Url",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Broadcast"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a broadcast",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Broadcast Id*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Broadcast"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Get broadcast stats",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Broadcast Id*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Broadcast Stats"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Returns a list of all forms",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Forms"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a subscriber to a form",
+        "direction": "Your app -> service (writes)",
+        "fields": "Form*, Email*, First Name, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Subscriber To Form"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "List form subscriptions",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Form*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Form Subscriptions"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns a list of all sequences",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Sequences"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add a subscriber to a sequence",
+        "direction": "Your app -> service (writes)",
+        "fields": "Sequence*, Email*, First Name, Tags, Custom Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Subscriber To Sequence"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List all subscriptions to a sequence",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Sequence*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Subscriptions To Sequence"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Returns a list of all tags",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a tag",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Tag a subscriber",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Tags*, Custom Fields",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a tag from a subscriber by email",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag From Subscriber By Email"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a tag from a subscriber by id",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber ID*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag From Subscriber By Id"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List all subscriptions to a tag",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Tag*, Page, Sort Order, Subscriber State",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Subscriptions To Tag"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns a list of all purchases",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Purchases"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns data for a single purchase",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Purchase ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Purchase By Id"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new purchase",
+        "direction": "Your app -> service (writes)",
+        "fields": "Transaction ID*, Transaction Time, Email Address*, First Name, Status, Currency*, Subtotal, Shipping, Discount, Tax, Total, Product ID*, Line Item ID*, Name*, SKU, Unit Price*, Quantity*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Purchase"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates multiple purchases",
+        "direction": "Your app -> service (writes)",
+        "fields": "Transaction ID*, Transaction Time, Email Address*, First Name, Status, Currency*, Subtotal, Shipping, Discount, Tax, Total, Products*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Multiple Purchases"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a tag is added to a subscriber",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag added to subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a tag is removed from a subscriber",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Tag removed from subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a subscriber is activated. This happens when a subscriber confirms their subscription.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber activated"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a subscriber is unsubscribed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber unsubscribed"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a subscriber bounced. This happens when an email is sent to a subscriber and the email bounces.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber bounced"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a subscriber complained. This happens when a subscriber marks an email as spam.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Subscriber complained"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Trigger when a form is subscribed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "Form subscribed"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a sequence is subscribed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Sequence subscribed"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Trigger when a sequence is completed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Sequence completed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a link is clicked",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Link clicked"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Trigger when a product is purchased",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Product purchased"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger when a purchase is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Purchase created"
+      }
+    ],
+    "listPulls": "Subscribers; Tags By Email; Tags By Subscriber Id; Custom Fields; Broadcasts; Forms; Form Subscriptions; Sequences; Subscriptions To Sequence; Tags; Subscriptions To Tag; Purchases",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Subscriber By Id; Subscriber By Email; Broadcast; Broadcast Stats; Purchase By Id",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your API Secret key. In Kit, go to Settings > Developer, open the V3 Key section and copy the API Secret."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "12",
+    "userFields": "API Secret",
+    "whatItDoes": "Kit (formerly ConvertKit) is an email-marketing platform for creators to grow audiences and sell digital products."
+  }
+}

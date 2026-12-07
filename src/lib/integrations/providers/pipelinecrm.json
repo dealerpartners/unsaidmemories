@@ -1,0 +1,859 @@
+{
+  "api_base_url": "https://api.pipelinecrm.com",
+  "category": "commerce_channel",
+  "code": "pipelinecrm",
+  "docs_url": "https://nango.dev/docs/api-integrations/pipelinecrm",
+  "is_enabled": true,
+  "name": "Pipeline CRM",
+  "notes": {
+    "actionsCount": 78,
+    "apiBaseUrl": "https://api.pipelinecrm.com",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": "API_KEY",
+    "canCreate": "Calendar event / booking; Contact / company / deal; File / document; Record native to this service; Social post / comment; Teammate / role; Web page / search data",
+    "canDelete": "Calendar event / booking; Contact / company / deal; File / document; Record native to this service; Social post / comment; Teammate / role",
+    "canRead": "Calendar event / booking; Contact / company / deal; File / document; Invoice / payment / subscription; Product / inventory; Record native to this service; Social post / comment; Teammate / role",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.pipelinecrm.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Authenticates API requests as a specific Pipeline CRM user.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v3/admin/users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "calendar_entries; companies; deals; documents; notes; people; teams; users",
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/pipelinecrm.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a new task or event",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-calendar-entry"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to a note.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-comment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new company in Pipeline CRM.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark a company as a customer (creates a Customer record tied to a company, tracking a health score).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new deal.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-deal"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Attach a file to a deal, person, or company by URL.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "create-document"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new lead source.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-lead-source"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new note (activity) associated with a deal, person, or company.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new person (contact)",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-person"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a new team.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-team"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Subscribe a URL to a webhook event (event_model + event_action combination).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "create-webhook"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete a calendar entry.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "delete-calendar-entry"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Delete a comment.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-comment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a company.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a customer record from a company (does not delete the company itself).",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a deal.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-deal"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a document.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-document"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a lead source.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-lead-source"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a note.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a person.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-person"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a team.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-team"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single account notification by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account-notification"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get a single calendar entry (task or event) by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-calendar-entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single company by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single deal by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-deal"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get a single document by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-document"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single note by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single person by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-person"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the profile of the user this API key belongs to.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-profile"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a single team by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a single user by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List system-generated account notifications for the authenticated user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-account-notifications"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List calendar entries \u2014 a unified model covering both Tasks and Events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-calendar-entries"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List priority levels that can be assigned to a calendar entry.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-calendar-entry-priorities"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List statuses that can be assigned to a calendar entry.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-calendar-entry-statuses"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "List comments on a note.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-comments"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List companies in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List custom field groups defined for companies.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-company-custom-field-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List individual custom field definitions available on companies.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-company-custom-field-labels"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List tags available for tagging companies.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-company-tags"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the picklist option values for dropdown-type custom fields.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-custom-field-dropdown-entries"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List custom field groups defined for deals.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-custom-field-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List individual custom field definitions available on deals.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-custom-field-labels"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List reasons that can be assigned when marking a deal lost.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-loss-reasons"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List deal pipelines configured on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-pipelines"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List deal stages (steps within a pipeline) configured on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-stages"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List deal statuses configured on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-statuses"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List tags available for tagging deals.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-tags"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List reasons that can be assigned when marking a deal won.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deal-won-reasons"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List deals in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-deals"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List tags available for tagging documents/files.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-document-tags"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List documents (called \"Files\" in the Pipeline CRM UI) attached to deals/people/companies/calendar entries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "list-documents"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List categories that can be assigned to a calendar entry (task or event).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-event-categories"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List lead sources (how a person/deal originated) configured on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-lead-sources"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List lead statuses configured for People records.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-lead-statuses"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List categories that can be assigned to a note (activity).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-note-categories"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List notes (activities) scoped to a deal, person, company, or across the account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List people (contacts/leads) in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-people"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List custom field groups defined for people.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-person-custom-field-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List individual custom field definitions available on people.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-person-custom-field-labels"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List predefined tags available for tagging people/contacts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-person-tags"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List product lines configured on this account for tagging deals, people, and companies.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "list-product-lines"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List revenue types (e.g. New, Renewal) that can be assigned to a deal.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-revenue-types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List teams in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users (team members) in this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List webhook subscriptions configured on this account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-webhooks"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Mark an account notification as seen/read.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-account-notification"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update a calendar entry, e.g. mark a task complete.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-calendar-entry"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Update an existing comment.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-comment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields on an existing company",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a customer record (e.g. reassign owner).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields on an existing deal.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-deal"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update a document's title or re-point it to a new file URL.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-document"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a lead source.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-lead-source"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the content of an existing note.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields on an existing person.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-person"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a team's name.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-team"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update fields on an existing user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync calendar entries (Tasks + Events) across the account",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "calendar_entries"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync companies in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "companies"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync deals in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "deals"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Sync documents (files) attached to deals/people/companies/calendar entries.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "documents"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync notes (called Activities in the Pipeline CRM UI) across deals/people/companies",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync people (contacts/leads) in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "people"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync teams in this account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "teams"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users (team members) in this account",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "keySource": "https://app.pipelinecrm.com/admin/modern/api",
+    "loginType": "API key",
+    "nango": "pipelinecrm",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/pipelinecrm",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Pipeline CRM, you will need:",
+      "1. App Key \u2014 Identifies which application ( Nango integration) is making the API request.",
+      "2. API Key \u2014 Authenticates the specific Pipeline CRM user making the request.",
+      "This guide will walk you through generating both from  Pipeline CRM admin settings.",
+      "Prerequisites",
+      "- A Pipeline CRM account with administrator access (required to generate an App Key).",
+      "Step 1: Generating  App Key",
+      "1. Log in to Pipeline CRM as an administrator.",
+      "2. Navigate to https://app.pipelinecrm.com/admin/modern/api (https://app.pipelinecrm.com/admin/modern/api).",
+      "3. Create a new App Key to identify  Nango integration.",
+      "4.  App Key will be generated.",
+      "Step 2: Finding  API Key",
+      "The API Key is generated separately from the App Key, on its own page.",
+      "1. Log in to Pipeline CRM and navigate to https://app.pipelinecrm.com/admin/modern/keys_api (https://app.pipelinecrm.com/admin/modern/keys_api).",
+      "2. Copy  API Key.",
+      "Resetting  password \u2014 or an admin resetting  API key from the same page \u2014 invalidates the existing API Key. You'll need to update  Nango connection with the new value afterward.",
+      "Step 3: Enter  Credentials in Nango",
+      "Once you have  App Key and API Key:",
+      "1. Open the Nango connection form for Pipeline CRM.",
+      "2. Enter  App Key and API Key in the corresponding fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Pipeline CRM."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/pipelinecrm/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 8,
+    "userFields": "API Key, App Key",
+    "whatItDoes": "Pipeline CRM is sales CRM for small businesses."
+  }
+}

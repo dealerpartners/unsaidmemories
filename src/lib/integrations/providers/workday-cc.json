@@ -1,0 +1,261 @@
+{
+  "api_base_url": "https://${connectionConfig.tokenDomain}/ccx/api",
+  "category": "payroll",
+  "code": "workday-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/workday-cc",
+  "is_enabled": true,
+  "name": "Workday (Client Credentials)",
+  "notes": {
+    "actionsCount": 15,
+    "activepiecesMatch": "Workday",
+    "apiBaseUrl": "https://${connectionConfig.tokenDomain}/ccx/api",
+    "appModules": "Workspace > Staff; Accounting & Finance",
+    "auth_mode": "TWO_STEP",
+    "canCreate": "Employee / candidate / time; Order / fulfillment",
+    "canRead": "Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Record native to this service",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.tokenDomain}/ccx/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Workday API Client ID.",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your Workday API Client Secret.",
+          "name": "clientSecret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.tokenDomain}/ccx/oauth2/${connectionConfig.tenant}/token",
+      "verify": null
+    },
+    "eventsPolled": "organizations; workers",
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/workday-cc.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Execute a Workday Query Language (WQL) query and return structured tabular results",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "execute-wql-query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single custom object definition by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-custom-object-definition"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a single job requisition by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-job-requisition"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single organization by id",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a single supervisory organization by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-supervisory-organization"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get a single time-off entry's details.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-time-off-detail"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a worker's compensation details (base pay, compensation plans, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-worker-compensation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a single worker's record by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-worker"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List open/filled job requisitions.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-job-requisitions"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations (cost centers, companies, regions, etc.).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List supervisory organizations (Workday management-hierarchy org units)",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-supervisory-organizations"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List a worker's current absence/PTO plan balances",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-worker-absence-balances"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List a worker's time-off/absence entries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-worker-time-off"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List worker (employee/contingent worker) records.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-workers"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Submit a new time-off request for a worker",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "submit-time-off-request"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync organizations (cost centers, companies, regions, supervisory orgs, etc.)",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organizations"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync worker (employee/contingent worker) records",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "workers"
+      }
+    ],
+    "loginType": "Two-step token exchange",
+    "nango": "workday-cc",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/workday-cc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Workday using Client Credentials, you will need:",
+      "1. Token Domain - The hostname of  Workday tenant",
+      "2. Tenant - The tenant name of  Workday account",
+      "3. Client ID -  Workday API Client ID",
+      "4. Client Secret -  Workday API Client Secret",
+      "This guide will walk you through finding each of these values.",
+      "Prerequisites",
+      "- An active Workday account with administrator access",
+      "- Access to register API clients for integrations",
+      "- OAuth 2.0 enabled on  Workday tenant",
+      "Instructions",
+      "Step 1: Enable OAuth 2.0",
+      "1. In Workday, search for and open Edit Tenant Setup \u2013 Security.",
+      "2. Ensure OAuth 2.0 is enabled.",
+      "Step 2: Finding  Token Domain",
+      "1. In  Workday homepage, search for and select View API Clients.",
+      "2. Locate the Token Endpoint field.",
+      "3.  Token Domain is everything after https:// and before /ccx.",
+      "- Example: If the endpoint is https://wd2-impl-services1.workday.com/ccx/oauth2/acme/token,  Token Domain is wd2-impl-services1.workday.com.",
+      "Step 3: Finding  Tenant",
+      "In the same Token Endpoint field,  Tenant is the segment after /oauth2/ and before /token.",
+      "- Example: If the endpoint is https://wd2-impl-services1.workday.com/ccx/oauth2/acme/token,  Tenant is acme.",
+      "Step 4: Create an Integration System User (ISU)",
+      "The ISU is a dedicated service account that acts as the subject of all access tokens issued to  API client. You will link it to the client in Step 6.",
+      "1. Search for and open Create Integration System User.",
+      "2. Enter a username and password. Set Session Timeout Minutes to 0 to prevent session expiration. Leave Require New Password at Next Sign In unchecked.",
+      "3. Search for Create Security Group, select Integration System Security Group (Unconstrained) as the type, and give it a name.",
+      "4. Assign the ISU to this security group via Edit Integration System Security Group.",
+      "5. Use Maintain Permissions for Security Group to add the domain security policies  integration requires (e.g., Worker Data: Workers).",
+      "6. Run Activate Pending Security Policy Changes to apply.",
+      "Step 5: Register an API Client",
+      "1. Search for and open Register API Client for Integrations.",
+      "2. Enter a name (e.g. Nango Client Credentials).",
+      "3. Set Grant Type to Client Credentials.",
+      "4. Select the functional area scopes  integration requires (e.g. Human Resources, Staffing, System). The ISU must also have access to the domain security policies that govern these scopes.",
+      "5. Click OK to save.",
+      "6. Copy the Client ID and Client Secret \u2014 the secret is shown only once.",
+      "Step 6: Create a Client Credentials Mapping",
+      "This step links the API client to the ISU. Unlike the Refresh Token flow (where the ISU is associated via refresh token management), Client Credentials uses a dedicated mapping task.",
+      "1. Search for and open Create Client Credentials Mapping.",
+      "2. Enter the Client ID of the API client you registered in Step 5.",
+      "3. Select the Integration System User you created in Step 4.",
+      "4. Click OK to save.",
+      "Step 7: Enter credentials in the Connect UI",
+      "1. Open the"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/workday-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "userFields": "Client ID, Client Secret, Token Domain, Tenant",
+    "whatItDoes": "Workday is enterprise HR and finance software."
+  }
+}

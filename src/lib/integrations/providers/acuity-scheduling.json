@@ -1,0 +1,152 @@
+{
+  "api_base_url": "https://acuityscheduling.com/api/v1",
+  "category": "other",
+  "code": "acuity-scheduling",
+  "docs_url": "https://nango.dev/docs/integrations/all/acuity-scheduling",
+  "is_enabled": true,
+  "name": "Acuity Scheduling",
+  "notes": {
+    "actionsCount": "8",
+    "apAuthorizeUrl": "https://acuityscheduling.com/oauth2/authorize",
+    "apCategory": "Operations",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-acuity-scheduling",
+    "apPiece": "acuity-scheduling",
+    "apScopes": "api-v1",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/acuity-scheduling",
+    "apTokenUrl": "https://acuityscheduling.com/oauth2/token",
+    "apVersion": "0.2.2",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Blocked Off Time; Create Appointment; Create Client; Reschedule Appointment; Update Client",
+    "canRead": "Find Appointment(s); Find Client",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://acuityscheduling.com/oauth2/authorize",
+      "baseUrl": "https://acuityscheduling.com/api/v1",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://acuityscheduling.com/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "Appointment Canceled; New Appointment",
+    "howToGetClient": "Register an Acuity OAuth2 client account (request form linked on the OAuth2 docs page) with your redirect URI; Acuity issues the client credentials.",
+    "icon": "https://cdn.activepieces.com/pieces/acuity-scheduling.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Block off a specific time range on a calendar.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Start Time*, End Time*, Calendar ID*, Notes",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Add Blocked Off Time"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Creates a new appointment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "DateTime*, Appointment Type*, First Name*, Last Name*, Email, Phone, Timezone*, Book as Admin, Calendar ID, Suppress Confirmation Email/SMS, Certificate Code, Notes, SMS Opt-In, Addons, Label",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Appointment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new client.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Phone, Email, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Client"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Reschedules an existing appointment to a new date/time.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Appointment ID*, Appointment Type*, DateTime*, Timezone*, New Calendar ID, Reschedule as Admin, Suppress Rescheduling Email/SMS",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Reschedule Appointment"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing client.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Current First Name (Identifier)*, Current Last Name (Identifier)*, Current Phone (Identifier, Optional), New First Name, New Last Name, New Email, New Phone, New Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Client"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Find appointments based on various criteria, including client information.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Client First Name, Client Last Name, Client Email, Client Phone, Min Date, Max Date, Calendar ID, Appointment Type, Appointment Status, Max Results, Sort Direction",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Find Appointment(s)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Finds client based on seach term.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Client"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when an appointment is canceled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Appointment Canceled"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Triggers when a new appointment is scheduled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "New Appointment"
+      }
+    ],
+    "listPulls": "Appointment(s)",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Client",
+    "nango": "acuity-scheduling",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/acuity-scheduling/callback",
+    "registerPortal": "https://developers.acuityscheduling.com/docs/oauth2",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/acuity-scheduling",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "whatItDoes": "Acuity Scheduling (owned by Squarespace) is an online appointment booking tool used by salons, consultants, clinics, and service businesses so clients can book themselves."
+  }
+}

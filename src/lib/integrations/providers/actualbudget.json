@@ -1,0 +1,171 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "actualbudget",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Actualbudget",
+  "notes": {
+    "actionsCount": "11",
+    "apCategory": "Finance",
+    "apDescription": "Open-source personal finance app with envelope budgeting (self-hosted)",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-actualbudget",
+    "apPiece": "actualbudget",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/actualbudget",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance; Accounting & Finance > Bank transactions / Journal entries; CRM & Contacts > Parties / Customers / Leads",
+    "authFields": [
+      {
+        "help": "Connect to your self-hosted Actual Budget server (version 26.x recommended; the piece uses the official @actual-app/api 26.10.0, and very old servers may refuse it). 1. **Server URL**: the address you open Actual on, e.g. \\`https://actual.example.com\\` or \\`http://localhost:5006\\`. 2. **Password**: the server password you log in to Actual with. 3. **Sync ID**: in Actual open **Settings \u2192 Show advanced settings \u2192 Sync ID**. 4. **End-to-end encryption password**: only if you turned on end-to-end encryption for this budget.",
+        "label": "Server URL"
+      },
+      {
+        "help": "The URL of your Actual server, e.g. https://actual.example.com",
+        "label": "Password"
+      },
+      {
+        "help": "The password you use to log in to the server",
+        "label": "Sync ID"
+      },
+      {
+        "help": "Settings \u2192 Show advanced settings \u2192 Sync ID",
+        "label": "End-to-end encryption password"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Import Transaction; Import Transactions; Update Transaction; Set Budget Amount; Run Bank Sync",
+    "canDelete": "Delete Transaction",
+    "canRead": "Get Budget; Get Categories; Get Accounts; Find Payees; Find Transactions",
+    "capability": "Finance",
+    "customApiCall": "No",
+    "eventsPolled": "New Transaction",
+    "icon": "https://cdn.activepieces.com/pieces/actualbudget.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets the budget for one month: totals plus budgeted, spent and balance per category (amounts in cents).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Month*, Year*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Budget"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Adds one transaction to an account. Actual runs your rules on it and skips it when the Imported ID was already imported.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account*, Date*, Payee Name, Amount, Category, Notes, Imported ID, Transfer ID, Cleared, Imported Payee",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Import Transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Imports many transactions into one account. Amounts are integer cents (-1250 = -12.50). Rows whose imported_id was already imported are skipped.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Transactions*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Import Transactions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets every budget category as a flat list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Categories"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Gets every account in the budget (open and closed).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Accounts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds payees whose name contains the search text (all payees when empty).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Find Payees"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Finds transactions in a date range, optionally filtered by account, payee, category, amount or text.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Start Date*, End Date, Account ID, Payee ID, Category ID, Minimum Amount, Maximum Amount, Search Text, Limit",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Find Transactions"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Changes fields of an existing transaction. Empty fields are left unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Transaction ID*, Date, Amount, Payee ID, Category ID, Notes, Clear Notes, Cleared",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Update Transaction"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Deletes a transaction (and its splits). This cannot be undone from the flow.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Transaction ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Delete Transaction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sets how much is budgeted for a category in a month (replaces the current amount).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Month*, Category ID*, Amount*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Set Budget Amount"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Pulls new transactions from the bank for one linked account, or for all linked accounts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID",
+        "kind": "Action",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "Run Bank Sync"
+      },
+      {
+        "dataType": "Bank / ledger transaction",
+        "description": "Triggers when a transaction dated within the last 7 days (or later) is added to an account. Split transactions trigger once, with their splits.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Bank transactions / Journal entries",
+        "name": "New Transaction"
+      }
+    ],
+    "keySource": "https://actual.example.com",
+    "listPulls": "Categories; Accounts; Payees; Transactions",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Budget",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your self-hosted Actual Budget server (version 26.x recommended; the piece uses the official @actual-app/api 26.10.0, and very old servers may refuse it). 1. **Server URL**: the address you open Actual on, e.g. `https://actual.example.com` or `http://localhost:5006`. 2. **Password**: the server password you log in to Actual with. 3. **Sync ID**: in Actual open **Settings \u2192 Show advanced settings \u2192 Sync ID**. 4. **End-to-end encryption password**: only if you turned on end-to-end encryption for this budget. Server URL: The URL of your Actual server, e.g. https://actual.example.com Password: The password you use to log in to the server Sync ID: Settings \u2192 Show advanced settings \u2192 Sync ID End-to-end encryption password: Only if end-to-end encryption is turned on for this budget"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "Server URL*, Password*, Sync ID*, End-to-end encryption password",
+    "whatItDoes": "Actual Budget is an open-source, self-hosted personal budgeting app built around envelope budgeting."
+  }
+}

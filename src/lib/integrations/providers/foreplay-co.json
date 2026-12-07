@@ -1,0 +1,130 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "foreplay-co",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Foreplay Co",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Competitive advertising data and creative insights platform. Search, filter, and analyze ads and brands with live and historical ad creatives, metadata, and competitive intelligence.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-foreplay-co",
+    "apPiece": "foreplay-co",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/foreplay-co",
+    "apVersion": "0.2.2",
+    "appModules": "Marketing & Social; Tasks (pinned); Website / CMS",
+    "authFields": [
+      {
+        "help": "Your Foreplay API key. In Foreplay open the Data API dashboard (https://app.foreplay.co/api-overview) and generate a key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Get Ad by ID; Get Ads by Page; Find Brands; Find Ads; Find Boards",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Ad in Spyder; New Ad in Board; New Swipefile Ad",
+    "icon": "https://cdn.activepieces.com/pieces/foreplay-co.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Get detailed information about a specific ad by its public ad library ID. Costs 1 Foreplay credit.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Public Ad ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Ad by ID"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Get ads for a Facebook Page ID with filtering and pagination. Costs 1 Foreplay credit per ad returned.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page ID*, Start Date, End Date, Live Status, Display Format, Publisher Platform, Niches, Market Target, Languages, Order, Cursor, Limit",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Ads by Page"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for brands by name. Costs 1 Foreplay credit per search.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Brand Name*, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Brands"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search and filter ads by text, dates, platforms, and categories. Costs 1 Foreplay credit per ad returned.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query, Start Date, End Date, Live Status, Display Format, Publisher Platform, Niches, Market Target, Languages, Order, Cursor, Limit",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Ads"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get the boards of your Foreplay account. Leave Limit empty to get all boards.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Offset, Limit",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Boards"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when Spyder finds a new ad for a tracked brand.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Ad in Spyder"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new ad shows up in the selected board.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Ad in Board"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new ad is saved to your swipe file.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Swipefile Ad"
+      }
+    ],
+    "keySource": "https://app.foreplay.co/api-overview",
+    "listPulls": "Ads by Page; Brands; Ads; Boards",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Ad by ID",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Foreplay API key. In Foreplay open the Data API dashboard (https://app.foreplay.co/api-overview) and generate a key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "API Key",
+    "whatItDoes": "Foreplay saves and analyzes competitor ad creatives for marketing teams."
+  }
+}

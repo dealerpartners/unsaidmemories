@@ -1,0 +1,91 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "instabase",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Instabase",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Documents & Files",
+    "apDescription": "Integrate with Instabase AI Hub to automate document processing and AI workflows",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-instabase",
+    "apPiece": "instabase",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/instabase",
+    "apVersion": "0.2.2",
+    "appModules": "Files / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your Instabase API token",
+        "label": "API Token"
+      },
+      {
+        "help": "Organization ID (for org accounts) or User ID (for community accounts)",
+        "label": "IB Context"
+      },
+      {
+        "help": "API base URL (e.g., https://aihub.instabase.com/api for community accounts)",
+        "label": "API Root URL"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Conversation and Upload Files; Converse with Document",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Conversation",
+    "icon": "https://cdn.activepieces.com/pieces/instabase.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new conversation and upload files to it",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation Name, Description, Files*, Organization, Workspace, Enable Object Detection, Enable Entity Detection, Write Converted Images, Write Thumbnails, Fast Mode, Enable Multilanguage Support, Enable Advanced Multilanguage Mode",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Conversation and Upload Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Ask a question about a document in a conversation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Conversation*, Question*, Documents*, Model Mode, Fast Mode",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Converse with Document"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new conversation is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Conversation"
+      }
+    ],
+    "keySource": "https://www.instabase.com",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "## Instabase AI Hub Connection Setup ### Prerequisites - Create an AI Hub account at [Instabase](https://www.instabase.com) - Generate an API token from your account settings - Obtain your organization ID or user ID for the IB-Context header ### Authentication Fields **API Token**: Your API token from Instabase (required for Bearer authentication) **IB Context**: Your organization ID or user ID - For organization accounts: Use your organization ID - For community accounts: Use your user ID or omit this field **API Root URL**: The base URL for API calls - For community accounts: `https://aihub.instabase.com/api` - For organization accounts: `https://your-organization.instabase.com/api` (replace with your custom domain) API Token: Your Instabase API token IB Context: Organization ID (for org accounts) or User ID (for community accounts) API Root URL: API base URL (e.g., https://aihub.instabase.com/api for community accounts)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Token*, IB Context, API Root URL*",
+    "whatItDoes": "Instabase is an enterprise AI platform for document processing."
+  }
+}

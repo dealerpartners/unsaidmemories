@@ -1,0 +1,657 @@
+{
+  "api_base_url": "https://business-api.tiktok.com/open_api/v1.3/",
+  "category": "social",
+  "code": "tiktok-ads",
+  "docs_url": "https://nango.dev/docs/integrations/all/tiktok-ads",
+  "is_enabled": true,
+  "name": "TikTok Ads",
+  "notes": {
+    "actionsCount": 57,
+    "apiBaseUrl": "https://business-api.tiktok.com/open_api/v1.3/",
+    "appModules": "Marketing & Social; Dashboard & Analytics / Reports",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Campaign / audience / subscriber; File / document; Product / inventory; Record native to this service; Report / metric; Teammate / role",
+    "canDelete": "Campaign / audience / subscriber; Product / inventory; Record native to this service; Teammate / role",
+    "canRead": "Campaign / audience / subscriber; Product / inventory; Record native to this service; Teammate / role",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://business-api.tiktok.com/portal/auth",
+      "baseUrl": "https://business-api.tiktok.com/open_api/v1.3/",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {
+        "access-token": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://business-api.tiktok.com/open_api/v1.3/oauth2/access_token/",
+      "verify": null
+    },
+    "eventsPolled": "ad-groups; ads; advertisers; audiences; automated-rules; campaigns; catalogs; creative-assets; pixels; reports",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/tiktok-ads.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Create an ad group in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-ad-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a ad in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-ad"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a custom audience in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-audience"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an automated rule for budget or bid management in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-automated-rule"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a campaign in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-campaign"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a product feed for a catalog in TikTok Ads",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-catalog-feed"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Create a product catalog in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "create-catalog"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a creative asset in TikTok Ads",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-creative-asset"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a GMV Max campaign optimized for gross merchandise value in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-gmv-max-campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a pixel in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-pixel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a Smart+ ad in TikTok Ads",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "create-smart-plus-ad"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a Smart+ ad group in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-smart-plus-adgroup"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a Smart+ (Performance+) campaign in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "create-smart-plus-campaign"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete or archive a ad group in TikTok Ads.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-ad-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete or archive an ad in TikTok Ads.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-ad"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a custom audience in TikTok Ads",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-audience"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete or archive a campaign in TikTok Ads.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "delete-campaign"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a catalog product feed from TikTok Ads.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-catalog-feed"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a product catalog from TikTok Ads.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "delete-catalog"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete or archive a pixel in TikTok Ads.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "delete-pixel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single ad group from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-ad-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single ad from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-ad"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single advertiser from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-advertiser"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a single audience from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-audience"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an automated rule by ID from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-automated-rule"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve a single campaign from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-campaign"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a catalog product feed from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-catalog-feed"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve a product catalog from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "get-catalog"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single creative asset from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-creative-asset"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve GMV Max campaign details from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-gmv-max-campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single pixel from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-pixel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve Smart+ ad details from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-smart-plus-ad"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve Smart+ ad group details from TikTok Ads",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-smart-plus-adgroup"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve Smart+ campaign details from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "get-smart-plus-campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve trending TikTok content and hashtags for creative inspiration.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "get-trending-content"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List ad groups from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-ad-groups"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List ads from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-ads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List advertisers from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-advertisers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List audiences from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-audiences"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List automated rules for an advertiser in TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-automated-rules"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List campaigns from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-campaigns"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List creative assets from TikTok Ads",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-creative-assets"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List pixels from TikTok Ads.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "list-pixels"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Run a TikTok Ads integrated report.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "run-integrated-report"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update an ad group in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-ad-group"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an ad in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-ad"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a custom audience in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-audience"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an automated rule in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-automated-rule"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a campaign in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-campaign"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update a catalog product feed in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "update-catalog-feed"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a GMV Max campaign in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-gmv-max-campaign"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a pixel in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-pixel"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a Smart+ ad in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "update-smart-plus-ad"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a Smart+ ad group in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-smart-plus-adgroup"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update a Smart+ campaign in TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "update-smart-plus-campaign"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload an image creative to TikTok Ads.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-image"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a video creative to TikTok Ads",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "upload-video"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync ad groups from TikTok Ads.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "ad-groups"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync ads from TikTok Ads.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "ads"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync advertisers from TikTok Ads.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "advertisers"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync audiences from TikTok Ads.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "audiences"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync automated budget and bid management rules from TikTok Ads",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "automated-rules"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync campaigns from TikTok Ads",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "campaigns"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Sync product catalogs and their feeds from TikTok Ads",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "catalogs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync creative assets from TikTok Ads.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "creative-assets"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync pixels from TikTok Ads.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "pixels"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Sync TikTok Ads reporting rows.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "reports"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "tiktok-ads",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/tiktok-ads",
+    "setupInstructions": [
+      "TikTok Ads connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A TikTok Ads window opens. Sign in with the TikTok Ads account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/tiktok-ads",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 10,
+    "whatItDoes": "TikTok Ads manages TikTok ad campaigns."
+  }
+}

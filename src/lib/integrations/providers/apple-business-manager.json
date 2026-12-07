@@ -1,0 +1,91 @@
+{
+  "api_base_url": "https://api-business.apple.com",
+  "category": "other",
+  "code": "apple-business-manager",
+  "docs_url": "https://nango.dev/docs/api-integrations/apple-business-manager",
+  "is_enabled": true,
+  "name": "Apple Business Manager",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api-business.apple.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "TWO_STEP",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://api-business.apple.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Client ID generated when you create an API account.",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "The Key ID generated when you create an API account.",
+          "name": "keyId",
+          "required": true,
+          "secret": true,
+          "title": "Key ID"
+        },
+        {
+          "description": "",
+          "name": "assertion",
+          "required": true,
+          "secret": false,
+          "title": "assertion"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://account.apple.com/auth/oauth2/v2/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "icon": "/logos/apple-business-manager.jpg",
+    "iconSource": "mixed",
+    "keySource": "https://business.apple.com",
+    "loginType": "Two-step token exchange",
+    "nango": "apple-business-manager",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/apple-business-manager",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Apple Business Manager, you will need:",
+      "1. Client ID \u2013 Returned when you upload  public key in Apple Business Manager.",
+      "2. Key ID \u2013 Returned when you upload  public key in Apple Business Manager.",
+      "3. Private Key \u2013 The EC private key (PEM format) you generate to sign the client assertion JWT.",
+      "This guide will walk you through generating  Private Key and finding  Client ID and Key ID in Apple Business Manager.",
+      "Prerequisites:",
+      "- An Apple Business Manager (https://business.apple.com) account with the Administrator role.",
+      "Instructions:",
+      "Step 1: Create an API account and generate a private key",
+      "Apple Business Manager authenticates using a P-256 elliptic curve private key that you generate \u2014 it is never stored by Apple.",
+      "1. Sign in to Apple Business Manager as a user with the Administrator role.",
+      "2. Select  name at the bottom of the sidebar, then select Preferences \u2192 API.",
+      "3. Click Create API Account.",
+      "4. Enter an account label, click Create, then click Generate Private Key and save the file.",
+      "The .pem file automatically downloads to  browser's download location. This key is used to sign JWTs for authentication.",
+      "Step 2: Note  credentials",
+      "After generating the private key, Apple Business Manager displays  API account details. Select Manage to view:",
+      "- Client ID \u2013 A unique identifier for  API account, used in JWT claims.",
+      "- Key ID \u2013 The identifier for the key pair, used in the JWT header.",
+      "Keep these values available for the next step.",
+      "Step 3: Enter credentials in Nango",
+      "Once you have  Client ID, Key ID, and Private Key:",
+      "1. Open the form where you need to authenticate with Apple Business Manager.",
+      "2. Enter  Client ID, Key ID, and Private Key in their respective fields.",
+      "3. Submit the form to complete authentication.",
+      "You are now connected to Apple Business Manager."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/apple-business-manager/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Key ID",
+    "whatItDoes": "Apple Business Manager manages a company's Apple devices, apps and accounts."
+  }
+}

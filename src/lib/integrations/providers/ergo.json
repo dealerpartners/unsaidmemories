@@ -1,0 +1,73 @@
+{
+  "api_base_url": "https://api.joinergo.com",
+  "category": "other",
+  "code": "ergo",
+  "docs_url": "https://nango.dev/docs/api-integrations/ergo",
+  "is_enabled": true,
+  "name": "Ergo",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.joinergo.com",
+    "appModules": "Tasks (pinned)",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.joinergo.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The token issued by Ergo.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/meetings?limit=1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/ergo.svg",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "ergo",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/ergo",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Ergo, you need:",
+      "1. Token \u2014 a token issued by Ergo that grants Nango read-only access to meetings visible to one Ergo user and organization.",
+      "This guide will walk you through obtaining  token from Ergo.",
+      "Prerequisites",
+      "- An Ergo account with access to the meetings you want to sync.",
+      "Step 1: Obtaining  token",
+      "1. Contact  Ergo organization admin, or  Ergo account contact, to request a token.",
+      "2. Ergo issues a token scoped to meetings:read for  user and organization. It looks like ergo_api_at-....",
+      "Treat this token as a password: never put it in source code, URLs, logs, or client-side applications. Nango stores it encrypted and only uses it server-side to call the Ergo API on  behalf.",
+      "Step 2: Enter  token in the Connect UI",
+      "Once you have  token:",
+      "1. Open the form where you need to authenticate with Ergo.",
+      "2. Enter  token in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Ergo."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/ergo/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Token",
+    "whatItDoes": "Ergo is a productivity app."
+  }
+}

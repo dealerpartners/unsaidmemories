@@ -1,0 +1,355 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "pdf-co",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Pdf Co",
+  "notes": {
+    "actionsCount": "34",
+    "apCategory": "Documents & Files",
+    "apDescription": "Automate PDF conversion, editing, extraction",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-pdf-co",
+    "apPiece": "pdf-co",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pdf-co",
+    "apVersion": "0.2.0",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Any screen (works on input you give it); Catalog & Design > Studio / My library; Files / My library; Mailboxes / Messages; Website / CMS; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "To get your PDF.co API key: 1. Sign in or create an account at [app.pdf.co](https://app.pdf.co/). 2. Open **API** in the left menu. 3. Copy the API key and paste it here.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Barcode to PDF; Add Image to PDF; Add Text to PDF; Convert HTML to PDF; Search and Replace Text in PDF; Merge PDFs; Split PDF; Delete Pages from PDF; Rotate PDF Pages; Compress PDF; Protect PDF with Password; Remove PDF Password; Make PDF Searchable (OCR); Fill PDF Form; Delete (Redact) Text in PDF; Generate Barcode Image; Convert PDF to Images; Convert Web Page to PDF; Convert Document to PDF; Create PDF from HTML Template; Upload File to PDF.co",
+    "canRead": "Convert PDF to JSON/CSV/XML/Excel/HTML; Extract Tables from PDF (using Template); Extract Plain Text from PDF; Get PDF Info; Get PDF Form Fields; Find Text in PDF; Read Barcodes; List HTML Templates; Parse Document with Template; List Document Parser Templates; Parse Invoice with AI; Check Job Status; Get Credit Balance",
+    "capability": "Documents & Files",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/pdf-co.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Generate a barcode image and add it to a specific location on a PDF.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source PDF URL*, Barcode Value*, Barcode Type*, X Coordinate*, Y Coordinate*, Width (optional), Height (optional), Pages, File Name, Expiration Time in Minutes, Source PDF Password, HTTP Username, HTTP Password, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Barcode to PDF"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Add image to a PDF document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source PDF URL*, Image URL*, X Coordinate*, Y Coordinate*, Width, Height, Target Pages, File Name, Expiration Time in Minutes, Source PDF Password, HTTP Username, HTTP Password, Save Result as File",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Add Image to PDF"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Adds text to PDF.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source PDF URL*, Text to Add*, X Coordinate*, Y Coordinate*, Font Size, Color, Bold Font ?, Stikeout Font ?, Underline Font ?, Font Name, Target Pages, Text Box Height, Text Box Width, Text Box Alignment, File Name, Expiration Time in Minutes, Source PDF Password, HTTP Username, HTTP Password, Save Result as File",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Add Text to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert HTML code into a downloadable PDF document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "HTML Content*, Output File Name, Margins, Paper Size, Orientation, Print Background ?, Media Type, Header HTML, Footer HTML, Do not wait till full page load ?, Output Link Expiration (minutes), Profiles, Custom Paper Size, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert HTML to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert PDF content into structured formats (JSON, CSV, XML, Excel or HTML).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source PDF URL*, Output Format*, Pages, OCR Language, Profiles, File Name, Expiration Time in Minutes, Source PDF Password, HTTP Username, HTTP Password, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert PDF to JSON/CSV/XML/Excel/HTML"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extracts table data from a PDF using a predefined PDF.co Document Parser template.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source PDF URL*, Template ID*, Pages, Profiles, File Name, Expiration Time in Minutes, Source PDF Password, HTTP Username, HTTP Password",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Tables from PDF (using Template)"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extracts plain text content from a PDF document.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source PDF URL*, Pages, Source PDF Password, File Name, HTTP Username, HTTP Password, Use OCR (Scanned PDFs), OCR Language",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Plain Text from PDF"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Search for specific text or patterns in a PDF and replace it with new text.",
+        "direction": "Your app -> service (writes)",
+        "fields": "PDF URL*, Text to Locate*, Replacement Text*, Case Sensitive, Use Regular Expressions ?, Pages, File Name, Expiration Time in Minutes, Source PDF Password, HTTP Username, HTTP Password, Max Replacements per Text, Save Result as File",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Search and Replace Text in PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Combine two or more PDFs into one PDF, in the order given.",
+        "direction": "Your app -> service (writes)",
+        "fields": "PDF URLs, PDF Files, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Merge PDFs"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Split a PDF into several PDFs by page ranges.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Page Ranges*, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Split PDF"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Create a copy of a PDF without the pages you list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Pages to Delete*, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete Pages from PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Rotate all or some pages of a PDF by 90, 180 or 270 degrees.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Angle*, Pages, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Rotate PDF Pages"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Reduce the file size of a PDF.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Compression Level, Image Quality (1-100), Source PDF Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Compress PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a password-protected copy of a PDF and choose what readers may do.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Owner Password*, Open Password, Encryption, Markdown, Allow Printing, Allow Copying Content, Allow Editing, Allow Filling Forms, Allow Annotations, Allow Assembling Pages, Allow Accessibility Tools, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Protect PDF with Password"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create an unprotected copy of a password-protected PDF.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, PDF Password*, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Remove PDF Password"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Run OCR on a scanned PDF so its text can be selected and searched.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, OCR Language, Pages, Source PDF Password, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Make PDF Searchable (OCR)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Read a PDF's page count, metadata, page size and security settings.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source File URL, Source File, Source PDF Password, HTTP Username, HTTP Password",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get PDF Info"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the fillable form fields of a PDF with their exact names.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source File URL, Source File, Source PDF Password, HTTP Username, HTTP Password",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get PDF Form Fields"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fill the form fields of a fillable PDF by field name.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Fields*, Flatten Form, Source PDF Password, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Fill PDF Form"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Find every place a word, phrase or pattern appears in a PDF.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source File URL, Source File, Text to Find*, Use Regular Expression, Word Matching, Pages, Source PDF Password, HTTP Username, HTTP Password",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Text in PDF"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a copy of a PDF with the given words or patterns removed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Text to Remove*, Case Sensitive, Use Regular Expressions, Max Matches per Text, Pages, Source PDF Password, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete (Redact) Text in PDF"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find and decode barcodes and QR codes in a PDF or image.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source File URL, Source File, Barcode Types*, Pages, HTTP Username, HTTP Password",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Read Barcodes"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create a QR code or barcode image for a value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Value*, Barcode Type*, Logo URL, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Barcode Image"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Render PDF pages as JPG, PNG, WEBP or TIFF images.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source File URL, Source File, Image Format*, Pages, Source PDF Password, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert PDF to Images"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Turn a public web page into a PDF.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Web Page URL*, Paper Size, Custom Paper Size, Orientation, Margins, Print Background, Header HTML, Footer HTML, Render Wait (ms), Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Convert Web Page to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Convert a Word document, spreadsheet or images to PDF.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Source Type*, Source File URL, Source File, More Image URLs, HTTP Username, HTTP Password, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert Document to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fill a saved PDF.co HTML template with your data and turn it into a PDF, e.g. an invoice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template*, Template Data*, Paper Size, Custom Paper Size, Orientation, Margins, Print Background, Header HTML, Footer HTML, Output File Name, Link Expiration (minutes), Run in Background, Save Result as File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create PDF from HTML Template"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "List the HTML-to-PDF templates on your PDF.co account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List HTML Templates"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Extract the fields and tables a Document Parser template defines from a PDF or scan.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source File URL, Source File, Template*, Pages, Source PDF Password, HTTP Username, HTTP Password",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Parse Document with Template"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the Document Parser templates on your PDF.co account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Document Parser Templates"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Extract vendor, customer, totals, dates and line items from an invoice of any layout.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source File URL, Source File, Custom Fields, Line Item Structure, Job ID",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Parse Invoice with AI"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to PDF.co temporary storage and get a link other PDF.co actions can use.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to PDF.co"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Check a PDF.co background job and get its result link when it is done.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*, Save Result as File",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Check Job Status"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Get the number of PDF.co credits left on the account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Credit Balance"
+      }
+    ],
+    "keySource": "https://app.pdf.co/",
+    "listPulls": "PDF Form Fields; Text in PDF; HTML Templates; Document Parser Templates",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Convert PDF to JSON/CSV/XML/Excel/HTML; Extract Tables from PDF (using Template); Extract Plain Text from PDF; PDF Info; Barcodes; Parse Document with Template; Parse Invoice with AI; Check Job Status; Credit Balance",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your PDF.co API key: 1. Sign in or create an account at [app.pdf.co](https://app.pdf.co/). 2. Open **API** in the left menu. 3. Copy the API key and paste it here."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "PDF.co is a toolkit for converting, editing, and extracting data from PDFs."
+  }
+}

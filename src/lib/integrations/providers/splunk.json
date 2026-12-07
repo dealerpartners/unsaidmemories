@@ -1,0 +1,76 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "splunk",
+  "docs_url": "https://nango.dev/docs/api-integrations/splunk",
+  "is_enabled": true,
+  "name": "Splunk",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Splunk authentication token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Authentication Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/services/authentication/current-context?output_mode=json",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/splunk",
+    "loginType": "API key",
+    "nango": "splunk",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/splunk",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Splunk, you need:",
+      "1. Splunk host -  Splunk management host including the port (e.g. my-splunk.example.com:8089).",
+      "2. Authentication token - A Splunk authentication token sent as a bearer token.",
+      "This guide walks you through creating an authentication token in Splunk.",
+      "Prerequisites",
+      "- A Splunk Enterprise (7.3+) or Splunk Cloud deployment with REST API access on the management port (default 8089).",
+      "- A Splunk user with the edit_tokens_own (or edit_tokens_all) capability.",
+      "- Token authentication enabled by a Splunk admin (Settings > Tokens > Enable Token Authentication).",
+      "On Splunk Cloud, REST API access on port 8089 is not open by default \u2014 open a Splunk Support case to enable it and allowlist  IPs.",
+      "Instructions",
+      "Step 1: Create an authentication token",
+      "1. Log in to Splunk Web as a user with token permissions.",
+      "2. Go to Settings > Tokens.",
+      "3. Click New Token.",
+      "4. Set the User the token acts as, an optional Audience, and an Expiration.",
+      "5. Click Create, then copy the generated token. It is shown only once.",
+      "Step 2: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Splunk.",
+      "2. Enter  Splunk host (including the port, e.g. my-splunk.example.com:8089) and  authentication token.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Splunk."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/splunk/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Authentication Token, Splunk host",
+    "whatItDoes": "Splunk searches and analyzes machine and log data."
+  }
+}

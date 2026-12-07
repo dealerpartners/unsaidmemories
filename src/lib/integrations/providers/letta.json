@@ -1,0 +1,107 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "letta",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Letta",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "AI & Media",
+    "apDescription": "Letta is the platform for building stateful agents: open AI with advanced memory that can learn and self-improve over time.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-letta",
+    "apPiece": "letta",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/letta",
+    "apVersion": "0.2.1",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your Letta API key (required for Letta Cloud, leave empty for self-hosted)",
+        "label": "API Key"
+      },
+      {
+        "help": "Server URL for self-hosted instances (e.g., http://localhost:8283). Leave empty to use Letta Cloud.",
+        "label": "Base URL"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Agent From Template; Create Identity; Send Message to Agent",
+    "canRead": "Get Identities",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsPolled": "New Agent; New Message",
+    "icon": "https://cdn.activepieces.com/pieces/letta.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Creates an agent from a template version (Letta Cloud only; uses Letta's deprecated templates endpoint)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template Version*, Agent Name, Identities, Tags, Memory Variables, Tool Variables, Initial Message Sequence",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Agent From Template"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a Letta identity. Letta Cloud no longer supports Identities; this only works on self-hosted Letta servers that still serve them.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Identifier Key*, Name*, Identity Type*, Project ID, Properties",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Identity"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send message to an agent",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent*, Message*, Max Steps",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message to Agent"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Searches for identities in your Letta Project. Letta Cloud no longer supports Identities; this only works on self-hosted Letta servers that still serve them.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Identifier Key, Name, Identity Type, Project ID, Limit",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Identities"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a new agent is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Agent"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when an agent replies (assistant message, or send_message on legacy agents)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message"
+      }
+    ],
+    "keySource": "https://cloud.letta.ai",
+    "listPulls": "Identities",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To authenticate with Letta: 1. **For Letta Cloud**: Get your API key from [Letta Cloud](https://cloud.letta.ai) 2. **For Self-hosted**: Leave API key empty and provide your server URL (e.g., http://localhost:8283) API Key: Your Letta API key (required for Letta Cloud, leave empty for self-hosted) Base URL: Server URL for self-hosted instances (e.g., http://localhost:8283). Leave empty to use Letta Cloud."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key, Base URL",
+    "whatItDoes": "Letta is a platform for building AI agents with long-term memory."
+  }
+}

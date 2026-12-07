@@ -1,0 +1,148 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "cloudconvert",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Cloudconvert",
+  "notes": {
+    "actionsCount": "7",
+    "apAuthorizeUrl": "https://cloudconvert.com/oauth/authorize",
+    "apCategory": "Documents & Files",
+    "apDescription": "File conversion and processing platform supporting 200+ formats",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-cloudconvert",
+    "apPiece": "cloudconvert",
+    "apScopes": "task.read task.write user.read",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/cloudconvert",
+    "apTokenUrl": "https://cloudconvert.com/oauth/token",
+    "apVersion": "0.3.1",
+    "appModules": "Files / My library; Website / CMS; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Connect your CloudConvert account using OAuth2",
+        "label": "Region"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Convert File; Capture Website; Merge Files to PDF; Optimize File",
+    "canDelete": "Archive File",
+    "canRead": "Download a File",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Job Event; Job Finished; Job Failed",
+    "howToGetClient": "CloudConvert dashboard > Authorization (API v2): create an OAuth client with redirect URI (same area as API keys).",
+    "icon": "https://cdn.activepieces.com/pieces/cloudconvert.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Create a basic file conversion task for a single file with desired output format",
+        "direction": "Your app -> service (writes)",
+        "fields": "Import Method*, File, File URL, Stored File ID, Input Format, Output Format*, Output Filename, Engine, Engine Version, Timeout (seconds), Wait for Completion*, Store File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Convert File"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Capture webpage as PDF, screenshot PNG, or JPG from a URL",
+        "direction": "Your app -> service (writes)",
+        "fields": "Website URL*, Output Format*, Pages, Zoom Level, Page Width (cm), Page Height (cm), Page Format, Page Orientation, Top Margin (mm), Bottom Margin (mm), Left Margin (mm), Right Margin (mm), Print Background, Display Header/Footer, Header Template, Footer Template, Wait Until, Wait for Element, Wait Time (ms), CSS Media Type, Output Filename, Engine, Engine Version, Timeout (seconds), Wait for Completion*, Store File",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Capture Website"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Combine multiple documents/images into a single PDF",
+        "direction": "Your app -> service (writes)",
+        "fields": "Import Method*, Files to Merge*, Output Filename, Engine, Engine Version, Timeout (seconds), Wait for Completion*, Store File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Merge Files to PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Downloads output from a completed task",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*, Include Additional Data, Store File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download a File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a ZIP, RAR, 7Z, TAR, TAR.GZ or TAR.BZ2 archive",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Import Method*, Files to Archive*, Archive Format*, Archive Filename, Engine, Engine Version, Timeout (seconds), Wait for Completion*, Store File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Archive File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Creates a task to optimize and compress a file",
+        "direction": "Your app -> service (writes)",
+        "fields": "Import Method*, File, File URL, Stored File ID, Input Format, Optimization Profile, Flatten Signatures, Color Space, Output Filename, Engine, Engine Version, Timeout (seconds), Wait for Completion*, Store File",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Optimize File"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a new job has been created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "New Job Event"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a CloudConvert job has been completed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Job Finished"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when a CloudConvert job has failed",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Job Failed"
+      }
+    ],
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "a File",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://cloudconvert.com/dashboard/api/v2/keys",
+    "setupInstructions": [
+      "Connect your CloudConvert account using OAuth2",
+      "CloudConvert processing region"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "3",
+    "userFields": "Region (user enters at connect)",
+    "whatItDoes": "CloudConvert converts files between 200+ formats (PDF, Word, images, video, audio)."
+  }
+}

@@ -1,0 +1,1174 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "simplyprint",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Simplyprint",
+  "notes": {
+    "actionsCount": "63",
+    "apAuthorizeUrl": "https://simplyprint.io/panel/oauth2/authorize",
+    "apCategory": "Operations",
+    "apDescription": "3D printer fleet management: monitor printers, manage the print queue, track filament, and automate print jobs.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-simplyprint",
+    "apPiece": "simplyprint",
+    "apScopes": "user.read printers.read printers.write printers.actions queue.read queue.write files.read files.write files.temp_upload spools.read spools.write print_history.read print_history.write statistics.read custom_fields.read custom_fields.write tags.read tags.write webhooks.read webhooks.write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/simplyprint",
+    "apTokenUrl": "https://simplyprint.io/api/0/oauth2/Token",
+    "apVersion": "0.6.7",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Any screen (works on input you give it); CRM & Contacts > Parties / Customers / Leads; Calendar; Catalog & Design > Products / Listings / SKUs; Files / My library; Marketing & Social / CRM & Contacts Segments; Operations & Orders; Tasks (pinned); Workspace > Staff; Workspace > Teammates / Roles",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Pause Print; Resume Print; Clear Printer Bed; Skip Print Objects; Set Printer Out of Order; Send G-code; Start Print; Resolve Printer Notification; Preview Next Queue Items per Printer; Save Queue Group; Add File to Queue; Update Queue Item; Set Queue Item Printer Assignments; Move Queue Item; Revive Queue Item; Empty Queue; Approve Queue Item; Deny Queue Item; Upload File; Upload File & Add to Queue; Upload File to Folder; Move File; Create or Update Folder; Update File; Create Filament; Adjust Filament Weight; Mark Filament as Dried; Assign Filament to Printer; Unassign Filament; Unarchive Print Jobs; Create or Update Tag; Assign Custom Tag; Detach Tag; Set Custom Field Values",
+    "canDelete": "Cancel Print; Cancel Pending Print; Delete Queue Group; Remove Queue Item; Delete Files; Delete Folders; Archive Print Jobs; Delete Tag",
+    "canRead": "List Printers; Get Farm Overview; Get Printer; Get Printer Notifications; List Queue Items; Get Queue Item; Get Next Queue Items; List Queue Groups; List Pending Queue Items; List Files; Download File; List Filaments; Get Filament; Get Filament History; List Print History; Get Print Job; List Tags; Get Current User; List Custom Fields; Get Account Statistics",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "Print Started; Print Paused; Print Resumed; Print Cancelled; Print Finished; Print Failed; Bed Cleared; Objects Skipped; Printer AutoPrint State Changed; Printer Nozzle Size Changed; Printer Material Changed; Printer Tag Assigned; Printer Tag Removed; Printer Out-of-Order State Changed; AI State Changed; AI Failure Detected; AI Failure Marked False Positive; AutoPrint Max Cycles Reached; Company AutoPrint State Changed; Queue Item Added; Queue Item Deleted; Queue Emptied; Queue Item Moved; Queue Item Revived; Queue Item Pending Approval; Queue Item Approved; Queue Item Denied; Filament Created; Filament Updated; Filament Deleted; Filament Assigned to Printer; Filament Unassigned from Printer; Organization User Signed Up; Organization User Pending Approval; Balance Charged; Balance Refunded; Balance Topped Up; Balance Adjusted; Quota Request Submitted; Quota Request Resolved; Quota Adjusted; Quota Reset; Maintenance Job Created; Maintenance Job Started; Maintenance Job Completed; Maintenance Job Cancelled; Maintenance Job Overdue; Maintenance Job Reopened; Maintenance Job Updated; Maintenance Job Deleted; Maintenance Problem Reported; Maintenance Problem Resolved; Maintenance Task Completed; Maintenance Task Skipped; Maintenance Schedule Created; Maintenance Schedule Updated; Maintenance Schedule Deleted; Spare Part Created; Spare Part Updated; Spare Part Deleted; Spare Part Stock Adjusted; Spare Part Low Stock",
+    "howToGetClient": "Partner OAuth2: contact SimplyPrint to register a partner app; each customer authorizes via standard OAuth.",
+    "icon": "https://cdn.activepieces.com/pieces/simplyprint.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List every printer in your SimplyPrint account with current status.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page (optional), Page size (optional)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Printers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "One-shot fleet summary: total printer count plus per-bucket lists (online/offline, printing/paused, awaiting bed clear, in maintenance, requires-attention, AI failure detections, \u2026). Use this instead of paginating \"List Printers\" when you just need counts and the printers in each state.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Farm Overview"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get detailed information about a specific printer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Printer ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Printer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Pause the current print on a printer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Pause Print"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Resume a paused print on a printer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Resume Print"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancel the current print on a printer. This is destructive \u2014 the job cannot be resumed.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Printer ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Cancel Print"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Cancel a print that's queued/staged on a printer but hasn't started yet (status = print_pending). Distinct from \"Cancel Print\", which targets the active print.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Printer IDs*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Cancel Pending Print"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Mark a printer's bed as cleared after a print finishes. Bread-and-butter step in AutoPrint flows \u2014 pair with a \"print done\" trigger to automate bed clearing.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer IDs*, Cleared successfully?, Print rating (optional), Reset AutoPrint clear count",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Clear Printer Bed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Skip one or more individual model objects on the current print (printer must be in PRINTING / PAUSED / PAUSING / CANCELLING / RESUMING state). Single printer per call.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer ID*, Object indices*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Skip Print Objects"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Mark one or more printers as out-of-order (or clear that flag). Requires the Out-of-Order feature on the account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer IDs*, Out of order?*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Set Printer Out of Order"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send raw G-code commands to an operational printer (requires Print Farm plan).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer ID*, G-code*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Send G-code"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Start a print job on one or more printers from an existing file, queue item, or print-job reference.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printers*, File source*, API file ID, User file UID, Queue item ID, Shared custom fields, Individual custom fields (JSON), Start options, MMS map (JSON)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Start Print"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch the open notifications/events on one or more printers. Pairs well with the `requires_attention` bucket from \"Get Farm Overview\".",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Printer IDs*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Printer Notifications"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Mark a printer notification as resolved (or dismissed). For notifications with multiple actions, pass `action` to pick one or `force: true` to resolve without choosing.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer ID*, Notification ID*, Action key (optional), Force resolve, Dismiss",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Resolve Printer Notification"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List items in the print queue, optionally filtered to a single queue group.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Queue group ID (optional), Include completed items, Page (optional), Page size (optional)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Queue Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a single queue item by numeric ID \u2014 returns the formatted record (file metadata, assignments, custom fields, \u2026).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Queue item ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Queue Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Resolve the next-up queue items for one or more printers using the company's match criteria (with deduplication so the same item is never assigned twice). Returns the matched queue object with item references per printer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Printer IDs*, Exclude printer IDs",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Next Queue Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read-only preview of the next-up queue item for each given printer (no dedup, no offline checks). For each printer, returns either the matched queue item or the issues blocking a match. Different from \"Get Next Queue Items\": that one dedupes for actual scheduling, this one shows what each printer would pick.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer IDs*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Preview Next Queue Items per Printer"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List every queue group on your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "List Queue Groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create or update a queue group. Pass an existing group ID to edit it; omit it to create a new one. Requires the Queue Groups feature on the account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Group ID (edit existing), Group name*, Accepted file extensions, Virtual only*, For printers (IDs), For printer models (IDs), For printer groups (IDs), Visibility user rank IDs, Approval-required user rank IDs, Approval-exempt user rank IDs, Requires approval",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Save Queue Group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a queue group. Items in the group are moved to \"Move to\" group, or to the first remaining group if not specified, or set to ungrouped if it was the last group.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Group ID*, Move items to (optional)",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete Queue Group"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Add an existing file (API-uploaded or user-file) to the print queue. For uploading a new file at the same time, use \"Upload File & Add to Queue\".",
+        "direction": "Your app -> service (writes)",
+        "fields": "File source*, API file ID, User file UID, Queue group, Quantity, Insert at, Position number, Target printers, Target printer models, Tags: Custom tags, Tags: Nozzle size (mm), Tags: Nozzle type, Tags: Nozzle volume type, Tags: Bed type, Custom fields",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add File to Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a queue item (amount, note, etc.).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue item ID*, Quantity, Note",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Update Queue Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Assign one or more queue items to specific printers, printer models, and/or printer groups. Replaces the current assignments on each item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue item IDs*, Printer IDs, Printer model IDs, Printer group IDs",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Set Queue Item Printer Assignments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Move a queue item to a different queue group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue item ID*, Target queue group ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Move Queue Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove an item from the print queue. Destructive \u2014 the item is gone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Queue item ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Remove Queue Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Bring a completed (done) queue item back to the active queue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue item ID*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Revive Queue Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete every item from the print queue (optionally filtered to a group or done-only). Destructive.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue group, Only remove completed items",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Empty Queue"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List queue items awaiting approval, denied, or sent back for revision.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Status filter, Page (optional), Per page (optional)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Pending Queue Items"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Approve one or more pending queue items.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue item IDs*, Comment",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Approve Queue Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deny a pending queue item (remove or send back for revision).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Queue item ID*, Comment*, Request revision",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Deny Queue Item"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List files in your SimplyPrint account, optionally within a folder and/or filtered by a search term.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder ID, Search, Search all folders",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file or HTTPS URL to SimplyPrint. URL uploads stream with ~95 MiB peak RAM; File uploads are buffered by AP. Files over 95 MiB are chunked automatically. Returns the API file id \u2014 pass it to \"Add File to Queue\" or \"Start Print\" later.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File, File URL, Filename",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a local file or HTTPS URL to SimplyPrint and add it to the print queue in one step. URL uploads stream with ~95 MiB peak RAM; File uploads are buffered by AP. Files over 95 MiB are chunked automatically. For starting the print afterwards, chain a \"Start Print\" action.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File, File URL, Filename, Queue group, Quantity, Insert at, Position number, Target printers, Target printer models, Tags: Custom tags, Tags: Nozzle size (mm), Tags: Nozzle type, Tags: Nozzle volume type, Tags: Bed type, Custom fields",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File & Add to Queue"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file (or HTTPS URL) and save it to your SimplyPrint user file system, optionally inside a specific folder. URL uploads stream with ~95 MiB peak RAM; File uploads are buffered by AP. Files over 95 MiB are chunked automatically.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File, File URL, Filename, Folder ID, Custom fields",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move one or more user files to a different folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File UID(s)*, Target folder ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a new folder in the user file system, or update an existing one (pass the folder ID to edit). Optionally an \"organization\" / shared folder with per-rank view/upload/modify permissions.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder ID (edit existing), Folder name*, Parent folder ID*, Shared (organization) folder, View \u2014 user rank IDs, Upload \u2014 user rank IDs, Modify \u2014 user rank IDs",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create or Update Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Permanently delete one or more user files by UID. Returns a partial-success report \u2014 files the caller can't modify are reported in `errors` while accessible files are deleted.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "File UIDs*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete one or more folders (and everything in them). All-or-nothing: if any folder isn't modifiable by the caller, the whole call fails.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Folder IDs*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Folders"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Rename a user file and / or update its compatible-printer assignments. (Thumbnail upload is not exposed here \u2014 multipart isn't supported on this endpoint over OAuth via the AP HTTP client.)",
+        "direction": "Your app -> service (writes)",
+        "fields": "File UID*, New name, Restrict to printer IDs, Restrict to printer model IDs, Remove existing thumbnail",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download a file from SimplyPrint by user-file UID, queue-item ID, or print-job UID. Returns the file as an Activepieces file reference plus content-type / size metadata.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source*, Identifier*, Filename override (optional)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download File"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List filament spools in your SimplyPrint account, with optional filters and sort.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Material type filter, Brand filter, Color filter, Assignment filter, Empty filter, Printer ID filter, Sort by, Sort direction, Max results (limit)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Filaments"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get detailed information about a specific filament spool by numeric ID or 4-character short ID (uid).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filament*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Filament"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new filament spool to your inventory. Use the free-text brand/color fields for ad-hoc spools or the catalog ids for known SKUs.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Brand*, Color name*, Color hex*, Filament diameter (mm)*, Total length / weight*, Length type*, Length remaining, Number of spools, Material type ID, Cost (per spool), Location ID, NFC ID, QR ID (short ID), Catalog brand ID, Catalog filament ID, Catalog color ID, Catalog variant ID",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Create Filament"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update the remaining filament on a spool. Provide ONE of \"grams remaining\" / \"percent remaining\" / \"weighed gross\" \u2014 the other two derive from it.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Filament*, Grams remaining, Percent remaining (0-100), Weighed gross (grams), Empty spool weight (g), Subtract empty spool from gross, Persist empty spool weight on spool record",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Adjust Filament Weight"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Record that one or more spools were just dried. Updates each spool's last-dried timestamp.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Filaments*, Dried at (ISO 8601)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Mark Filament as Dried"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Paginated usage history for a specific spool \u2014 print jobs, weight adjustments, drying cycles, etc.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filament*, Page (optional), Per page (optional)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Get Filament History"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Assign a filament spool to a printer at a specific nozzle + extruder slot. Defaults to nozzle 0 / extruder 0 (single-nozzle single-extruder printers); set the indices for multi-nozzle (e.g. IDEX, toolchanger) or multi-material (MMS, MMU) printers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Printer ID*, Filament*, Nozzle index, Extruder index",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Assign Filament to Printer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Detach a specific filament spool from whichever printer it is currently assigned to.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Filament*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Unassign Filament"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List completed print jobs, optionally filtered to a single printer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Printer ID (optional), Page (optional), Limit",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Print History"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetch a single print job's full record by its UID \u2014 timeline, pictures, spools used, gcode analysis, filament data, cost, AI inference, custom fields, etc.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job UID*, Include custom field definitions",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Print Job"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Archive one or more completed print jobs (removes them from the active history view).",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Job IDs*, Reason (optional)",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Archive Print Jobs"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Restore one or more archived print jobs to the active history view.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Job IDs*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Unarchive Print Jobs"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List all custom tags configured on your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "List Tags"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new custom tag, or rename / re-style an existing one (pass the tag ID to edit).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Tag ID (edit existing), Tag name*, Badge style*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create or Update Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Attach an existing custom tag to a printer, printer group, file, or queue item. Use \"Create or Update Tag\" first to get the tag ID.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject type*, Subject IDs*, Custom tag IDs*, Replace existing tags",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Assign Custom Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove a single custom tag from one printer, printer group, file, or queue item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subject type*, Subject ID*, Tag ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Detach Tag"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Delete a custom tag from the account. The tag is removed from every printer/file/queue item it was attached to.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Tag ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Delete Tag"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Return information about the SimplyPrint account connected to this flow.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all custom field definitions on your account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity filter, Page (optional), Page size (optional)",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "List Custom Fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set custom field values on one or more entities (queue items, files, printers, etc.).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Category*, Sub-category, Entity IDs*, Values*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Set Custom Field Values"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetch high-level printing statistics (total prints, materials used, hours, etc.).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Statistics"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Call any SimplyPrint REST endpoint the piece does not wrap directly. Useful for admin / partner / school-dashboard endpoints and anything else behind OAuth scopes.",
+        "direction": "Either way (any API request)",
+        "fields": "Method*, Path*, Query params, JSON body, Timeout (ms), Include response headers",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a print job starts on any printer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Print Started"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a print is paused (manually or by the AI failure watcher).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Print Paused"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a paused print is resumed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Print Resumed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a print is cancelled before finishing.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Print Cancelled"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a print completes successfully.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Print Finished"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a print terminates with a failure.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Print Failed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a printer's bed is reported cleared (ready for the next job).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Bed Cleared"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when one or more objects in a multi-object print are skipped.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Objects Skipped"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a printer's AutoPrint enabled/disabled state changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Printer AutoPrint State Changed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a printer's active nozzle diameter is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Printer Nozzle Size Changed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a printer's loaded material is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Printer Material Changed"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a custom tag is attached to a printer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Printer Tag Assigned"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Fires when a custom tag is detached from a printer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Printer Tag Removed"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Fires when a printer is marked out of order (or back in service).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Printer Out-of-Order State Changed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a printer's AI failure detection is enabled, disabled, or reconfigured.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "AI State Changed"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Fires when the AI failure detector flags a potential print failure.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "AI Failure Detected"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when an AI failure alert is dismissed as a false positive.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "AI Failure Marked False Positive"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a printer hits its configured AutoPrint cycle limit.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "AutoPrint Max Cycles Reached"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when the account-wide AutoPrint master switch is toggled.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Company AutoPrint State Changed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a file is added to the print queue.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Item Added"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a queue item is removed from the queue.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Item Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a queue group (or the whole queue) is emptied.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Emptied"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a queue item is moved to another group or reordered.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Item Moved"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a completed queue item is sent back into the active queue.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Item Revived"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a queue item is submitted and awaits approval.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Item Pending Approval"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a pending queue item is approved.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Item Approved"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a pending queue item is denied.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Queue Item Denied"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a filament spool is added to the account.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Filament Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a filament spool's metadata is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Filament Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a filament spool is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Filament Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a filament spool is assigned to a printer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Filament Assigned to Printer"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a filament spool is removed from a printer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Filament Unassigned from Printer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new user signs up for the organization.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Organization User Signed Up"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new organization user is awaiting admin approval.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Organization User Pending Approval"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a user balance is charged (debited).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Balance Charged"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a previous charge is refunded.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Balance Refunded"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a user balance is topped up (credited).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Balance Topped Up"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a balance is adjusted by an administrator.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Balance Adjusted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a user submits a request for more quota.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Quota Request Submitted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a quota request is approved or denied.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Quota Request Resolved"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a user's quota is manually adjusted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Quota Adjusted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a quota period rolls over and a user's quota is reset.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Quota Reset"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a maintenance job is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Created"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when work begins on a maintenance job.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Started"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a maintenance job is completed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Completed"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a maintenance job is cancelled before completion.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Cancelled"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a scheduled maintenance job passes its due date without being completed.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Overdue"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a completed or cancelled maintenance job is reopened.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Reopened"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a maintenance job's metadata is edited.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Updated"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fires when a maintenance job is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Maintenance Job Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a user reports a problem on a printer.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Maintenance Problem Reported"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a reported problem is resolved.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Maintenance Problem Resolved"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when an individual maintenance task is checked off.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Maintenance Task Completed"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when an individual maintenance task is skipped.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Maintenance Task Skipped"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Fires when a recurring maintenance schedule is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Maintenance Schedule Created"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Fires when a recurring maintenance schedule is edited.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Maintenance Schedule Updated"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Fires when a recurring maintenance schedule is deleted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "Maintenance Schedule Deleted"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a spare part is added to inventory.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Spare Part Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a spare part's metadata is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Spare Part Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a spare part is removed from inventory.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "Spare Part Deleted"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fires when a spare part's stock count is adjusted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Spare Part Stock Adjusted"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Fires when a spare part's stock drops below its low-stock threshold.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Spare Part Low Stock"
+      }
+    ],
+    "listPulls": "Printers; Farm Overview; Queue Items; Queue Groups; Pending Queue Items; Files; Filaments; Filament History; Print History; Tags; Custom Fields",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Printer; Printer Notifications; Queue Item; Next Queue Items; File; Filament; Print Job; Current User; Account Statistics",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://simplyprint.io/features/api",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "62",
+    "whatItDoes": "SimplyPrint manages fleets of 3D printers."
+  }
+}

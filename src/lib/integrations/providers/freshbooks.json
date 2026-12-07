@@ -1,0 +1,430 @@
+{
+  "api_base_url": "https://api.freshbooks.com",
+  "category": "tax",
+  "code": "freshbooks",
+  "docs_url": "https://nango.dev/docs/integrations/all/freshbooks",
+  "is_enabled": true,
+  "name": "FreshBooks",
+  "notes": {
+    "actionsCount": 35,
+    "apiBaseUrl": "https://api.freshbooks.com",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Bill / vendor expense; Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Task / project",
+    "canDelete": "Bill / vendor expense; Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Task / project",
+    "canRead": "Bill / vendor expense; Contact / company / deal; Employee / candidate / time; Invoice / payment / subscription; Task / project",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://auth.freshbooks.com/oauth/authorize",
+      "baseUrl": "https://api.freshbooks.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.freshbooks.com/auth/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "clients; estimates; expenses; invoices; payments; projects; time-entries",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/freshbooks.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a client.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-client"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an estimate.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-estimate"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Create an expense.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "create-expense"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create an invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Create a payment against an invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "create-payment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a time entry.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-time-entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Archive (soft-delete) a client",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-client"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Archive (soft-delete) an estimate",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-estimate"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Archive (soft-delete) an expense.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "delete-expense"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Archive (soft-delete) an invoice.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Archive (soft-delete) a payment.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "delete-payment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a project.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete a time entry.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-time-entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve the FreshBooks accountId and businessId for the authenticated user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account-id"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single client.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-client"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Retrieve a single expense.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "get-expense"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single invoice.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-invoice"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieve a single payment.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "get-payment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single time entry.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-time-entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List clients.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-clients"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List estimates.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-estimates"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "List expenses.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "list-expenses"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoices.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List payments.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "list-payments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List projects.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List time entries.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-time-entries"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Send an invoice by email or mark it as sent.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "send-invoice"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a client",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-client"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update an estimate.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-estimate"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Update an expense.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "update-expense"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Update an invoice.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "update-invoice"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update a time entry.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-time-entry"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync clients.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "clients"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync estimates.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "estimates"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Sync expenses.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "expenses"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync invoices.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "invoices"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Sync payments.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "payments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync projects.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync time entries.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "time-entries"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "freshbooks",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/freshbooks",
+    "setupInstructions": [
+      "FreshBooks connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A FreshBooks window opens. Sign in with the FreshBooks account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/freshbooks",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 7,
+    "whatItDoes": "FreshBooks is invoicing and accounting software for small businesses."
+  }
+}

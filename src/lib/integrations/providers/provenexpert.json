@@ -1,0 +1,141 @@
+{
+  "api_base_url": "https://www.provenexpert.com/api/",
+  "category": "ads",
+  "code": "provenexpert",
+  "docs_url": "https://nango.dev/docs/api-integrations/provenexpert",
+  "is_enabled": true,
+  "name": "ProvenExpert",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Collect customer reviews, send survey invitations, and pull rating data from ProvenExpert.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-provenexpert",
+    "apPiece": "provenexpert",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/provenexpert",
+    "apVersion": "0.1.1",
+    "appModules": "Marketing & Social",
+    "authFields": [
+      {
+        "help": "Connect your ProvenExpert account to access reviews, surveys, and invitations. **How to get your API credentials:** 1. Log in to your [ProvenExpert account](https://www.provenexpert.com/). 2. Go to **integrations ** from the left side panel. 3. Copy your **Username** and **API Key**. 4. Paste them into the fields below.",
+        "label": "Username"
+      },
+      {
+        "help": "Your ProvenExpert Username.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "BASIC",
+    "canCreate": "Create Survey Invitation URL; Send Survey Invitation Email",
+    "canRead": "Get Rating Summary; List Surveys; Get Profile",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://www.provenexpert.com/api/",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your ProvenExpert API ID.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API ID"
+        },
+        {
+          "description": "Your ProvenExpert API Key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "v1/rating/summary/get",
+        "headers": {},
+        "method": "POST"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/provenexpert.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the overall rating value and total review count for your ProvenExpert profile.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Rating Summary"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Generates a personalised, one-time-use survey link that you can send to a customer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Survey*, Recipient Email*, Recipient Name",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Create Survey Invitation URL"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Sends a survey invitation email through ProvenExpert to a single recipient. A 7-day reminder is sent automatically unless disabled.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Survey*, Recipient Email*, Recipient Name, Email Subject, Email Salutation, Email Body, Send 7-day Reminder",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Send Survey Invitation Email"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Returns all surveys on your ProvenExpert profile with their codes, names, and share links.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "List Surveys"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves the company and contact details of your ProvenExpert profile.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Profile"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://www.provenexpert.com/",
+    "listPulls": "Surveys",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Rating Summary; Profile",
+    "nango": "provenexpert",
+    "nangoAuthMode": "BASIC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your ProvenExpert account to access reviews, surveys, and invitations. **How to get your API credentials:** 1. Log in to your [ProvenExpert account](https://www.provenexpert.com/). 2. Go to **integrations ** from the left side panel. 3. Copy your **Username** and **API Key**. 4. Paste them into the fields below. Username: Your ProvenExpert Username. API Key: Your ProvenExpert API Key."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/provenexpert",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Username*, API Key*",
+    "whatItDoes": "ProvenExpert collects customer reviews and ratings."
+  }
+}

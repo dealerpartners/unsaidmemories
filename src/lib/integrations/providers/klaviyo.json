@@ -1,0 +1,208 @@
+{
+  "api_base_url": "https://a.klaviyo.com",
+  "category": "email",
+  "code": "klaviyo",
+  "docs_url": "https://nango.dev/docs/integrations/all/klaviyo",
+  "is_enabled": true,
+  "name": "Klaviyo",
+  "notes": {
+    "actionsCount": "11",
+    "apAuthorizeUrl": "https://www.klaviyo.com/oauth/authorize",
+    "apCategory": "Marketing & Social",
+    "apLoginType": "OAUTH2 OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-klaviyo",
+    "apPiece": "klaviyo",
+    "apScopes": "profiles:read profiles:write lists:read lists:write tags:read segments:read events:read events:write subscriptions:read subscriptions:write accounts:read",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/klaviyo",
+    "apTokenUrl": "https://a.klaviyo.com/oauth/token",
+    "apVersion": "0.2.3",
+    "appModules": "Mailboxes; Marketing & Social; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Authenticate using your Klaviyo Private API Key. **Steps:** 1. Log in to Klaviyo \u2192 go to **Settings \u2192 API Keys** 2. Click **Create Private API Key** 3. Give it a name and select the required scopes 4. Copy the key (starts with \\`pk_\\`) and paste it below",
+        "label": "Private API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Profile; Update Profile; Add Profile to List; Create List; Remove Profile from List; Subscribe Profile",
+    "canDelete": "Unsubscribe Profile",
+    "canRead": "Find List by Name; Find Profile by Email/Phone; Find Tag by Name",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://a.klaviyo.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Klaviyo account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Klaviyo-API-Key ${apiKey}",
+        "revision": "2024-07-15"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/accounts",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Profile; Profile Added to List/Segment",
+    "howToGetClient": "Klaviyo (owner/admin/manager) > Manage apps > Create app; add redirect URLs and scopes. Uses PKCE.",
+    "icon": "https://cdn.activepieces.com/pieces/klaviyo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Add new user profile with email/SMS subscription options",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email, Phone Number, External ID, First Name, Last Name, Organization, Locale, Job Title, Image URL, Address 1, Address 2, City, Country, Region/State, Zip Code, Timezone, IP Address, Latitude, Longitude, Custom Properties, Include Subscriptions, Include Predictive Analytics",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update existing profile data and preferences.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Profile Id*, Email, Phone Number, External ID, Anonymous ID, First Name, Last Name, Organization, Locale, Title, Image URL, Address 1, Address 2, City, Country Code, Region, Zip Code, Timezone, IP Address, Latitude, Longitude, Custom Properties, Include Subscriptions, Include Predictive Analytics",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Profile"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add profiles to a specific list without changing subscription status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Id*, Profile Ids*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Profile to List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new subscriber list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Name*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find lists by name with optional additional data",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List Name(s)*, Include Additional Data",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find List by Name"
+      },
+      {
+        "dataType": "Email",
+        "description": "Find a profile using email or phone number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email or Phone Number*, Include Additional Data",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find Profile by Email/Phone"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Find tags whose name contains the search query.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Tag Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Tag by Name"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove profiles from a specific list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Id*, Profile Ids*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Remove Profile from List"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Subscribe profiles to email or SMS marketing on a list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "List Id*, Profile Ids*, Subscribe to Email, Subscribe to SMS, Historical Import, Consent Date, Custom Source",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Subscribe Profile"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe profiles from email or SMS marketing on a list.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "List Id*, Profile Ids*, Unsubscribe from Email, Unsubscribe from SMS, Unsubscribe from SMS Transactional",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Unsubscribe Profile"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new profile is created in Klaviyo.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Profile"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a profile is added to a specific list or segment.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Profile Added to List/Segment"
+      }
+    ],
+    "listPulls": "List by Name",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0 or API key",
+    "loginTypes": [
+      "OAuth 2.0",
+      "API key"
+    ],
+    "lookupOnly": "Profile by Email/Phone",
+    "nango": "klaviyo-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/klaviyo-oauth/callback",
+    "registerPortal": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+    "searchOnly": "Tag by Name",
+    "setupInstructions": [
+      "Authenticate using your Klaviyo Private API Key. **Steps:** 1. Log in to Klaviyo \u2192 go to **Settings \u2192 API Keys** 2. Click **Create Private API Key** 3. Give it a name and select the required scopes 4. Copy the key (starts with `pk_`) and paste it below"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/klaviyo-oauth",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "userFields": "Private API Key",
+    "whatItDoes": "Klaviyo is the leading email and SMS marketing platform for e-commerce brands."
+  }
+}

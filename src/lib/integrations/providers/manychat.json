@@ -1,0 +1,164 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "manychat",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Manychat",
+  "notes": {
+    "actionsCount": "13",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Automations for Instagram, WhatsApp, TikTok, and Messenger marketing.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-manychat",
+    "apPiece": "manychat",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/manychat",
+    "apVersion": "0.2.0",
+    "appModules": "Marketing & Social; Marketing & Social / CRM & Contacts Segments; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "The ManyChat API needs a **Pro** plan. To get your API key: 1. Sign in to ManyChat and open the account you want to automate. 2. Go to **Settings -> API** and click **Generate your token**. 3. Copy the token. It looks like \\`<page_id>:<hash>\\`. Generating a new token revokes the old one.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Tag to User; Create Subscriber; Remove Tag from User; Send Content to User; Set Custom Field; Update Subscriber; Send Flow to Subscriber; Create Tag; Create Custom Field",
+    "canRead": "Find User by Custom Field; Find User by Name; Get Subscriber; Find Subscriber by Email or Phone",
+    "capability": "Marketing & Social",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/manychat.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Adds a tag to a user and returns the updated user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tag to User"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Creates a Unified or a Whatsapp subscriber.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name, Phone Number, WhatsApp Phone, Email, Gender, SMS Opt-in, Email Opt-in, Consent Phrase",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Subscriber"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds users whose text or number custom field equals a value. ManyChat returns at most 100 matches.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Custom Field*, Value*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User by Custom Field"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds users by full name. ManyChat returns at most 100 matches.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User by Name"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Removes a tag from a user and returns the updated user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, Tag*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove Tag from User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sends a text or media message to a user. Messenger only delivers outside the 24-hour window when a Message Tag is set.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, Platform, Content Type*, Text Content, Media URL, Message Tag",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Send Content to User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds or updates a custom field value for a user and returns the updated user. ManyChat returns date-time values in the account timezone (same moment, so the day may differ).",
+        "direction": "Your app -> service (writes)",
+        "fields": "User ID*, Custom Field*, Field Value*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Set Custom Field"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Gets a subscriber by ID, with their tags and custom field values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Subscriber ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Finds the subscriber with a given email address (case-insensitive) or exact phone number.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email, Phone",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Find Subscriber by Email or Phone"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Updates the name, phone, email, gender or opt-ins of a subscriber. Empty fields are left unchanged.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber ID*, First Name, Last Name, Phone Number, Email, Gender, SMS Opt-in, Email Opt-in, Consent Phrase",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Starts a ManyChat flow for a subscriber. The subscriber must be inside the messaging window, and ManyChat allows at most 100 flow sends per subscriber per hour. The flow must be published in ManyChat; drafts appear in the list but can't be sent.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Subscriber ID*, Flow*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Send Flow to Subscriber"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Creates a new tag in the ManyChat account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Tag Name*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Tag"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new subscriber custom field in the ManyChat account.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Field Name*, Type*, Description",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Custom Field"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "User by Custom Field; User by Name; Subscriber; Subscriber by Email or Phone",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "The ManyChat API needs a **Pro** plan. To get your API key: 1. Sign in to ManyChat and open the account you want to automate. 2. Go to **Settings -> API** and click **Generate your token**. 3. Copy the token. It looks like `<page_id>:<hash>`. Generating a new token revokes the old one."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "ManyChat builds automated chat conversations for Instagram DMs, WhatsApp, TikTok, and Facebook Messenger marketing."
+  }
+}

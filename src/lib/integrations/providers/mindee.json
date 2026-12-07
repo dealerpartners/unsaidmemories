@@ -1,0 +1,185 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "mindee",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Mindee",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Documents & Files",
+    "apDescription": "Document automation API",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-mindee",
+    "apPiece": "mindee",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/mindee",
+    "apVersion": "0.4.2",
+    "appModules": "Any screen (works on input you give it); Files / My library; Workspace > Staff",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Sign in to the Mindee platform at [app.mindee.com](https://app.mindee.com). 2. Open **API Keys** and create a key. 3. Copy the key and paste it here. Keys from the legacy platform (platform.mindee.com) only work with the **Predict Document (Legacy v1)** action.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upload RAG Document; Update RAG Document",
+    "canDelete": "Delete RAG Document",
+    "canRead": "Extract Document; Classify Document; Crop Document; Read Document Text (OCR); Split Document; Get Job Status; Get Result; List Models; Get RAG Document; Search RAG Documents; Predict Document (Legacy v1)",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/mindee.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extracts structured fields from a document with one of your Mindee extraction models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, File*, Alias, Use RAG, Include Raw Text, Include Confidence, Text Context",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Extract Document"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Detects the type of a document with one of your Mindee classification models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, File*, Alias",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Classify Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds each separate object (for example several receipts on one scan) with one of your Mindee crop models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, File*, Alias",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Crop Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Reads all the text in a document with one of your Mindee OCR models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, File*, Alias",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Read Document Text (OCR)"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Finds where each document starts and ends in a multi-document file with one of your Mindee split models.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, File*, Alias",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Split Document"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Checks whether a Mindee job has finished and returns its inference ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Job ID*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Job Status"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets the result of a finished Mindee inference.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product*, Inference ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Result"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the models in your Mindee organization.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model Type, Name Contains, Page, Per Page",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Models"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds a reference document to an extraction model so it can learn from it (RAG).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Model*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload RAG Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Gets a RAG document of an extraction model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "RAG Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get RAG Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Activates or deactivates a RAG document, or replaces its field annotation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "RAG Document ID*, Status, Annotation",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update RAG Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Permanently deletes a RAG document from an extraction model.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "RAG Document ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete RAG Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the RAG documents of an extraction model, optionally by file name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, File Name Contains, Page, Per Page",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search RAG Documents"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Legacy: parses a document with an off-the-shelf Mindee v1 API. Needs a v1 API key from platform.mindee.com; use Extract Document for v2 keys.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Name*, API Name*, File, File URL or Base64",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Predict Document (Legacy v1)"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.mindee.com",
+    "listPulls": "Document Text (OCR); Models; RAG Documents",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Extract Document; Classify Document; Crop Document; Split Document; Job Status; Result; RAG Document; Predict Document (Legacy v1)",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Sign in to the Mindee platform at [app.mindee.com](https://app.mindee.com). 2. Open **API Keys** and create a key. 3. Copy the key and paste it here. Keys from the legacy platform (platform.mindee.com) only work with the **Predict Document (Legacy v1)** action."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Mindee uses AI to read receipts, invoices, IDs, and other documents."
+  }
+}

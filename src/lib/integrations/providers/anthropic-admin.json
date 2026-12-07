@@ -1,0 +1,65 @@
+{
+  "api_base_url": "https://api.anthropic.com",
+  "category": "other",
+  "code": "anthropic-admin",
+  "docs_url": "https://nango.dev/docs/integrations/all/anthropic-admin",
+  "is_enabled": true,
+  "name": "Anthropic Administrator",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.anthropic.com",
+    "appModules": "Workspace > Teammates / Roles; Dashboard & Analytics / Reports",
+    "auth_mode": "API_KEY",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.anthropic.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The Admin API key for your Anthropic account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "anthropic-version": "${connectionConfig.version}",
+        "content-type": "application/json",
+        "x-api-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/organizations/users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/anthropic-admin.png",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "anthropic-admin",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/anthropic-admin",
+    "setupInstructions": [
+      "To connect Anthropic Administrator, you need an API key from your Anthropic Administrator account.",
+      "1. Log in to Anthropic Administrator and find API keys in your account or developer settings.",
+      "2. Create a key if you don't have one, and copy it.",
+      "3. Paste it into the connect form \u2014 you'll fill in: API Key, API Version.",
+      "4. Click Connect \u2014 the key is checked against the API before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/anthropic-admin",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, API Version",
+    "whatItDoes": "Anthropic Admin API manages an organization's Claude users, API keys and usage."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.booqable.com",
+  "category": "other",
+  "code": "booqable",
+  "docs_url": "https://nango.dev/docs/api-integrations/booqable",
+  "is_enabled": true,
+  "name": "Booqable",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.booqable.com",
+    "appModules": "Operations & Orders; Catalog & Design > Products / Listings / SKUs",
+    "auth_mode": "API_KEY",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.booqable.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Booqable access token",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/4/companies/current",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://signup.booqable.com",
+    "loginType": "API key",
+    "nango": "booqable",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/booqable",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Booqable, you need:",
+      "1. Company Slug \u2014 the part of  Booqable account URL before .booqable.com.",
+      "2. Access Token \u2014 a Booqable access token.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- A Booqable account. You can sign up (https://signup.booqable.com) for a 14-day free trial with full access to all features, no credit card required.",
+      "Step 1: Find  company slug",
+      "1. Sign in to Booqable.",
+      "2. Look at the address bar of  browser.  account URL looks like https://.booqable.com. For example, if the URL is https://example.booqable.com,  company slug is example.",
+      "Step 2: Create an access token",
+      "1. Click  name in the lower-left corner of the sidebar, then click User settings.",
+      "2. Scroll to the Authentication methods section and click New authentication method.",
+      "3. Enter a name for the token, for example the name of  integration, select Token and click Save.",
+      "4. Copy the new token with the copy button next to it.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Booqable.",
+      "2. Enter  company slug in the Company Slug field and  token in the Access Token field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Booqable."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/booqable/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Access Token, Company Slug",
+    "whatItDoes": "Booqable is rental software for renting out equipment online."
+  }
+}

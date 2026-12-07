@@ -1,0 +1,115 @@
+{
+  "api_base_url": "https://${connectionConfig.base_url}",
+  "category": "other",
+  "code": "passportal",
+  "docs_url": "https://nango.dev/docs/integrations/all/passportal",
+  "is_enabled": true,
+  "name": "Passportal",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.base_url}",
+    "appModules": "Files / My library",
+    "auth_mode": "TWO_STEP",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.base_url}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Passportal API Access Key ID",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Access Key ID"
+        },
+        {
+          "description": "Your pre-generated HMAC token, hex encoded",
+          "name": "hmacToken",
+          "required": true,
+          "secret": true,
+          "title": "HMAC Token"
+        },
+        {
+          "description": "Plain text message used to compute the HMAC token",
+          "name": "content",
+          "required": true,
+          "secret": false,
+          "title": "Content String"
+        }
+      ],
+      "headers": {
+        "x-access-token": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.base_url}/api/v2/auth/client_token",
+      "verify": {
+        "endpoint": "/api/v2/documents?resultsPerPage=1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://documentation.n-able.com/passportal/userguide/Content/api/api_key_management.htm",
+    "loginType": "Two-step token exchange",
+    "nango": "passportal",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/passportal",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Passportal, you need:",
+      "1. API Access Key ID \u2013  Passportal API Access Key ID.",
+      "2. HMAC Token \u2013 A pre-generated HMAC-SHA256 hash token (base64 encoded).",
+      "3. Content String \u2013 The plain text message used to compute the HMAC token.",
+      "4. Base URL \u2013  Passportal instance domain (e.g., mycompany.passportalmsp.com).",
+      "This guide walks you through generating  API credentials and HMAC token for Passportal.",
+      "Prerequisites:",
+      "- Access to  Passportal account with API permissions.",
+      "Step 1: Find  Passportal base URL",
+      "Log into  Passportal dashboard and check the URL at  browser address bar.",
+      "If  URL is https://mycompany.passportalmsp.com/dashboard \u2192  Base URL is",
+      "mycompany.passportalmsp.com",
+      "Step 2: Generate API Access Key ID and Secret Access Key",
+      "1. Log into  Passportal dashboard.",
+      "2. In the left pane, go to Settings > API Keys.",
+      "3. Click Create access key.",
+      "4. View the Access key ID, then click Show key to reveal the Secret access key.",
+      "5. Copy both the Access key ID and Secret access key to a secure location.",
+      "Important: The Secret access key is only viewable once in the Create access key dialog. After closing this dialog, it cannot be retrieved again.",
+      "See: API Key Management Guide (https://documentation.n-able.com/passportal/userguide/Content/api/api_key_management.htm)",
+      "Step 3: Generate HMAC Token",
+      "You need to create an HMAC-SHA256 token using:",
+      "- Plain text message: Choose a content string (e.g., api-content-hash). This text is not considered sensitive",
+      "- Secret key:  Secret access key from Step 2",
+      "- Algorithm: SHA-256",
+      "Generate the HMAC token using Python:",
+      "python",
+      "import hmac",
+      "import hashlib",
+      "secret_key = \"_SECRET_ACCESS_KEY\"",
+      "content = \"api-content-hash\"",
+      "hmac_token = hmac.new(secret_key.encode(), content.encode(), hashlib.sha256).hexdigest()",
+      "print(hmac_token)",
+      "Store both the HMAC token and the content string you used \u2013 you'll need both.",
+      "See: Create HMAC Token Guide (https://documentation.n-able.com/passportal/userguide/Content/api/api_create_hmac.htm)",
+      "Step 4: Enter  details in the Connect UI",
+      "Once you have  API Access Key ID, HMAC Token, Content String, and Base URL:",
+      "1. Open the form where you connect to Passportal.",
+      "2. Enter  API Access Key ID.",
+      "3. Enter  HMAC Token (the hexadecimal hash you generated).",
+      "4. Enter  Content String (the same text you used to generate the HMAC token, e.g., api-content-hash).",
+      "5. Enter  Base URL (e.g., mycompany.passportalmsp.com).",
+      "6. Click Connect.",
+      "You are now connected to Passportal."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/passportal/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Access Key ID, HMAC Token, Content String, Passportal Base URL",
+    "whatItDoes": "Passportal manages passwords and documentation for IT providers."
+  }
+}

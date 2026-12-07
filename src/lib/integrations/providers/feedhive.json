@@ -1,0 +1,140 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "feedhive",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Feedhive",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Schedule, manage and publish social media content with FeedHive.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-feedhive",
+    "apPiece": "feedhive",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/feedhive",
+    "apVersion": "0.1.4",
+    "appModules": "Marketing & Social",
+    "authFields": [
+      {
+        "help": "To get your FeedHive API key: 1. Log in to your FeedHive account. 2. Go to **Settings** \u2192 **Account** (or **Workspace**). 3. Find the **API Key** section and copy your key. Your key starts with \\`fh_\\`.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Post; Update Post; Create Label; Create Post via Trigger",
+    "canDelete": "Delete Post",
+    "canRead": "Get Post; List Posts",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Post Notification; Comment Notification",
+    "icon": "https://cdn.activepieces.com/pieces/feedhive.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Creates a new post in FeedHive (draft or scheduled).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post Text*, Status*, Scheduled Date & Time, Social Accounts, Labels, Internal Notes, Enable Short Links",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Updates an existing post in FeedHive. Only the fields you fill in will be changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Post*, Post Text, Status, Scheduled Date & Time, Social Accounts, Labels, Internal Notes, Enable Short Links",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieves the details of a specific post.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Post*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Deletes a post from FeedHive. This action cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Post*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Returns a list of posts, optionally filtered by status or labels.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter by Status, Labels, Maximum Results",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Posts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new label in FeedHive for organising posts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Label Name*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Label"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fires a FeedHive Workflow Trigger to create a post. The workflow defines which accounts to post to, the AI model to use, and any default content.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, Trigger ID*, Post Text, AI Prompt, Scheduled Date & Time, Media URLs, Title, Link URL, Template Variables",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post via Trigger"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a post is published, scheduled, or fails.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Post Notification"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a comment is added to one of your posts.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Comment Notification"
+      }
+    ],
+    "listPulls": "Posts",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Post",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your FeedHive API key: 1. Log in to your FeedHive account. 2. Go to **Settings** \u2192 **Account** (or **Workspace**). 3. Find the **API Key** section and copy your key. Your key starts with `fh_`."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "FeedHive schedules and publishes social media content with AI assistance."
+  }
+}

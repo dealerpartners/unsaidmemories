@@ -1,0 +1,125 @@
+{
+  "api_base_url": "https://app.pendo.io",
+  "category": "other",
+  "code": "pendo",
+  "docs_url": "https://nango.dev/docs/integrations/all/pendo",
+  "is_enabled": true,
+  "name": "Pendo",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Data",
+    "apDescription": "Product analytics and digital adoption platform",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-pendo",
+    "apPiece": "pendo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/pendo",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports",
+    "authFields": [
+      {
+        "help": "Your Pendo integration key. Found in **Settings \u2192 Integrations \u2192 Integration Keys**.",
+        "label": "Integration Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Track Event",
+    "canRead": "Get Visitor Details; Get Account Details; List Guides",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://app.pendo.io",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Pendo account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-pendo-integration-key": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v1/page",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/pendo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a track event to Pendo.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Event Type*, Visitor ID*, Account ID, Timestamp (ms), Event Properties",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Track Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a visitor by their ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Visitor ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Visitor Details"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details of an account by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve all guides from your Pendo account.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Guides"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/pendo/connect",
+    "listPulls": "Guides",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Visitor Details; Account Details",
+    "nango": "pendo",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Pendo integration key. Found in **Settings \u2192 Integrations \u2192 Integration Keys**."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/pendo",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Integration Key",
+    "whatItDoes": "Pendo is product analytics and in-app guidance for software companies."
+  }
+}

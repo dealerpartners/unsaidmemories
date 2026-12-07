@@ -1,0 +1,210 @@
+{
+  "api_base_url": null,
+  "category": "banking",
+  "code": "sap-ariba",
+  "docs_url": "https://nango.dev/docs/api-integrations/sap-ariba",
+  "is_enabled": true,
+  "name": "SAP Ariba",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Finance",
+    "apDescription": "Automate procurement, contracts, and invoices with SAP Ariba.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-sap-ariba",
+    "apPiece": "sap-ariba",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sap-ariba",
+    "apVersion": "0.0.8",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; Catalog & Design > Products / Listings / SKUs; Files / My library",
+    "authFields": [
+      {
+        "help": "Authenticate to SAP Ariba APIs. **Option 1: API Key Only** - Fill in only Application Key and API Base URL. **Option 2: OAuth + API Key** - Fill in all fields including OAuth Client ID, Client Secret, and OAuth Server URL. **Steps:** 1. Log in to the [SAP Ariba Developer Portal](https://developer.ariba.com/api/). 2. Click **Manage** and select your application. 3. **Application Key**: Copy from the **Application Key** field. 4. **OAuth Client ID** (optional): Copy from the **OAuth Client ID** field. 5. **OAuth Client Secret** (optional): Click **Actions** > **Generate OAuth Secret**. Copy immediately. 6. **OAuth Server URL** (optional): Find in **Environment details** (e.g., \\`https://api.ariba.com\\`). 7. **API Base URL**: The API runtime URL (e.g., \\`https://openapi.ariba.com/api/purchase-orders-buyer/v1/prod\\`).",
+        "label": "Application Key (APIKey)"
+      },
+      {
+        "help": "The Application Key for your application.",
+        "label": "API Base URL"
+      },
+      {
+        "help": "The API Runtime URL (e.g., https://openapi.ariba.com/api/purchase-orders-buyer/v1/prod).",
+        "label": "OAuth Client ID"
+      },
+      {
+        "help": "The OAuth Client ID (optional, for OAuth authentication).",
+        "label": "OAuth Client Secret"
+      },
+      {
+        "help": "The OAuth Client Secret (optional, for OAuth authentication).",
+        "label": "OAuth Server URL Prefix"
+      }
+    ],
+    "auth_mode": "OAUTH2_CC",
+    "canCreate": "Create Contract Workspace; Update Contract Workspace; Update Contract Status",
+    "canDelete": "Delete Contract Workspace",
+    "canRead": "List Purchase Orders; List Purchase Order Line Items; Get Document Changes; Get Pending Approvables; Get Catalog Items; Get Active Catalogs; Get Facet Data; List Invoices; Search Contract Workspaces; Get Contract Workspace",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://open${connectionConfig.subdomain}.ariba.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {
+        "apikey": "${connectionConfig.apiKey}",
+        "x-ariba-network-id": "${connectionConfig.anid}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.ariba.com/v2/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/sap-ariba.png",
+    "integrationPoints": [
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Retrieves purchase order header information for a specified buyer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Buyer ANID*, Supplier ANID, Document Number, Order Status, Routing Status, Start Date, End Date, Page Size, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "List Purchase Orders"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Retrieves line item information from purchase orders for a specified buyer.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Buyer ANID*, Document Number, Order Status, Routing Status, Start Date, End Date, Page Size, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "List Purchase Order Line Items"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Returns the list of changes to approvable documents.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Realm*, Change Sequence ID, Include Count, Page Size, Offset",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Document Changes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all documents/tasks that are pending approval.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Realm*, Approvable Type, User, Password Adapter, Include Count, Page Size, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Pending Approvables"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get list of filtered catalog items for a specific supplier.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Realm*, Catalog Name*, Supplier ID*, Select Fields*, RSQL Filter, Offset*, Limit",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Catalog Items"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get list of active catalog data & supplier values from the specified date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Realm*, Activated From Date*, Supplier Domain, Subscription Name, Show All, Show Additional Fields",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Active Catalogs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get list of Facet data against realm.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Realm*, Select Field*, RSQL Filter*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Facet Data"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Retrieves header information of one or more invoices in Ariba Network.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Ariba Network ID*, Filter: Buyer ANID, Filter: Supplier ANID, Filter: Document Number, Filter: Document Status, Filter: Routing Status, Filter: Created Start Date, Filter: Created End Date, Filter: Updated Start Date, Filter: Updated End Date, Filter: Document Purpose, Include Invoice Profile, Page Size, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "List Invoices"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Search contract workspaces based on attributes such as title, contract ID, region, etc.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Realm*, User*, Password Adapter*, Select Fields, Filter, Page Size, Offset, Include Count, Expand",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Contract Workspaces"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Search for a contract workspace using a unique identifier.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Realm*, User*, Password Adapter*, Contract ID*, Expand",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Contract Workspace"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a new contract workspace in SAP Ariba Contracts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Realm*, User*, Password Adapter*, Title*, Description, Template ID, Effective Date, Expiration Date, Contract Amount, Contract Currency, Owner Unique Name, Owner Password Adapter, Supplier Name, Supplier System ID, Is Test Project, Additional Fields",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Contract Workspace"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update an existing contract workspace in SAP Ariba Contracts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Realm*, User*, Password Adapter*, Contract ID*, Silent Update, Title, Description, Effective Date, Expiration Date, Contract Amount, Contract Currency, Amendment Reason, Additional Fields",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Contract Workspace"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Change the status of a contract workspace (e.g., amend, putOnHold, resume, close).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Realm*, User*, Password Adapter*, Contract ID*, Action*, Amendment Type, Amendment Reason, Is Template Upgrade Required",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Contract Status"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete a contract workspace in SAP Ariba Contracts.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Realm*, User*, Password Adapter*, Contract ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Contract Workspace"
+      }
+    ],
+    "keySource": "https://developer.ariba.com/api/",
+    "listPulls": "Purchase Orders; Purchase Order Line Items; Document Changes; Pending Approvables; Catalog Items; Active Catalogs; Facet Data; Invoices; Contract Workspaces",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "sap-ariba",
+    "nangoAuthMode": "OAUTH2_CC",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Contract Workspace",
+    "setupInstructions": [
+      "Authenticate to SAP Ariba APIs. **Option 1: API Key Only** - Fill in only Application Key and API Base URL. **Option 2: OAuth + API Key** - Fill in all fields including OAuth Client ID, Client Secret, and OAuth Server URL. **Steps:** 1. Log in to the [SAP Ariba Developer Portal](https://developer.ariba.com/api/). 2. Click **Manage** and select your application. 3. **Application Key**: Copy from the **Application Key** field. 4. **OAuth Client ID** (optional): Copy from the **OAuth Client ID** field. 5. **OAuth Client Secret** (optional): Click **Actions** > **Generate OAuth Secret**. Copy immediately. 6. **OAuth Server URL** (optional): Find in **Environment details** (e.g., `https://api.ariba.com`). 7. **API Base URL**: The API runtime URL (e.g., `https://openapi.ariba.com/api/purchase-orders-buyer/v1/prod`). Application Key (APIKey): The Application Key for your application. API Base URL: The API Runtime URL (e.g., https://openapi.ariba.com/api/purchase-orders-buyer/v1/prod). OAuth Client ID: The OAuth Client ID (optional, for OAuth authentication). OAuth Client Secret: The OAuth Client Secret (optional, for OAuth authentication). OAuth Server URL Prefix: The OAuth Server URL (op"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/sap-ariba",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Application Key (APIKey)*, API Base URL*, OAuth Client ID, OAuth Client Secret, OAuth Server URL Prefix",
+    "whatItDoes": "SAP Ariba is enterprise procurement and supplier software."
+  }
+}

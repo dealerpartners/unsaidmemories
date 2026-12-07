@@ -1,0 +1,208 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-todo",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Todo",
+  "notes": {
+    "actionsCount": "13",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Cloud based task management application.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-todo",
+    "apPiece": "microsoft-todo",
+    "apScopes": "Tasks.ReadWrite User.Read offline_access openid email profile",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-todo",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.5.3",
+    "appModules": "Files / My library; Tasks (pinned)",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create Task; Create Task List; Update Task; Update Task List; Complete Task; Add an Attachment",
+    "canDelete": "Delete Task",
+    "canRead": "List Tasks; List Task Lists; Get Task; Find Task List; Find Task",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsInstant": "Task Completed",
+    "eventsPolled": "New Task; New or Updated Task; New List",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-todo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task List*, Title*, Body Content, Importance, Status, Due Date, Reminder Date, Start Date, Categories",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new task list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task List"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Returns a list of all tasks in a specific list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task List*, Search, Status",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Tasks"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Returns a list of all task lists.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Task Lists"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update an existing task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task List*, Task*, Title, Body Content, Importance, Status, Due Date, Reminder Date, Start Date, Categories",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates an existing task list.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task List*, New Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task List"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Marks a task as completed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task List*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Complete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes an existing task.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Task List*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds an attachment to a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task List*, Task*, File*, Attachment Name (Optional)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add an Attachment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets the details of a specific task.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task List*, Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds a task list by its name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Title*, Match Type",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task List"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds tasks by title.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task List*, Task Title*, Match Type",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new task is created or an existing task is updated.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New or Updated Task"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new task list is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New List"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a task is completed in a specific list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Task Completed"
+      }
+    ],
+    "listPulls": "Tasks; Task Lists; Task List",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Task; Task",
+    "nango": "microsoft",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft/how-to-register-your-own-microsoft-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "Microsoft To Do is Microsoft's personal task list app."
+  }
+}

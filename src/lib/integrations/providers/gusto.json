@@ -1,0 +1,94 @@
+{
+  "api_base_url": "https://api.gusto.com",
+  "category": "payroll",
+  "code": "gusto",
+  "docs_url": "https://nango.dev/docs/integrations/all/gusto",
+  "is_enabled": true,
+  "name": "Gusto",
+  "notes": {
+    "actionsCount": 3,
+    "apiBaseUrl": "https://api.gusto.com",
+    "appModules": "Workspace > Staff; Accounting & Finance",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Employee / candidate / time",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://api.gusto.com/oauth/authorize",
+      "baseUrl": "https://api.gusto.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.gusto.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "employees; unified-employees",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "https://cdn.simpleicons.org/gusto",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches all employees from Gusto",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches all employees from Gusto and maps them to the standard HRIS model",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "unified-employees"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Creates an employee in Gusto.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-employee"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Terminates an employee in Gusto.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "terminate-employee"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Updates an employee in Gusto.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-employee"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "gusto",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/gusto",
+    "setupInstructions": [
+      "Gusto connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Gusto window opens. Sign in with the Gusto account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/gusto",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 2,
+    "whatItDoes": "Gusto is payroll, benefits and HR software."
+  }
+}

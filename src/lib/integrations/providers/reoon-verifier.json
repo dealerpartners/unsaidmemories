@@ -1,0 +1,76 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "reoon-verifier",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Reoon Verifier",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Email validation service that cleans invalid, temporary & unsafe email addresses.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-reoon-verifier",
+    "apPiece": "reoon-verifier",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/reoon-verifier",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties (data check); Mailboxes",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Bulk Email Verification",
+    "canRead": "Verify Email; Get Bulk Verification Result",
+    "capability": "Sales & Customers",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/reoon-verifier.png",
+    "integrationPoints": [
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verify a single email",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*, Mode*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Verify Email"
+      },
+      {
+        "dataType": "Email",
+        "description": "Creates bulk email verification task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task Name*, Emails*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Create Bulk Email Verification"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Retrieves result of bulk verification email by task ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Get Bulk Verification Result"
+      }
+    ],
+    "keySource": "https://emailverifier.reoon.com/api-settings",
+    "listPulls": "Bulk Verification Result",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Verify Email",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain a Reoon API key, follow these steps: 1. Navigate to [API Setting](https://emailverifier.reoon.com/api-settings). 2. Click on the **Create New API Key** button. 3. Enter a valid title and copy the API key."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Reoon verifies email addresses."
+  }
+}

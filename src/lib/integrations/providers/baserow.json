@@ -1,0 +1,294 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "baserow",
+  "docs_url": "https://nango.dev/docs/api-integrations/baserow",
+  "is_enabled": true,
+  "name": "Baserow",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "Data",
+    "apDescription": "Open-source online database tool, alternative to Airtable",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-baserow",
+    "apPiece": "baserow",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/baserow",
+    "apVersion": "0.12.3",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "Choose **Database Token** (recommended) for scoped, per-table access compatible with 2FA. Choose **Email & Password** only if you need automatic webhook registration on triggers \u2014 2FA accounts are not supported.",
+        "label": "Authentication"
+      },
+      {
+        "help": "Your Baserow instance URL. Leave the default for Baserow Cloud.",
+        "label": "Authentication Method"
+      },
+      {
+        "help": "Your Baserow database token. Leave blank when using Email & Password.",
+        "label": "API URL"
+      },
+      {
+        "help": "Your Baserow account email. Leave blank when using Database Token.",
+        "label": "Database Token"
+      },
+      {
+        "help": "Your Baserow account password. Leave blank when using Database Token.",
+        "label": "Email"
+      },
+      {
+        "help": null,
+        "label": "Password"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Row; Update Row; Upsert Row; Batch Create Rows; Batch Update Rows; Upload File",
+    "canDelete": "Delete Row; Clean Row; Batch Delete Rows",
+    "canRead": "Get Row; List Rows; Find Row; Aggregate Field",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "${connectionConfig.baseUrl}/api",
+      "connectionFields": [
+        {
+          "description": "Your Baserow instance's base URL.",
+          "name": "baseUrl",
+          "required": true,
+          "secret": false,
+          "title": "Base URL"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Baserow database token.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "Database Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Row; Updated Row; Deleted Row; Any Row Change; New Rows (Batch); Updated Rows (Batch); Deleted Rows (Batch)",
+    "icon": "https://cdn.activepieces.com/pieces/baserow.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new row in a table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Table Fields*, Create Missing Select Options",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets a single row by its ID from a table.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Row*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists rows from a table with optional search, sorting, and filtering.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Page, Page Size, Search, Sort By, Match, Markdown, Filters",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds a row by matching a field value. Returns the first match.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Field*, Field Value*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Changes fields in an existing row.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Row*, Markdown, Table Fields*, Create Missing Select Options",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new row or updates an existing one by matching a field value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Match Field*, Match Value*, Markdown, Table Fields*, Create Missing Select Options",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upsert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an existing row.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Row*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clears the fields of a row that you leave empty.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Row*, Markdown, Table Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clean Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates up to 200 rows in one request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Rows*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Batch Create Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates up to 200 rows in one request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Rows*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Batch Update Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes up to 200 rows in one request.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Row IDs*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Batch Delete Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Calculates a sum, average, count and more over a column in a view.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, View*, Field*, Calculation*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Aggregate Field"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file from a link, ready to put in a file column.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File URL*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new row is created in a Baserow table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing row is updated in a Baserow table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a row is deleted from a Baserow table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Deleted Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a row is created, updated or deleted in a table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Any Row Change"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers once with all the rows created together, as one list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Rows (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers once with all the rows updated together, as one list.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated Rows (Batch)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers once with the IDs of all the rows deleted together.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Deleted Rows (Batch)"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/baserow/connect",
+    "listPulls": "Rows",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Row; Aggregate Field",
+    "nango": "baserow",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Row",
+    "setupInstructions": [
+      "Connect to Baserow using either a Database Token (recommended) or your Email & Password. Fill in only the fields for your chosen method \u2014 leave the other section blank. Authentication Method: Choose **Database Token** (recommended) for scoped, per-table access compatible with 2FA. Choose **Email & Password** only if you need automatic webhook registration on triggers \u2014 2FA accounts are not supported. API URL: Your Baserow instance URL. Leave the default for Baserow Cloud. Markdown: --- #### \ud83d\udd11 Database Token Go to **Settings \u2192 Database tokens** in Baserow, create a token, copy it, and paste it below. Leave Email and Password blank. Database Token: Your Baserow database token. Leave blank when using Email & Password. Markdown: --- #### \ud83d\udc64 Email & Password (JWT) Enter your Baserow login credentials below. Leave Database Token blank. Accounts with 2FA enabled are not supported. Email: Your Baserow account email. Leave blank when using Database Token. Password: Your Baserow account password. Leave blank when using Database Token."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/baserow",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "7",
+    "userFields": "Authentication Method*, API URL*, Markdown, Database Token, Markdown, Email, Password",
+    "whatItDoes": "Baserow is an open-source, self-hostable Airtable alternative."
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "assemblyai",
+  "docs_url": "https://nango.dev/docs/api-integrations/assemblyai",
+  "is_enabled": true,
+  "name": "AssemblyAI",
+  "notes": {
+    "actionsCount": "14",
+    "apCategory": "AI & Media",
+    "apDescription": "Transcribe and extract data from audio using AssemblyAI's Speech AI.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-assemblyai",
+    "apPiece": "assemblyai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/assemblyai",
+    "apVersion": "1.1.11",
+    "appModules": "Calendar / Mailboxes (meeting notes); Catalog & Design > Studio / My library; Files / My library; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "You can retrieve your AssemblyAI API key within your AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=activepieces).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Upload File; Transcribe",
+    "canDelete": "Delete transcript; Purge LeMUR request data",
+    "canRead": "Get Transcript; Get Transcript Sentences; Get Transcript Paragraphs; Get Transcript Subtitles; Get Transcript Redacted Audio; Search words in transcript; List transcripts; Run a Task using LeMUR; Retrieve LeMUR response",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The AssemblyAI API endpoint for your data region.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your AssemblyAI API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v2/transcript?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/assemblyai.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Upload a media file to AssemblyAI's servers.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audio File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Transcribe an audio or video file using AssemblyAI.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audio URL*, Language Code, Language Detection, Language Confidence Threshold, Speech Model, Punctuate, Format Text, Disfluencies, Dual Channel, Webhook URL, Webhook Auth Header Name, Webhook Auth Header Value, Key Phrases, Audio Start From, Audio End At, Word Boost, Word Boost Level, Filter Profanity, Redact PII, Redact PII Audio, Redact PII Audio Quality, Redact PII Policies, Redact PII Substitution, Speaker Labels, Speakers Expected, Content Moderation, Content Moderation Confidence, Topic Detection, Custom Spellings, Sentiment Analysis, Auto Chapters, Entity Detection, Speech Threshold, Enable Summarization, Summary Model, Summary Type, Enable Custom Topics, Custom Topics, Wait until transcript is ready*, Throw if transcript status is error*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Transcribe"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Retrieves a transcript by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transcript ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Retrieve the sentences of the transcript by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transcript ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript Sentences"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Retrieve the paragraphs of the transcript by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transcript ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript Paragraphs"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Export the transcript as SRT or VTT subtitles.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transcript ID*, Subtitles Format*, Number of Characters per Caption",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript Subtitles"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Get the result of the redacted audio model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transcript ID*, Download file?*, Download File Name*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Transcript Redacted Audio"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Search through the transcript for keywords. You can search for individual words, numbers, or phrases containing up to five words or numbers.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Transcript ID*, Words*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Search words in transcript"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Retrieve a list of transcripts you created. Transcripts are sorted from newest to oldest. The previous URL always points to a page with older transcripts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Status, Created On, Before ID, After ID, Throttled Only",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List transcripts"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Remove the data from the transcript and mark it as deleted.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Transcript ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Delete transcript"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Use the LeMUR task endpoint to input your own LLM prompt.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Transcript IDs, Input Text, Context, Final Model, Maximum Output Size, Temperature",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Run a Task using LeMUR"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Retrieve a LeMUR response that was previously generated.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "LeMUR request ID*",
+        "kind": "Action",
+        "module": "No matching module seen",
+        "name": "Retrieve LeMUR response"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete the data for a previously submitted LeMUR request. The LLM response data, as well as any context provided in the original request will be removed.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "LeMUR request ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Purge LeMUR request data"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://www.assemblyai.com/app/account?utm_source=activepieces",
+    "listPulls": "transcripts",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Transcript; Transcript Sentences; Transcript Paragraphs; Transcript Subtitles; Transcript Redacted Audio; Run a Task using LeMUR; LeMUR response",
+    "nango": "assemblyai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "words in transcript",
+    "setupInstructions": [
+      "You can retrieve your AssemblyAI API key within your AssemblyAI [Account Settings](https://www.assemblyai.com/app/account?utm_source=activepieces)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/assemblyai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "AssemblyAI is a speech-to-text AI service that transcribes audio and video and pulls out summaries, speakers, and key information."
+  }
+}

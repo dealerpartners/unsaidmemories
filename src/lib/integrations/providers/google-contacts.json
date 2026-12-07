@@ -1,0 +1,95 @@
+{
+  "api_base_url": "https://people.googleapis.com",
+  "category": "other",
+  "code": "google-contacts",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-contacts",
+  "is_enabled": true,
+  "name": "Google Contacts",
+  "notes": {
+    "actionsCount": "4",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Stay connected and organized",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-google-contacts",
+    "apPiece": "google-contacts",
+    "apScopes": "https://www.googleapis.com/auth/contacts email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-contacts",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.6.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Add Contact; Update Contact",
+    "canRead": "Search Contacts",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsPolled": "New or Updated Contact",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-contacts.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a new contact to your Google Contacts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Middle Name, Company, Job Title, Email, Phone Number",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Change an existing contact's details in Google Contacts.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, Version Tag*, Fields to Update*, Markdown, First Name, Last Name, Middle Name, Company, Job Title, Email, Phone Number",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Find contacts by name, email, phone number or company.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Text*, Details to Return*, Max Results",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Contacts"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Runs when a contact is added or edited in Google Contacts.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New or Updated Contact"
+      }
+    ],
+    "listPulls": "Contacts",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "google-contacts",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-contacts/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-contacts/how-to-register-your-own-google-contacts-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "Google Contacts is the address book tied to Gmail and Android."
+  }
+}

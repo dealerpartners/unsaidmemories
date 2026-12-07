@@ -1,0 +1,170 @@
+{
+  "api_base_url": "https://api.harvestapp.com",
+  "category": "other",
+  "code": "harvest",
+  "docs_url": "https://nango.dev/docs/integrations/all/harvest",
+  "is_enabled": true,
+  "name": "Harvest",
+  "notes": {
+    "actionsCount": "11",
+    "apAuthorizeUrl": "https://id.getharvest.com/oauth2/authorize",
+    "apCategory": "Operations",
+    "apDescription": "Time Tracking Software with Invoicing",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-harvest",
+    "apPiece": "harvest",
+    "apScopes": "harvest:all",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/harvest",
+    "apTokenUrl": "https://id.getharvest.com/api/v2/oauth2/token",
+    "apVersion": "0.2.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Dashboard & Analytics / Reports; Tasks (pinned); Workspace > Staff; Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Uninvoiced Report",
+    "canRead": "Get Clients; Get Estimates; Get Expenses; Get Invoices; Get Projects; Get Roles; Get Tasks; Get Time Entries; Get Users",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://id.getharvest.com/oauth2/authorize",
+      "baseUrl": "https://api.harvestapp.com",
+      "connectionFields": [
+        {
+          "description": "The details of your app",
+          "name": "appDetails",
+          "required": true,
+          "secret": false,
+          "title": "App Details"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {
+        "user-agent": "${connectionConfig.appDetails} || App (support@nango.dev)"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://id.getharvest.com/api/v2/oauth2/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "howToGetClient": "Harvest ID > Developers > Create new OAuth2 application with redirect URL.",
+    "icon": "https://cdn.activepieces.com/pieces/harvest.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fetches Clients",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Is Active, Updated since, Page, Records per page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Clients"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fetches Estimates",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From, To, State, Updated since, Client Id, Page, Records per page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Estimates"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Fetches expenses",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From, To, User Id, Client Id, Project Id, Is Billed, Updated since, Page, Records per page",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Get Expenses"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fetches invoices",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From, To, State, Updated since, Client Id, Project Id, Page, Records per page",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Invoices"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fetches projects",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Is Active, Updated since, Client Id, Page, Records per page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Projects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches Roles",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page, Records per page",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Roles"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fetches Tasks",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Is Active, Updated since, Page, Records per page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Tasks"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Fetches Time Entries",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "From, To, User Id, Client Id, Project Id, Task Id, External Reference Id, Is Billed, Is Running, Updated since, Page, Records per page",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Time Entries"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches Users",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Is Active, Updated since, Page, Records per page",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Users"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Uninvoiced hours and expenses for all billable projects",
+        "direction": "Your app -> service (writes)",
+        "fields": "From*, To*, Include Fixed Fee, Page, Records per page",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Uninvoiced Report"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Clients; Estimates; Expenses; Invoices; Projects; Roles; Tasks; Time Entries; Users",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "harvest",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/harvest/callback",
+    "registerPortal": "https://id.getharvest.com/developers",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/integrations/all/harvest",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "whatItDoes": "Harvest is time-tracking and invoicing software for agencies and freelancers."
+  }
+}

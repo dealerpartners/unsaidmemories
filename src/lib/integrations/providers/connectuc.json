@@ -1,0 +1,172 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "connectuc",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Connectuc",
+  "notes": {
+    "actionsCount": "6",
+    "apAuthorizeUrl": "https://auth.uc-technologies.com/oauth2/authorize",
+    "apCategory": "Communication",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-connectuc",
+    "apPiece": "connectuc",
+    "apScopes": "offline_access",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/connectuc",
+    "apTokenUrl": "https://auth.uc-technologies.com/oauth2/token",
+    "apVersion": "0.0.13",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar / Mailboxes (meeting notes); Mailboxes / Messages",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Contact; Set Do Not Disturb; Initiate Call; Send SMS; Update CDR",
+    "canRead": "Find CDR",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "New Recording; New Call Transcription; New Call Summary; New CDR; New Incoming Call; New Outgoing Call; New Voicemail; New SMS",
+    "howToGetClient": "Not publicly documented; contact ConnectUC / UC Technologies for OAuth client credentials.",
+    "icon": "https://cdn.activepieces.com/pieces/connectuc.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new contact in ConnectUC",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain, User*, First Name*, Last Name*, Email, Phones*, Company, Tags",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Enable or disable Do Not Disturb status for a user in ConnectUC",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain, User*, Do Not Disturb*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Set Do Not Disturb"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find a Call Detail Record (CDR) by original call ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Original Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find CDR"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Initiate an outbound call from a ConnectUC extension",
+        "direction": "Your app -> service (writes)",
+        "fields": "Domain, User*, Device*, To Number*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Initiate Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an SMS message through ConnectUC",
+        "direction": "Your app -> service (writes)",
+        "fields": "SMS Destinations*, Message*, SMS Sender*, Media Attachments",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send SMS"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a Call Detail Record (CDR) in ConnectUC",
+        "direction": "Your app -> service (writes)",
+        "fields": "CDR ID*, Note*, Disposition, Reason",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Update CDR"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Triggers when a new call recording is available",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "New Recording"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new call transcription is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Call Transcription"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new call summary is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Call Summary"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new Call Detail Record (CDR) is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New CDR"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new incoming call is received",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Incoming Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new outgoing call is initiated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Outgoing Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new voicemail is received",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Voicemail"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new SMS message is received or sent",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New SMS"
+      }
+    ],
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "CDR",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "No public portal - see steps",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "8",
+    "whatItDoes": "ConnectUC is a unified-communications phone system for businesses."
+  }
+}

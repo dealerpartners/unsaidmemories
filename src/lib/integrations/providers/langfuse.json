@@ -1,0 +1,88 @@
+{
+  "api_base_url": "https://${connectionConfig.region}/api/public",
+  "category": "other",
+  "code": "langfuse",
+  "docs_url": "https://nango.dev/docs/api-integrations/langfuse",
+  "is_enabled": true,
+  "name": "Langfuse",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.region}/api/public",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "BASIC",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}/api/public",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Langfuse project or organization public key (pk-lf-...).",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Public Key"
+        },
+        {
+          "description": "Your Langfuse project or organization secret key (sk-lf-...).",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/projects",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "keySource": "https://langfuse.com/cloud",
+    "loginType": "Username and password / API token",
+    "nango": "langfuse",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/langfuse",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Langfuse, you need:",
+      "1. Data Region \u2014 the Langfuse Cloud region  project lives in.",
+      "2. Public Key \u2014  Langfuse public key, starting with pk-lf-.",
+      "3. Secret Key \u2014  Langfuse secret key, starting with sk-lf-.",
+      "This guide will show you how to find  data region and create API keys in Langfuse.",
+      "Prerequisites",
+      "- A Langfuse Cloud account. If you don't have one, sign up for free (https://langfuse.com/cloud).",
+      "Step 1: Find  data region",
+      "data region is the host in the address bar when you are signed in to Langfuse. Pick the matching value in the Data Region field:",
+      "| Region | Value |",
+      "| --- | --- |",
+      "| EU | cloud.langfuse.com |",
+      "| US | us.cloud.langfuse.com |",
+      "| Japan | jp.cloud.langfuse.com |",
+      "| HIPAA US | hipaa.cloud.langfuse.com |",
+      "Step 2: Create  API keys",
+      "Project API keys work for project data. Organization API keys (Enterprise plan, created in Organization Settings) work the same way for the organization APIs.",
+      "To create project API keys:",
+      "1. Sign in to Langfuse in  data region and open  project.",
+      "2. In the left sidebar, click Settings, then open the API Keys tab and click Create new API keys.",
+      "3. Enter a name for the key, choose the permissions  app needs, and click Create API key.",
+      "4. Copy the Secret Key (sk-lf-...) and the Public Key (pk-lf-...). Langfuse shows the secret key only once, when the key is created.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Langfuse.",
+      "2. Select  region in the Data Region field.",
+      "3. Enter  public key (pk-lf-...) in the Public Key field and  secret key (sk-lf-...) in the Secret Key field.",
+      "4. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Langfuse."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/langfuse/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Public Key, Secret Key, Data Region",
+    "whatItDoes": "Langfuse traces and evaluates AI (LLM) applications."
+  }
+}

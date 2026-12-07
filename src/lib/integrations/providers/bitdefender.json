@@ -1,0 +1,86 @@
+{
+  "api_base_url": "${connectionConfig.ACCESS_URL}",
+  "category": "other",
+  "code": "bitdefender",
+  "docs_url": "https://nango.dev/docs/integrations/all/bitdefender",
+  "is_enabled": true,
+  "name": "Bitdefender",
+  "notes": {
+    "actionsCount": 1,
+    "apiBaseUrl": "${connectionConfig.ACCESS_URL}",
+    "appModules": "System & Personal > Audit log",
+    "auth_mode": "BASIC",
+    "canRead": "Contact / company / deal",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "${connectionConfig.ACCESS_URL}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API Key of your Bitdefender account",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "password"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "https://cdn.simpleicons.org/bitdefender",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves detailed information about the current company in Bitdefender GravityZone.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-company-details"
+      }
+    ],
+    "loginType": "Username and password / API token",
+    "nango": "bitdefender",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/bitdefender",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with bitdefender, you need two key pieces of information:",
+      "1. API Key - A unique identifier for  application on bitdefender.",
+      "2. Access Url - API URL provided by bitdefender",
+      "This guide will walk you through finding or creating those credentials within bitdefender.",
+      "Prerequisites:",
+      "- You must set up an administrator account with bitdefender with the following rights: Manage Networks, Manage Users, Manage Company, and View and analyze data.",
+      "Step 1: Finding  API Key",
+      "1. Log into https://gravityzone.bitdefender.com/ with  bitdefender administrator account and navigate and select My Account",
+      "2. To find the Access Url, click  username in the upper-right corner of the console and choose My Account. Go to the Control Center API section.",
+      "3. Similarily, to generate an API key, navigate to the API keys and click Add button.",
+      "4. Create a description for this key and select the  APIs you want to enable with this key. Finally, click Generate.",
+      "Important: Copy and store  API Key securely. It will not be available when the modal closes.",
+      "Step 2: Connect  bitdefender Account",
+      "To authenticate using  API credentials, navigate to the bitdefender authentication form.",
+      "Enter  credentials as follows:",
+      "- API Key:  API Key",
+      "- Access URL:  access url",
+      "Click \"Connect\" to complete the authentication."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/bitdefender/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Access URL",
+    "whatItDoes": "Bitdefender is endpoint security and antivirus software."
+  }
+}

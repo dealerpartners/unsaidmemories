@@ -1,0 +1,129 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "circle",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Circle",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Circle.so is a platform for creating and managing communities.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-circle",
+    "apPiece": "circle",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/circle",
+    "apVersion": "0.2.2",
+    "appModules": "Marketing & Social; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "You can obtain your API token by navigating to **Settings->Developers->Tokens**.",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Post; Create Comment; Add Member to Space",
+    "canRead": "Find Member by Email; Get Post Details; Get Member Details",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Post Created; New Member Added",
+    "icon": "https://cdn.activepieces.com/pieces/circle.png",
+    "integrationPoints": [
+      {
+        "dataType": "Social post / comment",
+        "description": "Creates a new post in a specific space.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Post Name/Title*, Post Body (Plain Text), Tiptap Body JSON, Status, Published At (for Scheduled), Enable Comments, Skip Notifications, Post As User Email (Optional)",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Post"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Creates a new comment on a post.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Post*, Comment Body*, Parent Comment ID (Optional), Skip Notifications",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Comment"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Add an existing member to a specific space by their email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, Member Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Add Member to Space"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a community member by their email address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Member by Email"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Retrieves the complete details of a specific post.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Space*, Post*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Post Details"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Fetches the full profile details for a specific community member.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Community Member*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Member Details"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new post is created in a specific space.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Post Created"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Triggers when a new member is added to the community.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "New Member Added"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Member by Email; Post Details; Member Details",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain your API token by navigating to **Settings->Developers->Tokens**."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Token",
+    "whatItDoes": "Circle is a platform for running paid and free online communities, courses, and memberships."
+  }
+}

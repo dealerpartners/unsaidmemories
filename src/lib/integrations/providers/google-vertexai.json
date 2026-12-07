@@ -1,0 +1,74 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "google-vertexai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Google Vertexai",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "AI & Media",
+    "apDescription": "Generate content and images using Gemini and Imagen models on Google Vertex AI.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-google-vertexai",
+    "apPiece": "google-vertexai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-vertexai",
+    "apVersion": "0.1.9",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "To authenticate with Google Vertex AI using a Service Account: 1. Go to [Google Cloud Console](https://console.cloud.google.com). 2. Create a new project or select an existing one. 3. Enable the **Vertex AI API** under *APIs & Services > Enabled APIs*. 4. Create a Service Account: - Go to **IAM & Admin > Service Accounts**. - Click **Create Service Account**, fill in the details and click **Create**. - Grant the **Vertex AI User** role. 5. Create a JSON key: - Click on the created service account. - Go to the **Keys** tab. - Click **Add Key > Create new key**, choose **JSON** and click **Create**. - The JSON key file will be downloaded automatically. 6. Copy the **entire contents** of the downloaded JSON file and paste it below.",
+        "label": "Service Account JSON"
+      }
+    ],
+    "auth_mode": null,
+    "canRead": "Generate Content; Generate Image",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/google-vertexai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Call a Gemini model on Vertex AI to generate a text response.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location*, Model*, System Message, User Message*, Files, YouTube URL, Image URLs, Temperature, Max Output Tokens, Thinking Level, Thinking Budget (tokens), Include Thoughts in Response",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Content"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate an image from a text prompt using Google Imagen models on Vertex AI.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Location*, Model*, Prompt*, Model Configurations*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Image"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Generate Content; Generate Image",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To authenticate with Google Vertex AI using a Service Account: 1. Go to [Google Cloud Console](https://console.cloud.google.com). 2. Create a new project or select an existing one. 3. Enable the **Vertex AI API** under *APIs & Services > Enabled APIs*. 4. Create a Service Account: - Go to **IAM & Admin > Service Accounts**. - Click **Create Service Account**, fill in the details and click **Create**. - Grant the **Vertex AI User** role. 5. Create a JSON key: - Click on the created service account. - Go to the **Keys** tab. - Click **Add Key > Create new key**, choose **JSON** and click **Create**. - The JSON key file will be downloaded automatically. 6. Copy the **entire contents** of the downloaded JSON file and paste it below. Service Account JSON: The complete JSON content from your Google Service Account key file."
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Service Account JSON*",
+    "whatItDoes": "Google Vertex AI is Google Cloud's enterprise platform for AI models like Gemini and Imagen."
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "softr",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Softr",
+  "notes": {
+    "actionsCount": "28",
+    "apCategory": "Technical & Automation",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-softr",
+    "apPiece": "softr",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/softr",
+    "apVersion": "0.3.2",
+    "appModules": "Any screen (works on input you give it); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Create a personal access token in Softr under **Workspace settings \u2192 API tokens** (see [Softr API setup](https://docs.softr.io/softr-api/softr-database-api/authorisation)). The token needs access to the workspace whose databases and apps you want to use.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create App User; Create Database Record; Update Database Record; Activate App User; Invite App User; Generate Magic Link; Create Database; Update Database; Create Table; Update Table; Create Table Field; Update Table Field",
+    "canDelete": "Delete App User; Delete Database Record; Deactivate App User; Delete Database; Delete Table; Delete Table Field",
+    "canRead": "Find Database Record; Get Database Record; Find Records; List Databases; List Tables; Get Table; Get Database; List Table Views; Get Table Field",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Database Record",
+    "icon": "https://cdn.activepieces.com/pieces/softr.png",
+    "integrationPoints": [
+      {
+        "dataType": "Teammate / role",
+        "description": "Creates a new user inside a Softr app.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, Name*, Password, Domain*, Generate Magic Link",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Create App User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database ID*, Table ID*, Fields*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Database Record"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deletes a user from a Softr app.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User Email*, Softr Domain*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Delete App User"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an existing database record.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Database ID*, Table ID*, Record ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Database Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds the first record where a field equals a value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*, Table ID*, Field*, Field Value*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Find Database Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing database record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database ID*, Table ID*, Record ID*, Fields*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Database Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a single record by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*, Table ID*, Record ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Database Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds records that match one or more conditions, with sorting and paging.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*, Table ID*, Conditions, Match*, Sort By Field (name or ID), Sort Direction, Limit, Offset",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Find Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the Softr databases the API key can access.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Databases"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the tables in a Softr database, including their fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Tables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a table and its field definitions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*, Table ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Table"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Reactivates a deactivated user in a Softr app.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User Email*, Softr Domain*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Activate App User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Deactivates a user in a Softr app so they can no longer log in.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "User Email*, Softr Domain*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Deactivate App User"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sends an invitation email to an existing user of a Softr app.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User Email*, Softr Domain*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Invite App User"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generates a magic login link for a user of a Softr app.",
+        "direction": "Your app -> service (writes)",
+        "fields": "User Email*, Softr Domain*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Magic Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a Softr database by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Database"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the views of a Softr table.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*, Table ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Table Views"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new database in a Softr workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace ID*, Name*, Description",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Database"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Renames a Softr database or changes its description.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database ID*, New Name, New Description",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Database"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes a Softr database.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Database ID*, Force Delete (deletes all tables and records)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Database"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new table in a Softr database.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database ID*, Table Name*, Description, Primary Field Name, Additional Fields",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Renames a Softr table or changes its description.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database ID*, Table ID*, New Name, New Description, Clear Description",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes a Softr table.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Database ID*, Table ID*, Force Delete (deletes all records)",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Table"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds a new field (column) to a Softr table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database ID*, Table ID*, Field Name*, Field Type*, Options",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Table Field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves one field definition of a Softr table.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database ID*, Table ID*, Field*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Table Field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Renames a field, changes its type, or changes its options.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database ID*, Table ID*, Field*, New Name, Field Type, New Options",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Table Field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently deletes a field (column) and all of its values.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Database ID*, Table ID*, Field*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Table Field"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "New Database Record"
+      }
+    ],
+    "keySource": "https://docs.softr.io/softr-api/softr-database-api/authorisation",
+    "listPulls": "Records; Databases; Tables; Table Views",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Database Record; Database Record; Table; Database; Table Field",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Create a personal access token in Softr under **Workspace settings \u2192 API tokens** (see [Softr API setup](https://docs.softr.io/softr-api/softr-database-api/authorisation)). The token needs access to the workspace whose databases and apps you want to use."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "Softr is a no-code builder for client portals and internal tools."
+  }
+}

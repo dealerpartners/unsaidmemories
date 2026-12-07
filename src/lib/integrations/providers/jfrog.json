@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "jfrog",
+  "docs_url": "https://nango.dev/docs/api-integrations/jfrog",
+  "is_enabled": true,
+  "name": "JFrog",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "System & Personal > Integrations (developer & infrastructure tools)",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your JFrog reference token or access token",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "Access Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/access/api/v1/tokens/me",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/jfrog",
+    "keySource": "https://docs.jfrog.com/administration/docs/access-tokens",
+    "loginType": "API key",
+    "nango": "jfrog",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/jfrog",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with JFrog, you need:",
+      "1. JFrog Platform Hostname \u2014 the hostname of  JFrog Platform, for example mycompany.jfrog.io.",
+      "2. Access Token \u2014 a reference token (identity token) or a full access token.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- A JFrog Platform account, on JFrog Cloud or self-hosted.",
+      "Step 1: Find  JFrog Platform hostname",
+      "1. Sign in to  JFrog Platform in  browser.",
+      "2. Copy the hostname from the address bar, without https:// or any path. On JFrog Cloud it looks like mycompany.jfrog.io; on a self-hosted install it is  own domain.",
+      "Step 2: Generate an access token",
+      "Any user can generate a reference token for themselves from their profile:",
+      "1. Click  profile icon in the top-right corner and choose Edit Profile.",
+      "2. Enter  password and click Unlock to open  profile.",
+      "3. Under Authentication Settings, click Generate an Identity Token, add a description, and click Next.",
+      "4. Copy the Reference Token, then click Close. The token is shown only once.",
+      "Admins can generate a full access token instead:",
+      "1. Go to Administration \u2192 User Management \u2192 Access Tokens and click Generate Token.",
+      "2. Keep Scoped Token selected, choose the token scope (for example User) and the user, and set the expiration time.",
+      "3. Leave Create Reference Token unchecked to get the full access token, then click Generate.",
+      "4. Copy the token before closing the dialog. It is shown only once.",
+      "Tokens expire according to the expiration set when they were generated. When a token expires, generate a new one and update  connection. See Access Tokens (https://docs.jfrog.com/administration/docs/access-tokens) for details.",
+      "Step 3: Enter  hostname and access token in the Connect UI",
+      "1. Open the form where you need to authenticate with JFrog.",
+      "2. Enter  JFrog Platform Hostname and  token in the Access Token field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to JFrog."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/jfrog/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Access Token, JFrog Platform Hostname",
+    "whatItDoes": "JFrog stores and manages software packages and artifacts."
+  }
+}

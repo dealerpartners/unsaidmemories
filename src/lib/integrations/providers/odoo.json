@@ -1,0 +1,273 @@
+{
+  "api_base_url": null,
+  "category": "banking",
+  "code": "odoo",
+  "docs_url": "https://nango.dev/docs/integrations/all/odoo",
+  "is_enabled": true,
+  "name": "Odoo",
+  "notes": {
+    "actionsCount": "15",
+    "apCategory": "Finance",
+    "apDescription": "Open source all-in-one management software",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-odoo",
+    "apPiece": "odoo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/odoo",
+    "apVersion": "0.3.4",
+    "appModules": "Accounting & Finance; Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties / Customers / Leads; Files / My library; Marketing & Social; Operations & Orders",
+    "authFields": [
+      {
+        "help": "Connect with an Odoo API key. 1. In Odoo, click your avatar (top right) \u2192 **My Profile** (or **Preferences**) \u2192 **Account Security** tab. 2. Click **New API Key**, confirm your password, give it a name and copy the key. Odoo shows it once. 3. The **Username** is the login you sign in with (usually your email). 4. The **Database** is shown in the URL of the database manager, or ask your Odoo admin. On Odoo Online it is usually the first part of the address (for **mycompany**.odoo.com it is \\`mycompany\\`). Odoo Online allows the external API only on the Custom plan. API keys can expire, so create a new one if the connection stops working.",
+        "label": "Odoo URL"
+      },
+      {
+        "help": "The address of your Odoo without a port, for example https://mycompany.odoo.com. Put a port in the Port field.",
+        "label": "Odoo Database"
+      },
+      {
+        "help": "The database name, for example mycompany",
+        "label": "Odoo Username"
+      },
+      {
+        "help": "The login of the Odoo user, usually an email address",
+        "label": "Odoo API Key"
+      },
+      {
+        "help": "The API key created under My Profile \u2192 Account Security \u2192 New API Key",
+        "label": "Port (optional)"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "canCreate": "Create contact; Create company; Custom Create Record; Custom Update Record; Run Record Action; Post Chatter Message; Attach File to Record; Create Lead or Opportunity; Create Quotation",
+    "canDelete": "Delete Record",
+    "canRead": "Get contacts; Custom Search and read records; Get Record; Find Invoices",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.serverUrl}/restapi/1.0/common/oauth2/authorize",
+      "baseUrl": "https://${connectionConfig.serverUrl}",
+      "connectionFields": [
+        {
+          "description": "The domain of your Odoo account",
+          "name": "serverUrl",
+          "required": true,
+          "secret": false,
+          "title": "Domain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.serverUrl}/restapi/1.0/common/oauth2/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Record; New or Updated Record; New Contact; New Lead or Opportunity; New Sales Order",
+    "howToGetClient": "Odoo is per-instance (self-hosted or odoo.com database); connector uses database URL + API key, no central OAuth app.",
+    "icon": "https://cdn.activepieces.com/pieces/odoo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get contacts on Odoo",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Type*, Contact Name",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create/Update contact on Odoo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact Name*, Contact Phone*, Contact E-mail*, Company Name*, Job Title*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create/Update company on Odoo",
+        "direction": "Your app -> service (writes)",
+        "fields": "Company Name*, Company Phone*, Company E-mail*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create company"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Records can be listed and filtered",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Search domains, Fields, Offset, Limit, Sort Order",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Custom Search and read records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new record in the specified model",
+        "direction": "Your app -> service (writes)",
+        "fields": "Model*, Fields and Values*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Custom Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing record in the specified model",
+        "direction": "Your app -> service (writes)",
+        "fields": "Model*, Record ID*, Fields and Values*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Custom Update Record"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom XML-RPC API call to Odoo",
+        "direction": "Either way (any API request)",
+        "fields": "Model*, Method*, method_params*",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get one record of any Odoo model by picking it from a list.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Model*, Record*, Fields",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a record of any Odoo model. This cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Model*, Record to Delete*",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Run a button action on a record, for example confirm a quotation or post an invoice.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Model*, Record*, Action (method name)*, Extra Arguments",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Run Record Action"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Log a note or send a message in the chatter of a record.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Model*, Record*, Message*, Post As*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Post Chatter Message"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Attach a file to a record, for example a signed PDF to a sales order.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Model*, Record*, File*, File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Attach File to Record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a lead or opportunity in Odoo CRM.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Type, Customer, Contact Name, Company Name, Email, Phone, Expected Revenue, Stage, Salesperson, Sales Team, Expected Closing, Notes",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Lead or Opportunity"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a quotation (draft sales order) with order lines.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer*, Order Lines*, Customer Reference, Expiration Date",
+        "kind": "Action",
+        "module": "Accounting & Finance",
+        "name": "Create Quotation"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List invoices, bills and credit notes, filtered by type, status, customer and dates.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Type, Status, Payment Status, Customer / Vendor, Number or Reference Contains, Invoice Date From, Invoice Date To, Due Date From, Due Date To, Limit, Offset",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Find Invoices"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is created in any Odoo model (contacts, orders, invoices, tasks...).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record is created or changed in any Odoo model. Odoo also counts automatic updates (computed fields, scheduled actions) as changes.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance",
+        "name": "New or Updated Record"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact (person or company) is created in Odoo.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new lead or opportunity is created in Odoo CRM.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Lead or Opportunity"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Triggers when a sales order is confirmed in Odoo, or when a new quotation is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Operations & Orders",
+        "name": "New Sales Order"
+      }
+    ],
+    "keySource": "https://mycompany.odoo.com",
+    "listPulls": "contacts; Custom Search and read records; Record; Invoices",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "odoo",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/odoo/callback",
+    "registerPortal": "No public portal - see steps",
+    "setupInstructions": [
+      "Connect with an Odoo API key. 1. In Odoo, click your avatar (top right) \u2192 **My Profile** (or **Preferences**) \u2192 **Account Security** tab. 2. Click **New API Key**, confirm your password, give it a name and copy the key. Odoo shows it once. 3. The **Username** is the login you sign in with (usually your email). 4. The **Database** is shown in the URL of the database manager, or ask your Odoo admin. On Odoo Online it is usually the first part of the address (for **mycompany**.odoo.com it is `mycompany`). Odoo Online allows the external API only on the Custom plan. API keys can expire, so create a new one if the connection stops working. Odoo URL: The address of your Odoo without a port, for example https://mycompany.odoo.com. Put a port in the Port field. Odoo Database: The database name, for example mycompany Odoo Username: The login of the Odoo user, usually an email address Odoo API Key: The API key created under My Profile \u2192 Account Security \u2192 New API Key Port (optional): Leave empty to use port 443 (the default, right for Odoo Online and most HTTPS setups). Set it only when Odoo listens on another port, for example 8069 for a self-hosted Odoo reached directly."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/odoo",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "Odoo URL*, Odoo Database*, Odoo Username*, Odoo API Key*, Port (optional)",
+    "whatItDoes": "Odoo is open-source all-in-one business software (CRM, accounting, inventory, sales)."
+  }
+}

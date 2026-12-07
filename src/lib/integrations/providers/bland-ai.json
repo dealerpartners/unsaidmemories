@@ -1,0 +1,116 @@
+{
+  "api_base_url": "https://api.bland.ai",
+  "category": "other",
+  "code": "bland-ai",
+  "docs_url": "https://nango.dev/docs/integrations/all/blandai",
+  "is_enabled": true,
+  "name": "BlandAI",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Communication",
+    "apDescription": "AI phone calling platform for outbound and conversational voice workflows.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-bland-ai",
+    "apPiece": "bland-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bland-ai",
+    "apVersion": "0.2.3",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To get your API key: 1. Log in to your [Bland AI dashboard](https://app.bland.ai) 2. Go to **Profile** (bottom-left menu) -> **Settings** 3. Click **API Keys** and copy your key",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send Call",
+    "canRead": "Get Call Details; List Calls",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.bland.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your BlandAI account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "v1/calls",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/bland-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Initiate an AI phone call to a recipient.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Phone Number*, Task, Pathway ID, First Sentence, Voice, Model, Language, Max Duration (minutes), Wait for Greeting, Record Call, Transfer Phone Number, Webhook URL, Summary Prompt",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve details for a specific Bland AI call.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call Details"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List recent Bland AI calls with optional filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, From Number, To Number",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "List Calls"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.bland.ai",
+    "listPulls": "Calls",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Call Details",
+    "nango": "blandai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your API key: 1. Log in to your [Bland AI dashboard](https://app.bland.ai) 2. Go to **Profile** (bottom-left menu) -> **Settings** 3. Click **API Keys** and copy your key"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/blandai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Bland AI is a platform for AI voice agents that make and answer phone calls."
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "api_base_url": "https://api.workos.com",
+  "category": "other",
+  "code": "workos",
+  "docs_url": "https://nango.dev/docs/api-integrations/workos",
+  "is_enabled": true,
+  "name": "WorkOS",
+  "notes": {
+    "actionsCount": 40,
+    "apiBaseUrl": "https://api.workos.com",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "canCreate": "Contact / company / deal; Lookup / enrichment / verification; Record native to this service; Teammate / role",
+    "canDelete": "Contact / company / deal; Record native to this service; Teammate / role",
+    "canRead": "Contact / company / deal; Record native to this service; Teammate / role",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.workos.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your WorkOS API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/organizations?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/workos.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a WorkOS SSO connection.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-connection"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a WorkOS user invitation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-invitation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a WorkOS organization domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization-domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a WorkOS organization membership.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization-membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an organization in WorkOS.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user in WorkOS User Management.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Deactivate a WorkOS organization membership.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "deactivate-organization-membership"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a WorkOS SSO connection.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-connection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a WorkOS directory.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-directory"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a WorkOS organization domain.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization-domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a WorkOS organization membership.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization-membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently delete a WorkOS organization.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Permanently delete a WorkOS user.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a WorkOS SSO connection.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-connection"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a WorkOS directory group.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-directory-group"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a WorkOS directory user.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-directory-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a WorkOS directory.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-directory"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a WorkOS user invitation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-invitation"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a WorkOS organization domain.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-domain"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a WorkOS organization membership.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization-membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a WorkOS organization by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a WorkOS user by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List WorkOS SSO connections.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-connections"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List WorkOS directories.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-directories"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List directory groups from WorkOS Directory Sync.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-directory-groups"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List directory users from WorkOS Directory Sync.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-directory-users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List WorkOS events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-events"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List WorkOS user invitations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-invitations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List groups assigned to a WorkOS organization membership.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-membership-groups"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List WorkOS organization memberships.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organization-memberships"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List organizations from WorkOS.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-organizations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users from WorkOS User Management.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Reactivate a WorkOS organization membership.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "reactivate-organization-membership"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Resend a WorkOS user invitation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "resend-invitation"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Revoke a WorkOS user invitation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "revoke-invitation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a WorkOS SSO connection.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-connection"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update roles for a WorkOS organization membership.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization-membership"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a WorkOS organization.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-organization"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a WorkOS user.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verify a WorkOS organization domain.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "verify-organization-domain"
+      }
+    ],
+    "keySource": "https://dashboard.workos.com",
+    "loginType": "API key",
+    "nango": "workos",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/workos",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with WorkOS, you will need:",
+      "1. API Key -  WorkOS API key (prefixed with sk_) for authentication.",
+      "This guide will walk you through obtaining  API Key from the WorkOS Dashboard.",
+      "Prerequisites:",
+      "- You must have a WorkOS account.",
+      "Instructions:",
+      "Step 1: Obtaining  WorkOS API key",
+      "1. Sign in to the WorkOS Dashboard (https://dashboard.workos.com).",
+      "2. Select  environment (Staging or Production).",
+      "3. In the left sidebar, go to API Keys.",
+      "4.  Staging environment comes with an API key already generated; you can view it inline in the dashboard.",
+      "5. For Production, generate an API key when you unlock Production access. Production API keys may only be viewed once\u2014save them in a secure location upon creation.",
+      "6. To generate a new key, click Create Key, enter a name and expiration (we recommend choosing \"never\" to avoid disruption when the key expires).",
+      "7. Submit the form and copy  API key (it is prefixed with sk_).",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with WorkOS.",
+      "2. Enter  API Key in the respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to WorkOS."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/workos/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "WorkOS adds enterprise login (SSO, directory sync) to apps."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "api_base_url": null,
+  "category": "storage",
+  "code": "documentpro",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Documentpro",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Documents & Files",
+    "apDescription": "DocumentPro is an AI-powered document processing platform that automates data extraction from various document types using advanced machine learning algorithms.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-documentpro",
+    "apPiece": "documentpro",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/documentpro",
+    "apVersion": "0.2.4",
+    "appModules": "Any screen (works on input you give it); Files / My library",
+    "authFields": [
+      {
+        "help": "To get your DocumentPro API Key: 1. **Login** to your DocumentPro account 2. **Go to** https://app.documentpro.ai/workflows 3. **Select** a workflow 4. **Change tab** to \"Workflow\" from the top bar 5. **Find** the \"Upload\" tab 6. **Click** \"Upload via API\" 7. **Click** the \"Generate API Key\" button 8. **Copy** your API key and paste it here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Upload document; Run Extract",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Document",
+    "icon": "https://cdn.activepieces.com/pieces/documentpro.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Uploads a document to a DocumentPro parser",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload document"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Run an extract/workflow on an uploaded document",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Template ID*, Use OCR, Query Model, Detect Layout, Detect Tables, Page Ranges, Chunk by Pages, Rolling Window, Start Regex, End Regex, Split Regex, Use All Matches",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run Extract"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a new document is uploaded to DocumentPro",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Document"
+      }
+    ],
+    "keySource": "https://app.documentpro.ai/workflows",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your DocumentPro API Key: 1. **Login** to your DocumentPro account 2. **Go to** https://app.documentpro.ai/workflows 3. **Select** a workflow 4. **Change tab** to \"Workflow\" from the top bar 5. **Find** the \"Upload\" tab 6. **Click** \"Upload via API\" 7. **Click** the \"Generate API Key\" button 8. **Copy** your API key and paste it here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "DocumentPro extracts data from documents with AI."
+  }
+}

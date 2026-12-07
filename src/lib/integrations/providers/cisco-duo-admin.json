@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}",
+  "category": "other",
+  "code": "cisco-duo-admin",
+  "docs_url": "https://nango.dev/docs/api-integrations/cisco-duo-admin",
+  "is_enabled": true,
+  "name": "Cisco Duo Admin API",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}",
+    "appModules": "Workspace > Teammates / Roles; System & Personal > Audit log",
+    "auth_mode": "BASIC",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Duo application's integration key.",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Integration Key"
+        },
+        {
+          "description": "Your Duo application's secret key.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Basic ${base64(${credentials.username}:${hmacSha1Hex(${now:ddd, DD MMM YYYY HH:mm:ss ZZ}\n${method}\n${host}\n${path}\n${params}, ${credentials.password})})}",
+        "date": "${now:ddd, DD MMM YYYY HH:mm:ss ZZ}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "keySource": "https://admin.duosecurity.com/",
+    "loginType": "Username and password / API token",
+    "nango": "cisco-duo-admin",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/cisco-duo-admin",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Cisco Duo Admin API, you need:",
+      "1. Integration Key - The integration key for  Duo Admin API application.",
+      "2. Secret Key - The secret key for  Duo Admin API application.",
+      "3. API Hostname - The API hostname for  Duo Admin API application, for example api-xxxxxxxx.duosecurity.com.",
+      "This guide walks you through creating a Duo Admin API application and connecting it to Nango.",
+      "Prerequisites",
+      "- You must be a Duo administrator with the Owner role to create or update an Admin API application.",
+      "Instructions",
+      "Step 1: Find  Integration Key, Secret Key, and API Hostname",
+      "1. Log in to the Duo Admin Panel (https://admin.duosecurity.com/).",
+      "2. Go to Applications > Application Catalog.",
+      "3. Add Admin API or open  existing Admin API application.",
+      "4. Configure the permissions  integration needs.",
+      "5. Copy the Integration key, Secret key, and API hostname from the application details page.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  Duo Admin API credentials:",
+      "1. Open the form where you need to authenticate with Cisco Duo Admin API.",
+      "2. Enter  Integration Key, Secret Key, and API Hostname in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Cisco Duo Admin API."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/cisco-duo-admin/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Integration Key, Secret Key, API Hostname",
+    "whatItDoes": "Cisco Duo provides two-factor authentication; the Admin API manages users and logs."
+  }
+}

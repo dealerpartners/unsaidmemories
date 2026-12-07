@@ -1,0 +1,192 @@
+{
+  "api_base_url": "https://api.webflow.com",
+  "category": "other",
+  "code": "webflow",
+  "docs_url": "https://nango.dev/docs/api-integrations/webflow",
+  "is_enabled": true,
+  "name": "Webflow",
+  "notes": {
+    "actionsCount": "13",
+    "apAuthorizeUrl": "https://webflow.com/oauth/authorize",
+    "apCategory": "Commerce & Web",
+    "apDescription": "Design, build, and launch responsive websites visually",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-webflow",
+    "apPiece": "webflow",
+    "apScopes": "forms:read forms:write authorized_user:read sites:read sites:write cms:read cms:write pages:read pages:write components:read components:write custom_code:read custom_code:write assets:read assets:write comments:read comments:write ecommerce:read ecommerce:write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/webflow",
+    "apTokenUrl": "https://api.webflow.com/oauth/access_token",
+    "apVersion": "0.4.1",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Catalog & Design > Products / Listings / SKUs; Operations & Orders; Website / CMS",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Collection Item; Update an item in a collection; Fulfill an order; Unfulfill an order; Publish a Collection Item",
+    "canDelete": "Delete an item in a collection; Refund an order",
+    "canRead": "Find a Collection Item by Field; Get a Collection Item by ID; Find an order; List Sites; List Collections",
+    "capability": "Commerce & Web",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://webflow.com/oauth/authorize",
+      "baseUrl": "https://api.webflow.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.webflow.com/oauth/access_token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Submission",
+    "howToGetClient": "Webflow Workspace settings > Apps & Integrations > Develop > Create an App; enable Data Client (REST API), redirect URI, scopes.",
+    "icon": "https://cdn.activepieces.com/pieces/webflow.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Creates new collection item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Collection*, Collection Fields*, Is Archived, Is Draft",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Collection Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete collection item",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*, Collection*, Collection Item*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete an item in a collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Update collection item",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Collection*, Collection Item*, Collection Fields*, Is Archived, Is Draft",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update an item in a collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Find collection item in a collection by field",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Collection*, Field Name*, Field Value*, Max Results",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Find a Collection Item by Field"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get collection item in a collection by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Collection*, Collection Item*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get a Collection Item by ID"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Fulfill order",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Order*, Send Order Fulfilled Email",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Fulfill an order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Unfulfill order",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Unfulfill an order"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Refund order",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site*, Order*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Refund an order"
+      },
+      {
+        "dataType": "Order / fulfillment",
+        "description": "Find order",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*, Order*",
+        "kind": "Action",
+        "module": "Operations & Orders",
+        "name": "Find an order"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Publish collection item",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site*, Collection*, Collection Item*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Publish a Collection Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all sites",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "List Sites"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "List all collections in a site",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "List Collections"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Form / survey response",
+        "description": "Triggers when Webflow Site receives a new submission",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "No matching module seen",
+        "name": "New Submission"
+      }
+    ],
+    "listPulls": "a Collection Item by Field; Sites; Collections",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "a Collection Item by ID; an order",
+    "nango": "webflow",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/webflow/callback",
+    "registerPortal": "https://developers.webflow.com/data/docs/register-an-app",
+    "setupInstructions": [
+      "Connect your Webflow account. On the Webflow consent screen, pick every site you want Activepieces to reach; sites you leave out stay invisible to every action and trigger. Connections made before the move to Webflow API v2 need to be reconnected."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/webflow/how-to-register-your-own-webflow-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "whatItDoes": "Webflow is a visual website builder and CMS used by designers and marketing teams."
+  }
+}

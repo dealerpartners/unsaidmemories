@@ -1,0 +1,181 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "fountain",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Fountain",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "Operations",
+    "apDescription": "Automate your complete HR hiring and onboarding workflow. Manage applicants, job openings, interview scheduling, and track progress through hiring stages with real-time webhooks.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-fountain",
+    "apPiece": "fountain",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/fountain",
+    "apVersion": "0.1.7",
+    "appModules": "Tasks (pinned); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Enter your Fountain API key and base URL",
+        "label": "API Key"
+      },
+      {
+        "help": "Enter your Fountain API key from Profile > Manage API Keys or Settings > Integrations & API Keys",
+        "label": "Base URL"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Applicant; Update Applicant Info",
+    "canDelete": "Delete Applicant",
+    "canRead": "Get Applicant Details; Get Interview Sessions; Get Opening; Get Stage; List All Applicant Details; List All Opening Details; List All Stages",
+    "capability": "Operations",
+    "customApiCall": "No",
+    "eventsInstant": "Applicant Webhook; Worker Webhook; Custom Attribute Webhook; Universal Tasks Webhook",
+    "icon": "https://cdn.activepieces.com/pieces/fountain.png",
+    "integrationPoints": [
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Add a new applicant to your hiring pipeline",
+        "direction": "Your app -> service (writes)",
+        "fields": "Full Name*, Email*, Phone Number*, Check for Duplicates",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Applicant"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Delete an applicant by their ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Applicant*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Delete Applicant"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Get complete applicant information",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Applicant*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Applicant Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns the applicant's interview sessions",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Applicant*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Interview Sessions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get details for a specific job opening",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opening*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Opening"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves a specific Stage",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opening*, Stage*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Get Stage"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List applicants with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opening, Location, Stage, Stage, Labels, Phone Number, Exclude Temporary, Results Per Page, Cursor, Include Sub-accounts",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List All Applicant Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List job openings with optional filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Active Only, Location, Hiring Funnels Only, Sourcing Funnels Only, Private Only, Owner, Results Per Page, Cursor",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List All Opening Details"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves an Opening's stages",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Opening*",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "List All Stages"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update an applicant's information",
+        "direction": "Your app -> service (writes)",
+        "fields": "Applicant*, Name, Email, Phone Number, Custom Data, Secure Data, Rejection Reason",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Update Applicant Info"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Triggers when Fountain sends applicant webhook events",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Applicant Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when Fountain sends worker webhook events",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Worker Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when Fountain worker custom attribute values change",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "Custom Attribute Webhook"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when workers complete tasks or reach flow endpoints in Fountain Onboard",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Universal Tasks Webhook"
+      }
+    ],
+    "keySource": "https://api.fountain.com",
+    "listPulls": "Applicant Details; Opening Details; Stages",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Applicant Details; Interview Sessions; Opening; Stage",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Fountain API key and base URL API Key: Enter your Fountain API key from Profile > Manage API Keys or Settings > Integrations & API Keys Base URL: The base URL for your Fountain API (default: https://api.fountain.com). For example: us-2.fountain.com/api/v2"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "4",
+    "userFields": "API Key*, Base URL",
+    "whatItDoes": "Fountain is hiring software for high-volume hourly workforces."
+  }
+}

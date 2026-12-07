@@ -1,0 +1,102 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "glide",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Glide",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Manage Glide Big Tables and rows with Glide\u2019s API.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-glide",
+    "apPiece": "glide",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/glide",
+    "apVersion": "0.1.3",
+    "appModules": "None (workflow utility / custom call only)",
+    "authFields": [
+      {
+        "help": "To get your token: 1. Open Glide and go to the **Data** editor. 2. Open a Big Table and click **Show API**. 3. Copy the **secret token** shown in the API details. 4. Paste it below. This piece uses Glide's Big Tables API, so the available actions work with Big Tables only.",
+        "label": "Secret Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Rows; Update Row",
+    "canDelete": "Delete Row",
+    "canRead": "Get Rows; List Tables",
+    "capability": "Technical & Automation",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/glide.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Add one or more rows to a Glide Big Table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Rows*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Add Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve rows from a Glide Big Table.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Limit",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing row in a Glide Big Table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Row ID*, Row*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Update Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a row from a Glide Big Table.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Row ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Delete Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the Glide Big Tables available to the authenticated team.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "List Tables"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Rows; Tables",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your token: 1. Open Glide and go to the **Data** editor. 2. Open a Big Table and click **Show API**. 3. Copy the **secret token** shown in the API details. 4. Paste it below. This piece uses Glide's Big Tables API, so the available actions work with Big Tables only."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Secret Token",
+    "whatItDoes": "Glide is a no-code app builder; this connector manages Glide data tables."
+  }
+}

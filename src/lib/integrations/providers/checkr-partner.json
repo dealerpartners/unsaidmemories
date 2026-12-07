@@ -1,0 +1,96 @@
+{
+  "api_base_url": "https://api.checkr.com",
+  "category": "other",
+  "code": "checkr-partner",
+  "docs_url": "https://nango.dev/docs/integrations/all/checkr-partner",
+  "is_enabled": true,
+  "name": "Checkr Partner",
+  "notes": {
+    "actionsCount": 4,
+    "apiBaseUrl": "https://api.checkr.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Employee / candidate / time; Record native to this service",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://partners.checkr.com/authorize/${connectionConfig.client_id}",
+      "baseUrl": "https://api.checkr.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.checkr.com/oauth/tokens",
+      "verify": null
+    },
+    "eventsPolled": "background-checks",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/checkr-partner.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch the parameters required to trigger a background check",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "background-check-parameters"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch the possible services that Checkr offers for a background check",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "background-check-services"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Create a candidate",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-candidate"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Trigger a background check",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "trigger-background-check"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch all the background checks",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "background-checks"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "checkr-partner",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/checkr-partner",
+    "setupInstructions": [
+      "Checkr Partner connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Checkr Partner window opens. Sign in with the Checkr Partner account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/checkr-partner",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 1,
+    "userFields": "Client ID",
+    "whatItDoes": "Checkr runs background checks for hiring."
+  }
+}

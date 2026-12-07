@@ -1,0 +1,468 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "dimo",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Dimo",
+  "notes": {
+    "actionsCount": "38",
+    "apCategory": "Data",
+    "apDescription": "DIMO is an open protocol using blockchain to establish universal digital vehicle identity, permissions, data transmission, vehicle control, and payments. Developers use DIMO to build apps based on connected vehicles around the world while the vehicle owners benefit from monetizing their vehicle data.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-dimo",
+    "apPiece": "dimo",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/dimo",
+    "apVersion": "0.3.7",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; CRM & Contacts > Parties (data check); Dashboard & Analytics / Reports; Marketing & Social / CRM & Contacts Segments",
+    "auth_mode": null,
+    "canCreate": "Attestation : Create VIN VC; Identity : Custom Query; Telemetry : Custom Query; Vehicle Events: Create/Update Webhook (Numeric); Vehicle Events: Create/Update Webhook (Boolean); Vehicle Events: Create/Update Webhook (Events); Vehicle Events: Subscribe Vehicle; Vehicle Events: Subscribe All Vehicles",
+    "canDelete": "Vehicle Events: Delete Webhook; Vehicle Events: Unsubscribe Vehicle; Vehicle Events: Unsubscribe All Vehicles",
+    "canRead": "Device Definitions : Decode VIN; Device Definitions : Lookup; Token Exchange : Get Vehicle JWT; Identity : Total Vehicle Count; Identity : Get Developer License Info; Identity : Get Vehicle By Dev License; Identity : Get Total Vehicle Count For Owner.; Identity : Get Vehicle MMY By Owner; Identity : Get Vehicle MMY By TokenId; Identity : Get SACD For Vehicle; Identity : Get Rewards By Owner; Identity : Get Reward History By Owner; Identity : Get Device Definition; Identity : Get Device Definition By DefinitionId; Identity : Get Owner Vehicles; Identity : Get Developer Shared Vehicles From Owner; Identity : Get DCNs By Owner; Telemetry : Available Signals; Telemetry : Signals; Telemetry : Daily Avg Speed; Telemetry: Events; Telemetry : Max Speed; Telemetry : VIN VC Latest; Vehicle Events: List Webhooks; Vehicle Events: List Signals; Vehicle Events: List Subscribed Vehicles; Vehicle Events: List Vehicle Subscriptions",
+    "capability": "Data",
+    "customApiCall": "No",
+    "eventsInstant": "Battery is Charging Trigger; Battery Current Power Trigger; Charge Level Trigger; Fuel System Absolute Level Trigger; Fuel System Relative Level Trigger; Ignition Status Trigger; Odometer Trigger; Speed Trigger; Tire Pressure Trigger",
+    "icon": "https://cdn.activepieces.com/pieces/dimo.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Generates the VIN VC for a given vehicle.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Attestation : Create VIN VC"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submits a decoding request for vehicle identification number, returns the device definition ID corresponding to the VIN.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Country Code*, VIN*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Device Definitions : Decode VIN"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Search for device definitions by query and filters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Vehicle Make, Vehicle Model, Vehicle Year, Page, Page Size",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Device Definitions : Lookup"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a token exchange to obtain a Vehicle JWT.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Token Exchange : Get Vehicle JWT"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Custom Identity Query.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Custom GraphQL Query*, Variables",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Custom Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get total vehicle count.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Total Vehicle Count"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get developer license info by tokenId.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Developer License Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Developer License Info"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get vehicles by developer license 0x address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Dev License 0x*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Vehicle By Dev License"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get total vehicle count for an owner.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner Address*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Total Vehicle Count For Owner."
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get vehicle MMY by owner address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner Address*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Vehicle MMY By Owner"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get vehicle MMY by tokenId.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Vehicle MMY By TokenId"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get SACD for a vehicle by tokenId.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get SACD For Vehicle"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get rewards by owner address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner Address*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Rewards By Owner"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get reward history by owner address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner Address*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Reward History By Owner"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get device definition by vehicle tokenId.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Device Definition"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get device definition by definitionId.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Device Definition ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Device Definition By DefinitionId"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get vehicles owned by an address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner Address*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Owner Vehicles"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get vehicles shared with a developer license from an owner.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Dev License 0x*, Owner Address*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get Developer Shared Vehicles From Owner"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get DCNs by owner address.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Owner Address*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Identity : Get DCNs By Owner"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Query DIMO Telemetry API using a custom GraphQL query.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Custom GraphQL Query.*, Variables, Vehicle Token ID.*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Telemetry : Custom Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a list of available signals for a specific vehicle.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Telemetry : Available Signals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a selection of available signals for a specific vehicle.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*, Start Date*, End Date*, Interval*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Telemetry : Signals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the average speed of a vehicle over a specific time period.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*, Start Date*, End Date*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Telemetry : Daily Avg Speed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the vehicle events over a specific time period.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*, Start Date*, End Date*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Telemetry: Events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the maximum speed of a vehicle over a specific time period.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*, Start Date*, End Date*, Interval*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Telemetry : Max Speed"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the latest VIN and Vehicle Configuration for a specific vehicle.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Telemetry : VIN VC Latest"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all webhooks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: List Webhooks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new webhook or update existing one for numeric vehicle signals. If Webhook ID is provided, it will update; otherwise, it will create a new webhook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook ID (Optional), Signal/Data*, Comparison Type*, Trigger Value*, Cool Down Period (seconds)*, Target URL*, Status*, Verification Token*, Display Name, Description",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: Create/Update Webhook (Numeric)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new webhook or update existing one for boolean vehicle signals. If Webhook ID is provided, it will update; otherwise, it will create a new webhook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook ID (Optional), Signal/Data*, Operator*, Trigger Value*, Cool Down Period (seconds)*, Target URL*, Status*, Verification Token*, Display Name, Description",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: Create/Update Webhook (Boolean)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new webhook or update existing one for vehicle events like harsh braking, acceleration, etc. If Webhook ID is provided, it will update; otherwise, it will create a new webhook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook ID (Optional), Event Type*, Cool Down Period (seconds)*, Target URL*, Status*, Verification Token*, Display Name, Description",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: Create/Update Webhook (Events)"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a webhook.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Webhook ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: Delete Webhook"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all signals.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: List Signals"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List vehicles subscribed to a webhook.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Webhook ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: List Subscribed Vehicles"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "List all subscriptions for a vehicle.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Vehicle Events: List Vehicle Subscriptions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Subscribe a vehicle to a webhook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook ID*, Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: Subscribe Vehicle"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Subscribe all vehicles to a webhook.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Webhook ID*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Vehicle Events: Subscribe All Vehicles"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe a vehicle from a webhook.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Webhook ID*, Vehicle Token ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Vehicle Events: Unsubscribe Vehicle"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Unsubscribe all vehicles from a webhook.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Webhook ID*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Vehicle Events: Unsubscribe All Vehicles"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle battery charging status changes (True/False).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Battery is Charging Trigger"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle battery current power meets the specified condition.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Battery Current Power Trigger"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Triggers when vehicle battery charge level meets the specified condition.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Charge Level Trigger"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle fuel system absolute level meets the specified condition.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Fuel System Absolute Level Trigger"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle fuel system relative level meets the specified condition.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Fuel System Relative Level Trigger"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle ignition status changes (ON/OFF).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Ignition Status Trigger"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle odometer meets the specified condition.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Odometer Trigger"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle speed meets specified conditions.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Speed Trigger"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when vehicle tire pressure meets the specified condition.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Tire Pressure Trigger"
+      }
+    ],
+    "keySource": "https://console.dimo.org/",
+    "listPulls": "Device Definitions : Lookup; Telemetry : Available Signals; Telemetry : Signals; Telemetry : Daily Avg Speed; Telemetry: Events; Telemetry : Max Speed; Vehicle Events: List Webhooks; Vehicle Events: List Signals; Vehicle Events: List Subscribed Vehicles; Vehicle Events: List Vehicle Subscriptions",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Device Definitions : Decode VIN; Token Exchange : Get Vehicle JWT; Identity : Total Vehicle Count; Identity : Get Developer License Info; Identity : Get Vehicle By Dev License; Identity : Get Total Vehicle Count For Owner.; Identity : Get Vehicle MMY By Owner; Identity : Get Vehicle MMY By TokenId; Identity : Get SACD For Vehicle; Identity : Get Rewards By Owner; Identity : Get Reward History By Owner; Identity : Get Device Definition; Identity : Get Device Definition By DefinitionId; Identity : Get Owner Vehicles; Identity : Get Developer Shared Vehicles From Owner; Identity : Get DCNs By Owner; Telemetry : VIN VC Latest",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can obtain following credentials by creating Developer License at [Developer Console](https://console.dimo.org/). Client ID: Redirect URI: API Key:"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "9",
+    "userFields": "Client ID*, Redirect URI*, API Key*",
+    "whatItDoes": "DIMO is a blockchain-based network that lets drivers share connected-car data (location, mileage, diagnostics) with apps."
+  }
+}

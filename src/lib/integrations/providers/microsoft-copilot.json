@@ -1,0 +1,73 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "microsoft-copilot",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Copilot",
+  "notes": {
+    "actionsCount": "3",
+    "apAuthorizeUrl": "https://{cloud}/common/oauth2/v2.0/authorize",
+    "apCategory": "AI & Media",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-copilot",
+    "apPiece": "microsoft-copilot",
+    "apScopes": "Sites.Read.All Mail.Read Files.ReadWrite.All People.Read.All OnlineMeetingTranscript.Read.All Chat.Read ChannelMessage.Read.All ExternalItem.Read.All AiEnterpriseInteraction.Read Files.Read.All openid email profile offline_access",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-copilot",
+    "apTokenUrl": "https://{cloud}/common/oauth2/v2.0/token",
+    "apVersion": "0.2.5",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages",
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canRead": "Chat with Copilot; Search Copilot",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-copilot.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to an existing Copilot conversation or creating a new one and get a response",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Conversation ID, Message Text*, Time Zone*, Enable Web Search Grounding",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Chat with Copilot"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Perform hybrid (semantic and lexical) search across OneDrive for work or school content using natural language queries",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Query*, Filter Expression (Optional), Resource Metadata Names (Optional)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search Copilot"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Chat with Copilot",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/<code>/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "searchOnly": "Copilot",
+    "setupInstructions": [],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Cloud Environment (user enters at connect)",
+    "whatItDoes": "Microsoft 365 Copilot is Microsoft's AI assistant across Office apps."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "goodmem",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Goodmem",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "AI & Media",
+    "apDescription": "Store documents as memories with vector embeddings and perform similarity-based semantic retrieval using GoodMem",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-goodmem",
+    "apPiece": "goodmem",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/goodmem",
+    "apVersion": "0.1.0",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "Connect to your GoodMem API instance for vector-based memory storage and semantic retrieval",
+        "label": "GoodMem Authentication"
+      },
+      {
+        "help": "The base URL of your GoodMem API server (e.g., https://api.goodmem.ai or http://localhost:8080)",
+        "label": "Base URL"
+      },
+      {
+        "help": "Your GoodMem API key for authentication (X-API-Key)",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Space; Create Memory",
+    "canDelete": "Delete Memory",
+    "canRead": "Retrieve Memories; Get Memory; List Spaces",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/goodmem.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new space or reuse an existing one. A space is a logical container for organizing related memories, configured with embedders that convert text to vector embeddings",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space Name*, Embedder*, Advanced Chunking Options",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Space"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Store a document as a new memory in a space. The memory is processed asynchronously - chunked into searchable pieces and embedded into vectors. Accepts a file or plain text.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Space*, File, Text Content, Source, Author, Tags, Additional Metadata",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Memory"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Perform similarity-based semantic retrieval across one or more spaces. Returns matching chunks ranked by relevance, with optional full memory definitions.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Query*, Spaces*, Maximum Results, Include Memory Definition, Wait for Indexing, Reranker, LLM, Relevance Threshold, LLM Temperature, Chronological Resort",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Retrieve Memories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fetch a specific memory record by its ID, including metadata, processing status, and optionally the original content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Memory ID*, Include Content",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Memory"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a memory and its associated chunks and vector embeddings.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Memory ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete Memory"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List the spaces in your GoodMem account, optionally filtered by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Filter, Maximum Results, Next Page Token",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "List Spaces"
+      }
+    ],
+    "keySource": "https://api.goodmem.ai",
+    "listPulls": "Memories; Spaces",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Memory",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect to your GoodMem API instance for vector-based memory storage and semantic retrieval Base URL: The base URL of your GoodMem API server (e.g., https://api.goodmem.ai or http://localhost:8080) API Key: Your GoodMem API key for authentication (X-API-Key)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Base URL*, API Key*",
+    "whatItDoes": "GoodMem stores documents as searchable AI \"memories\" for retrieval."
+  }
+}

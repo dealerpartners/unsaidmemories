@@ -1,0 +1,145 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "databricks",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Databricks",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Data",
+    "apDescription": "Data and AI platform: query and load Unity Catalog tables, upload files to volumes and ask Genie questions.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-databricks",
+    "apPiece": "databricks",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/databricks",
+    "apVersion": "0.0.2",
+    "appModules": "Any screen (works on input you give it); Dashboard & Analytics / Reports; Files / My library",
+    "authFields": [
+      {
+        "help": "Connect with a Databricks service principal (OAuth machine-to-machine). Activepieces exchanges the client ID and secret for short-lived access tokens automatically. 1. In your Databricks workspace, open **Settings \u2192 Identity and access \u2192 Service principals** and add (or pick) a service principal. 2. On the service principal's **Secrets** tab, click **Generate secret** and copy the **Client ID** and **Secret**. 3. Grant the service principal **Can use** on the SQL warehouse, and the Unity Catalog privileges it needs (for example \\`USE CATALOG\\`, \\`USE SCHEMA\\`, \\`SELECT\\`, \\`MODIFY\\`, \\`READ VOLUME\\`, \\`WRITE VOLUME\\`). For Genie, give it **Can run** on the Genie space. 4. Copy your workspace URL from the browser address bar, e.g. \\`https://dbc-a1b2c3d4-e5f6.cloud.databricks.com\\`.",
+        "label": "Service Principal"
+      },
+      {
+        "help": "Your Databricks workspace URL, e.g. https://dbc-a1b2c3d4-e5f6.cloud.databricks.com or https://adb-1234567890123456.7.azuredatabricks.net",
+        "label": "Workspace URL"
+      },
+      {
+        "help": "The service principal's client ID (also called application ID), e.g. 6b1d5c2e-0a4f-4c3b-9f1e-2d7a8b9c0d1e.",
+        "label": "Client ID"
+      },
+      {
+        "help": "The OAuth secret generated on the service principal's Secrets tab.",
+        "label": "Client Secret"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Insert Row; Insert Multiple Rows; Update Rows; Upsert Row; Run SQL Query; Upload File to Volume; Ask Genie",
+    "canRead": "Find Rows",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/databricks.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds one row to a Unity Catalog table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "SQL Warehouse*, Catalog*, Schema*, Table*, Values*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Insert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Adds many rows to a Unity Catalog table in one statement.",
+        "direction": "Your app -> service (writes)",
+        "fields": "SQL Warehouse*, Catalog*, Schema*, Table*, Rows*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Insert Multiple Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates the rows of a Unity Catalog table where a column matches a value.",
+        "direction": "Your app -> service (writes)",
+        "fields": "SQL Warehouse*, Catalog*, Schema*, Table*, Match Column*, Match Value*, New Values*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Update Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates the row with a matching key, or inserts it if no row matches (MERGE).",
+        "direction": "Your app -> service (writes)",
+        "fields": "SQL Warehouse*, Catalog*, Schema*, Table*, Key Column*, Values*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Upsert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds rows in a Unity Catalog table where a column matches a value.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "SQL Warehouse*, Catalog*, Schema*, Table*, Filter Column, Filter Value, Limit",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Find Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs any SQL statement on a SQL warehouse and returns the result rows.",
+        "direction": "Your app -> service (writes)",
+        "fields": "SQL Warehouse*, SQL Query*, Parameters",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Run SQL Query"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads a file to a Unity Catalog volume and, optionally, loads it into a table with COPY INTO.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Catalog*, Schema*, Volume*, File*, Folder, Load into Table, SQL Warehouse, File Format, Add New Columns",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Volume"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Asks a Genie space a question in plain language and returns the answer and query results.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Genie Space*, Question*, Conversation ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask Genie"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://dbc-a1b2c3d4-e5f6.cloud.databricks.com",
+    "listPulls": "Rows",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "databricks-account",
+    "nangoAuthMode": "OAUTH2_CC",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect with a Databricks service principal (OAuth machine-to-machine). Activepieces exchanges the client ID and secret for short-lived access tokens automatically. 1. In your Databricks workspace, open **Settings \u2192 Identity and access \u2192 Service principals** and add (or pick) a service principal. 2. On the service principal's **Secrets** tab, click **Generate secret** and copy the **Client ID** and **Secret**. 3. Grant the service principal **Can use** on the SQL warehouse, and the Unity Catalog privileges it needs (for example `USE CATALOG`, `USE SCHEMA`, `SELECT`, `MODIFY`, `READ VOLUME`, `WRITE VOLUME`). For Genie, give it **Can run** on the Genie space. 4. Copy your workspace URL from the browser address bar, e.g. `https://dbc-a1b2c3d4-e5f6.cloud.databricks.com`. Workspace URL: Your Databricks workspace URL, e.g. https://dbc-a1b2c3d4-e5f6.cloud.databricks.com or https://adb-1234567890123456.7.azuredatabricks.net Client ID: The service principal's client ID (also called application ID), e.g. 6b1d5c2e-0a4f-4c3b-9f1e-2d7a8b9c0d1e. Client Secret: The OAuth secret generated on the service principal's Secrets tab."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/databricks-account",
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Workspace URL*, Client ID*, Client Secret*",
+    "whatItDoes": "Databricks is an enterprise data and AI platform for big-data analytics."
+  }
+}

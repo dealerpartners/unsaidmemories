@@ -1,0 +1,84 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "prompthub",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Prompthub",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "AI & Media",
+    "apDescription": "Integrate with PromptHub projects, retrieve heads, and run prompts.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-prompthub",
+    "apPiece": "prompthub",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/prompthub",
+    "apVersion": "0.2.3",
+    "appModules": "Any screen (works on input you give it); Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "PromptHub API token",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Run Prompt",
+    "canRead": "List Projects; Get Project Head",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/prompthub.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "List PromptHub projects for a team. Returns information about each project's head revision and groups.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team ID*, Group Name, Model, Provider",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get the production-ready version of a PromptHub project (typically the last commit on master/main branch). Useful for integrating prompts into your application.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project ID*, Branch, Use Fallback, Variables",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project Head"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Run a PromptHub project with optional variables, branch/hash, and chat payload",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project ID*, Branch, Hash, Variables, Messages, Prompt, Metadata, Timeout Seconds",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Run Prompt"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Projects",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Project Head",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "PromptHub API token"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "PromptHub manages and runs AI prompts."
+  }
+}

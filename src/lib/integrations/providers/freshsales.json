@@ -1,0 +1,465 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "freshsales",
+  "docs_url": "https://nango.dev/docs/api-integrations/freshsales",
+  "is_enabled": true,
+  "name": "Freshsales",
+  "notes": {
+    "actionsCount": "35",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Sales CRM software",
+    "apLoginType": "BASIC_AUTH",
+    "apPackage": "@activepieces/piece-freshsales",
+    "apPiece": "freshsales",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/freshsales",
+    "apVersion": "0.6.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Calendar; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Alias or URL, e.g. acme or https://acme.myfreshworks.com",
+        "label": "Freshsales Connection"
+      },
+      {
+        "help": "The API key from Settings > API Settings",
+        "label": "Bundle alias"
+      },
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Contact; Update Contact; Create or Update Contact; Create Account; Update Account; Create Deal; Update Deal; Create Task; Update Task; Add Note; Update Note; Create Appointment; Update Appointment; Log Sales Activity; Add Contacts to Marketing List; Remove Contacts from Marketing List",
+    "canDelete": "Delete Contact; Forget Contact (GDPR); Delete Account; Delete Deal; Delete Task; Delete Note; Delete Appointment",
+    "canRead": "Get Contact; Find Contact by Email; Get Account; Find Account by Name; Get Deal; Search Records; List Records in View; Filtered Search; Get Task; List Tasks; Get Appointment",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.bundleAlias} || https://${connectionConfig.subdomain}.freshsales.io",
+      "connectionFields": [
+        {
+          "description": "The bundle alias for your Freshsales account",
+          "name": "bundleAlias",
+          "required": true,
+          "secret": false,
+          "title": "Bundle Alias"
+        },
+        {
+          "description": "",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "subdomain"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Freshsales account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Token token=${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/settings/leads/fields",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Contact; Updated Contact; New Deal; Updated Deal; New Account",
+    "icon": "https://cdn.activepieces.com/pieces/freshsales.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add new contact in Freshsales CRM",
+        "direction": "Your app -> service (writes)",
+        "fields": "First name, Last name, Job title, Email*, Work number, Mobile number, Address, City, State, Zip code, Country, Territory, Owner, Subscription status, Contact Status, Lifecycle Stage, Lead Source, Sales account id, Medium, Campaign, Keyword, Timezone, Facebook, Twitter, Linkedin, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields of an existing contact",
+        "direction": "Your app -> service (writes)",
+        "fields": "Contact ID*, First name, Last name, Job title, Email, Work number, Mobile number, Address, City, State, Zip code, Country, Territory, Owner, Subscription status, Contact Status, Lifecycle Stage, Lead Source, Sales account id, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update the contact with this email, or create it",
+        "direction": "Your app -> service (writes)",
+        "fields": "First name, Last name, Job title, Email*, Work number, Mobile number, Address, City, State, Zip code, Country, Territory, Owner, Subscription status, Contact Status, Lifecycle Stage, Lead Source, Sales account id, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a contact by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up a contact by exact email address",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Contact by Email"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a contact by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Permanently erase a contact and all its data",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Contact ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Forget Contact (GDPR)"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new account (company)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Website, Phone, Address, City, State, Zip code, Country, Industry Type, Business Type, Number of Employees, Annual Revenue, Owner, Territory, Parent Account ID, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update fields of an existing account",
+        "direction": "Your app -> service (writes)",
+        "fields": "Account ID*, Name, Website, Phone, Address, City, State, Zip code, Country, Industry Type, Business Type, Number of Employees, Annual Revenue, Owner, Territory, Parent Account ID, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get an account by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up accounts by exact name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Account Name*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Account by Name"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete an account by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Account ID*, Delete Linked Contacts and Deals",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new deal",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Amount*, Account ID, Currency, Pipeline, Deal Stage, Deal Type, Owner, Territory, Lead Source, Expected Close, Probability (%), Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a deal or move it to another stage",
+        "direction": "Your app -> service (writes)",
+        "fields": "Deal ID*, Name, Amount, Account ID, Currency, Pipeline, Deal Stage, Deal Type, Owner, Territory, Lead Source, Expected Close, Probability (%), Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Get a deal by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Deal ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a deal by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Deal ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Deal"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search contacts, accounts and deals by keyword",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*, Record Types, Limit",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Search Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List contacts, accounts or deals from a saved view",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Record Type*, View, Page, Per Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Records in View"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find contacts, accounts or deals matching field filters",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Record Type*, Filters*, Page, Per Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Filtered Search"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a task linked to a contact, account or deal",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Description, Due Date*, Owner*, Related To*, Related Record ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a task or mark it completed",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task ID*, Title, Description, Due Date, Owner, Status",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Get a task by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a task by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Task ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List tasks by status (open, overdue, completed...)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Filter*, Page",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Tasks"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a note to a contact, account or deal",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note*, Related To*, Related Record ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change the text of an existing note",
+        "direction": "Your app -> service (writes)",
+        "fields": "Note ID*, Note*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Note"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a note by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Note ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Delete Note"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Schedule an appointment, optionally linked to a record",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Start*, End*, Time Zone, Location, Description, All Day, Related To, Related Record ID",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Create Appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Get an appointment by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Appointment ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Change an existing appointment",
+        "direction": "Your app -> service (writes)",
+        "fields": "Appointment ID*, Title, Start, End, Time Zone, Location, Description, All Day, Related To, Related Record ID",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Update Appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete a appointment by its ID",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Appointment ID*",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Delete Appointment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Log a call, meeting or other sales activity",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Activity Type*, Outcome, Start*, End*, Owner*, Related To*, Related Record ID*, Notes, Location",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Log Sales Activity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add contacts to a marketing list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Marketing List*, Contact IDs*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Contacts to Marketing List"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove contacts from a marketing list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Marketing List*, Contact IDs*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Remove Contacts from Marketing List"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new contact is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a contact is created or updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new deal is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a deal is created or updated (e.g. stage change)",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Updated Deal"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Triggers when a new account is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Account"
+      }
+    ],
+    "keySource": "https://<alias",
+    "listPulls": "Records; Records in View; Filtered Search; Tasks",
+    "liveRequirements": "None listed",
+    "loginType": "Username & password",
+    "loginTypes": [
+      "Username & password"
+    ],
+    "lookupOnly": "Contact; Contact by Email; Account; Account by Name; Deal; Task; Appointment",
+    "nango": "freshsales",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your Freshsales (Freshworks CRM) account: 1. Log in to Freshsales and look at the address bar: **https://<alias>.myfreshworks.com**. The part before `.myfreshworks.com` is your alias. 2. Click your profile icon in the top-right corner and select **Settings**. 3. Open **API Settings** (under Personal settings). 4. Copy the API key shown on that page. If no key is shown, ask your Freshsales admin to enable API access for your user. 5. Paste the alias (e.g. `acme`, or the full URL) and the API key below."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/freshsales",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "5",
+    "userFields": "Username, Password",
+    "whatItDoes": "Freshsales is Freshworks' sales CRM with built-in phone and email."
+  }
+}

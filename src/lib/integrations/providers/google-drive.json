@@ -1,0 +1,237 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "google-drive",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-drive",
+  "is_enabled": true,
+  "name": "Google Drive",
+  "notes": {
+    "actionsCount": "17",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Documents & Files",
+    "apDescription": "Cloud storage and file backup",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-google-drive",
+    "apPiece": "google-drive",
+    "apScopes": "https://www.googleapis.com/auth/drive email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-drive",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.14.1",
+    "appModules": "Files / My library",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Folder; Create File from Text; Upload File; Duplicate File; Save Document as PDF; Share File or Folder; Set Public Access; Move File",
+    "canDelete": "Remove Access; Delete File; Move File to Trash",
+    "canRead": "Download File; Get File Information; List Files; Find File or Folder; Export Folder as Zip",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "eventsPolled": "New File; New Folder; New or Updated File",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-drive.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Create an empty folder in Google Drive.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Folder Name*, Parent Folder, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Create a text, CSV or XML file from text you enter.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File Name*, Content*, File Type*, Parent Folder, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create File from Text"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to Google Drive.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File Name*, File*, Parent Folder, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download a file. Google Docs, Sheets and Slides become Office files.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File ID*, File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Download File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Get the details of a file or folder by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File or Folder ID*, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get File Information"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List the files and folders inside a folder.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder ID*, Folder Depth, Download Files, Include Team Drives, Include Trashed",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Files"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Find files or folders by name, content or type.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search By*, Match*, Search Text*, Show, Search in Folder, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find File or Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Copy a file into a folder, optionally as a Google Doc or Sheet.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File ID*, New File Name*, Destination Folder ID*, Convert To, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Duplicate File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Export a Google Doc, Sheet or Slides as a PDF into a folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Destination Folder ID*, File Name*, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Save Document as PDF"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Give a person a role on a file or folder by email.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File or Folder ID*, User Email*, Role*, Send Invitation Email*, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Share File or Folder"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove a person's role from a file or folder.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "File or Folder ID*, User Email*, Role*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Remove Access"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Let anyone with the link open a file or folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File or Folder ID*, Role*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Set Public Access"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move a file into another folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File ID*, Destination Folder, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Permanently delete a file, skipping the bin.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "File ID*, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Move a file to the bin, where it can be restored.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "File ID*, Include Team Drives",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move File to Trash"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Download a folder and all its subfolders as one zip file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Folder*, Include Team Drives, Google Docs As*, Google Sheets As*, Google Slides As*, Markdown, Zip File Name*, Use Password, Password Options",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Export Folder as Zip"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a file is created in Drive or the chosen folder. Uploads and copies count. A file moved in from another folder fires only if it is newer than the last file this trigger sent.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a new folder is created in Drive or the chosen folder.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Folder"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a file is created or edited. A rename counts; trashing or moving does not.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated File"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/",
+    "listPulls": "Files; Folder as Zip",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "File; File Information; File or Folder",
+    "nango": "google-drive",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-drive/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key. <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access files without adding the service account to each one. <br> <br> **Note:** Without a user email, the service account only has access to files/folders you explicitly share with it. Service Account JSON Key: User Email: Email address of the user to impersonate for domain-wide delegation."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-drive/how-to-register-your-own-google-drive-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "3",
+    "userFields": "Service Account JSON Key*, User Email",
+    "whatItDoes": "Google Drive is Google's cloud file storage, used to store and share files and folders."
+  }
+}

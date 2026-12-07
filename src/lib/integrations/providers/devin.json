@@ -1,0 +1,106 @@
+{
+  "api_base_url": "https://api.devin.ai",
+  "category": "other",
+  "code": "devin",
+  "docs_url": "https://nango.dev/docs/integrations/all/devin",
+  "is_enabled": true,
+  "name": "Devin",
+  "notes": {
+    "actionsCount": "3",
+    "apCategory": "Technical & Automation",
+    "apDescription": "AI-powered engineering assistant for automating development tasks, code generation, and technical conversations.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-devin",
+    "apPiece": "devin",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/devin",
+    "apVersion": "0.1.6",
+    "appModules": "Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your Devin API key (used in the Authorization header).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Session; Send Message",
+    "canRead": "Get Session Details",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.devin.ai",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key or credential for your Devin account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/sessions",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/devin.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new Devin session",
+        "direction": "Your app -> service (writes)",
+        "fields": "Prompt*, Snapshot ID, Playbook ID, Unlisted, Idempotent",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Create Session"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieves details of a specific Devin session",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session ID*",
+        "kind": "Action",
+        "module": "Workflow step only",
+        "name": "Get Session Details"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a message to a Devin session",
+        "direction": "Your app -> service (writes)",
+        "fields": "Session ID*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/devin/connect",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Session Details",
+    "nango": "devin",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Devin API key (used in the Authorization header)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/devin",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Devin is an autonomous AI software engineer that can complete coding tasks."
+  }
+}

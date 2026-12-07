@@ -1,0 +1,81 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.veevavault.com/api/${connectionConfig.version}",
+  "category": "commerce_channel",
+  "code": "veeva-vault",
+  "docs_url": "https://nango.dev/docs/api-integrations/veeva-vault",
+  "is_enabled": true,
+  "name": "Veeva Vault",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.veevavault.com/api/${connectionConfig.version}",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Files / My library",
+    "auth_mode": "TWO_STEP",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.veevavault.com/api/${connectionConfig.version}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Vault user name assigned by your administrator",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "Your Vault password associated with your assigned Vault user name",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Password"
+        }
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "${accessToken}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.veevavault.com/api/${connectionConfig.version}/auth",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "loginType": "Two-step token exchange",
+    "nango": "veeva-vault",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/veeva-vault",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Veeva Vault, you will need:",
+      "1. Vault DNS (subdomain) - The subdomain of  Veeva Vault instance.",
+      "2. Username -  Vault user name assigned by  administrator.",
+      "3. Password -  Vault password associated with  assigned Vault user name.",
+      "This guide will walk you through finding  Vault DNS (subdomain) and obtaining  Username and Password for Veeva Vault.",
+      "Prerequisites:",
+      "- You must have a registered Veeva Vault account with administrator access or user credentials.",
+      "Instructions:",
+      "Step 1: Finding  Vault DNS (subdomain)",
+      "1. Log in to  Veeva Vault instance.",
+      "2. Check the URL in  browser's address bar.  Vault URL will typically be in the format: https://.veevavault.com",
+      "3.  Vault DNS (subdomain) is the subdomain part of  Vault URL (e.g., my-vault). This is the portion before .veevavault.com.",
+      "Step 2: Obtaining  credentials",
+      "Username and Password are the credentials assigned to you by  Veeva Vault administrator:",
+      "1. Username: This is  Vault user name that was assigned by  administrator when  account was created.",
+      "2. Password: This is the password associated with  Vault user name.",
+      "Ensure you have the necessary permissions to access the Veeva Vault API. If you encounter authentication issues, contact  Veeva Vault administrator to verify  account has API access enabled.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Vault DNS (subdomain), Username, and Password:",
+      "1. Open the form where you need to authenticate with Veeva Vault.",
+      "2. Enter  Vault DNS (subdomain), Username, and Password in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Veeva Vault."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/veeva-vault/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Username, Password, Vault DNS (subdomain)",
+    "whatItDoes": "Veeva Vault is content and data management for life sciences."
+  }
+}

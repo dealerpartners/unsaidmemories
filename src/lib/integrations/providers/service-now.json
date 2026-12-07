@@ -1,0 +1,274 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "service-now",
+  "docs_url": "https://nango.dev/docs/api-integrations/servicenow",
+  "is_enabled": true,
+  "name": "ServiceNow",
+  "notes": {
+    "actionsCount": "17",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Enterprise IT service management platform for incident, change, and service request management",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-service-now",
+    "apPiece": "service-now",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/service-now",
+    "apVersion": "0.3.3",
+    "appModules": "Catalog & Design > Products / Listings / SKUs; Files / My library; Mailboxes; Marketing & Social; Support; Website / CMS",
+    "authFields": [
+      {
+        "help": "Your ServiceNow instance URL without trailing slash (e.g., https://dev12345.service-now.com)",
+        "label": "Instance URL"
+      },
+      {
+        "help": "Your ServiceNow username (not email)",
+        "label": "Username"
+      },
+      {
+        "help": "Your ServiceNow password (not API token)",
+        "label": "Password"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Record; Update Record; Add Comment or Work Note; Resolve or Close Incident; Attach File to Record; Submit Catalog Request; Send Email",
+    "canDelete": "Delete Record; Delete Attachment",
+    "canRead": "Get Record; Find Records; Find File; Get Catalog Item; Search Knowledge Articles; Get Knowledge Article; Count Records",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.hostname}/oauth_auth.do || https://${connectionConfig.subdomain}.service-now.com/oauth_auth.do",
+      "baseUrl": "https://${connectionConfig.hostname} || https://${connectionConfig.subdomain}.service-now.com",
+      "connectionFields": [
+        {
+          "description": "The full hostname of your ServiceNow instance",
+          "name": "hostname",
+          "required": true,
+          "secret": false,
+          "title": "ServiceNow Domain"
+        },
+        {
+          "description": "",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "subdomain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.hostname}/oauth_token.do || https://${connectionConfig.subdomain}.service-now.com/oauth_token.do",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Record; Updated Record; New Comment or Work Note",
+    "howToGetClient": "Per instance: each customer creates an OAuth API endpoint in their instance (System OAuth > Application Registry). No single platform app.",
+    "icon": "https://cdn.activepieces.com/pieces/service-now.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new record in a specified table",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Record Fields*, Return Display Values, Fields to Return, Use Display Values for Input, UI View",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing record in a specified table",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Record*, Or Enter Sys ID Manually, Fields to Update*, Return Display Values, Fields to Return, Use Display Values for Input, UI View",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a specific record by its ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Record*, Or Enter Sys ID Manually, Return Display Values, Exclude Reference Links, Fields to Return, Query No Domain, UI View",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Get Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for records in a table using a query",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Query*, Limit, Fields to Return, Return Display Values, Exclude Reference Links, Query No Domain, UI View",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Find Records"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a record from a specified table",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Record*, Or Enter Sys ID Manually",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Delete Record"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Append a customer-visible comment or an internal work note to a record (incident, request, problem, change, etc.)",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Record*, Or Enter Sys ID Manually, Type*, Comment*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment or Work Note"
+      },
+      {
+        "dataType": "Support ticket",
+        "description": "Move an incident to Resolved or Closed with a close code and resolution notes",
+        "direction": "Your app -> service (writes)",
+        "fields": "Incident sys_id*, Resolution*, Close Code*, Resolution Notes*, Resolved By (User sys_id)",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Resolve or Close Incident"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload and attach a file to a record",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Record*, Or Enter Sys ID Manually, File Name*, Content Type*, File Base64, File Path, Encryption Context",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Attach File to Record"
+      },
+      {
+        "dataType": "File / document",
+        "description": "List or download file attachments from a record",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Action Type*, Table*, Record*, Or Enter Record Sys ID Manually, Filename Filter, Attachment Sys ID, Accept Type, Return Format",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete an attachment by its sys_id",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Attachment Sys ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Attachment"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Retrieve full details of a catalog item including its variable definitions. Use this before \"Submit Catalog Request\" to discover the variables expected by the item.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Catalog Item*, Or Enter Catalog Item Sys ID Manually",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Catalog Item"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Order a catalog item. Submits a service catalog request and returns the resulting request number.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Catalog Item*, Or Enter Catalog Item Sys ID Manually, Quantity, Requested For (User Sys ID), Variables",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Submit Catalog Request"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Search published knowledge base articles using free text. Requires the Knowledge API plugin to be active.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Text, Knowledge Base sys_id, Language, Limit, Offset, Fields",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Search Knowledge Articles"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Retrieve the full content of a knowledge article by sys_id",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Article Sys ID*, Increment View Count",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Knowledge Article"
+      },
+      {
+        "dataType": "Email",
+        "description": "Send an email through your ServiceNow instance using the Email API. Requires the email outbound capability to be configured.",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, Subject*, Body*, From, CC, BCC",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Return the number of records in a table that match an optional encoded query (uses the Aggregate API)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Table*, Query",
+        "kind": "Action",
+        "module": "Support",
+        "name": "Count Records"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is created in a table",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record is updated in a table",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Support",
+        "name": "Updated Record"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a new comment or work note is added to a record in the selected table",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment or Work Note"
+      }
+    ],
+    "keySource": "https://dev12345.service-now.com",
+    "listPulls": "Records; File; Knowledge Articles",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Record; Catalog Item; Knowledge Article; Count Records",
+    "nango": "servicenow",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/service-now/callback",
+    "registerPortal": "https://www.servicenow.com/docs/r/platform-security/authentication/t_SettingUpOAuth.html",
+    "setupInstructions": [
+      "Instance URL: Your ServiceNow instance URL without trailing slash (e.g., https://dev12345.service-now.com) Username: Your ServiceNow username (not email) Password: Your ServiceNow password (not API token)"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/servicenow",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "3",
+    "userFields": "Instance URL*, Username*, Password*",
+    "whatItDoes": "ServiceNow is the leading enterprise platform for IT service management (incidents, changes, requests)."
+  }
+}

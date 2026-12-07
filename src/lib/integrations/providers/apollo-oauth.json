@@ -1,0 +1,341 @@
+{
+  "api_base_url": "https://app.apollo.io/api",
+  "category": "commerce_channel",
+  "code": "apollo-oauth",
+  "docs_url": "https://nango.dev/docs/integrations/all/apollo-oauth",
+  "is_enabled": true,
+  "name": "Apollo (OAuth)",
+  "notes": {
+    "actionsCount": 26,
+    "activepiecesMatch": "Apollo",
+    "apiBaseUrl": "https://app.apollo.io/api",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; CRM & Contacts > Parties (data check); Mailboxes",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Lookup / enrichment / verification; Task / project",
+    "canDelete": "Contact / company / deal",
+    "canRead": "Campaign / audience / subscriber; Contact / company / deal; Task / project; Teammate / role",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://app.apollo.io",
+      "baseUrl": "https://app.apollo.io/api",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://app.apollo.io/api/v1/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "accounts; contacts; opportunities; organization-search; sequences; tasks",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/apollo-oauth.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Bulk enrich people by emails or IDs. Supports up to 10 people per request.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "bulk-enrich-people"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an account in Apollo.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact in Apollo.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an opportunity in Apollo",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a task in Apollo",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete or archive an account in Apollo by setting its existence_level to none",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete or archive a contact in Apollo",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Archive (soft-delete) an opportunity in Apollo by marking it as closed.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-opportunity"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Enrich an organization by domain or Apollo ID",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "enrich-organization"
+      },
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Enrich a person by email or Apollo ID",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "enrich-person"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single account from Apollo.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single contact from Apollo.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single opportunity from Apollo.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List accounts from Apollo.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List contacts from Apollo.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List opportunities from Apollo.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-opportunities"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "List sequences from Apollo.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "list-sequences"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List tasks from Apollo",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-tasks"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users (team members) in the Apollo organisation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove or stop one or more contacts from an Apollo sequence.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-contact-from-sequence"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search Apollo organization records.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "search-organizations"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search Apollo people records",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "search-people"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an account in Apollo",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-account"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a contact in Apollo.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an opportunity in Apollo.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-opportunity"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a task in Apollo. Note: Due to OAuth limitations, the original task cannot be directly modified or deleted. A new task is created with the updated fields, and the original task should be manually deleted in the Apollo UI.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync accounts from Apollo",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync contacts from Apollo",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync opportunities from Apollo",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync organizations matching saved Apollo filters",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "organization-search"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Sync sequences from Apollo.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "sequences"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync tasks from Apollo.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "tasks"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "apollo-oauth",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/apollo-oauth",
+    "setupInstructions": [
+      "Apollo (OAuth) connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Apollo (OAuth) window opens. Sign in with the Apollo (OAuth) account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/apollo-oauth",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 6,
+    "whatItDoes": "Apollo is a B2B contact database and sales engagement platform."
+  }
+}

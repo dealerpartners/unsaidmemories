@@ -1,0 +1,84 @@
+{
+  "api_base_url": "https://api.bigchange.com",
+  "category": "other",
+  "code": "bigchange",
+  "docs_url": "https://nango.dev/docs/api-integrations/bigchange",
+  "is_enabled": true,
+  "name": "BigChange",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.bigchange.com",
+    "appModules": "Operations & Orders; Calendar; Workspace > Staff",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.bigchange.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your BigChange Partner API client_id.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your BigChange Partner API client_secret.",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {
+        "customer-id": "${connectionConfig.customer_id}"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://api.bigchange.com/auth/tokens",
+      "verify": null
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "icon": "/logos/bigchange.svg",
+    "iconSource": "mixed",
+    "keySource": "https://developers.bigchange.com",
+    "loginType": "Client credentials",
+    "nango": "bigchange",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/bigchange",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with BigChange, you will need:",
+      "1. Partner API Client ID and Client Secret \u2014 issued by BigChange to the integrator (set once per Nango integration).",
+      "2. Customer ID \u2014 the numeric Customer ID for the BigChange tenant you are connecting (per Nango connection).",
+      "BigChange uses OAuth 2.0 Client Credentials authentication: a single Partner API client_id and client_secret are configured at the Nango integration level, and each individual BigChange customer is identified by their numeric Customer ID, passed in the customer-id request header.",
+      "Prerequisites:",
+      "- Access to the BigChange Developer Portal (https://developers.bigchange.com) with permission to create Partner API keys.",
+      "- The numeric Customer ID for each BigChange tenant you intend to connect.",
+      "Instructions:",
+      "Step 1: Generate  BigChange Partner API credentials",
+      "1. Sign in to the BigChange Developer Portal (https://developers.bigchange.com).",
+      "2. Navigate to API Key Management.",
+      "3. Click Create new API Key, give it a descriptive name, and confirm. BigChange will issue a client_id and client_secret.",
+      "4. Copy both values. The client_secret is shown only once.",
+      "5. In  Nango BigChange integration settings, paste the client_id and client_secret into the Client ID and Client Secret fields. These are shared across every BigChange tenant you connect.",
+      "Step 2: Find  BigChange Customer ID",
+      "1. Sign in to the BigChange Developer Portal (https://developers.bigchange.com).",
+      "2. Navigate to API Key Management. The numeric Customer ID is shown in the page description, e.g. 5690.",
+      "The Customer ID is numeric only \u2014 digits 0-9.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  BigChange Customer ID:",
+      "1. Open the form where you need to authenticate with BigChange.",
+      "2. Enter  BigChange Customer ID in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to BigChange."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/bigchange/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, BigChange Customer ID",
+    "whatItDoes": "BigChange is field service management software for scheduling jobs and mobile workers."
+  }
+}

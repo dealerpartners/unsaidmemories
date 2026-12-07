@@ -1,0 +1,241 @@
+{
+  "api_base_url": "https://api.notion.com",
+  "category": "other",
+  "code": "notion",
+  "docs_url": "https://nango.dev/docs/api-integrations/notion",
+  "is_enabled": true,
+  "name": "Notion",
+  "notes": {
+    "actionsCount": "15",
+    "apAuthorizeUrl": "https://api.notion.com/v1/oauth/authorize",
+    "apCategory": "Documents & Files",
+    "apDescription": "The all-in-one workspace",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-notion",
+    "apPiece": "notion",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/notion",
+    "apTokenUrl": "https://api.notion.com/v1/oauth/token",
+    "apVersion": "0.8.3",
+    "appModules": "Files / My library; Marketing & Social; Website / CMS",
+    "auth_mode": "OAUTH2",
+    "bringBack": "OAuth Client ID, OAuth Client Secret",
+    "canCreate": "Create Database Item; Update Database Item; Create Page; Append to Page; Restore Database Item; Add Comment",
+    "canDelete": "Archive Database Item",
+    "canRead": "List Databases; Find Database Item; List Pages; Get Block Content; Retrieve Database Structure; Get Page Comments; Find Page",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://api.notion.com/v1/oauth/authorize",
+      "baseUrl": "https://api.notion.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {
+        "notion-version": "2022-06-28"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://api.notion.com/v1/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "New Database Item; Updated Database Item; New Comment; Updated Page",
+    "howToGetClient": "Create a Notion account: Create a new integration: 1. Go to My Integrations in your Notion account. 2. Click + New integration. 3. Select Public as the integration type, then fill in the integration details. For the Redirect URIs, add your redirect URI. 4. Click Save. Obtain API credentials: 1. After saving, click Configure integration settings. 2. Under the Configuration tab, copy your OAuth Client ID and OAuth Client Secret. You'll need these when configuring your integration in Nango. 3. Under the Capabilities section, select the capabilities your integration requires. Next:",
+    "icon": "https://cdn.activepieces.com/pieces/notion.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List the databases shared with your integration, newest edits first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Cursor",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Databases"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add an item to a database and set its fields.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Fields*, Content",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Database Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Change field values on an existing database item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Database Item*, Markdown, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Database Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Find items in a database whose fields match exact values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database*, Markdown, Fields*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Database Item"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "List pages in a database, optionally filtered by field values.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database*, Limit, Cursor, Markdown, Fields*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "List Pages"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Create a page inside another page, with a title and plain text.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Parent Page*, Title, Content",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Create Page"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Appends content to the end of a page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Page*, Content*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Append to Page"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read a page's content as blocks or as Markdown.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page or Block ID*, Markdown, Dynamic Properties*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Block Content"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Archive a database item. It can be restored later.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Database*, Database Item*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Archive Database Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Restore an archived database item.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Database*, Archived Item*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Restore Database Item"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Add a comment to a page.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Page*, Comment Text*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get a database's properties, field types and options.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Database*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Retrieve Database Structure"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Get all comments on a page, grouped by thread.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Page*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Page Comments"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Find pages by title, with exact or partial matching.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Title*, Exact Match, Limit",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Find Page"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an item is added to a database.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Database Item"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an item is updated in a database.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated Database Item"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a comment is added to a page.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Triggers when any page shared with the integration is edited.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Website / CMS",
+        "name": "Updated Page"
+      }
+    ],
+    "keySource": "https://www.notion.so/my-integrations",
+    "listPulls": "Databases; Pages; Page Comments; Page",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Database Item; Block Content; Database Structure",
+    "nango": "notion",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/notion/callback",
+    "registerPortal": "https://www.notion.so/my-integrations",
+    "setupInstructions": [
+      "1. Open [My integrations](https://www.notion.so/my-integrations) and create an internal integration. 2. Copy its Internal Integration Secret and paste it below. 3. In Notion, open each page or database you want to use and share it with the integration. Internal Integration Secret:"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/notion/how-to-register-your-own-notion-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Internal Integration Secret*",
+    "whatItDoes": "Notion is an all-in-one workspace for notes, docs, wikis, and databases used by teams and individuals."
+  }
+}

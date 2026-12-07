@@ -1,0 +1,90 @@
+{
+  "api_base_url": "https://${connectionConfig.tenantName}.sharepoint.com",
+  "category": "storage",
+  "code": "sharepoint-online-v1",
+  "docs_url": "https://nango.dev/docs/integrations/all/sharepoint-online-v1",
+  "is_enabled": true,
+  "name": "SharePoint Online (v1)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.tenantName}.sharepoint.com",
+    "appModules": "Files / My library",
+    "auth_mode": "TWO_STEP",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "TWO_STEP",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.tenantName}.sharepoint.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your application Client ID",
+          "name": "clientId",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your generated client assertion",
+          "name": "assertion",
+          "required": true,
+          "secret": false,
+          "title": "Client Assertion"
+        }
+      ],
+      "headers": {
+        "accept": "application/json;odata=verbose"
+      },
+      "source": "nango-config",
+      "tokenUrl": "https://login.microsoftonline.com/${connectionConfig.tenantId}/oauth2/token",
+      "verify": null
+    },
+    "howItConnects": "Two-step token exchange (user pastes credentials; Nango fetches a token)",
+    "keySource": "https://aad.portal.azure.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview",
+    "loginType": "Two-step token exchange",
+    "nango": "sharepoint-online-v1",
+    "nangoAuthMode": "TWO_STEP",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/sharepoint-online-v1",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with SharePoint Online (v1), you need:",
+      "1. Tenant ID - The unique identifier for  organization that uses Microsoft services.",
+      "2. Tenant Name - The initial domain name for  Microsoft services tenant.",
+      "3. Client ID - The unique identifier that Azure assigns to  application when it's registered.",
+      "4. Client Assertion - A unique string that enables client applications to access Azure resources without requiring users to provide their credentials.",
+      "This guide will walk you through generating and finding these credentials within Azure.",
+      "Prerequisites:",
+      "- You must have an Azure account with an active SharePoint subscription.",
+      "Instructions:",
+      "Step 1: Finding  Tenant ID",
+      "1.  Tenant ID can be found in the Tenant ID field on the Overview page (https://aad.portal.azure.com/view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview).",
+      "Step 2: Finding  Tenant Name",
+      "1.  Tenant Name can be found in the Primary domain field on the Overview page (https://aad.portal.azure.com/view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview). It is the text that appears before onmicrosoft.com. For example, if the primary domain is mycompany.onmicrosoft.com, the Tenant Name would be mycompany.",
+      "Step 3: Finding  Client ID",
+      "1. Navigate to the Azure portal home page (https://portal.azure.com/home) and sign in using the credentials of an administrator.",
+      "2. Select App registrations.",
+      "3. Select New registration.",
+      "4. In the Register an application section, enter a meaningful application name to display to users. Select who can use this application based on  environment and click Register.",
+      "5. Once you have registered  application,  Client ID will be displayed in the Application (client) ID field within the Essentials.",
+      "Step 4: Generating  Client Assertion",
+      "- After successfully registering  application in [Step 3: Finding  Client ID](step-3-finding--client-id), the next step is to generate a client assertion for the registered application. To do this, you must first create a private key and a certificate for  application. This guide will walk you through generating these locally.",
+      "1. Run the following command to generate a 2048-bit RSA private key:",
+      "openssl genpkey -algorithm RSA -out private.key -pkeyopt rsa_keygen_bits:2048",
+      "2. Run the following to create a CSR based on the private key generated above:",
+      "openssl req -new -key private.key -out csr.csr",
+      "- You will be prompted to enter information such as country, organization, and Common Name (CN). Make sure that the CN matches the identity of  application.",
+      "3. Use the CSR to create a self-signed certificate:",
+      "openssl req -x509 -key private.key -in csr.csr -out certificate.crt -days 3650",
+      "- This will generate a .crt certificate that is valid for 10 years.",
+      "4. To convert the certificate and private key to PEM format:",
+      "openssl pkcs12 -export -out certificate.pem -inkey private.key -in certificate.crt",
+      "5. Once the above certificate is generated, navigate to App registrat"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/sharepoint-online-v1/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Assertion, Tenant ID, Tenant Name",
+    "whatItDoes": "SharePoint Online is Microsoft's document and intranet platform."
+  }
+}

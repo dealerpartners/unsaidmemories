@@ -1,0 +1,84 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "chat-aid",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Chat Aid",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "AI & Media",
+    "apDescription": "AI-powered assistant for your knowledge base.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-chat-aid",
+    "apPiece": "chat-aid",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/chat-aid",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it)",
+    "authFields": [
+      {
+        "help": "Generate your API key in the dashboard: https://app.chataid.com/settings/automations",
+        "label": "Chat Aid API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add Custom Sources",
+    "canRead": "Ask Questions; Get Custom Source by ID",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/chat-aid.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Upload one or more files as custom sources for training",
+        "direction": "Your app -> service (writes)",
+        "fields": "Files*, Team ID",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Add Custom Sources"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Query your Chat Aid knowledge base and receive AI-generated answers with source citations",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Question*, Parent Timestamp, Message Timestamp",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Ask Questions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve single source details by ID",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Source ID*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Custom Source by ID"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.chataid.com/settings/automations",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Ask Questions; Custom Source by ID",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Generate your API key in the dashboard: https://app.chataid.com/settings/automations"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Chat Aid API Key",
+    "whatItDoes": "Chat Aid is an AI assistant that answers questions from your knowledge base."
+  }
+}

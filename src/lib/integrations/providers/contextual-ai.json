@@ -1,0 +1,125 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "contextual-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Contextual Ai",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "AI & Media",
+    "apDescription": "Integrate with Contextual AI to automate document processing and AI workflows",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-contextual-ai",
+    "apPiece": "contextual-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/contextual-ai",
+    "apVersion": "0.1.10",
+    "appModules": "Any screen (works on input you give it); Files / My library; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Your Contextual AI API key",
+        "label": "API Key"
+      },
+      {
+        "help": "API base URL (leave blank for default)",
+        "label": "Base URL"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Ingest Document; Create Agent; Invite Users; Create Datastore",
+    "canRead": "Query Agent; Generate Text; Parse File",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "eventsPolled": "New Agent",
+    "icon": "https://cdn.activepieces.com/pieces/contextual-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send a message to a Contextual AI agent and get a response",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Agent*, Message*, Conversation ID, Include Retrieval Content",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Query Agent"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate text using Contextual AI's Grounded Language Model",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Prompt*, Model Version*, Knowledge Sources, System Prompt, Max Tokens, Temperature, Top P, Avoid Commentary",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate Text"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload and ingest a document into a Contextual AI datastore",
+        "direction": "Your app -> service (writes)",
+        "fields": "Datastore*, Document File*, Custom Metadata, Configuration Override",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Ingest Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Parse a document file into structured Markdown and/or JSON format",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document File*, Parse Mode*, Page Range, Enable Document Hierarchy, Enable Split Tables, Max Split Table Cells, Figure Caption Mode",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Parse File"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Create a new Contextual AI agent with specified configuration",
+        "direction": "Your app -> service (writes)",
+        "fields": "Agent Name*, Description, Datastores, System Prompt, Filter Prompt",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Agent"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Invite new users to the Contextual AI workspace",
+        "direction": "Your app -> service (writes)",
+        "fields": "Users to Invite*, Tenant Short Name*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Invite Users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new datastore for organizing documents",
+        "direction": "Your app -> service (writes)",
+        "fields": "Datastore Name*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Datastore"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Triggers when a new Contextual AI agent is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Any screen (works on input you give it)",
+        "name": "New Agent"
+      }
+    ],
+    "keySource": "https://contextual.ai",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Agent; Generate Text; Parse File",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "## Contextual AI Connection Setup ### Prerequisites - Create a Contextual AI account at [Contextual AI](https://contextual.ai) - Generate an API key from your workspace settings - You'll receive $25 in free credits (or $50 with work email) ### Authentication Fields **API Key**: Your Contextual AI API key (required) - Sign in to your Contextual AI workspace - Navigate to API Keys in the sidebar - Click \"Create API Key\" and follow the instructions - Copy the generated key and paste it here **Base URL**: The API base URL (optional) - Leave blank to use the default: `https://api.contextual.ai/v1` - Only change if you have a custom deployment API Key: Your Contextual AI API key Base URL: API base URL (leave blank for default)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key*, Base URL",
+    "whatItDoes": "Contextual AI builds enterprise AI agents that answer from company documents."
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "deepgram",
+  "docs_url": "https://nango.dev/docs/api-integrations/deepgram",
+  "is_enabled": true,
+  "name": "Deepgram",
+  "notes": {
+    "actionsCount": "17",
+    "apCategory": "AI & Media",
+    "apDescription": "Deepgram is an AI-powered speech recognition platform that provides real-time transcription, text-to-speech, and audio analysis capabilities.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-deepgram",
+    "apPiece": "deepgram",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/deepgram",
+    "apVersion": "0.3.3",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Any screen (works on input you give it); Calendar / Mailboxes (meeting notes); Catalog & Design > Studio / My library; Mailboxes / Messages; Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "You can obtain your API key from [Deepgram Console](https://console.deepgram.com/).",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Transcription (Callback); Rename Project",
+    "canRead": "Transcribe Audio; Analyze Text; Create Summary; Text to Speech; List Models and Voices; List Projects; Get Project; List Project Members; List API Keys; List Requests; Get Request; Get Usage Breakdown; Get Credit Balance; Get Cost Breakdown",
+    "capability": "AI & Media",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The Deepgram API host that processes your data.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Deepgram API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/auth/token",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/deepgram.png",
+    "integrationPoints": [
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Transcribes an audio or video file or URL and returns the transcript, with optional speakers, paragraphs, summary, topics and more.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audio URL, Audio File, Model, Language, Detect Language, Smart Format, Identify Speakers, Paragraphs, Utterances, Transcribe Each Channel Separately, Key Terms, Redact, Detect Entities, Summarize (English), Detect Topics (English), Detect Intents (English), Analyze Sentiment (English), Include Word Timings, Tags",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Transcribe Audio"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Summarizes English text and detects its topics, intents and sentiment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text, Text URL, Summarize, Detect Topics, Detect Intents, Analyze Sentiment, Custom Topics, Custom Topic Mode, Custom Intents, Custom Intent Mode",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Analyze Text"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Produces a summary of the content from an English audio file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Audio File*, Model, Language, Fallback to Full Transcript",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Create Summary"
+      },
+      {
+        "dataType": "Meeting recording / transcript",
+        "description": "Starts a transcription and has Deepgram send the result to a callback URL. To receive it in another flow, use the Catch Webhook URL of the Webhook piece.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Audio File, Audio URL, Model, Language, Callback URL*, Callback Method, Smart Format, Identify Speakers, Paragraphs, Utterances",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Create Transcription (Callback)"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Converts text (up to 2,000 characters) to an audio file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Text*, Voice, Output Format, Container, Sample Rate (Hz), Bit Rate (bps), Speed",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Text to Speech"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists Deepgram speech-to-text models and text-to-speech voices, one row per model.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Type*, Language, Project, Include Older Versions",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Models and Voices"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the Deepgram projects this API key can access.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Projects"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets the name and settings of a Deepgram project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Changes the name of a Deepgram project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project, New Name*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Rename Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists the members of a Deepgram project with their roles. Needs an admin or owner API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Project Members"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the API keys of a Deepgram project (never the secret values). A member key only sees its own keys.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project, Status",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List API Keys"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists past API requests of a Deepgram project with status, duration and cost.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project, From, To, Endpoint, Method, Status, Limit, Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "List Requests"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets one past Deepgram request by ID with its status, duration and cost.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project, Request ID*",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Request"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets audio hours, requests, characters and tokens used by a Deepgram project, optionally grouped.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project, Start Date, End Date, Group By, Endpoint, Tag",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Usage Breakdown"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Gets the remaining prepaid credit of a Deepgram project. Needs an admin or owner API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project",
+        "kind": "Action",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "Get Credit Balance"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Gets what a Deepgram project spent in dollars for a date range, optionally grouped. Needs an admin or owner API key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project, Start Date, End Date, Group By, Line Item",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Cost Breakdown"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://console.deepgram.com/",
+    "listPulls": "Models and Voices; Projects; Project Members; API Keys; Requests",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Transcribe Audio; Analyze Text; Create Summary; Project; Request; Usage Breakdown; Credit Balance; Cost Breakdown",
+    "nango": "deepgram",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Text to Speech",
+    "setupInstructions": [
+      "You can obtain your API key from [Deepgram Console](https://console.deepgram.com/)."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/deepgram",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Deepgram is a fast speech-to-text and text-to-speech AI service."
+  }
+}

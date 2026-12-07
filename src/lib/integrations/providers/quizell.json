@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "quizell",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Quizell",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Quiz-based product recommendation and lead capture platform.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-quizell",
+    "apPiece": "quizell",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/quizell",
+    "apVersion": "0.1.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Products / Listings / SKUs",
+    "authFields": [
+      {
+        "help": "To get your Quizell API token: 1. Log in to your [Quizell](https://quizell.com) account. 2. Go to **Settings** in the left sidebar. 3. Navigate to **API & Integrations**. 4. Copy your API token from there. Need help? See [Quizell API Docs](https://docs.quizell.com).",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Customer; Update Customer; Create Product; Update Product",
+    "canRead": "List Customers; Get Customer; Search Products",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/quizell.png",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Creates a new customer (quiz lead) in Quizell.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Quiz ID*, Email Address*, First Name, Last Name, Phone Number, Country, City, Address, Note",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Updates an existing customer record in Quizell.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Customer ID*, Quiz ID*, Email Address*, First Name, Last Name, Phone Number, Country, City, Address, Note",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Customer"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves a list of customers (quiz leads) from Quizell.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search, Page, Results Per Page",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "List Customers"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieves details of a specific customer by their ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Customer ID*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Get Customer"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Searches for products in your Quizell catalog by title or SKU.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Product Title, SKU, Status, Page, Results Per Page",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Search Products"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Adds a new product to your Quizell product catalog.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product Title*, Price*, Status*, SKU, Description, Image URL, Vendor / Brand, Quantity in Stock, Compare-At Price, Tags, Product Page URL, External ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Create Product"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Updates an existing product in your Quizell product catalog.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Product ID*, Product Title*, Price*, Status*, SKU, Description, Image URL, Vendor / Brand, Quantity in Stock, Compare-At Price, Tags, Product Page URL, External ID",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Update Product"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://quizell.com",
+    "listPulls": "Customers; Products",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Customer",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To get your Quizell API token: 1. Log in to your [Quizell](https://quizell.com) account. 2. Go to **Settings** in the left sidebar. 3. Navigate to **API & Integrations**. 4. Copy your API token from there. Need help? See [Quizell API Docs](https://docs.quizell.com)."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "Quizell builds product-recommendation quizzes for lead capture."
+  }
+}

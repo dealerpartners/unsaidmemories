@@ -1,0 +1,240 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-teams",
+  "docs_url": "https://nango.dev/docs/api-integrations/microsoft-teams",
+  "is_enabled": true,
+  "name": "Microsoft Teams",
+  "notes": {
+    "actionsCount": "16",
+    "apAuthorizeUrl": "https://{cloud}/{tenantId}/oauth2/v2.0/authorize",
+    "apCategory": "Communication",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-microsoft-teams",
+    "apPiece": "microsoft-teams",
+    "apScopes": "openid email profile offline_access User.Read Channel.Create Channel.ReadBasic.All ChannelMessage.Send Team.ReadBasic.All Chat.ReadWrite ChannelMessage.Read.All TeamMember.Read.All User.ReadBasic.All Presence.Read.All OnlineMeetingTranscript.Read.All OnlineMeetingRecording.Read.All",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-teams",
+    "apTokenUrl": "https://{cloud}/{tenantId}/oauth2/v2.0/token",
+    "apVersion": "0.8.2",
+    "appModules": "Calendar; Mailboxes; Mailboxes / Messages; Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "Use \"common\" for the default multi-tenant flow, or your Directory",
+        "label": "Tenant ID"
+      }
+    ],
+    "auth_mode": null,
+    "bringBack": "Application (client) ID, Client secret (value)",
+    "canCreate": "Create Channel; Send Channel Message; Send Chat Message; Reply to Channel Message; Create Chat & Send Message; Create Private Channel; Request Approval in Channel; Request Approval from a User",
+    "canDelete": "Delete Chat Message",
+    "canRead": "Get Chat Message; Get Channel Message; Find Channel; Find Team Member; Get Meeting Transcript; Get Meeting Recording",
+    "capability": "Communication",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Channel Message; New Channel; New Chat; New Chat Message",
+    "howToGetClient": "One Microsoft Entra app registration covers every Microsoft 365 connector. App registrations > New registration > Accounts in any organizational directory and personal Microsoft accounts (multitenant) > Web redirect URI > Certificates & secrets > New client secret > API permissions (Microsoft Graph delegated scopes). Publisher verification recommended.",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-teams.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new channel in Microsoft Teams.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team ID*, Channel Name*, Channel Description",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a message to a teams's channel.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team ID*, Channel ID*, Content Type*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Channel Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sends a message in an existing chat.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chat ID*, Content Type*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Chat Message"
+      },
+      {
+        "dataType": "Email",
+        "description": "Post a reply to an existing channel message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team ID*, Channel ID*, Message ID*, Content Type*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Reply to Channel Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Start a new chat and send an initial message.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team ID*, Member*, Message Content Type*, Initial Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Chat & Send Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create a new private channel in a team.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team ID*, Channel Name*, Channel Description",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Private Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetch a specific chat message by chat and message ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Chat ID*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Chat Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Soft-Deletes a message in chat.You can only delete messages you sent.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Chat ID*, Message ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Delete Chat Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fetch a specific channel message by team, channel, and message ID (optionally a reply).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team ID*, Channel ID*, Message ID*, Reply ID (optional)",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Channel Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Finds channels by name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team ID*, Channel Name*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Find Channel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds a team member by email or display name.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Team ID*, Search By*, searchValue*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find Team Member"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieves transcripts for a Teams meeting. Provide a Transcript to fetch its text content; omit it to list all available transcripts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting Identifier Type*, Meeting Identifier Value*, Transcript",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Meeting Transcript"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieves recordings for a Teams meeting. Provide a Recording to fetch its metadata; omit it to list all available recordings.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Meeting Identifier Type*, Meeting Identifier Value*, Recording",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "Get Meeting Recording"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send approval message to a channel and then wait until the message is approved or disapproved",
+        "direction": "Your app -> service (writes)",
+        "fields": "Team ID*, Channel ID*, Message*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Request Approval in Channel"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Send approval message to a user and then wait until the message is approved or disapproved",
+        "direction": "Your app -> service (writes)",
+        "fields": "Chat ID*, Message*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Request Approval from a User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is posted in a channel.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Channel Message"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new channel is created in a team.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Channel"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new chat is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Chat"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Triggers when a new message is received in a chat.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Chat Message"
+      }
+    ],
+    "listPulls": "Meeting Transcript; Meeting Recording",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Chat Message; Channel Message; Channel; Team Member",
+    "nango": "microsoft-teams",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/microsoft-teams/callback",
+    "registerPortal": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "setupInstructions": [
+      "Use \"common\" for the default multi-tenant flow, or your Directory"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/microsoft-teams/how-to-register-your-own-microsoft-teams-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "4",
+    "userFields": "Cloud Environment (user enters at connect), Tenant ID (user enters at connect)",
+    "whatItDoes": "Microsoft Teams is Microsoft's workplace chat, meetings, and collaboration app."
+  }
+}

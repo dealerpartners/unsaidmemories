@@ -1,0 +1,270 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "hedy",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Hedy",
+  "notes": {
+    "actionsCount": "19",
+    "apCategory": "Communication",
+    "apDescription": "AI-powered meeting intelligence \u2013 be the brightest person in the room.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-hedy",
+    "apPiece": "hedy",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/hedy",
+    "apVersion": "0.2.5",
+    "appModules": "Calendar / Mailboxes (meeting notes); Tasks (pinned)",
+    "authFields": [
+      {
+        "help": "Connect your Hedy account using an API key from Settings \u2192 API.",
+        "label": "API Key"
+      },
+      {
+        "help": "Generate an API key from your Hedy dashboard under Settings \u2192 API, then paste the key here (it begins with `hedy_live_`).",
+        "label": "Region"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Topic; Update Topic; Create Session Context; Update Session Context",
+    "canDelete": "Delete Topic; Delete Session Context",
+    "canRead": "Get Session; List Sessions; Get Highlight; List Highlights; List Session Highlights; Get Todo; List Todos; List Session Todos; Get Topic; List Topics; List Topic Sessions; Get Session Context; List Session Contexts",
+    "capability": "Communication",
+    "customApiCall": "No",
+    "eventsInstant": "Session Created; Session Ended; Session Exported; Highlight Created; Todo Exported",
+    "icon": "https://cdn.activepieces.com/pieces/hedy.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a specific session by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Session"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve multiple sessions with optional topic filtering and pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Return All, Limit, Response Format, Topic, After Cursor, Before Cursor",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Sessions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a specific highlight by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Highlight ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Highlight"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve highlights with optional topic filtering and pagination.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Return All, Limit, Response Format, Topic, After Cursor, Before Cursor",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Highlights"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve highlights for a specific session.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session ID*, Return All, Limit",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Session Highlights"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a specific todo by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session ID*, Todo ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Todo"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve todos assigned to you in Hedy.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Return All, Limit",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Todos"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve todos generated for a specific session.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session ID*, Return All, Limit",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Session Todos"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details for a specific topic.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Topic ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Topic"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve all topics from your Hedy workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Return All, Limit",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Topics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve sessions associated with a specific topic.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Topic ID*, Return All, Limit",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Topic Sessions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new topic for organizing sessions.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Color, Icon Name, Topic Context",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Create Topic"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing topic.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Topic ID*, Name, Description, Color, Icon Name, Topic Context",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Update Topic"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a topic.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Topic ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Delete Topic"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new session context with AI instructions.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Content, Is Default",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Create Session Context"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a specific session context by ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Context ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Get Session Context"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve all session contexts.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Return All, Limit",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "List Session Contexts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing session context.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Context ID*, Title, Content, Is Default",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Update Session Context"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a session context.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Context ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Delete Session Context"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new session is created in Hedy.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Session Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a session is completed in Hedy.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Session Ended"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a user manually exports a session via the app. Payload includes exportedAt instead of endTime.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Session Exported"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a highlight is created during a session.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Highlight Created"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a todo item is exported from Hedy.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Todo Exported"
+      }
+    ],
+    "listPulls": "Sessions; Highlights; Session Highlights; Todos; Session Todos; Topics; Topic Sessions; Session Contexts",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Session; Highlight; Todo; Topic; Session Context",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Connect your Hedy account using an API key from Settings \u2192 API. API Key: Generate an API key from your Hedy dashboard under Settings \u2192 API, then paste the key here (it begins with `hedy_live_`). Region: Select EU if your Hedy account uses EU data residency."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "5",
+    "userFields": "API Key*, Region",
+    "whatItDoes": "Hedy is an AI meeting coach that gives live insights during conversations."
+  }
+}

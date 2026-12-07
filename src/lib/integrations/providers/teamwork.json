@@ -1,0 +1,302 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "teamwork",
+  "docs_url": "https://nango.dev/docs/integrations/all/teamwork",
+  "is_enabled": true,
+  "name": "Teamwork",
+  "notes": {
+    "actionsCount": "18",
+    "apCategory": "Operations",
+    "apDescription": "Teamwork is a work and project management tool that helps teams improve collaboration, visibility, and accountability.",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-teamwork",
+    "apPiece": "teamwork",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/teamwork",
+    "apVersion": "0.1.7",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR; Accounting & Finance > Expenses & Bills; CRM & Contacts > Parties / Customers / Leads; Files / My library; Mailboxes / Messages; Marketing & Social; Tasks (pinned); Workspace > Staff",
+    "authFields": [
+      {
+        "help": "Enter your Teamwork username (email address) and password.",
+        "label": "Username"
+      },
+      {
+        "help": "Your Teamwork email address.",
+        "label": "Password"
+      },
+      {
+        "help": "Your Teamwork site subdomain (e.g., mycompany for mycompany.teamwork.com)",
+        "label": "Subdomain"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Project; Create Task List; Create Task; Mark Task Complete; Create Company; Create Person; Update Task; Create Task Comment; Create Time Entry on Task; Create Expense; Upload File to Project; Create Message Reply; Create Milestone; Add People to Project",
+    "canRead": "Find Task; Find Company; Find Milestone; Find Notebook / Notebook Comment",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.teamwork.com/launchpad/login",
+      "baseUrl": "${connectionConfig.installation.apiEndPoint}",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://www.teamwork.com/launchpad/v1/token.json",
+      "verify": null
+    },
+    "customApiCall": "No",
+    "eventsInstant": "New Task; New Person; New Comment; New Message; New File; New Expense; New Invoice",
+    "howToGetClient": "Teamwork Developer Portal (sign in) > Create an App; gives Client ID and Secret for App Login Flow.",
+    "icon": "https://cdn.activepieces.com/pieces/teamwork.png",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project (name, description, belongs to company, dates, etc.).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Description, Company*, Category, Tags, Start Date, End Date, Project Owner, Custom Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a new task list under a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Name*, Description, Private, Default Task Priority, Default Task Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task List"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a new task under a project with description, due date, assignee, tags, etc.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Task List*, Content*, Responsible Parties, Start Date, Due Date, Description, Priority, Tags, Attachment, Custom Fields",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Set a task\u2019s status to complete.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Mark Task Complete"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new company in Teamwork.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Name*, Website, Address 1, Address 2, City, State, Zip Code, Country Code, Phone, Fax, Email 1, Email 2, Email 3, Profile, Private Notes, Custom Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Company"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new user/contact (name, email, invite options).",
+        "direction": "Your app -> service (writes)",
+        "fields": "First Name*, Last Name*, Email*, User Type*, Company, Send Invite, Title",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create Person"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Modify a task\u2019s fields (due date, assignee, content, priority, etc.).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Content, Description, Responsible Parties, Start Date, Due Date, Priority, Tags",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Task"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Leave a comment in a task.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Comment*, Attachment, Notify, Private",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Task Comment"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Log time spent on a task with duration, description.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Task*, Date*, Time, Hours*, Minutes*, Description, Is Billable",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "Create Time Entry on Task"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Log new expense in a project with cost, description, date.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Name*, Cost*, Date*, Description",
+        "kind": "Action",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "Create Expense"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to a Teamwork project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, File*, Description, Category, Private",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Project"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Post a reply in a message thread.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Message*, Body*, Notify All",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Message Reply"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Add a milestone with due date, description, responsible user, etc.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Title*, Deadline*, Responsible Parties*, Description, Notify, Private",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Milestone"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add existing users to a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Users*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add People to Project"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Search for tasks.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*, Project",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Search for a company by name or domain.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*, Project",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Find Company"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Find a milestone by name or due date in a project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search Term*, Project",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Find Milestone"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Locate notebooks or note comments by search parameters.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Search For*, Search Term*, Project",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Find Notebook / Notebook Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fires when a task is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Fires when a new person (user/contact) is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "New Person"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Fires when a new comment is posted.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Fires when a new message is posted (in project messages or discussions).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "New Message"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fires when a new file is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New File"
+      },
+      {
+        "dataType": "Bill / vendor expense",
+        "description": "Fires when a new expense entry is added.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance > Expenses & Bills",
+        "name": "New Expense"
+      },
+      {
+        "dataType": "Invoice / payment / subscription",
+        "description": "Fires when a new invoice is created.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Accounting & Finance (receivables) / CRM Open AR",
+        "name": "New Invoice"
+      }
+    ],
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Milestone",
+    "nango": "teamwork",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/teamwork/callback",
+    "registerPortal": "https://developer.teamwork.com/",
+    "searchOnly": "Task; Company; Notebook / Notebook Comment",
+    "setupInstructions": [
+      "Enter your Teamwork username (email address) and password. Username: Your Teamwork email address. Password: Subdomain: Your Teamwork site subdomain (e.g., mycompany for mycompany.teamwork.com)"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/teamwork",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "7",
+    "userFields": "Username*, Password*, Subdomain*",
+    "whatItDoes": "Teamwork is project management built for client-service agencies."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "microsoft-sql-server",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Microsoft Sql Server",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Data",
+    "apDescription": "Microsoft's relational database engine, on-premise or as Azure SQL",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-microsoft-sql-server",
+    "apPiece": "microsoft-sql-server",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/microsoft-sql-server",
+    "apVersion": "0.2.0",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "**Connection String (Azure SQL, SQL authentication):** in the portal open your database, choose Connection strings, and copy the ADO.NET (SQL authentication) one, not an Active Directory variant. Replace the {your_password} placeholder, and quote a password containing a semicolon: Password=\"my;pass\";. **Microsoft Entra ID (service principal):** leave Username and Password empty, and fill in Tenant ID, Client ID and Client Secret from an app registration instead. See [Create Microsoft Entra Users Using Service Principals](https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-service-principal?view=azuresql) for how to register the app and grant it a database user.",
+        "label": "Connection String"
+      },
+      {
+        "help": "Azure SQL only. When set, the fields below are ignored except CA Certificate and Minimum TLS Version.",
+        "label": "Host"
+      },
+      {
+        "help": "The hostname or address of the SQL Server. Use Host and Port rather than a named instance, which needs UDP port 1434.",
+        "label": "Port"
+      },
+      {
+        "help": "The port the SQL Server listens on.",
+        "label": "Database"
+      },
+      {
+        "help": "The name of the database to connect to.",
+        "label": "Username"
+      },
+      {
+        "help": "The SQL Server login to authenticate as. On Azure SQL this is usually user@servername. Leave empty when authenticating with Tenant ID, Client ID and Client Secret below.",
+        "label": "Password"
+      },
+      {
+        "help": "The password for the login above.",
+        "label": "Tenant ID"
+      },
+      {
+        "help": "Microsoft Entra ID tenant ID, for authenticating as a service principal instead of a SQL login. Requires Client ID and Client Secret below, and leaves Username and Password empty.",
+        "label": "Client ID"
+      },
+      {
+        "help": "Application (client) ID of the Entra ID app registration.",
+        "label": "Client Secret"
+      },
+      {
+        "help": "Client secret value of the Entra ID app registration.",
+        "label": "Encrypt Connection"
+      },
+      {
+        "help": "Encrypt the connection with TLS. Required by Azure SQL; turn off only for an on-premise server with no TLS configured.",
+        "label": "Trust Server Certificate"
+      },
+      {
+        "help": "Skip server certificate verification, for an on-premise server with a self-signed certificate. Leave off for Azure SQL or when a CA certificate is supplied below.",
+        "label": "CA Certificate"
+      },
+      {
+        "help": "Optional CA certificate (PEM) to verify a self-signed server certificate.",
+        "label": "Minimum TLS Version"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Insert Row; Insert Multiple Rows; Update Rows",
+    "canDelete": "Delete Rows; Run Query",
+    "canRead": "Find Rows; Get Tables",
+    "capability": "Data",
+    "customApiCall": "No",
+    "eventsPolled": "New or Updated Row",
+    "icon": "https://cdn.activepieces.com/pieces/microsoft-sql-server.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Reads rows from a table",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, Table*, Columns, Condition, Parameters, Order By, Order Direction, Limit",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Inserts a new row into a table and returns it",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Values*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Insert Row"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Inserts many rows into a table in a single transaction",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Rows*, Keep Empty Strings, Return Inserted Rows",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Insert Multiple Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates every row whose search column matches a value",
+        "direction": "Your app -> service (writes)",
+        "fields": "Table*, Values*, Search Column*, Search Value*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes every row whose search column matches a value",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Table*, Search Column*, Search Value*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Rows"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Returns a list of tables in the database",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Tables"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Runs a T-SQL statement and returns the rows it produced",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Markdown, Query*, Parameters, Query Timeout (ms)",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Run Query"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Fires when a row is added to, or changed in, a table",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New or Updated Row"
+      }
+    ],
+    "keySource": "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-service-principal?view=azuresql",
+    "listPulls": "Rows; Tables",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "**Connection String (Azure SQL, SQL authentication):** in the portal open your database, choose Connection strings, and copy the ADO.NET (SQL authentication) one, not an Active Directory variant. Replace the {your_password} placeholder, and quote a password containing a semicolon: Password=\"my;pass\";. **Microsoft Entra ID (service principal):** leave Username and Password empty, and fill in Tenant ID, Client ID and Client Secret from an app registration instead. See [Create Microsoft Entra Users Using Service Principals](https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-service-principal?view=azuresql) for how to register the app and grant it a database user. Connection String: Azure SQL only. When set, the fields below are ignored except CA Certificate and Minimum TLS Version. Host: The hostname or address of the SQL Server. Use Host and Port rather than a named instance, which needs UDP port 1434. Port: The port the SQL Server listens on. Database: The name of the database to connect to. Username: The SQL Server login to authenticate as. On Azure SQL this is usually user@servername. Leave empty when authenticating with Tenant ID, Client ID and Client S"
+    ],
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "1",
+    "userFields": "Connection String, Host, Port, Database, Username, Password, Tenant ID, Client ID, Client Secret, Encrypt Connection*, Trust Server Certificate*, CA Certificate, Minimum TLS Version",
+    "whatItDoes": "SQL Server is Microsoft's enterprise database."
+  }
+}

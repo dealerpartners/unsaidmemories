@@ -1,0 +1,95 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "bamboohr",
+  "docs_url": "https://nango.dev/docs/api-integrations/bamboohr",
+  "is_enabled": true,
+  "name": "BambooHR",
+  "notes": {
+    "actionsCount": "1",
+    "apCategory": "Operations",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-bamboohr",
+    "apPiece": "bamboohr",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/bamboohr",
+    "apVersion": "0.3.3",
+    "appModules": "Dashboard & Analytics / Reports",
+    "authFields": [
+      {
+        "help": "Follow [these instructions](https://documentation.bamboohr.com/docs/getting-started#authentication) to get your API key",
+        "label": "Company domain"
+      },
+      {
+        "help": "The subdomain used to access BambooHR. If you access BambooHR at https://mycompany.bamboohr.com, then the companyDomain is \"mycompany\"",
+        "label": "API key"
+      }
+    ],
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://${connectionConfig.subdomain}.bamboohr.com/authorize.php",
+      "baseUrl": "https://api.bamboohr.com/api/gateway.php/${connectionConfig.subdomain}",
+      "connectionFields": [
+        {
+          "description": "The subdomain of your BambooHR account",
+          "name": "subdomain",
+          "required": true,
+          "secret": false,
+          "title": "Subdomain"
+        }
+      ],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.subdomain}.bamboohr.com/token.php",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsPolled": "Report Field Changed",
+    "howToGetClient": "Create a BambooHR Developer account: Create a new OAuth application: 1. Navigate to the Applications page and click the + Add application button. 2. Fill in all the required details. 3. Submit the form to proceed. Configure OAuth settings: 1. In your application settings, click on App details and add your redirect URI as the Redirect URI. 2. Configure the Scopes your application needs by clicking Select scopes and selecting the appropriate permissions. Get your credentials: Next:",
+    "icon": "https://cdn.activepieces.com/pieces/bamboohr.png",
+    "integrationPoints": [
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Triggers when a specific field in a BambooHR report changes for any employee.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Report Field Changed"
+      }
+    ],
+    "keySource": "https://documentation.bamboohr.com/docs/getting-started#authentication",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "bamboohr",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 2",
+    "oneClick": "Yes - via Nango OAuth (Activepieces itself uses a key)",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/bamboohr/callback",
+    "registerPortal": "https://developers.bamboohr.com/",
+    "setupInstructions": [
+      "Follow [these instructions](https://documentation.bamboohr.com/docs/getting-started#authentication) to get your API key Company domain: The subdomain used to access BambooHR. If you access BambooHR at https://mycompany.bamboohr.com, then the companyDomain is \"mycompany\" API key:"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/bamboohr/how-to-register-your-own-bamboohr-oauth-app",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "1",
+    "userFields": "Company domain*, API key*",
+    "whatItDoes": "BambooHR is HR software for small and mid-size companies to manage employee records, time off, onboarding, and payroll data."
+  }
+}

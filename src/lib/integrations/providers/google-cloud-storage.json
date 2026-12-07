@@ -1,0 +1,177 @@
+{
+  "api_base_url": null,
+  "category": "storage",
+  "code": "google-cloud-storage",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-cloud-storage",
+  "is_enabled": true,
+  "name": "Google Cloud Storage",
+  "notes": {
+    "actionsCount": "12",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Documents & Files",
+    "apDescription": "Automate file storage operations with Google Cloud Storage. Upload, download, manage buckets, set permissions, and monitor changes with real-time triggers.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-google-cloud-storage",
+    "apPiece": "google-cloud-storage",
+    "apScopes": "https://www.googleapis.com/auth/devstorage.read_write https://www.googleapis.com/auth/devstorage.full_control https://www.googleapis.com/auth/cloud-platform.read-only https://www.googleapis.com/auth/pubsub email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-cloud-storage",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.1.8",
+    "appModules": "Files / My library",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Create Bucket; Clone Object; Create Object ACL; Create Bucket ACL; Create Bucket Default Object ACL",
+    "canDelete": "Delete Empty Bucket; Delete Object; Delete Object ACL; Delete Bucket ACL; Delete Bucket Default Object ACL",
+    "canRead": "Search Objects; Search Buckets",
+    "capability": "Documents & Files",
+    "customApiCall": "No",
+    "eventsInstant": "New Object Created; Object Updated",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-cloud-storage.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new bucket in a specified location/configuration. Perfect for automating storage provisioning for new projects.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Bucket Name*, Location, Storage Class, Enable Versioning, Uniform Bucket Level Access, Labels",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Bucket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Clean up unused buckets by deleting them if they contain no live objects.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Bucket*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Empty Bucket"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Copy / clone an object (file) to a new location (same or different bucket), optionally overriding metadata. Perfect for duplicating files as backup or version.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Bucket*, Object*, Bucket*, Destination Object Name*, Metadata Overrides",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Clone Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a specific object. Perfect for removing obsolete files.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Bucket*, Object*, Generation",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Object"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search objects by criteria. Perfect for finding files in your bucket.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Bucket*, Prefix, Glob Pattern, Delimiter, Include Folders, Include Versions, Page Token, Max Results",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Objects"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search buckets by name. Perfect for finding buckets in your project.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Name Prefix, Include Soft-Deleted, Projection, Page Token, Max Results",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Buckets"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add an ACL entry to an object (grant a permission). Perfect for granting read/write access to a user or group.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Bucket*, Object*, Entity*, Role*, Generation",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Object ACL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove an ACL entry from an object. Perfect for revoking access for a user.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Bucket*, Object*, Entity*, Generation",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Object ACL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add an ACL entry at bucket level. Perfect for granting permission to manage the bucket.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Bucket*, Entity*, Role*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Bucket ACL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove an ACL entry from a bucket. Perfect for revoking access for a user or group.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Bucket*, Entity*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Bucket ACL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Set default ACLs for new objects added to a bucket. Perfect for automatically assigning permissions to new uploads.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Bucket*, Entity*, Role*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Bucket Default Object ACL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Remove default ACL settings from a bucket. Perfect for reverting to default behavior.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Bucket*, Entity*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Bucket Default Object ACL"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new object is created in a bucket",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Object Created"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when an existing object is updated in a bucket",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Object Updated"
+      }
+    ],
+    "listPulls": "Objects; Buckets",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "nango": "google-cloud-storage",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-cloud-storage/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-cloud-storage/how-to-register-your-own-google-cloud-storage-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "2",
+    "whatItDoes": "Google Cloud Storage is Google's cloud file storage for apps and data."
+  }
+}

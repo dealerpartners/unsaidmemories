@@ -1,0 +1,136 @@
+{
+  "api_base_url": null,
+  "category": "storage",
+  "code": "azure-blob-storage",
+  "docs_url": "https://nango.dev/docs/integrations/all/azure-blob-storage",
+  "is_enabled": true,
+  "name": "Azure Blob Storage",
+  "notes": {
+    "actionsCount": "9",
+    "apCategory": "Documents & Files",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-azure-blob-storage",
+    "apPiece": "azure-blob-storage",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/azure-blob-storage",
+    "apVersion": "0.1.10",
+    "appModules": "Files / My library; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "Authenticate with Azure Blob Storage using Account Name and Account Key",
+        "label": "Azure Blob Storage Auth"
+      },
+      {
+        "help": "You can obtain it from 'Security + networking -> Access Keys' menu.",
+        "label": "Connection String"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Container; Create Blob; Add Tags to Blob",
+    "canDelete": "Delete Container; Delete Blob",
+    "canRead": "List Containers; List Blobs; Read Blob; Find Blobs",
+    "capability": "Documents & Files",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/azure-blob-storage.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "List Containers in the Azure Blob Storage account",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Include Deleted Containers, Include System Containers, Prefix Filter",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Containers"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new container",
+        "direction": "Your app -> service (writes)",
+        "fields": "Container Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Container"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes an existing container",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Container*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Container"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List Blobs in the specified Azure Blob Storage container",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Container*, Include Snapshots, Prefix Filter",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List Blobs"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new Blob in the specified location",
+        "direction": "Your app -> service (writes)",
+        "fields": "Container*, Blob Name*, File*, Tags",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Blob"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Read the Blob at the specified lcoation",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Container*, Blob Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Read Blob"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Deletes the Blob at the specified location",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Container*, Blob Name*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Blob"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Adds Tags to the Blob at the specified location",
+        "direction": "Your app -> service (writes)",
+        "fields": "Container*, Blob Name*, Tags, Keep Existing Tags",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add Tags to Blob"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Finds Blobs based on their tags",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Container*, Tags*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Blobs"
+      }
+    ],
+    "listPulls": "Containers; Blobs; Blobs",
+    "liveRequirements": "Paid dev account (Free, self-signup for a [Microsoft account](https://account.microsoft.com/account) and [Azure account](https://azure.microsoft.com/free).); Paid test account (Free Microsoft account can be used for testing.); Partnership; Security audit",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Blob",
+    "nango": "azure-blob-storage",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Authenticate with Azure Blob Storage using Account Name and Account Key Connection String: You can obtain it from 'Security + networking -> Access Keys' menu."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/azure-blob-storage",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "Connection String*",
+    "whatItDoes": "Azure Blob Storage is Microsoft's cloud file storage service."
+  }
+}

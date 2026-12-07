@@ -1,0 +1,153 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "grist",
+  "docs_url": "https://nango.dev/docs/api-integrations/grist",
+  "is_enabled": true,
+  "name": "Grist",
+  "notes": {
+    "actionsCount": "5",
+    "apCategory": "Data",
+    "apDescription": "open source spreadsheet",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-grist",
+    "apPiece": "grist",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/grist",
+    "apVersion": "0.3.2",
+    "appModules": "Files / My library",
+    "authFields": [
+      {
+        "help": "Log in to your Grist account. Navigate to the account menu at the top right, and select **Profile Settings** to manage or create your API Key. In the **Domain URL** field, enter the domain URL of your Grist instance.For example,if you have team site it will be \"https://team.getgist.com\".",
+        "label": "API Key"
+      },
+      {
+        "help": null,
+        "label": "Domain URL"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Record; Update Record; Upload Attachment to Document",
+    "canRead": "Search Record",
+    "capability": "Data",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.environment}.getgrist.com",
+      "connectionFields": [
+        {
+          "description": "The environment you want to connect to.",
+          "name": "environment",
+          "required": true,
+          "secret": false,
+          "title": "Environment"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Grist API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/orgs",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Record; Updated Record",
+    "icon": "https://cdn.activepieces.com/pieces/grist.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new record in specific table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Document*, Table*, Table Columns*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search record by matching criteria.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Workspace*, Document*, Table*, Column*, Value*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Search Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Updates an existing record in specific table.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Document*, Table*, Record ID*, Table Columns*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Record"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Uploads attachments to specific document.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Workspace*, Document*, Attachment*, Attachment Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Attachment to Document"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new record is added to the table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Record"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a record is updated in the table.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "Updated Record"
+      }
+    ],
+    "keySource": "https://team.getgist.com",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "nango": "grist",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "searchOnly": "Record",
+    "setupInstructions": [
+      "Log in to your Grist account. Navigate to the account menu at the top right, and select **Profile Settings** to manage or create your API Key. In the **Domain URL** field, enter the domain URL of your Grist instance.For example,if you have team site it will be \"https://team.getgist.com\". API Key: Domain URL:"
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/grist",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "2",
+    "userFields": "API Key*, Domain URL*",
+    "whatItDoes": "Grist is an open-source spreadsheet-database."
+  }
+}

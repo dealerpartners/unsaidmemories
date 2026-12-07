@@ -1,0 +1,153 @@
+{
+  "api_base_url": "${connectionConfig.instanceUrl}",
+  "category": "other",
+  "code": "meilisearch",
+  "docs_url": "https://nango.dev/docs/api-integrations/meilisearch",
+  "is_enabled": true,
+  "name": "Meilisearch",
+  "notes": {
+    "actionsCount": 7,
+    "apiBaseUrl": "${connectionConfig.instanceUrl}",
+    "appModules": "Website / CMS",
+    "auth_mode": "API_KEY",
+    "canCreate": "AI text / analysis; File / document",
+    "canDelete": "File / document",
+    "canRead": "File / document; Task / project",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "${connectionConfig.instanceUrl}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "A Meilisearch API key (not the master key).",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/version",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.simpleicons.org/meilisearch",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Add or replace documents in a Meilisearch index (batch). Returns the enqueued task.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "add-documents"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Delete documents from a Meilisearch index by ids or by filter (exactly one must be provided). Returns the enqueued task.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "delete-documents"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a Meilisearch tenant token: a scoped, signed search JWT carrying per-index ACL rules. Expires after 1 hour unless expiresAt or expiresInSeconds is set.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "generate-tenant-token"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Fetch documents from a Meilisearch index, optionally filtered or by ids.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "get-documents"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Fetch the status of a Meilisearch async task by its uid.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-task"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Search documents in a Meilisearch index.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "search-documents"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Add or partially update documents in a Meilisearch index (batch). Returns the enqueued task.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "update-documents"
+      }
+    ],
+    "keySource": "https://cloud.meilisearch.com",
+    "loginType": "API key",
+    "nango": "meilisearch",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/meilisearch",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Meilisearch, you will need:",
+      "1. Instance URL - The base URL of  Meilisearch instance",
+      "2. API Key - A Meilisearch API key (not the master key)",
+      "This guide walks you through finding each of these values.",
+      "Prerequisites",
+      "- A Meilisearch Cloud (https://cloud.meilisearch.com) project, or a self-hosted Meilisearch instance launched with a master key",
+      "Instructions",
+      "Step 1: Find  instance URL",
+      "Meilisearch Cloud",
+      "1. Sign in to Meilisearch Cloud (https://cloud.meilisearch.com).",
+      "2. Select  project.",
+      "3. Copy the Database URL shown in the project overview, e.g. https://ms-1a2b3c4d5e6f.meilisearch.io.",
+      "Self-hosted",
+      "Use the URL  instance listens on, including the scheme, e.g. https://search.example.com or http://localhost:7700. Do not add a trailing slash.",
+      "Step 2: Get an API key",
+      "Do not use the master key. The master key grants full control of the instance, cannot sign tenant tokens, and should never leave  infrastructure.",
+      "Meilisearch Cloud",
+      "1. In  project, open the Settings tab and select API keys.",
+      "2. Copy the Default Admin API Key (full read/write on documents and indexes), or create a custom key scoped to the actions you need.",
+      "Self-hosted",
+      "List the auto-generated keys with  master key:",
+      "bash",
+      "curl \"http://localhost:7700/keys\" -H \"Authorization: Bearer \"",
+      "Copy the key value of the Default Admin API Key, or create a custom key (https://www.meilisearch.com/docs/reference/api/keyscreate-a-key) restricted to specific actions and indexes.",
+      "A custom key needs the actions  use case requires (e.g. search, documents.*, tasks.get), plus version for connection verification. Include keys.get if you plan to generate tenant tokens (https://www.meilisearch.com/docs/learn/security/basic_security) without providing the key uid manually.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Meilisearch.",
+      "2. Enter  Instance URL and API Key in their respective fields.",
+      "3. Submit the form to connect  instance."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/meilisearch/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Instance URL",
+    "whatItDoes": "Meilisearch is an open-source search engine for websites and apps."
+  }
+}

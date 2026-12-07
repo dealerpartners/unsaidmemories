@@ -1,0 +1,102 @@
+{
+  "api_base_url": "https://api.mindbodyonline.com",
+  "category": "other",
+  "code": "mindbody",
+  "docs_url": "https://nango.dev/docs/integrations/all/mindbody",
+  "is_enabled": true,
+  "name": "Mindbody",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.mindbodyonline.com",
+    "appModules": "Calendar; CRM & Contacts > Parties / Customers / Leads; Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.mindbodyonline.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Mindbody account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "api-key": "${apiKey}",
+        "authorization": "${connectionConfig.staffUserToken}",
+        "siteid": "${connectionConfig.siteId}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/public/v6/site/locations",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "https://cdn.activepieces.com/pieces/mindbody.png",
+    "keySource": "https://developers.mindbodyonline.com",
+    "loginType": "API key",
+    "nango": "mindbody",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/mindbody",
+    "setupInstructions": [
+      "Overview",
+      "Mindbody uses API Key authentication to securely connect  account. To integrate Mindbody with  application, you will need the following credentials:",
+      "1. API Key: A unique key that authenticates  integration.",
+      "2. Site ID: Identifies the site associated with  account.",
+      "3. Staff User Token: Grants access to  Mindbody account's resources.",
+      "This guide will walk you through the steps to generate these credentials and connect  account.",
+      "---",
+      "Prerequisites",
+      "- Access to a Mindbody Developer Account.",
+      "- A valid Site ID for  Mindbody account.",
+      "- API access enabled for  account.",
+      "---",
+      "Step 1: Create a Mindbody Developer Account",
+      "1. Visit the Mindbody Developer Portal (https://developers.mindbodyonline.com).",
+      "2. Fill out the registration form and submit it to create an account.",
+      "3. Log in to  developer account after registration is complete.",
+      "---",
+      "Step 2: Generate API Key",
+      "1. Log in to  Mindbody developer account.",
+      "2. Navigate to Account in the upper-right menu.",
+      "3. Select API Credentials from the sidebar.",
+      "4. Scroll down to the API Keys section and click Create New API Key.",
+      "5. Provide a descriptive name for  API Key (e.g., \"My App Integration\").",
+      "6. Leave the Active? checkbox selected if you want the key to be active immediately.",
+      "7. Click Create to generate the API Key.",
+      "8. Copy the API Key and store it securely, as it will not be shown again.",
+      "---",
+      "Step 3: Obtain Site ID and Staff User Token",
+      "Site ID",
+      "1. Locate  Site ID from  Mindbody account settings or contact Mindbody support for assistance.",
+      "2. The Site ID is typically a numeric value (e.g., -99).",
+      "Staff User Token",
+      "1. Use  Mindbody account credentials to generate a Staff User Token.",
+      "2. Tokens are associated with a staff user in  account and are required for API authentication.",
+      "---",
+      "Step 4: Connect  Mindbody Account",
+      "To connect  Mindbody account, you need to provide the following details in the integration form:",
+      "1. API Key: The key generated in Step 2.",
+      "2. Site ID: The identifier of  site.",
+      "3. Staff User Token: The token generated in Step 3.",
+      "Notes",
+      "-Make sure to store  API Key securely. If lost, you will need to generate a new one.",
+      "-Use different API keys for different integrations to isolate permissions and facilitate debugging."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/mindbody/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Site ID, Staff User Token",
+    "whatItDoes": "Mindbody is booking and business software for fitness studios, spas and salons."
+  }
+}

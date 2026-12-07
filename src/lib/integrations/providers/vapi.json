@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "vapi",
+  "docs_url": "https://nango.dev/docs/api-integrations/vapi",
+  "is_enabled": true,
+  "name": "Vapi",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Communication",
+    "apDescription": "AI voice agent platform. Create outbound calls, manage assistants, and retrieve call details.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-vapi",
+    "apPiece": "vapi",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/vapi",
+    "apVersion": "0.1.2",
+    "appModules": "Any screen (works on input you give it); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "To obtain your Vapi API key: 1. Log in to your [Vapi Dashboard](https://dashboard.vapi.ai). 2. Navigate to **Organization Settings** \u2192 **API Keys**. 3. Copy your Private API key.",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Create Call; Update Assistant",
+    "canRead": "Get Call",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}",
+      "connectionFields": [
+        {
+          "description": "The Vapi API host for your organization's region.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "Your Vapi private API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "Private API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/assistant?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/vapi.png",
+    "integrationPoints": [
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Create an outbound phone call using a Vapi assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Assistant ID*, Phone Number ID*, Customer Phone Number*, Call Name, Assistant Overrides",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Create Call"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve the details of a specific call by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Call ID*",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Call"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Update an existing Vapi assistant configuration (name, model, first message, etc.).",
+        "direction": "Your app -> service (writes)",
+        "fields": "Assistant ID*, Name, First Message, System Prompt / Instructions, Model, Provider, End Call Message, Additional Overrides",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Update Assistant"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://dashboard.vapi.ai",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Call",
+    "nango": "vapi",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your Vapi API key: 1. Log in to your [Vapi Dashboard](https://dashboard.vapi.ai). 2. Navigate to **Organization Settings** \u2192 **API Keys**. 3. Copy your Private API key."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/vapi",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Vapi is a developer platform for building AI voice agents that make and take calls."
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "api_base_url": "https://api.figma.com",
+  "category": "other",
+  "code": "figma",
+  "docs_url": "https://nango.dev/docs/integrations/all/figma",
+  "is_enabled": true,
+  "name": "Figma",
+  "notes": {
+    "actionsCount": "15",
+    "apAuthorizeUrl": "https://www.figma.com/oauth",
+    "apCategory": "Technical & Automation",
+    "apDescription": "Collaborative interface design tool",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-figma",
+    "apPiece": "figma",
+    "apScopes": "file_content:read file_metadata:read file_comments:read file_comments:write file_versions:read library_content:read current_user:read webhooks:write",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/figma",
+    "apTokenUrl": "https://api.figma.com/v1/oauth/token",
+    "apVersion": "0.7.1",
+    "appModules": "Catalog & Design > Studio / My library; Files / My library; Marketing & Social; Workspace > Teammates / Roles",
+    "auth_mode": "OAUTH2",
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Post File Comment; Add Comment Reaction; Remove Comment Reaction",
+    "canDelete": "Delete Comment",
+    "canRead": "Get File; Get File Metadata; Get File Nodes; Export Node Images; List File Versions; Get File Comments; List Comment Reactions; List File Components; List File Styles; Get Current User",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://www.figma.com/oauth",
+      "baseUrl": "https://api.figma.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.figma.com/v1/oauth/token",
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "eventsInstant": "New Comment; New File Version; File Updated; Library Published; File Deleted",
+    "howToGetClient": "Figma > Developers > My apps > Create a new app; add callback URL and scopes; publish for other users.",
+    "icon": "https://cdn.activepieces.com/pieces/figma.png",
+    "integrationPoints": [
+      {
+        "dataType": "File / document",
+        "description": "Gets a Figma file as JSON: pages, layers, components and styles. Set a depth or node IDs to keep the result small.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*, Depth, Node IDs, Version ID, Include Branches",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Gets the name, project, last edit, creator and link of a Figma file without loading its content.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get File Metadata"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Gets the JSON of specific layers (nodes) in a Figma file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*, Node IDs*, Depth, Version ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get File Nodes"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Renders layers of a Figma file as PNG, JPG, SVG or PDF and returns the image links (optionally downloads the files).",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*, Node IDs*, Format, Scale, Download Files",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Export Node Images"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the version history of a Figma file, newest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*, Limit, Cursor",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List File Versions"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the comments on a Figma file, optionally only unresolved ones or ones after a date.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*, Messages as Markdown, Unresolved Only, Created After",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get File Comments"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Posts a comment on a Figma file, as a reply to a comment or pinned to a layer.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File Key*, Comment*, Reply To Comment ID, Pin to Node ID",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Post File Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Deletes a comment you posted on a Figma file.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "File Key*, Comment ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Comment"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Lists the emoji reactions on a comment.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*, Comment ID*, Cursor",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Comment Reactions"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Adds an emoji reaction to a comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File Key*, Comment ID*, Emoji*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Add Comment Reaction"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Removes your emoji reaction from a comment.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File Key*, Comment ID*, Emoji*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Remove Comment Reaction"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the published components of a Figma library file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List File Components"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Lists the published styles (colors, text, effects, grids) of a Figma library file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "File Key*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "List File Styles"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Gets the Figma user of this connection.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Get Current User"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when someone comments on a file in a team, project or single file. Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a named version is saved in a file's version history. Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New File Version"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a file is edited (Figma sends this after about 30 minutes without further edits). Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "File Updated"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a library file is published (components, styles or variables changed). Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workflow step only",
+        "name": "Library Published"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a file is deleted. Needs a Figma Professional plan or higher (Starter teams are refused); team webhooks need a team admin, project and file webhooks need edit access.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "File Deleted"
+      }
+    ],
+    "listPulls": "Node Images; File Versions; File Comments; Comment Reactions; File Components; File Styles",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "File; File Metadata; File Nodes; Current User",
+    "nango": "figma",
+    "nangoAuthMode": "OAUTH2",
+    "onKeysList": "Yes - Tier 1",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/figma/callback",
+    "registerPortal": "https://www.figma.com/developers/apps",
+    "setupInstructions": [
+      "Connect your Figma account. Connections made before version 0.7.0 must be reconnected to use versions, library, current user and trigger steps."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/figma",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "5",
+    "whatItDoes": "Figma is the leading collaborative design tool for app and website interfaces."
+  }
+}

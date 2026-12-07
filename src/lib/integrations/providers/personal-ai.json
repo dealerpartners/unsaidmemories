@@ -1,0 +1,138 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "personal-ai",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Personal Ai",
+  "notes": {
+    "actionsCount": "10",
+    "apCategory": "AI & Media",
+    "apDescription": "Manage memory storage, messaging, and documents through AI integration.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-personal-ai",
+    "apPiece": "personal-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/personal-ai",
+    "apVersion": "0.1.8",
+    "appModules": "Any screen (works on input you give it); Files / My library; Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "API Key for authentication",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Memory; Send Custom Training; Upload Document; Upload File; Upload URL Content; Update Document",
+    "canRead": "Send Message; Send ChatGPT Instruction; Get Conversation History; Get Document",
+    "capability": "AI & Media",
+    "customApiCall": "No",
+    "icon": "https://cdn.activepieces.com/pieces/personal-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Upload memories to your AI assistant stack.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Memory Text*, Source Name*, Created Time, Raw Feed Text, Domain Name, Tags",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Memory"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send a message to the AI assistant for a response.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Message Text*, Context, Domain Name, User Name, Session ID, Source Name, Add to Memory, Create Draft",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Message"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Send an instruction to AI assistant using ChatGPT integration.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Instruction Text*, Context, Domain Name, User Name, Session ID, Source Name, Add to Memory, Create Draft",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Send ChatGPT Instruction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send a custom training instruction to AI assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Training Text*, Context, Domain Name, User Name, Session ID, Source Name, Add to Memory, Create Draft",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Send Custom Training"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve conversation history from AI assistant.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Channel ID*, Domain Name, User Name, Session ID, Source Name, Limit, Skip",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Get Conversation History"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a text document to AI assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document Text*, Document Title*, Domain Name, Tags, Source Name, Created Time, Add to Memory",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload a file to AI assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, File Name*, Domain Name, Tags, Source Name, Created Time, Add to Memory",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Upload content from a URL to AI assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "URL*, Title*, Domain Name, Tags, Source Name, Created Time, Add to Memory",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload URL Content"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Update an existing document in AI assistant.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Document ID*, Document Text*, Document Title, Domain Name, Tags, Source Name, Created Time, Add to Memory",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Update Document"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Retrieve a document from AI assistant.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Document ID*, Domain Name, Include Content",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Document"
+      }
+    ],
+    "listPulls": "Conversation History",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Send Message; Send ChatGPT Instruction; Document",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API Key for authentication"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Personal AI builds AI models trained on an individual's or company's memory."
+  }
+}

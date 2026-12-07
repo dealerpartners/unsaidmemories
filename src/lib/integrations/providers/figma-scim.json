@@ -1,0 +1,85 @@
+{
+  "api_base_url": "https://${connectionConfig.host}/scim/v2/${connectionConfig.tenantId}",
+  "category": "other",
+  "code": "figma-scim",
+  "docs_url": "https://nango.dev/docs/integrations/all/figma-scim",
+  "is_enabled": true,
+  "name": "Figma (SCIM)",
+  "notes": {
+    "actionsCount": 0,
+    "activepiecesMatch": "Figma",
+    "apiBaseUrl": "https://${connectionConfig.host}/scim/v2/${connectionConfig.tenantId}",
+    "appModules": "Workspace > Teammates / Roles",
+    "auth_mode": "API_KEY",
+    "capability": "Technical & Automation",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.host}/scim/v2/${connectionConfig.tenantId}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API token for your Figma account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Token"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/Users",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/figma-scim.svg",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "figma-scim",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/figma-scim",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Figma (SCIM), you need:",
+      "1. Host - The base domain for API requests.",
+      "2. Tenant ID - The unique identifier for  organization.",
+      "3. API Token - A key that grants Nango permission to interact with Figma SCIM APIs resources and services.",
+      "This guide will walk you through finding or creating these credentials within Figma.",
+      "Prerequisites:",
+      "- You must have an Organization or Enterprise plan.",
+      "Step 1: Finding  Host",
+      "1. For Figma organizations, use www.figma.com as the host, and for Figma for Government organizations, use figma-gov.com.",
+      "Step 2: Finding  Tenant ID",
+      "1. Log in to  Figma account.",
+      "2. Select Admin in the sidebar.",
+      "3. Go to the Settings tab.",
+      "4. Navigate to the Login and Provisioning section.",
+      "5. Click SAML SSO to view  Tenant ID.",
+      "Step 3: Generating  API Token",
+      "1. Select Admin in the sidebar.",
+      "2. Go to the Settings tab.",
+      "3. Navigate to the Login and Provisioning section and click SCIM provisioning.",
+      "4. Click Generate API token to generate you API Token.",
+      "Step 4: Connect  Figma (SCIM) Account",
+      "Once you have  Host, Tenant ID and API Token:",
+      "1. Open the form where you need to authenticate with Figma (SCIM).",
+      "2. Enter  Host, Tenant ID and API Token in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Figma (SCIM)."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/figma-scim/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Token, Host, Tenant ID",
+    "whatItDoes": "Figma is a design tool; SCIM provisions Figma users."
+  }
+}

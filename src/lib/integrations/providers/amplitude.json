@@ -1,0 +1,757 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname} || https://amplitude.com",
+  "category": "other",
+  "code": "amplitude",
+  "docs_url": "https://nango.dev/docs/api-integrations/amplitude",
+  "is_enabled": true,
+  "name": "Amplitude (Event Streaming API)",
+  "notes": {
+    "actionsCount": 63,
+    "apiBaseUrl": "https://${connectionConfig.hostname} || https://amplitude.com",
+    "appModules": "Dashboard & Analytics / Reports",
+    "auth_mode": "BASIC",
+    "canCreate": "Record native to this service; Teammate / role",
+    "canDelete": "Record native to this service; Teammate / role",
+    "canRead": "Record native to this service; Report / metric; Shipment / tracking; Teammate / role",
+    "capability": "Data",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname} || https://amplitude.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Amplitude API Key",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        },
+        {
+          "description": "Your Amplitude secret key",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "Secret Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/2/events/list",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "eventsPolled": "annotation-categories; annotations; cohort-members; cohorts; event-categories; event-properties; event-types; events-export; group-properties; user-properties",
+    "howItConnects": "Username and password / API token (basic auth)",
+    "icon": "/logos/amplitude.svg",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Send batched events to Amplitude in bulk.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "batch-events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Assign an annotation category to multiple annotations.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "bulk-update-annotation-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an annotation category.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-annotation-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a chart annotation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-annotation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an event category in Amplitude taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-event-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create an event property in taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-event-property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a taxonomy event type.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-event-type"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a release marker in Amplitude.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "create-release"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user privacy deletion job.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user-deletion-job"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Create a user property in taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "create-user-property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an annotation category",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-annotation-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a chart annotation",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-annotation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an event category",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-event-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete an event property in taxonomy.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-event-property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a taxonomy event type.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "delete-event-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Remove an Amplitude ID from a deletion job",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user-from-deletion-job"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Delete a user property in taxonomy.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "delete-user-property"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Download cohort members",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "download-cohort"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Start or retrieve bounded event export",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "export-events"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get active or new user counts over a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-active-user-counts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an annotation category.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-annotation-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a chart annotation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-annotation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get average session length in seconds per day.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-average-session-length"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve cohort metadata.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-cohort"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an event category from Amplitude taxonomy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-event-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve an event property in taxonomy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-event-property"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Query event metrics with segmentation, optionally comparing up to two events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-event-segmentation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a taxonomy event type.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-event-type"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the current week's tracked events with totals, uniques, and %DAU.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-events-summary"
+      },
+      {
+        "dataType": "Shipment / tracking",
+        "description": "Get funnel drop-off and conversion rates across a sequence of events.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Operations & Orders (shipping)",
+        "name": "get-funnel-analysis"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a group property in taxonomy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-group-property"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get active user counts at 5-minute granularity for the last two days.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-realtime-active-users"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get user retention between a starting action and a returning action.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-retention-analysis"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get lifetime value metrics for new users over a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-revenue-ltv"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get session counts bucketed by predefined length periods.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-session-length-distribution"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get average number of sessions per user per day.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-sessions-per-user"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get a user's event history and summary by Amplitude ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-activity"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Get the distribution of users across the values of a user or group property.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-composition"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user privacy deletion jobs in a date range.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-deletion-jobs"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a user property in taxonomy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user-property"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update group properties",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "group-identify"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update user properties",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "identify-user"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List annotation categories.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-annotation-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List chart annotations.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-annotations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List cohorts.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-cohorts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List event categories from Amplitude taxonomy",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-event-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List event properties in taxonomy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-event-properties"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List taxonomy event types",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "list-event-types"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List group properties in taxonomy.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-group-properties"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List user properties in taxonomy",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-user-properties"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Query a chart result by ID.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "query-chart"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Restore a deleted event property in taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "restore-event-property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Restore a deleted taxonomy event type.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "restore-event-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Restore a deleted user property in taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "restore-user-property"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Search for users by Amplitude ID, device ID, user ID, or user ID prefix.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "search-users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Send an event to Amplitude.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "track-event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an annotation category",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-annotation-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a chart annotation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-annotation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an event category.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-event-category"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an event property in taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-event-property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a taxonomy event type.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "update-event-type"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a group property in taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-group-property"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Update a user property in taxonomy.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "update-user-property"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Amplitude annotation categories.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "annotation-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Amplitude chart annotations.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "annotations"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync cohort members.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "cohort-members"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync cohorts.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "cohorts"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Amplitude taxonomy event categories",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "event-categories"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Amplitude taxonomy event properties",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "event-properties"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync Amplitude taxonomy event types",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "event-types"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync events export.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "events-export"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync Amplitude taxonomy group properties",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "group-properties"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync Amplitude taxonomy user properties.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "user-properties"
+      }
+    ],
+    "keySource": "https://app.amplitude.com/login/",
+    "loginType": "Username and password / API token",
+    "nango": "amplitude",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/amplitude",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Amplitude, you will need:",
+      "1. API Key -  Amplitude API key for authentication.",
+      "2. Secret Key -  Amplitude secret key for authentication.",
+      "3. Hostname - The hostname associated with  server residency.",
+      "This guide will walk you through generating  API Key and Secret Key, and finding  Hostname within Amplitude.",
+      "Prerequisites:",
+      "- You must have an Amplitude account with access to Organization settings and an Enterprise plan.",
+      "Instructions:",
+      "Step 1: Generating  Amplitude API Key",
+      "1. Sign in to  Amplitude (https://app.amplitude.com/login/) account.",
+      "2. Select Organization settings in the upper navigation.",
+      "3. Select API Keys. In the API Keys tab, you can see the legacy API key. This key was created along with the project.",
+      "4. Select the project you're interested in.",
+      "5. Click Generate API Key.",
+      "6. Name the API key and submit the form to generate it.",
+      "Step 2: Generating  Amplitude Secret Key",
+      "1. In the same API Keys section, select the appropriate project.",
+      "2. Click Generate Secret Key.",
+      "3. Name the secret key and copy it to a secure location.",
+      "Amplitude doesn't store secret keys, and there is no way to retrieve them. (The Key ID is a unique identifier for  secret key, but it's not the key itself.)",
+      "Step 3: Finding  Hostname (Optional)",
+      "The hostname is optional and depends on  Amplitude server residency. The default is the standard server:",
+      "- For standard server (default): Use amplitude.com or leave blank",
+      "- For EU residency server: Use analytics.eu.amplitude.com",
+      "Step 4: Enter credentials in the Connect UI",
+      "Once you have  API Key, Secret Key, and Hostname:",
+      "1. Open the form where you need to authenticate with Amplitude.",
+      "2. Enter  API Key, Secret Key and Hostname in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Amplitude."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/amplitude/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 10,
+    "userFields": "API Key, Secret Key, Hostname",
+    "whatItDoes": "Amplitude is a product analytics platform that tracks user behavior events."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "api_base_url": "https://${connectionConfig.apiHost}/carrier_interface/openapi",
+  "category": "other",
+  "code": "transporeon-carrier-oauth2-cc",
+  "docs_url": "https://nango.dev/docs/api-integrations/transporeon-carrier-oauth2-cc",
+  "is_enabled": true,
+  "name": "Transporeon Carrier Interface (Client Credentials)",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.apiHost}/carrier_interface/openapi",
+    "appModules": "Operations & Orders (shipping)",
+    "auth_mode": "OAUTH2_CC",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2_CC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.apiHost}/carrier_interface/openapi",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your API client ID.",
+          "name": "client_id",
+          "required": true,
+          "secret": false,
+          "title": "Client ID"
+        },
+        {
+          "description": "Your API client secret",
+          "name": "client_secret",
+          "required": true,
+          "secret": true,
+          "title": "Client Secret"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://${connectionConfig.environment}/oauth2/token",
+      "verify": {
+        "endpoint": "/v1/transport",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Client credentials (user pastes a client ID and secret from their account)",
+    "loginType": "Client credentials",
+    "nango": "transporeon-carrier-oauth2-cc",
+    "nangoAuthMode": "OAUTH2_CC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/transporeon-carrier-oauth2-cc",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with the Transporeon Carrier Interface API, you need:",
+      "1. Client ID - in the format username@companyId.",
+      "2. Client Secret - issued alongside  Client ID.",
+      "3. Token Host - which Transporeon token endpoint to authenticate against: api.transporeon.com (production) or api.test.transporeon.com (test).",
+      "4. API Host - which Transporeon Carrier Interface host to connect to: xp.transporeon.com (production) or xp.test.transporeon.com (test). This must match the environment of  Token Host and credentials.",
+      "Instructions:",
+      "Step 1: Obtaining  client credentials",
+      "1. Request API access from Transporeon (contact  Transporeon/Trimble account team). Ask for credentials for whichever environment you need \u2014 production or test.",
+      "2. Transporeon provisions a Client ID (in the format username@companyId, where username identifies  API client and companyId identifies  carrier account) and a Client Secret.",
+      "Step 2: Selecting  token host and API host",
+      "Transporeon runs separate production and test environments, each with its own token endpoint and API host:",
+      "- Token Host - api.transporeon.com (production) or api.test.transporeon.com (test).",
+      "- API Host - xp.transporeon.com (production) or xp.test.transporeon.com (test).",
+      "Pick the pair matching the environment  Client ID and Client Secret were issued for \u2014 pairing a production Token Host with a test API Host (or vice versa) will fail authentication.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have  Client ID, Client Secret, Token Host, and API Host:",
+      "1. Open the form where you need to authenticate with Transporeon.",
+      "2. Enter  Client ID in its designated field.",
+      "3. Enter  Client Secret in its designated field.",
+      "4. Select the Token Host matching the credentials you were issued.",
+      "5. Select the matching API Host \u2014 it must be the same environment as the Token Host.",
+      "6. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to the Transporeon Carrier Interface."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/transporeon-carrier-oauth2-cc/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Client ID, Client Secret, Token Host, API Host",
+    "whatItDoes": "Transporeon is a freight transport platform for shippers and carriers."
+  }
+}

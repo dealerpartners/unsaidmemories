@@ -1,0 +1,79 @@
+{
+  "api_base_url": "https://${connectionConfig.apiDomain}",
+  "category": "payroll",
+  "code": "litmos",
+  "docs_url": "https://nango.dev/docs/api-integrations/litmos",
+  "is_enabled": true,
+  "name": "Litmos",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.apiDomain}",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.apiDomain}",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Litmos API key, found under My Profile & Settings.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "apikey": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1.svc/users?limit=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "loginType": "API key",
+    "nango": "litmos",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/litmos",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Litmos, you will need:",
+      "1. API Domain - The Litmos API domain for  account's region.",
+      "2. API Key - A key that grants Nango permission to call the Litmos API on  behalf.",
+      "This guide explains how to obtain both.",
+      "Prerequisites",
+      "- An Account Owner or Administrator login on a paid Litmos account. Litmos does not enable the API on trial accounts.",
+      "Instructions",
+      "Step 1: Find  API domain",
+      "Pick the API domain that matches the region  Litmos account is hosted in:",
+      "| Region | API domain |",
+      "| --- | --- |",
+      "| United States | api.litmos.com |",
+      "| Europe | api.litmoseu.com |",
+      "| Australia | api.litmos.com.au |",
+      "Step 2: Find  API key",
+      "1. Log in to Litmos as an Account Owner or Administrator.",
+      "2. Open the profile menu in the top-right corner and select My Profile & Settings.",
+      "3. Scroll to the API key section and copy the key.",
+      "Treat the key like a password: it can read and change data across  whole Litmos account.",
+      "Step 3: Enter credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with Litmos.",
+      "2. Select  API Domain.",
+      "3. Enter  API Key.",
+      "4. Submit the form to complete authentication.",
+      "You are now connected to Litmos."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/litmos/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, API Domain",
+    "whatItDoes": "Litmos is a learning management system for training."
+  }
+}

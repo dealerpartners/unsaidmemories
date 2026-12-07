@@ -1,0 +1,125 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "qdrant",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Qdrant",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "AI & Media",
+    "apDescription": "Make any action on your qdrant vector database",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-qdrant",
+    "apPiece": "qdrant",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/qdrant",
+    "apVersion": "0.4.0",
+    "appModules": "Any screen (works on input you give it); Catalog & Design > Products / Listings / SKUs",
+    "authFields": [
+      {
+        "help": "The url of the Qdrant instance.",
+        "label": "Server Address"
+      },
+      {
+        "help": "Enter the API Key of your Qdrant account",
+        "label": "API KEY"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Add points to collection",
+    "canDelete": "Delete Collection; Delete Points",
+    "canRead": "Get Collection List; Get Collection Infos; Get Points; Search Points",
+    "capability": "AI & Media",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/qdrant.png",
+    "integrationPoints": [
+      {
+        "dataType": "Product / inventory",
+        "description": "Insert a point (= embedding or vector + other infos) to a specific collection, if the collection does not exist it will be created",
+        "direction": "Your app -> service (writes)",
+        "fields": "Collection Name*, Embeddings*, Embeddings Ids, Calculation Method of distance*, Additional Payload, Storage",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Add points to collection"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get the list of all the collections of your database",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Collection List"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Get the all the infos of a specific collection",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection Name*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Get Collection Infos"
+      },
+      {
+        "dataType": "Product / inventory",
+        "description": "Delete a collection of your database",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Collection Name*",
+        "kind": "Action",
+        "module": "Catalog & Design > Products / Listings / SKUs",
+        "name": "Delete Collection"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete points of a specific collection",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Collection Name*, Choose Points By*, By ids or filtering*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Delete Points"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get the points of a specific collection",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection Name*, Choose Points By*, By ids or filtering*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Get Points"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for points closest to your given vector (= embedding)",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Collection Name*, Embedding*, Must Have, Must Not Have, Negative Vector, Limit Result",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Search Points"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://cloud.qdrant.io",
+    "listPulls": "Collection List; Collection Infos; Points; Points",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "### Using Qdrant cloud 1. Connect to your [Qdrant cloud account](https://cloud.qdrant.io) 2. Create a new cluster if it's the first time you use Qdrant 3. Go to Data Access Control and create a new api key and copy it 4. Go to clusters, click on the arrow `>` and copy the Cluster URL. ### Using self-hosted Qdrant Try to create your own qdrant instance using the [documentation guides](https://qdrant.tech/documentation/guides/) Server Address: The url of the Qdrant instance. API KEY: Enter the API Key of your Qdrant account"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "Server Address*, API KEY*",
+    "whatItDoes": "Qdrant is an open-source vector database for AI search."
+  }
+}

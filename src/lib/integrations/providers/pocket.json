@@ -1,0 +1,74 @@
+{
+  "api_base_url": "https://public.heypocketai.com/api",
+  "category": "other",
+  "code": "pocket",
+  "docs_url": "https://nango.dev/docs/api-integrations/pocket",
+  "is_enabled": true,
+  "name": "Pocket",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://public.heypocketai.com/api",
+    "appModules": "Files / My library",
+    "auth_mode": "API_KEY",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://public.heypocketai.com/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Pocket account.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/public/recordings?page=1&limit=1",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/pocket.png",
+    "iconSource": "mixed",
+    "keySource": "https://app.heypocketai.com",
+    "loginType": "API key",
+    "nango": "pocket",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/pocket",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Pocket, you need:",
+      "1. API Key \u2014 a personal API key (pk_) created in Pocket's developer settings. Requests made with it read the recordings of the Pocket user who created it.",
+      "This guide will walk you through obtaining  API key from Pocket.",
+      "Prerequisites",
+      "- A Pocket account with recordings you want to sync. Each person connects their own key; organization API keys exist separately under Organization settings for workspace-wide access.",
+      "Step 1: Obtaining  API key",
+      "1. Log in to the Pocket web app (https://app.heypocketai.com), open Settings, select Developers, then API Keys.",
+      "2. Click Create Key. Copy the full pk_... secret somewhere secure until you have pasted it into Nango.",
+      "Treat this API key as a password: never put it in source code, URLs, logs, or client-side applications. Nango stores it encrypted and only uses it server-side to call the Pocket API on  behalf.",
+      "Step 2: Enter  API key in the Connect UI",
+      "Once you have  API key:",
+      "1. Open the form where you need to authenticate with Pocket.",
+      "2. Enter  API Key in the designated field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Pocket."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/pocket/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Pocket saves articles and links to read later."
+  }
+}

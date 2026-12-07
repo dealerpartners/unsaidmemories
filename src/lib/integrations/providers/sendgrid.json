@@ -1,0 +1,147 @@
+{
+  "api_base_url": "https://api.sendgrid.com",
+  "category": "email",
+  "code": "sendgrid",
+  "docs_url": "https://nango.dev/docs/integrations/all/sendgrid",
+  "is_enabled": true,
+  "name": "SendGrid",
+  "notes": {
+    "actionsCount": "8",
+    "apCategory": "Communication",
+    "apDescription": "Email delivery service for sending transactional and marketing emails",
+    "apLoginType": "CUSTOM_AUTH OR SECRET_TEXT",
+    "apPackage": "@activepieces/piece-sendgrid",
+    "apPiece": "sendgrid",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/sendgrid",
+    "apVersion": "0.6.4",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Catalog & Design > Studio / My library; Mailboxes; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": "API key acquired from your SendGrid settings",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "Send Email; Send Dynamic Template; Create or Update Contact; Remove from Global Unsubscribe List",
+    "canDelete": "Add to Global Unsubscribe List",
+    "canRead": "Find List by Name; Check Global Unsubscribe Status",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.sendgrid.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Sendgrid account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": null
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/sendgrid.png",
+    "integrationPoints": [
+      {
+        "dataType": "Email",
+        "description": "Send a text or HTML email",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, From (Email)*, From (Name), Reply To, Subject*, Content Type*, Content*, Attachments",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Send Email"
+      },
+      {
+        "dataType": "Design / mockup",
+        "description": "Send an email using a dynamic template",
+        "direction": "Your app -> service (writes)",
+        "fields": "To*, From (Name), From (Email)*, Template Id*, Template Data*, Reply To, Attachments",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Send Dynamic Template"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add or update a contact, optionally adding them to a list",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*, First Name, Last Name, Lists, Additional Fields",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Create or Update Contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search for a list by its name",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "List Name*",
+        "kind": "Action",
+        "module": "Mailboxes",
+        "name": "Find List by Name"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add one or more email addresses to the global suppression list, stopping all future emails to them",
+        "direction": "Your app -> service (writes)",
+        "fields": "Emails*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Add to Global Unsubscribe List"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove an email address from the global suppression list, allowing it to receive emails again",
+        "direction": "Your app -> service (writes)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Remove from Global Unsubscribe List"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Check whether an email address is on the global suppression list",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Check Global Unsubscribe Status"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/integrations/all/sendgrid/connect",
+    "listPulls": "List by Name; Check Global Unsubscribe Status",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or API key",
+    "loginTypes": [
+      "Custom credentials",
+      "API key"
+    ],
+    "nango": "sendgrid",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API key acquired from your SendGrid settings Authenticate with API key and select data residency region API Key: API key acquired from your SendGrid settings Data Residency: Select the Data Residency for this API key"
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/sendgrid",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "API Key, API Key*, Data Residency*",
+    "whatItDoes": "SendGrid (by Twilio) is a leading service for sending transactional and marketing email at scale."
+  }
+}

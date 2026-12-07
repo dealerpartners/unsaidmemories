@@ -1,0 +1,134 @@
+{
+  "api_base_url": "https://www.googleapis.com/webmasters",
+  "category": "other",
+  "code": "google-search-console",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-search-console",
+  "is_enabled": true,
+  "name": "Google Search Console",
+  "notes": {
+    "actionsCount": "9",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Monitor your site's Google Search traffic, sitemaps and index status.",
+    "apLoginType": "OAUTH2",
+    "apPackage": "@activepieces/piece-google-search-console",
+    "apPiece": "google-search-console",
+    "apScopes": "https://www.googleapis.com/auth/webmasters email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-search-console",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.4.3",
+    "appModules": "Any screen (works on input you give it); Dashboard & Analytics / Reports; Marketing & Social; Website / CMS",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Submit a Sitemap; Add a Site",
+    "canDelete": "Delete a Sitemap; Delete a Site",
+    "canRead": "Search Analytics; List Sitemaps; List Sites; URL Inspection",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-search-console.png",
+    "integrationPoints": [
+      {
+        "dataType": "Report / metric",
+        "description": "Query traffic data for your site using the Google Search Console API.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site URL*, Start Date*, End Date*, Dimensions, Search Type, Filters, Aggregation Type, Data State, Row Limit, Start Row",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Search Analytics"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all your sitemaps for a given site",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site URL*, Sitemap Index URL",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Sitemaps"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Submits a sitemap for a site.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site URL*, Sitemap Path*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Submit a Sitemap"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Removes a sitemap from the Sitemaps report of a site.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site URL*, Sitemap*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete a Sitemap"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Lists the user's Search Console sites.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Sites"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Adds a site to the set of the user's sites in Search Console.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site URL*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Add a Site"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Removes a site from the set of the user's Search Console sites.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Site URL*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Delete a Site"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Use the URL Inspection action to check the status and presence of a specific page within Google's index.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site URL*, URL to Inspect*, Language Code",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "URL Inspection"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "listPulls": "Analytics; Sitemaps; Sites",
+    "liveRequirements": "None listed",
+    "loginType": "OAuth 2.0",
+    "loginTypes": [
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "URL Inspection",
+    "nango": "google-search-console",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-search-console/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "1. Sign in to [Google Cloud Console](https://console.cloud.google.com/) and create a project, or pick an existing one. 2. Go to **APIs & Services > Library**, search for **Google Search Console API** and click **Enable**. It must be enabled in the same project as the OAuth client you create below. 3. Go to **OAuth consent screen**, choose **External**, fill in the app name and the support and developer emails, and save. 4. In **Scopes** (Data access), add \\`https://www.googleapis.com/auth/webmasters\\` and \\`email\\`, then save. 5. While the app is in **Testing**, add the Google account you will connect under **Test users**. Tokens of apps in Testing expire after 7 days; publish the app to avoid reconnecting. 6. Go to **Credentials > Create Credentials > OAuth client ID** and choose **Web application**. 7. Under **Authorized redirect URIs**, add the Redirect URL shown in this dialog, then click **Create**. 8. Copy the **Client ID** and **Client Secret** into the fields below."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-search-console/how-to-register-your-own-google-search-console-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "whatItDoes": "Google Search Console shows how a website performs in Google Search (clicks, rankings, indexing)."
+  }
+}

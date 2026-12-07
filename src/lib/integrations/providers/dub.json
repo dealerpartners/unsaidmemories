@@ -1,0 +1,123 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "dub",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Dub",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Marketing & Social",
+    "apDescription": "Dub is the modern link attribution platform for creating, managing, and analysing short links, tracking conversions, and running affiliate programmes.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-dub",
+    "apPiece": "dub",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/dub",
+    "apVersion": "0.1.4",
+    "appModules": "Marketing & Social",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Link; Update Link",
+    "canDelete": "Delete Link",
+    "canRead": "Get Link; List Links",
+    "capability": "Marketing & Social",
+    "customApiCall": "Yes",
+    "eventsInstant": "Link Clicked; Link Created",
+    "icon": "https://cdn.activepieces.com/pieces/dub.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new shortened link in your Dub workspace.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Destination URL*, Domain, Short Link Slug, External ID, Title, Description, OG Image URL, OG Video URL, Tag Names, Folder ID, Expires At, Expired URL, Password, Track Conversions, Custom Link Previews, Cloaked URL (URL Rewriting), Allow Search Engine Indexing, Archived, iOS Redirect URL, Android Redirect URL, Comments, UTM Source, UTM Medium, UTM Campaign, UTM Term, UTM Content",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Create Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve details of a specific Dub link by its ID, external ID, or domain + key.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Look Up By*, Link ID, External ID, Domain, Key (Slug)",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Get Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a paginated list of links in your Dub workspace.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Domain Filter, Tag Name Filter, Search Query, User ID Filter, Include Archived Links, Page, Page Size, Sort By",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "List Links"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update an existing Dub link. Only the fields you fill in will be updated.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Link ID*, New Destination URL, New Slug, Title, Description, OG Image URL, OG Video URL, Tag Names, Folder ID, Expires At, Expired URL, Password, Track Conversions, Custom Link Previews, Cloaked URL (URL Rewriting), Allow Search Engine Indexing, Archived, iOS Redirect URL, Android Redirect URL, Comments, UTM Source, UTM Medium, UTM Campaign, UTM Term, UTM Content",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Update Link"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a Dub link. This action cannot be undone.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Link ID*",
+        "kind": "Action",
+        "module": "Marketing & Social",
+        "name": "Delete Link"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers in real time whenever one of your Dub short links is clicked.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Link Clicked"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers in real time whenever a new short link is created in your Dub workspace.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "Link Created"
+      }
+    ],
+    "keySource": "https://app.dub.co/settings/tokens",
+    "listPulls": "Links",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Link",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your Dub API key: 1. Go to [https://app.dub.co/settings/tokens](https://app.dub.co/settings/tokens) 2. Click **Create API Key** 3. Give your key a name and select the required scopes 4. Copy the key \u2014 it starts with `dub_` (e.g. `dub_xxxxxxxxxxxxxxxx`) 5. Paste it here > **Required scopes:** `links.read`, `links.write`, `webhooks.write` (for triggers)"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "2",
+    "userFields": "API Key",
+    "whatItDoes": "Dub is a modern link shortener with click tracking and conversion attribution."
+  }
+}

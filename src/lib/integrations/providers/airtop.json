@@ -1,0 +1,156 @@
+{
+  "api_base_url": null,
+  "category": "ai",
+  "code": "airtop",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Airtop",
+  "notes": {
+    "actionsCount": "12",
+    "apCategory": "Data",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-airtop",
+    "apPiece": "airtop",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/airtop",
+    "apVersion": "0.2.2",
+    "appModules": "Any screen (works on input you give it); Files / My library; Website / CMS",
+    "authFields": [
+      {
+        "help": "Enter your Airtop API key. You can get your API key from the [Airtop Dashboard](https://portal.airtop.ai/api-keys). **How to get your API key:** 1. Go to the [Airtop Dashboard](https://portal.airtop.ai/api-keys) 2. Sign in to your account 3. Navigate to API Keys section 4. Create a new API key or copy an existing one 5. Paste the key here",
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Session; Create New Browser Window; Click; Type; Upload File to Sessions; Hover on an Element",
+    "canDelete": "Terminate Session",
+    "canRead": "Take Screenshot; Page Query; Smart Scrape; Paginated Extraction",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/airtop.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Starts a new browser session in Airtop.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Profile Name, Extension IDs, Use Airtop Proxy?, Custom Proxy Configuration, Advanced Proxy Settings, Solve Captcha, Session Timeout (minutes)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create Session"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Ends an existing browser session in Airtop.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Session*",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Terminate Session"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Opens a new window within a session, optionally navigating to a URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Session*, Initial URL, Screen Resolution, Custom Resolution, Page Load Strategy, Page Load Timeout (seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Create New Browser Window"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Captures a screenshot of the current window.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session*, Window*, Client Request ID, Screenshot Format, Screenshot Scope, Max Height (pixels), Max Width (pixels), JPEG Quality (1-100), Enable Advanced Visual Analysis, Visual Analysis Settings, Maximum Credits to Spend, Maximum Time (seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Take Screenshot"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Query a page to extract data or ask a question given the data on the page.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session*, Window*, Prompt*, Client Request ID, Output Schema (JSON), Visual Analysis, Optimize URLs, Maximum Credits to Spend, Maximum Time (Seconds), Follow Pagination Links",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Page Query"
+      },
+      {
+        "dataType": "Web page / search data",
+        "description": "Scrape a page and return the data as Markdown.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session*, Window*, Client Request ID, Maximum Credits to Spend, Maximum Time (Seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Smart Scrape"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Extract content from paginated or dynamically loaded pages.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Session*, Window*, Prompt*, Client Request ID, Output Schema (JSON), Scroll Within, How to Load More Content, Speed vs Accuracy, Optimize URLs, Maximum Credits to Spend, Maximum Time (Seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Paginated Extraction"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Execute a click interaction in a specific browser window.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Session*, Window*, Element Description*, Client Request ID, Click Type, Scroll Within, Page Analysis Scope, Result Selection Strategy, Partition Direction, Maximum Scan Scrolls, Scan Scroll Delay (ms), Overlap Percentage, Wait for Navigation, Navigation Wait Until, Navigation Timeout (Seconds), Maximum Credits to Spend, Maximum Time (Seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Click"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Type into a browser window at the specified field.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Session*, Window*, Text to Type*, Element Description, Clear Input Field Before Typing, Press Enter After Typing, Press Tab After Typing, Wait for Navigation After Typing, Navigation Timeout (Seconds), Navigation Wait Strategy, Page Analysis Scope, Max Scrolls (Scan Mode), Chunk Overlap (%), Partition Direction, Result Selection Strategy, Scroll Delay (ms), Scroll Within, Client Request ID, Max Credits to Spend, Max Time to Wait (Seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Type"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Push an existing file to one or more sessions, making it available for use in file inputs or downloads.",
+        "direction": "Your app -> service (writes)",
+        "fields": "File*, Session IDs",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Upload File to Sessions"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Moves mouse pointer over an element in the browser window.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Session*, Window*, Element Description*, Client Request ID, Scroll Within, Page Analysis Scope, Result Selection Strategy, Partition Direction, Maximum Scan Scrolls, Scan Scroll Delay (ms), Overlap Percentage, Wait for Navigation, Navigation Wait Until, Navigation Timeout (Seconds), Maximum Credits to Spend, Maximum Time (Seconds)",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Hover on an Element"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://portal.airtop.ai/api-keys",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Take Screenshot; Page Query; Smart Scrape; Paginated Extraction",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Enter your Airtop API key. You can get your API key from the [Airtop Dashboard](https://portal.airtop.ai/api-keys). **How to get your API key:** 1. Go to the [Airtop Dashboard](https://portal.airtop.ai/api-keys) 2. Sign in to your account 3. Navigate to API Keys section 4. Create a new API key or copy an existing one 5. Paste the key here"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Key",
+    "whatItDoes": "Airtop provides cloud web browsers that AI agents can control to log in to sites, browse, and extract information."
+  }
+}

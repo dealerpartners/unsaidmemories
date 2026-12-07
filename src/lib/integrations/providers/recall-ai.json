@@ -1,0 +1,124 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "recall-ai",
+  "docs_url": "https://nango.dev/docs/api-integrations/recall-ai",
+  "is_enabled": true,
+  "name": "Recall.ai",
+  "notes": {
+    "actionsCount": "4",
+    "apCategory": "Communication",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-recall-ai",
+    "apPiece": "recall-ai",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/recall-ai",
+    "apVersion": "0.2.1",
+    "appModules": "Calendar / Mailboxes (meeting notes); Mailboxes / Messages",
+    "authFields": [
+      {
+        "help": "Your Recall AI API Key.",
+        "label": "API Key"
+      },
+      {
+        "help": "Your Recall AI API Key.",
+        "label": "Server"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canCreate": "create bot; Send Chat Message",
+    "canRead": "Retrieve Bot",
+    "capability": "Communication",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.region}.recall.ai",
+      "connectionFields": [
+        {
+          "description": "The region where your Recall.ai account is hosted.",
+          "name": "region",
+          "required": true,
+          "secret": false,
+          "title": "Region"
+        }
+      ],
+      "credentialFields": [
+        {
+          "description": "The API key for your Recall.ai account",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/calendar-events",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/recall-ai.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Creates a new bot that will join a meeting",
+        "direction": "Your app -> service (writes)",
+        "fields": "Meeting URL*, Bot Name",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "create bot"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get details about a specific bot instance",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Bot ID*",
+        "kind": "Action",
+        "module": "Calendar / Mailboxes (meeting notes)",
+        "name": "Retrieve Bot"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Causes the bot to send a message in the meeting chat",
+        "direction": "Your app -> service (writes)",
+        "fields": "Bot ID*, Message*, Send To, Pin Message",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Send Chat Message"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://nango.dev/docs/api-integrations/recall-ai/connect",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "Bot",
+    "nango": "recall-ai",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "Your Recall AI API Key. API Key: Your Recall AI API Key. Server: The Recall AI server to connect to."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/recall-ai",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "API Key*, Server*",
+    "whatItDoes": "Recall.ai provides meeting bots that record Zoom, Meet, and Teams calls."
+  }
+}

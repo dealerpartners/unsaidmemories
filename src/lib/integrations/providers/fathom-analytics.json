@@ -1,0 +1,103 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "fathom-analytics",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Fathom Analytics",
+  "notes": {
+    "actionsCount": "6",
+    "apCategory": "Data",
+    "apDescription": "Privacy-focused website analytics. Query your site traffic, manage sites and events, and generate custom reports.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-fathom-analytics",
+    "apPiece": "fathom-analytics",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/fathom-analytics",
+    "apVersion": "0.1.3",
+    "appModules": "Dashboard & Analytics / Reports; Website / CMS",
+    "authFields": [
+      {
+        "help": "To create an API token: 1. Go to [https://app.usefathom.com/api](https://app.usefathom.com/api) 2. Click **Create new** 3. Give your token a name and set permissions (Admin, Read Only, or site-specific) 4. Click **Save changes** 5. Copy your API token \u2014 you won't be able to retrieve it again after navigating away",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Event",
+    "canRead": "List Sites; Get Site; List Events; Get Aggregation",
+    "capability": "Data",
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/fathom-analytics.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Return a list of all sites this API key has access to.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Limit, Starting After (Cursor), Ending Before (Cursor)",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Sites"
+      },
+      {
+        "dataType": "Website / CMS content",
+        "description": "Retrieve details for a specific site by its ID.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site ID*",
+        "kind": "Action",
+        "module": "Website / CMS",
+        "name": "Get Site"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a custom event (goal) for a specific site.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Site ID*, Event Name*",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Create Event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List all custom events (goals) for a specific site.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Site ID*, Limit, Starting After (Cursor), Ending Before (Cursor)",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "List Events"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Generate a custom analytics aggregation report. Supports flexible grouping, filtering, and date ranges.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Entity Type*, Site ID (for Pageviews), Site ID (for Events), Event ID, Aggregates*, Date Grouping, Field Grouping, Date From, Date To, Timezone, Sort By, Limit, Filters",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "Get Aggregation"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.usefathom.com/api",
+    "listPulls": "Sites; Events; Aggregation",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Site",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To create an API token: 1. Go to [https://app.usefathom.com/api](https://app.usefathom.com/api) 2. Click **Create new** 3. Give your token a name and set permissions (Admin, Read Only, or site-specific) 4. Click **Save changes** 5. Copy your API token \u2014 you won't be able to retrieve it again after navigating away"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "0",
+    "userFields": "API Token",
+    "whatItDoes": "Fathom Analytics is privacy-focused website analytics (a Google Analytics alternative)."
+  }
+}

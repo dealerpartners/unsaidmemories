@@ -1,0 +1,613 @@
+{
+  "api_base_url": "https://services.leadconnectorhq.com",
+  "category": "commerce_channel",
+  "code": "highlevel",
+  "docs_url": "https://nango.dev/docs/api-integrations/highlevel",
+  "is_enabled": true,
+  "name": "HighLevel",
+  "notes": {
+    "actionsCount": 54,
+    "activepiecesMatch": "LeadConnector",
+    "apiBaseUrl": "https://services.leadconnectorhq.com",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social; Calendar",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Calendar event / booking; Campaign / audience / subscriber; Contact / company / deal; Record native to this service; SMS / call / chat message",
+    "canDelete": "Calendar event / booking; Campaign / audience / subscriber; Contact / company / deal; Record native to this service; SMS / call / chat message",
+    "canRead": "Calendar event / booking; Contact / company / deal; Record native to this service; SMS / call / chat message; Teammate / role",
+    "capability": "Marketing & Social",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://marketplace.gohighlevel.com/oauth/chooselocation",
+      "baseUrl": "https://services.leadconnectorhq.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://services.leadconnectorhq.com/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "appointments; calendars; contacts; conversations; custom-fields; opportunities; users; workflows",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/highlevel.webp",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Enroll a contact in a HighLevel workflow.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "add-contact-to-workflow"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Add one or more tags to a contact.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "add-tags-to-contact"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Look up an existing contact by email or phone to avoid creating duplicates.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "check-duplicate-contact"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create an appointment on a calendar in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Create a calendar in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "create-calendar"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add a note to a contact",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact-note"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a follow-up task on a contact.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact-task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-contact"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a custom field in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-custom-field"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a location-level custom value (a named merge variable, distinct from a per-contact custom field).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-custom-value"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create an opportunity in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-opportunity"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete an appointment in HighLevel.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "delete-appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Delete a calendar in HighLevel.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "delete-calendar"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a follow-up task from a contact.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-contact-task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete a contact in HighLevel.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Delete a conversation in HighLevel.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "delete-conversation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom field in HighLevel.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-custom-field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a custom value in HighLevel.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-custom-value"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Delete an opportunity in HighLevel.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "delete-opportunity"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieve a single appointment from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Retrieve a single calendar from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "get-calendar"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single contact from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a single conversation from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-conversation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single custom field from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-custom-field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single custom value from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-custom-value"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve details about the connected HighLevel location (sub-account).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-location"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Retrieve a single message by id.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "get-message"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single opportunity from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-opportunity"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single user from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List appointments from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-appointments"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "List calendars from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "list-calendars"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List notes on a contact.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contact-notes"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List follow-up tasks on a contact",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contact-tasks"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List contacts from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-contacts"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List messages within a conversation.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-conversation-messages"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "List conversations from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "list-conversations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List custom fields from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-custom-fields"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List location-level custom values from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-custom-values"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List opportunities from HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-opportunities"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List opportunity pipelines and their stages for a location.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-pipelines"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List users assigned to a location in HighLevel.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "List workflow definitions (id, name, status) for a location.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-workflows"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Remove a contact from a HighLevel workflow",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "remove-contact-from-workflow"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Remove one or more tags from a contact.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "remove-tags-from-contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Send an SMS, email, or other message through a HighLevel conversation.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "send-conversation-message"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update an appointment in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-appointment"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Update a calendar in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Calendar",
+        "name": "update-calendar"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a follow-up task on a contact, e.g. mark it complete.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-contact-task"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a contact in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-contact"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Update a conversation in HighLevel (e.g. mark read/unread).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "update-conversation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a custom field in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-custom-field"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a custom value in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-custom-value"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update an opportunity in HighLevel.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-opportunity"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a contact in HighLevel, or update it in place if a contact with the same email/phone already exists.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "upsert-contact"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync appointments (calendar events) from HighLevel",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "appointments"
+      },
+      {
+        "dataType": "Calendar event / booking",
+        "description": "Sync calendars from HighLevel.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Calendar",
+        "name": "calendars"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync contacts from HighLevel",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "contacts"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Sync conversations from HighLevel",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Mailboxes / Messages",
+        "name": "conversations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync custom fields from HighLevel",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "custom-fields"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync opportunities from HighLevel.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "opportunities"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync users assigned to this location from HighLevel.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Sync workflow definitions (id, name, status) from HighLevel.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "workflows"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "highlevel",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/highlevel",
+    "registerGuide": "https://nango.dev/docs/api-integrations/highlevel/how-to-register--own-highlevel-api-oauth-app",
+    "setupInstructions": [
+      "HighLevel connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A HighLevel window opens. Sign in with the HighLevel account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved.",
+      "To use your own HighLevel OAuth app instead of the platform app, register one here: https://nango.dev/docs/api-integrations/highlevel/how-to-register--own-highlevel-api-oauth-app \u2014 then paste its client ID and client secret into the connect form."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/highlevel",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 8,
+    "whatItDoes": "HighLevel is an all-in-one marketing and CRM platform for agencies."
+  }
+}

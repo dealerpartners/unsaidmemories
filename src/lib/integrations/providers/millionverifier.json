@@ -1,0 +1,92 @@
+{
+  "api_base_url": "https://api.millionverifier.com/api/",
+  "category": "ads",
+  "code": "millionverifier",
+  "docs_url": "https://nango.dev/docs/api-integrations/millionverifier",
+  "is_enabled": true,
+  "name": "MillionVerifier",
+  "notes": {
+    "actionsCount": "2",
+    "apCategory": "Sales & Customers",
+    "apDescription": "MillionVerifier is an email verifier service and API",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-millionverifier",
+    "apPiece": "millionverifier",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/millionverifier",
+    "apVersion": "0.2.0",
+    "appModules": "CRM & Contacts > Parties (data check)",
+    "authFields": [
+      {
+        "help": "API Key for MillionVerifier. API key you can find on this page: https://app.millionverifier.com/api **Test API key for development:** \\`API_KEY_FOR_TEST\\`. This API key will return random results.",
+        "label": "MillionVerifier API Key"
+      }
+    ],
+    "auth_mode": "API_KEY",
+    "canRead": "Verify Email",
+    "capability": "Sales & Customers",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.millionverifier.com/api/",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your MillionVerifier API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": false,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/credits",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "customApiCall": "Yes",
+    "icon": "https://cdn.activepieces.com/pieces/millionverifier.png",
+    "integrationPoints": [
+      {
+        "dataType": "Lookup / enrichment / verification",
+        "description": "Verify email address using Million Verifier API",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Email Address*, Timeout",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties (data check)",
+        "name": "Verify Email"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://app.millionverifier.com/api",
+    "liveRequirements": "None listed",
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Verify Email",
+    "nango": "millionverifier",
+    "nangoAuthMode": "API_KEY",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "API Key for MillionVerifier. API key you can find on this page: https://app.millionverifier.com/api **Test API key for development:** `API_KEY_FOR_TEST`. This API key will return random results."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/millionverifier",
+    "source": "activepieces",
+    "tier": 2,
+    "triggersCount": "0",
+    "userFields": "MillionVerifier API Key",
+    "whatItDoes": "MillionVerifier is a low-cost bulk email-verification service."
+  }
+}

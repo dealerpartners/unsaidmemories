@@ -1,0 +1,121 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "smartlead",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Smartlead",
+  "notes": {
+    "actionsCount": "7",
+    "apCategory": "Sales & Customers",
+    "apDescription": "Powerful cold email outreach platform with multi-account rotation, email warmup, unified inbox, and advanced analytics.",
+    "apLoginType": "SECRET_TEXT",
+    "apPackage": "@activepieces/piece-smartlead",
+    "apPiece": "smartlead",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/smartlead",
+    "apVersion": "0.2.1",
+    "appModules": "CRM & Contacts > Parties / Customers / Leads; Marketing & Social / CRM & Contacts Segments",
+    "authFields": [
+      {
+        "help": null,
+        "label": "API Key"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Campaign; Add Leads to Campaign; Update Campaign Settings",
+    "canDelete": "Update Campaign Status; Update Lead Status in Campaign",
+    "canRead": "Get Campaign Statistics",
+    "capability": "Sales & Customers",
+    "customApiCall": "Yes",
+    "eventsInstant": "New Campaign Event",
+    "icon": "https://cdn.activepieces.com/pieces/smartlead.png",
+    "integrationPoints": [
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Create a new cold email campaign in SmartLead",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign Name*, Client ID",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Create Campaign"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Add one or more leads to a campaign with validation and deduplication. Maximum 400 leads per request.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign ID*, Lead List*, Ignore Global Block List, Ignore Unsubscribe List, Ignore Duplicates in Other Campaigns, Ignore Community Bounce List",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Add Leads to Campaign"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Retrieve comprehensive analytics for a campaign including open rates, click rates, reply rates, and engagement statistics.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Campaign*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Get Campaign Statistics"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Update campaign settings including tracking, stop conditions, and deliverability options. Settings left empty are not changed.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign ID*, Track Opens, Track Clicks, Stop Lead Condition, Unsubscribe Text, Enable AI ESP Matching, Send as Plain Text, Follow Up Percentage",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Campaign Settings"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Start, pause or stop a campaign. Starting sends real emails to its leads; a stopped campaign cannot be restarted.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Status*",
+        "kind": "Action",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "Update Campaign Status"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Pause, resume or unsubscribe a lead in a campaign.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Campaign*, Lead ID*, Action*",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "Update Lead Status in Campaign"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Campaign / audience / subscriber",
+        "description": "Triggers when a selected event (email sent, opened, clicked, replied, unsubscribed, category changed) happens in a campaign.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social / CRM & Contacts Segments",
+        "name": "New Campaign Event"
+      }
+    ],
+    "loginType": "API key",
+    "loginTypes": [
+      "API key"
+    ],
+    "lookupOnly": "Campaign Statistics",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "To obtain your API key: 1. Log in to your SmartLead account 2. Go to **Settings \u2192 API Key** 3. Copy your API key The API key is passed as a query parameter to all API requests."
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "1",
+    "userFields": "API Key",
+    "whatItDoes": "SmartLead is a cold-email platform with inbox rotation and warm-up."
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "api_base_url": "https://api.timelyapp.com",
+  "category": "other",
+  "code": "timely",
+  "docs_url": "https://nango.dev/docs/integrations/all/timely",
+  "is_enabled": true,
+  "name": "Timely",
+  "notes": {
+    "actionsCount": 26,
+    "apiBaseUrl": "https://api.timelyapp.com",
+    "appModules": "Workspace > Staff; Tasks (pinned)",
+    "auth_mode": "OAUTH2",
+    "canCreate": "Contact / company / deal; Employee / candidate / time; Record native to this service; Task / project",
+    "canDelete": "Employee / candidate / time; Record native to this service; Task / project",
+    "canRead": "Contact / company / deal; Employee / candidate / time; Record native to this service; Report / metric; Task / project; Teammate / role",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "OAUTH2",
+      "authorizationUrl": "https://api.timelyapp.com/1.1/oauth/authorize",
+      "baseUrl": "https://api.timelyapp.com",
+      "connectionFields": [],
+      "credentialFields": [],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": "https://api.timelyapp.com/1.1/oauth/token",
+      "verify": null
+    },
+    "eventsPolled": "clients; events; projects; users",
+    "howItConnects": "OAuth sign-in (user clicks Connect and approves)",
+    "icon": "/logos/timely.png",
+    "iconSource": "mixed",
+    "integrationPoints": [
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Create a new client (company) in Timely.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "create-client"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Log a new time entry against a project.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new label, optionally nested under a parent label.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "create-label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Create a new project under a client (company).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "create-project"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Permanently delete a single logged time entry.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Permanently delete a label.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "delete-label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Delete a project after checking for logged time, blocking by default unless confirm is true.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project-safely"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Permanently delete a project. WARNING: confirmed live to cascade-delete every event (time entry) logged against it.",
+        "direction": "app -> service (deletes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "delete-project"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Retrieve a single client by ID, including inactive ones.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "get-client"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Retrieve a single logged time entry by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Retrieve a single label by ID, including its child labels.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "get-label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "COMPOSITE: get a project's all-time totals AND a date-range-scoped total-plus-entry-breakdown, in one call - fills the gap left by get-project silently ignoring since/upto.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project-time-summary"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Retrieve a single project by ID, including its all-time logged duration/cost aggregates.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "get-project"
+      },
+      {
+        "dataType": "Report / metric",
+        "description": "Get a date-range-scoped rollup of logged time and cost, grouped by client then project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Dashboard & Analytics / Reports",
+        "name": "get-time-report"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Retrieve a single Timely user by ID.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "get-user"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List the Timely accounts this connection can access, to discover the account_id required by every other action/sync in this registry.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-accounts"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all active clients (companies) in a Timely account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-clients"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "List logged time entries (Timely events), optionally filtered by day range and/or project.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "list-events"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "List all labels in the account (hierarchical - top-level labels carry a children array).",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "list-labels"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "List all projects in a Timely account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "list-projects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "List all users (team members) in the account.",
+        "direction": "app <- service (pulls on request)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "list-users"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Log time against a project identified by name, creating the project first (under a given or default client) if no project with that exact name already exists.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "log-time-to-named-project"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Update a client's fields (partial merge), including deactivating it via active:false - the only confirmed way to 'remove' a client since no delete endpoint exists.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "update-client"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Update a logged time entry (partial merge).",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-event"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Update a label's fields (partial merge) - e.g. rename it.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Workspace > Staff",
+        "name": "update-label"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Update a project's fields (partial merge) - e.g. rename it, change its rate_type, or flip enable_labels to allow labeled time entries.",
+        "direction": "app -> service (writes)",
+        "fields": "",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "update-project"
+      },
+      {
+        "dataType": "Contact / company / deal",
+        "description": "Sync all active clients in the connected Timely account(s).",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "CRM & Contacts > Parties / Customers / Leads",
+        "name": "clients"
+      },
+      {
+        "dataType": "Employee / candidate / time",
+        "description": "Sync logged time entries ('events') within a bounded, caller-configurable day range - full refresh per window, since no working incremental filter exists.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Staff",
+        "name": "events"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Sync all projects in the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "projects"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Sync all users (team members) in the account.",
+        "direction": "Service ->  app (synced on a schedule)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Workspace > Teammates / Roles",
+        "name": "users"
+      }
+    ],
+    "loginType": "OAuth sign-in",
+    "nango": "timely",
+    "nangoAuthMode": "OAUTH2",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/timely",
+    "setupInstructions": [
+      "Timely connects with an OAuth sign-in \u2014 Unleashe never sees your password.",
+      "1. Click Connect.",
+      "2. A Timely window opens. Sign in with the Timely account you want to connect.",
+      "3. Review the access requested and approve it.",
+      "4. You're returned to Unleashe, and the connection is verified before it's saved."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/timely",
+    "setupStepsGenerated": true,
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 4,
+    "whatItDoes": "Timely tracks time automatically."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.paligoapp.com",
+  "category": "other",
+  "code": "paligo",
+  "docs_url": "https://nango.dev/docs/api-integrations/paligo",
+  "is_enabled": true,
+  "name": "Paligo",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.paligoapp.com",
+    "appModules": "Files / My library; Website / CMS",
+    "auth_mode": "BASIC",
+    "capability": "Documents & Files",
+    "connect": {
+      "authMode": "BASIC",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.paligoapp.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your Paligo account username (email address).",
+          "name": "username",
+          "required": true,
+          "secret": false,
+          "title": "Username"
+        },
+        {
+          "description": "The API key token generated.",
+          "name": "password",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {},
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/groups?page=1&per_page=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "Username and password / API token (basic auth)",
+    "keySource": "https://developers.paligo.net/reference",
+    "loginType": "Username and password / API token",
+    "nango": "paligo",
+    "nangoAuthMode": "BASIC",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/paligo",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Paligo, you will need:",
+      "1. Instance Name - The name of  Paligo instance (subdomain).",
+      "2. Username -  Paligo account email address.",
+      "3. API Key - A key that grants Nango permission to interact with the Paligo API.",
+      "This guide will walk you through finding  instance name and generating an API key in Paligo.",
+      "Prerequisites:",
+      "- You must have a registered Paligo account.",
+      "- You must be an admin user in Paligo \u2014 only admin users can access the API.",
+      "- The Paligo API is a public interface that provides access to several of Paligo's core features. Developers can use it to get external applications to interact with Paligo. You can find more information, including details of its endpoints, in the Paligo API documentation (https://developers.paligo.net/reference).",
+      "Instructions:",
+      "Step 1: Find  Paligo instance name",
+      "1. Log in to  Paligo account.",
+      "2. Check the URL in  browser's address bar.  Instance Name is the text that appears after https:// and before .paligoapp.com.",
+      "- For example, if the URL is https://mycompany.paligoapp.com,  Instance Name is mycompany.",
+      "Step 2: Create an API key",
+      "1. Select the avatar in the top-right corner to open the user menu.",
+      "2. Select My Profile.",
+      "3. Select the API Keys tab.",
+      "4. Select Create New Key.",
+      "5. Enter a descriptive Name for the key.",
+      "6. Select the refresh button on the Token field to generate the key token.",
+      "7. Copy and save the token somewhere secure, this is the only time you will see the full key.",
+      "8. Select Create.",
+      "Step 3: Enter credentials in the Connect UI",
+      "Once you have the Instance Name, Username, and API Key:",
+      "1. Open the form where you need to authenticate with Paligo.",
+      "2. Enter  Instance Name, Username (email address), and API Key in their respective fields.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Paligo."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/paligo/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "Username, API Key, Paligo Instance Name",
+    "whatItDoes": "Paligo is a content management system for technical documentation."
+  }
+}

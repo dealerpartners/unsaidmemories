@@ -1,0 +1,75 @@
+{
+  "api_base_url": "https://${connectionConfig.hostname}/api",
+  "category": "other",
+  "code": "btcpay-server",
+  "docs_url": "https://nango.dev/docs/api-integrations/btcpay-server",
+  "is_enabled": true,
+  "name": "BTCPay Server",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.hostname}/api",
+    "appModules": "Accounting & Finance (receivables) / CRM Open AR",
+    "auth_mode": "API_KEY",
+    "capability": "Finance",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.hostname}/api",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your BTCPay Server API key",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "token ${apiKey}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v1/server/info",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "keySource": "https://docs.btcpayserver.org/TryItOut/",
+    "loginType": "API key",
+    "nango": "btcpay-server",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/btcpay-server",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with BTCPay Server, you need:",
+      "1. BTCPay Server Host \u2014 the host of the BTCPay Server instance you use.",
+      "2. API Key \u2014 a Greenfield API key from  BTCPay Server account.",
+      "This guide will show you how to find both.",
+      "Prerequisites",
+      "- An account on a BTCPay Server instance:  own self-hosted server, a third-party host, or the BTCPay Server demo server (https://docs.btcpayserver.org/TryItOut/) for testing.",
+      "Step 1: Find  BTCPay Server host",
+      "1. Open  BTCPay Server instance in  browser and sign in.",
+      "2. Copy the host from the address bar: the part after https:// and before the first /. For example, if you sign in at https://btcpay.example.com/login,  host is btcpay.example.com.",
+      "Step 2: Generate an API key",
+      "1. Open the account menu in the top-right corner and click API Keys.",
+      "2. On the API Keys page, click Generate Key.",
+      "3. Enter a label (for example, nango) and tick the permissions  integration needs, such as View  profile, View  stores and View invoices. Then click Generate API Key.",
+      "4. Copy the API key from the confirmation banner. You can show it again later with Reveal in the keys table.",
+      "Step 3: Enter  credentials in the Connect UI",
+      "1. Open the form where you need to authenticate with BTCPay Server.",
+      "2. In BTCPay Server Host, enter the host from Step 1 (for example, btcpay.example.com).",
+      "3. In API Key, paste the API key from Step 2.",
+      "4. Submit the form. Nango checks the API key with  BTCPay Server instance before saving the connection.",
+      "You are now connected to BTCPay Server."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/btcpay-server/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, BTCPay Server Host",
+    "whatItDoes": "BTCPay Server is a self-hosted Bitcoin payment processor."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "api_base_url": "https://${connectionConfig.subdomain}.talentlms.com",
+  "category": "other",
+  "code": "talentlms",
+  "docs_url": "https://nango.dev/docs/api-integrations/talentlms",
+  "is_enabled": true,
+  "name": "TalentLMS",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://${connectionConfig.subdomain}.talentlms.com",
+    "appModules": "Workspace > Staff",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://${connectionConfig.subdomain}.talentlms.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "Your TalentLMS API key.",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "x-api-key": "${apiKey}",
+        "x-api-version": "${connectionConfig.apiVersion}"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/api/v2/users?page[size]=1",
+        "headers": {},
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/talentlms.png",
+    "iconSource": "mixed",
+    "loginType": "API key",
+    "nango": "talentlms",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/api-integrations/talentlms",
+    "setupInstructions": [
+      "Overview",
+      "To connect with TalentLMS, you need:",
+      "1. Subdomain \u2013 The subdomain of  TalentLMS portal.",
+      "2. API Key \u2013  TalentLMS API key from Account & Settings.",
+      "This guide walks you through finding both values.",
+      "Prerequisites",
+      "- You must have a TalentLMS account on a paid plan. API access is not available on the Free plan or during a Free trial.",
+      "- You must be an Administrator.",
+      "Instructions",
+      "Step 1: Finding  Subdomain",
+      "subdomain is the part of  TalentLMS portal URL before .talentlms.com. For example, if  portal is at https://acme.talentlms.com,  subdomain is acme.",
+      "You can find it in the browser address bar when logged in to  TalentLMS account.",
+      "Step 2: Finding  API Key",
+      "1. Log in to  TalentLMS account as an Administrator.",
+      "2. Go to Account & Settings.",
+      "3. Select the Integrations tab.",
+      "4. Click on the API tile.",
+      "5. Enable the API if it is not already enabled.",
+      "6. Copy  API Key.",
+      "Step 3: Enter credentials in Nango",
+      "1. Open the form where you need to authenticate with TalentLMS.",
+      "2. Enter  Subdomain and API Key in their respective fields.",
+      "3. Submit the form to connect  TalentLMS account.",
+      "You are now connected to TalentLMS."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/talentlms/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key, Subdomain",
+    "whatItDoes": "TalentLMS is a training and learning management system."
+  }
+}

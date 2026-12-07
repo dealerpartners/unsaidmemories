@@ -1,0 +1,293 @@
+{
+  "api_base_url": null,
+  "category": "other",
+  "code": "jira-cloud",
+  "docs_url": null,
+  "is_enabled": true,
+  "name": "Jira Cloud",
+  "notes": {
+    "actionsCount": "17",
+    "apCategory": "Operations",
+    "apDescription": "Issue tracking and project management",
+    "apLoginType": "CUSTOM_AUTH",
+    "apPackage": "@activepieces/piece-jira-cloud",
+    "apPiece": "jira-cloud",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/jira-cloud",
+    "apVersion": "0.6.4",
+    "appModules": "Files / My library; Marketing & Social; Tasks (pinned); Workspace > Teammates / Roles",
+    "authFields": [
+      {
+        "help": "You can generate your API token from: ***https://id.atlassian.com/manage-profile/security/api-tokens***",
+        "label": "Instance URL"
+      },
+      {
+        "help": "The link of your Jira instance (e.g https://example.atlassian.net)",
+        "label": "Email"
+      },
+      {
+        "help": "The email you use to login to Jira",
+        "label": "API Token"
+      }
+    ],
+    "auth_mode": null,
+    "canCreate": "Create Issue; Update Issue; Assign Issue; Add Attachment to Issue; Add Watcher to Issue; Add Issue Comment; Update Issue Comment; Link Issues; Transition Issue",
+    "canDelete": "Delete Issue Comment",
+    "canRead": "Find User; Search Issues; Get Issue Attachment; List Issue Comments; Markdown to Jira Format; Get Issue",
+    "capability": "Operations",
+    "customApiCall": "Yes",
+    "eventsPolled": "New Issue; Updated Issue; Updated Issue Status; New Comment; Issue Assigned; New Attachment on Issue; New Issue Type; New Project; New Priority",
+    "icon": "https://cdn.simpleicons.org/jira",
+    "integrationPoints": [
+      {
+        "dataType": "Task / project",
+        "description": "Creates a new issue in a project.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue Type*, Fields*, Fields Given as ADF JSON",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Create Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Changes an issue's fields and, optionally, moves it to a new status.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, Transition, Markdown, Fields*, Fields Given as ADF JSON",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue"
+      },
+      {
+        "dataType": "Teammate / role",
+        "description": "Finds an existing user.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Keyword*",
+        "kind": "Action",
+        "module": "Workspace > Teammates / Roles",
+        "name": "Find User"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Finds issues that match a JQL query.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown, JQL*, Fields to Return, Map Field Names, Max Results*, Sanitize JQL",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Search Issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Assigns an issue to a user.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Assignee*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Assign Issue"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Adds an attachment to an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, File*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Attachment to Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets an attachment's details and downloads its file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Attachment ID*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue Attachment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds a new watcher to an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Issue*, User*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Watcher to Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Adds a comment to an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Comment Body*, Body Is ADF JSON",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Add Issue Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Updates a comment on an issue.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Comment*, Comment Body*, Body Is ADF JSON",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Update Issue Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Creates a link between two issues.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Markdown, First Issue*, Link Type*, Second Issue*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Link Issues"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Lists an issue's comments, newest or oldest first.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Issue*, Order By*, Max Results*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "List Issue Comments"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Deletes a comment on a specific issue.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Project*, Issue*, Comment*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Delete Issue Comment"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Converts Markdown to Jira rich text (ADF) for comments and fields.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Markdown*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Markdown to Jira Format"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Gets an issue's fields and details.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Project*, Issue*, Extra Data, Map Field Names, Map Transition Names",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Get Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Moves an issue to a new status by executing a workflow transition.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Project*, Issue*, Transition*",
+        "kind": "Action",
+        "module": "Tasks (pinned)",
+        "name": "Transition Issue"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new issue is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue is updated",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue moves to another status category (To Do, In Progress, Done).",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Updated Issue Status"
+      },
+      {
+        "dataType": "Social post / comment",
+        "description": "Triggers when a comment is added to an issue.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Marketing & Social",
+        "name": "New Comment"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when an issue is assigned to someone.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "Issue Assigned"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Triggers when a file is attached to an issue.",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Files / My library",
+        "name": "New Attachment on Issue"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new issue type is created in a project",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Issue Type"
+      },
+      {
+        "dataType": "Task / project",
+        "description": "Triggers when a new project is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Project"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Triggers when a new priority is created",
+        "direction": "Service -> your app (event)",
+        "fields": "",
+        "kind": "Trigger",
+        "module": "Tasks (pinned)",
+        "name": "New Priority"
+      }
+    ],
+    "keySource": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "listPulls": "Issues; Issue Comments",
+    "loginType": "Custom credentials",
+    "loginTypes": [
+      "Custom credentials"
+    ],
+    "lookupOnly": "User; Issue Attachment; Markdown to Jira Format; Issue",
+    "oneClick": "No - each user pastes their own key",
+    "setupInstructions": [
+      "You can generate your API token from: ***https://id.atlassian.com/manage-profile/security/api-tokens*** Instance URL: The link of your Jira instance (e.g https://example.atlassian.net) Email: The email you use to login to Jira API Token: Your Jira API Token"
+    ],
+    "source": "activepieces",
+    "tier": 3,
+    "triggersCount": "9",
+    "userFields": "Instance URL*, Email*, API Token*",
+    "whatItDoes": "Jira is Atlassian's issue and project tracker, the standard tool for software teams."
+  }
+}

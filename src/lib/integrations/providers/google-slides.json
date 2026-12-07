@@ -1,0 +1,226 @@
+{
+  "api_base_url": "https://slides.googleapis.com",
+  "category": "other",
+  "code": "google-slides",
+  "docs_url": "https://nango.dev/docs/api-integrations/google-slides",
+  "is_enabled": true,
+  "name": "Google Slides",
+  "notes": {
+    "actionsCount": "19",
+    "apAuthorizeUrl": "https://accounts.google.com/o/oauth2/auth",
+    "apCategory": "Documents & Files",
+    "apLoginType": "CUSTOM_AUTH OR OAUTH2",
+    "apPackage": "@activepieces/piece-google-slides",
+    "apPiece": "google-slides",
+    "apScopes": "https://www.googleapis.com/auth/presentations https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/spreadsheets email",
+    "apSourceCode": "https://github.com/activepieces/activepieces/tree/main/packages/pieces/community/google-slides",
+    "apTokenUrl": "https://oauth2.googleapis.com/token",
+    "apVersion": "0.4.4",
+    "appModules": "Any screen (works on input you give it); Catalog & Design > Studio / My library; Files / My library; Mailboxes / Messages",
+    "auth_mode": null,
+    "bringBack": "Client ID, Client Secret",
+    "canCreate": "Refresh Sheets Charts; Generate from template; Create Presentation; Copy Presentation; Add Slide; Duplicate Slide; Move Slide; Replace Text; Replace Shapes with Image; Insert Image; Set Speaker Notes",
+    "canDelete": "Delete Slide",
+    "canRead": "Get Presentation; Find Presentations; Get Presentation Outline; Get Slide; Get Slide Thumbnail; Export Presentation",
+    "capability": "Documents & Files",
+    "customApiCall": "Yes",
+    "howToGetClient": "One Google Cloud OAuth client covers every Google connector. Create project > APIs & Services > enable the API for each Google product > OAuth consent screen (External, publish, verification needed for sensitive scopes) > Credentials > Create OAuth client ID (Web application) > add redirect URIs.",
+    "icon": "https://cdn.activepieces.com/pieces/google-slides.png",
+    "integrationPoints": [
+      {
+        "dataType": "Record native to this service",
+        "description": "Get all slides from a presentation",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Presentation ID*, Fields",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Presentation"
+      },
+      {
+        "dataType": "File / document",
+        "description": "Refresh all Google Sheets charts in the presentation",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation ID*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Refresh Sheets Charts"
+      },
+      {
+        "dataType": "AI text / analysis",
+        "description": "Generate a new slide from a template",
+        "direction": "Your app -> service (writes)",
+        "fields": "Template presentation ID*, Placeholder Format*, Table Data*, Folder",
+        "kind": "Action",
+        "module": "Any screen (works on input you give it)",
+        "name": "Generate from template"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Create a new, empty Google Slides presentation, optionally in a Drive folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Title*, Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Create Presentation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Make a copy of a presentation, optionally with a new name and folder.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation to Copy*, New Name, Folder",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Copy Presentation"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Search Google Drive for presentations by name and/or folder.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Name Contains, Folder, Limit, Page Token",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Find Presentations"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get each slide's number, object ID, title, text and speaker notes.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Presentation*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Presentation Outline"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Get one slide with all of its elements.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Presentation*, Slide Number, Slide Object ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Get Slide"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Get a PNG image of a slide, as a link and optionally as a file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Presentation*, Slide Number, Slide Object ID, Size, Save as File",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Get Slide Thumbnail"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Add a new slide with a layout, and optionally fill its title and body.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation*, Layout*, Position, Title, Body",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Add Slide"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Copy a slide within the same presentation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation*, Slide Number, Slide Object ID, Position of the Copy",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Duplicate Slide"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Move a slide to a new position in the presentation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation*, Slide Number, Slide Object ID, New Position*",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Move Slide"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Delete a slide from the presentation.",
+        "direction": "Your app -> service (deletes)",
+        "fields": "Presentation*, Slide Number, Slide Object ID",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Delete Slide"
+      },
+      {
+        "dataType": "SMS / call / chat message",
+        "description": "Replace every occurrence of a text in the presentation.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation*, Find*, Replace With, Match Case, Only on These Slides",
+        "kind": "Action",
+        "module": "Mailboxes / Messages",
+        "name": "Replace Text"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Replace every shape that contains a text (e.g. {{logo}}) with an image from a URL.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation*, Shape Text*, Image URL*, Fit, Match Case, Only on These Slides",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Replace Shapes with Image"
+      },
+      {
+        "dataType": "Image / video / audio",
+        "description": "Add an image from a URL to a slide.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation*, Slide Number, Slide Object ID, Image URL*, X (pt), Y (pt), Width (pt), Height (pt)",
+        "kind": "Action",
+        "module": "Catalog & Design > Studio / My library",
+        "name": "Insert Image"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Replace the speaker notes of a slide.",
+        "direction": "Your app -> service (writes)",
+        "fields": "Presentation*, Slide Number, Slide Object ID, Notes, Clear Notes",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Set Speaker Notes"
+      },
+      {
+        "dataType": "Record native to this service",
+        "description": "Download a presentation as a PDF, PowerPoint, OpenDocument or plain-text file.",
+        "direction": "Your app <- service (pulls on request)",
+        "fields": "Presentation*, Format*, File Name",
+        "kind": "Action",
+        "module": "Files / My library",
+        "name": "Export Presentation"
+      },
+      {
+        "dataType": "Any (developer-defined)",
+        "description": "Make a custom API call to a specific endpoint",
+        "direction": "Either way (any API request)",
+        "fields": "url*, Method*, Headers, Query Parameters, Body Type, Body, Response is Binary, Return Error as Output, Timeout, Follow redirects",
+        "kind": "Action",
+        "module": "Any",
+        "name": "Custom API Call"
+      }
+    ],
+    "keySource": "https://console.cloud.google.com/",
+    "listPulls": "Presentation; Presentations; Slide; Presentation",
+    "liveRequirements": "None listed",
+    "loginType": "Custom credentials or OAuth 2.0",
+    "loginTypes": [
+      "Custom credentials",
+      "OAuth 2.0"
+    ],
+    "lookupOnly": "Presentation Outline; Slide Thumbnail",
+    "nango": "google-slides",
+    "onKeysList": "No (or in the cut-off part of the Tier 3 list)",
+    "oneClick": "Yes - register one OAuth app",
+    "redirectUri": "https://unleashe.app/api/integrations/oauth/google-slides/callback",
+    "registerPortal": "https://console.cloud.google.com/apis/credentials",
+    "setupInstructions": [
+      "Authenticate via service account from https://console.cloud.google.com/ > IAM & Admin > Service Accounts > Create Service Account > Keys > Add key. <br> <br> You can optionally use domain-wide delegation (https://support.google.com/a/answer/162106?hl=en#zippy=%2Cset-up-domain-wide-delegation-for-a-client) to access presentations without adding the service account to each one. <br> <br> **Note:** Without a user email, the service account only has access to files/folders you explicitly share with it. A service account also has no Drive storage of its own, so Generate from Template, which copies the template into a new file, fails unless domain-wide delegation is configured. Service Account JSON Key: User Email: Email address of the user to impersonate for domain-wide delegation."
+    ],
+    "setupLink": "https://nango.dev/docs/api-integrations/google-slides/how-to-register-your-own-google-slides-api-oauth-app",
+    "source": "activepieces",
+    "tier": 1,
+    "triggersCount": "0",
+    "userFields": "Service Account JSON Key*, User Email",
+    "whatItDoes": "Google Slides is Google's online presentation software."
+  }
+}

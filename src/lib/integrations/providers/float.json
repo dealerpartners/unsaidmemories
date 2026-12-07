@@ -1,0 +1,76 @@
+{
+  "api_base_url": "https://api.float.com",
+  "category": "other",
+  "code": "float",
+  "docs_url": "https://nango.dev/docs/integrations/all/float",
+  "is_enabled": true,
+  "name": "Float",
+  "notes": {
+    "actionsCount": 0,
+    "apiBaseUrl": "https://api.float.com",
+    "appModules": "Workspace > Staff; Tasks (pinned)",
+    "auth_mode": "API_KEY",
+    "capability": "Operations",
+    "connect": {
+      "authMode": "API_KEY",
+      "authorizationUrl": null,
+      "baseUrl": "https://api.float.com",
+      "connectionFields": [],
+      "credentialFields": [
+        {
+          "description": "The API key for your Float account",
+          "name": "apiKey",
+          "required": true,
+          "secret": true,
+          "title": "API Key"
+        }
+      ],
+      "headers": {
+        "authorization": "Bearer ${apiKey}",
+        "user-agent": "${connectionConfig.appDetails} || App (support@nango.dev)"
+      },
+      "source": "nango-config",
+      "tokenUrl": null,
+      "verify": {
+        "endpoint": "/v3/tasks",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "method": "GET"
+      }
+    },
+    "howItConnects": "API key (user pastes a key)",
+    "icon": "/logos/float.svg",
+    "iconSource": "mixed",
+    "keySource": "https://app.float.com/login",
+    "loginType": "API key",
+    "nango": "float",
+    "nangoAuthMode": "API_KEY",
+    "nangoDocs": "https://nango.dev/docs/integrations/all/float",
+    "setupInstructions": [
+      "Overview",
+      "To authenticate with Float, you need:",
+      "1. API key - A key that grants Nango permission to interact with Float's APIs resources and services.",
+      "This guide will walk you through obtaining  API key within Float.",
+      "Prerequisites:",
+      "- You must have an account with Float.",
+      "Instructions:",
+      "Step 1: Finding  API Key",
+      "1. Log in to  Float (https://app.float.com/login) account.",
+      "2. Navigate to the Integrations (https://nango.float.com/admin/api) page.",
+      "3. Scroll to the bottom of the page to locate  API Key.",
+      "Step 2: Enter credentials in the Connect UI",
+      "Once you have  API Key:",
+      "1. Open the form where you need to authenticate with Float.",
+      "2. Enter  API Key in its respective field.",
+      "3. Submit the form, and you should be successfully authenticated.",
+      "You are now connected to Float."
+    ],
+    "setupLink": "https://nango.dev/docs/integrations/all/float/connect",
+    "source": "nango",
+    "tier": 3,
+    "triggersCount": 0,
+    "userFields": "API Key",
+    "whatItDoes": "Float schedules team resources and capacity."
+  }
+}
