@@ -43,6 +43,7 @@ export default function App() {
   const [vi, setVi] = useState(0);
   const view = product.views[Math.min(vi, product.views.length - 1)];
   const ds = useMemo(() => designSize(view.spec), [view]);
+  const kPx = view.spec.widthPx / DESIGN_W;
 
   const [nodes, setNodes] = useState<DesignNode[]>([]);
   const [sel, setSel] = useState<string | null>(null);
@@ -75,7 +76,7 @@ export default function App() {
 
   useEffect(() => {
     if (!nodes.length) {
-      const n: DesignNode = { ...base, id: nid('t'), kind: 'text', name: 'UNSAID', x: Math.round(DESIGN_W / 2), y: Math.round(ds.h * 0.32),
+      const n: DesignNode = { ...base, id: nid('t'), kind: 'text', name: 'UNSAID', x: Math.round((DESIGN_W - 820) / 2), y: Math.round(ds.h * 0.3),
         text: 'UNSAID', fontSize: 108, fontFamily: 'Archivo Black', fontStyle: 'normal', fill: '#202126',
         align: 'center', width: 820 } as DesignNode;
       setNodes([n]);
@@ -337,11 +338,11 @@ export default function App() {
               </div>
             )}
             <div className="row">
-              <label style={{ width: 96 }}>X
-                <input type="number" value={Math.round(selected.x)} onChange={(e) => update({ x: Number(e.target.value) } as Partial<DesignNode>)} />
+              <label style={{ width: 108 }}>X · print px
+                <input type="number" value={Math.round((selected.x + (selected.width ?? 0) / 2) * kPx)} onChange={(e) => update({ x: Number(e.target.value) / kPx - (selected.width ?? 0) / 2 } as Partial<DesignNode>)} />
               </label>
-              <label style={{ width: 96 }}>Y
-                <input type="number" value={Math.round(selected.y)} onChange={(e) => update({ y: Number(e.target.value) } as Partial<DesignNode>)} />
+              <label style={{ width: 108 }}>Y · print px
+                <input type="number" value={Math.round(selected.y * kPx)} onChange={(e) => update({ y: Number(e.target.value) / kPx } as Partial<DesignNode>)} />
               </label>
               <button className="ghost" style={{ marginTop: 18 }} onClick={() => {
                 const w = selected.width ?? 200;
@@ -362,7 +363,7 @@ export default function App() {
             </label>
           </div>
           <div className="ai">
-            <input value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Describe artwork — polls Pollinations (flux)" />
+            <input value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Describe the artwork" />
             <button className="primary" disabled={aiBusy} onClick={generate}>{aiBusy ? 'Generating…' : 'Generate'}</button>
           </div>
         </div>
