@@ -41,91 +41,69 @@ function LoginCard() {
   }
 
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: '#f6f6f4',
-        fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
-      }}
-    >
-      <div
-        style={{
-          background: '#fff',
-          border: '1px solid #e3e3de',
-          borderRadius: 12,
-          padding: '36px 40px',
-          width: 360,
-          maxWidth: '90vw',
-          textAlign: 'center',
-        }}
-      >
-        <div style={{ fontSize: 22, fontWeight: 700, color: '#14231a' }}>Unsaid</div>
-        <p style={{ color: '#5a655e', fontSize: 14, margin: '8px 0 24px' }}>
-          Admin sign-in. Staff only.
-        </p>
-        {error && ERRORS[error] && (
-          <p style={{ color: '#b3261e', fontSize: 13, margin: '0 0 16px' }}>{ERRORS[error]}</p>
-        )}
-        <a
-          href={href}
-          style={{
-            display: 'block',
-            width: '100%',
-            padding: '12px 16px',
-            fontSize: 15,
-            fontWeight: 600,
-            color: '#fff',
-            background: '#1a7f37',
-            borderRadius: 8,
-            textDecoration: 'none',
-            boxSizing: 'border-box',
-          }}
-        >
-          Sign in with Google
+    <main className="auth-wrap">
+      {/* Left — brand */}
+      <aside className="auth-brand">
+        <div className="auth-orb auth-orb-one" />
+        <div className="auth-orb auth-orb-two" />
+        <a href="https://unsaidmemories.com" className="auth-wordmark" aria-label="UnSaid home">
+          un<span>said</span>
+          <i>®</i>
         </a>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0 16px', color: '#8a938c', fontSize: 12 }}>
-          <span style={{ flex: 1, borderTop: '1px solid #e3e3de' }} />
-          or sign in with email
-          <span style={{ flex: 1, borderTop: '1px solid #e3e3de' }} />
+        <div className="auth-brand-copy">
+          <span className="eyebrow light">
+            <span className="eyebrow-line" /> Staff only
+          </span>
+          <h1>
+            Welcome <em>back.</em>
+          </h1>
+          <p>Your store, orders, and customers — all in one place, ready when you are.</p>
         </div>
-        {formError && (
-          <p style={{ color: '#b3261e', fontSize: 13, margin: '0 0 12px' }}>{formError}</p>
-        )}
-        <form onSubmit={signInWithPassword} style={{ textAlign: 'left' }}>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#14231a', marginBottom: 6 }}>
-            Email
-          </label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-            style={{ display: 'block', width: '100%', padding: '10px 12px', fontSize: 14, border: '1px solid #d5d5cf', borderRadius: 8, boxSizing: 'border-box', marginBottom: 12 }}
-          />
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#14231a', marginBottom: 6 }}>
-            Password
-          </label>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            style={{ display: 'block', width: '100%', padding: '10px 12px', fontSize: 14, border: '1px solid #d5d5cf', borderRadius: 8, boxSizing: 'border-box', marginBottom: 16 }}
-          />
-          <button
-            type="submit"
-            disabled={busy}
-            style={{ display: 'block', width: '100%', padding: '12px 16px', fontSize: 15, fontWeight: 600, color: '#14231a', background: '#fff', border: '1px solid #14231a', borderRadius: 8, cursor: busy ? 'wait' : 'pointer', boxSizing: 'border-box' }}
-          >
-            {busy ? 'Signing in…' : 'Sign in'}
-          </button>
-        </form>
-      </div>
+        <div className="auth-brand-foot">
+          <span>Thoughtfully made for connection</span>
+        </div>
+      </aside>
+
+      {/* Right — form */}
+      <section className="auth-form-col">
+        <div className="auth-form-inner">
+          <h2>Admin sign-in</h2>
+          <p>Sign in to the UnSaid admin dashboard.</p>
+          {error && ERRORS[error] && <p className="auth-error">{ERRORS[error]}</p>}
+          {formError && <p className="auth-error">{formError}</p>}
+          <a href={href} className="auth-google">
+            Sign in with Google
+          </a>
+          <div className="auth-or">or sign in with email</div>
+          <form onSubmit={signInWithPassword}>
+            <div className="auth-field">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+              />
+            </div>
+            <button type="submit" className="auth-submit" disabled={busy}>
+              {busy ? 'Signing in…' : 'Sign in'}
+            </button>
+          </form>
+        </div>
+      </section>
     </main>
   );
 }
