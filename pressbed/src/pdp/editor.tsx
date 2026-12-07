@@ -195,15 +195,30 @@ export const DesignStage = forwardRef<DesignStageHandle, DesignStageProps>(funct
 
   useEffect(() => { paint(); }, [nodes, selectedId, showGuides]);
 
+  /**
+   * Screen metrics derived from what is on screen right now, not from the
+   * width we asked for. The stage is capped by its container (max-width:100%),
+   * so the rendered box can be narrower than the requested width; using the
+   * requested width there made drags overshoot and clicks miss.
+   */
+  const metrics = () => {
+    const host = hostRef.current;
+    const v = live.current.view;
+    const d = designSize(v.spec);
+    const w = (host && host.getBoundingClientRect().width) || live.current.width;
+    const ws = w / v.imageWidth;            // image px -> screen px
+    const k = (v.printRect.width * v.imageWidth) / d.w; // design unit -> image px
+    return { ws, k, d, v };
+  };
+
   const toDesignPoint = (clientX: number, clientY: number) => {
     const host = hostRef.current;
     if (!host) return { x: 0, y: 0 };
     const r = host.getBoundingClientRect();
-    const v = live.current.view;
-    const px = (clientX - r.left) / worldScale; // image px
-    const py = (clientY - r.top) / worldScale;
+    const { ws, k, v } = metrics();
+    const px = (clientX - r.left) / ws; // image px
+    const py = (clientY - r.top) / ws;
     const rr = v.printRect;
-    const k = (rr.width * v.imageWidth) / ds.w;
     return { x: (px - rr.x * v.imageWidth) / k, y: (py - rr.y * v.imageHeight) / k };
   };
 
@@ -265,19 +280,19 @@ export const DesignStage = forwardRef<DesignStageHandle, DesignStageProps>(funct
         const n = hit(pt);
         onSelect?.(n ? n.id : null);
         if (n) {
-          (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-          const k = (view.printRect.width * view.imageWidth) / ds.w;
-          drag.current = { id: n.id, sx: e.clientX, sy: e.clientY, ox: n.x, oy: n.y, k };
+          hostRef.current?.setPointerCapture?.(e.pointerId);
+          drag.current = { id: n.id, sx: e.clientX, sy: e.clientY, ox: n.x, oy: n.y, k: metrics().k };
         }
       }}
       onPointerMove={(e) => {
         const d = drag.current;
         if (!d) return;
-        const dx = (e.clientX - d.sx) / worldScale / d.k;
-        const dy = (e.clientY - d.sy) / worldScale / d.k;
+        const { ws, k } = metrics();
+        const dx = (e.clientX - d.sx) / ws / k;
+        const dy = (e.clientY - d.sy) / ws / k;
         onNodesChange?.(nodes.map((n) => (n.id === d.id ? { ...n, x: Math.round(d.ox + dx), y: Math.round(d.oy + dy) } : n)));
       }}
-      onPointerUp={() => { drag.current = null; }}
+      onPointerUp={(e) => { drag.current = null; hostRef.current?.releasePointerCapture?.(e.pointerId); }}
       onDragOver={(e) => { e.preventDefault(); }}
       onDrop={(e) => {
         e.preventDefault();
