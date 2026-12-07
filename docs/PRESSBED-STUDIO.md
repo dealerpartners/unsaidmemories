@@ -34,6 +34,31 @@ Drinkware has no photo mockup in the database — the supplier publishes only a 
 wrap file — so those views render the true print panel rather than a diagram pretending
 to be a photo.
 
+## Editor behaviour
+
+- Design space is 1000 units wide, height derived from the supplier aspect ratio, so a
+  node's x/y means the same thing on every view and in the print file.
+- Click a layer to select it, drag it on the garment to move it, edit text/size/colour/
+  width/opacity/scale in the inspector, remove per layer.
+- Upload artwork with the button or drop a file straight onto the garment; it lands
+  where you dropped it.
+- Generate artwork from a prompt through Pollinations (`image.pollinations.ai`, flux).
+  It is fetched as a blob and placed as a normal image layer, so it exports like any
+  other artwork.
+- Print export and mockup export both render on the stage's own WebGL context. Spinning
+  up a second context is what produced the `geometry null` crash and black uploads.
+
+## Publishing
+
+`POST /api/studio/publish` (new, in `src/app/api/studio/publish/route.ts`) writes a real
+`designs` row: title, description, category (slug resolved against `categories`), the
+`canvas_state` with the node tree, the print PNG and the mockup JPEG on `design-files`,
+plus a `design_files` row for the placement. Admin session required. Defaults to
+`status: "draft"`; pass `status: "published"` to list it.
+
+`/api/customize` is unchanged and remains the shopper path — it needs an already
+published source design and cannot create artwork.
+
 ## What is NOT wired, and why
 
 1. **Sleeve placements.** `supplier_mockup_templates.print_area_*` is `0/0/1000/1000`

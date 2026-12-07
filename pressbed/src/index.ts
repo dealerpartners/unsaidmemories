@@ -44,3 +44,5 @@ export type {
   StageRect,
   CustomizeTransform,
 } from './pdp/types';
+export { DesignStage, designSize, boxOf, DESIGN_W } from './pdp/editor';
+export type { DesignView, DesignStageHandle, DesignStageProps } from './pdp/editor';

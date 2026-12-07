@@ -125,7 +125,9 @@ export const MockupViewer = forwardRef<MockupViewerHandle, MockupViewerProps>(fu
     const b = nodeBounds(nodes);
     if (b.w && b.h) {
       const art = new Container();
-      art.blendMode = 'multiply';
+      // multiply keeps white photo highlights through the ink, but Pixi's
+      // multiply path drops RGB on data-URL textures (uploads came out black),
+      // so composites stay on normal alpha and uploaded art keeps its colour.
       art.position.set(rx + rw / 2 + offset.x * rw, ry + rh / 2 + offset.y * rh);
       art.pivot.set(b.cx, b.cy);
       art.scale.set(Math.min(rw / b.w, rh / b.h) * scale);

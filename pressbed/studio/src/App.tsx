@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MockupViewer } from '@pressbed/canvas';
-import type { DesignNode, MockupView, MockupViewerHandle } from '@pressbed/canvas';
+import { DesignStage, designSize, DESIGN_W } from '@pressbed/canvas';
+import type { DesignNode, DesignStageHandle, DesignView } from '@pressbed/canvas';
 import CATALOG from './catalog.json';
 
-interface Product { id: string; slug: string; name: string; category: string; views: MockupView[] }
+interface Product { id: string; slug: string; name: string; category: string; views: DesignView[] }
 const PRODUCTS = CATALOG as unknown as Product[];
+const FONTS = ['Archivo Black', 'Space Grotesk', 'DM Sans'];
+const CATEGORIES = ['apparel', 'drinkware', 'accessories', 'home', 'keepsakes'];
 
 let seq = 1;
-const nid = (p: string) => `${p}${seq++}`;
+const nid = (p: string) => `${p}${Date.now().toString(36)}${seq++}`;
 const base = { rotation: 0, opacity: 1, scaleX: 1, scaleY: 1 };
 
 function download(blob: Blob, name: string) {
@@ -15,75 +17,155 @@ function download(blob: Blob, name: string) {
   a.href = URL.createObjectURL(blob);
   a.download = name;
   a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 6000);
 }
+
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((res, rej) => {
+    const i = new Image();
+    i.crossOrigin = 'anonymous';
+    i.onload = () => res(i);
+    i.onerror = () => rej(new Error('Image could not be decoded'));
+    i.src = src;
+  });
+
+const fileToDataUrl = (f: File) =>
+  new Promise<string>((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result));
+    r.onerror = () => rej(new Error('Could not read that file'));
+    r.readAsDataURL(f);
+  });
 
 export default function App() {
   const [pi, setPi] = useState(0);
   const product = PRODUCTS[pi];
   const [vi, setVi] = useState(0);
   const view = product.views[Math.min(vi, product.views.length - 1)];
-  const starter = (): DesignNode => ({ ...base, id: 't0', kind: 'text', name: 'UNSAID', x: 0, y: 0,
-    text: 'UNSAID', fontSize: 54, fontFamily: 'Archivo Black', fontStyle: 'normal', fill: '#202126',
-    align: 'center', width: 560 } as DesignNode);
-  const [nodes, setNodes] = useState<DesignNode[]>([starter()]);
-  const [scale, setScale] = useState(0.94);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [text, setText] = useState('UNSAID');
-  const [size, setSize] = useState(54);
-  const [color, setColor] = useState('#202126');
+  const ds = useMemo(() => designSize(view.spec), [view]);
+
+  const [nodes, setNodes] = useState<DesignNode[]>([]);
+  const [sel, setSel] = useState<string | null>(null);
+  const [guides, setGuides] = useState(true);
   const [busy, setBusy] = useState('');
   const [toast, setToast] = useState('');
-  const ref = useRef<MockupViewerHandle>(null);
+  const ref = useRef<DesignStageHandle>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [stageW, setStageW] = useState(420);
+  const [stageW, setStageW] = useState(520);
+
+  // publish form
+  const [title, setTitle] = useState('');
+  const [desc, setDesc] = useState('');
+  const [cat, setCat] = useState('apparel');
+  const [publishLog, setPublishLog] = useState<{ ok: boolean; msg: string } | null>(null);
+
+  // ai
+  const [prompt, setPrompt] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
+
+  const say = (m: string) => { setToast(m); setTimeout(() => setToast(''), 3200); };
+
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setStageW(Math.max(260, Math.min(560, Math.floor(e.contentRect.width)))));
+    const ro = new ResizeObserver(([e]) => setStageW(Math.max(280, Math.min(620, Math.floor(e.contentRect.width)))));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  const say = (m: string) => { setToast(m); setTimeout(() => setToast(''), 2600); };
+  useEffect(() => {
+    if (!nodes.length) {
+      const n: DesignNode = { ...base, id: nid('t'), kind: 'text', name: 'UNSAID', x: Math.round(DESIGN_W / 2), y: Math.round(ds.h * 0.32),
+        text: 'UNSAID', fontSize: 108, fontFamily: 'Archivo Black', fontStyle: 'normal', fill: '#202126',
+        align: 'center', width: 820 } as DesignNode;
+      setNodes([n]);
+      setSel(n.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const addText = () => {
-    const n: DesignNode = { ...base, id: nid('t'), kind: 'text', name: text.slice(0, 14) || 'Text', x: 0, y: 0,
-      text: text || ' ', fontSize: size, fontFamily: 'Archivo Black', fontStyle: 'normal', fill: color,
-      align: 'center', width: 560 } as DesignNode;
+  const selected = nodes.find((n) => n.id === sel) ?? null;
+
+  const centre = (w: number, h: number) => ({ x: Math.round((DESIGN_W - w) / 2), y: Math.round((ds.h - h) / 2) });
+
+  const addText = (text = 'Your words') => {
+    const size = Math.round(ds.h * 0.09);
+    const n: DesignNode = { ...base, id: nid('t'), kind: 'text', name: text.slice(0, 14),
+      ...centre(700, size), text, fontSize: size, fontFamily: 'Archivo Black', fontStyle: 'normal',
+      fill: '#202126', align: 'center', width: 700 } as DesignNode;
     setNodes((x) => [...x, n]);
+    setSel(n.id);
   };
 
-  const addImage = (file: File) => {
-    const r = new FileReader();
-    r.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const w = 560;
-        const n: DesignNode = { ...base, id: nid('i'), kind: 'image', name: file.name.slice(0, 16),
-          x: 0, y: 0, width: w, height: Math.round((img.height / img.width) * w), src: String(r.result),
-          naturalWidth: img.width, naturalHeight: img.height, blend: 'multiply' } as DesignNode;
-        setNodes((x) => [...x, n]);
-      };
-      img.src = String(r.result);
-    };
-    r.readAsDataURL(file);
+  const addImageNode = async (src: string, naturalW: number, naturalH: number, name: string, at?: { x: number; y: number }) => {
+    const w = Math.round(DESIGN_W * 0.55);
+    const h = Math.round((naturalH / naturalW) * w);
+    const n: DesignNode = { ...base, id: nid('i'), kind: 'image', name: name.slice(0, 18),
+      x: at ? Math.round(at.x - w / 2) : Math.round((DESIGN_W - w) / 2),
+      y: at ? Math.round(at.y - h / 2) : Math.round((ds.h - h) / 2),
+      width: w, height: h, src, naturalWidth: naturalW, naturalHeight: naturalH } as DesignNode;
+    setNodes((x) => [...x, n]);
+    setSel(n.id);
+  };
+
+  const handleFiles = async (files: File[], at?: { x: number; y: number }) => {
+    const f = files[0];
+    if (!f) return;
+    if (!f.type.startsWith('image/')) return say('That file is not an image');
+    setBusy('upload');
+    try {
+      const src = await fileToDataUrl(f);
+      const img = await loadImage(src);
+      await addImageNode(src, img.naturalWidth, img.naturalHeight, f.name, at);
+      say(`${f.name} placed on the ${view.label.toLowerCase()}`);
+    } catch (e) {
+      say(e instanceof Error ? e.message : 'Upload failed');
+    }
+    setBusy('');
+  };
+
+  const generate = async () => {
+    if (!prompt.trim()) return say('Describe the artwork first');
+    setAiBusy(true);
+    try {
+      const w = 1024, h = Math.round((1024 * ds.h) / ds.w);
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt.trim())}?width=${w}&height=${Math.min(1536, h)}&seed=${Math.floor(Math.random() * 1e6)}&nologo=true&model=flux`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Image service returned ${res.status}`);
+      const blob = await res.blob();
+      const src = await new Promise<string>((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result)); fr.readAsDataURL(blob); });
+      const img = await loadImage(src);
+      await addImageNode(src, img.naturalWidth, img.naturalHeight, prompt.trim().slice(0, 18));
+      say('Generated and placed');
+    } catch (e) {
+      say(e instanceof Error ? e.message : 'Generation failed');
+    }
+    setAiBusy(false);
+  };
+
+  const update = (patch: Partial<DesignNode>) => {
+    if (!sel) return;
+    setNodes((x) => x.map((n) => (n.id === sel ? ({ ...n, ...patch } as DesignNode) : n)));
+  };
+
+  const remove = (id: string) => {
+    setNodes((x) => x.filter((n) => n.id !== id));
+    if (sel === id) setSel(null);
   };
 
   const exportPrint = async () => {
-    if (!nodes.length) return say('Add something to the design first');
+    if (!nodes.length) return say('Add artwork first');
     setBusy('print');
     try {
-      const b = await ref.current!.exportPrintFile();
-      const v = view;
-      download(b, `${product.slug}-${v.id}-${v.spec.widthPx}x${v.spec.heightPx}.png`);
-      say(`Print file ready · ${v.spec.widthPx} × ${v.spec.heightPx} px at ${v.spec.dpi} DPI`);
+      const b = await ref.current!.exportPrint();
+      download(b, `${product.slug}-${view.id}-${view.spec.widthPx}x${view.spec.heightPx}.png`);
+      say(`Print file ready · ${view.spec.widthPx} × ${view.spec.heightPx} px at ${view.spec.dpi} DPI`);
     } catch (e) { say(e instanceof Error ? e.message : 'Export failed'); }
     setBusy('');
   };
 
   const exportMock = async () => {
-    if (!nodes.length) return say('Add something to the design first');
+    if (!nodes.length) return say('Add artwork first');
     setBusy('mock');
     try {
       const b = await ref.current!.exportMockup();
@@ -93,14 +175,45 @@ export default function App() {
     setBusy('');
   };
 
-  const copyJson = async () => {
-    const state = {
-      app: 'Fabric Design Studio', version: 2,
-      surfaces: { [view.id === 'default' ? 'Front' : view.id.charAt(0).toUpperCase() + view.id.slice(1)]: nodes },
-      productName: product.name, productType: product.slug, garmentColor: '#ffffff',
-    };
-    try { await navigator.clipboard.writeText(JSON.stringify(state)); say('Design JSON copied'); }
-    catch { say('Clipboard blocked — use the print file instead'); }
+  const [cat2, setCat2] = useState('all');
+  const [q, setQ] = useState('');
+  const CATS = useMemo(() => ['all', ...Array.from(new Set(PRODUCTS.map((p) => p.category)))], []);
+  const shown = PRODUCTS.map((p, i) => ({ p, i })).filter(({ p }) =>
+    (cat2 === 'all' || p.category === cat2) && (!q.trim() || p.name.toLowerCase().includes(q.trim().toLowerCase())));
+
+  const changeProduct = useCallback((i: number) => { setPi(i); setVi(0); }, []);
+
+  const publish = async () => {
+    if (!nodes.length) return setPublishLog({ ok: false, msg: 'Nothing to publish yet.' });
+    if (!title.trim()) return setPublishLog({ ok: false, msg: 'Give the design a title.' });
+    setBusy('publish');
+    setPublishLog(null);
+    try {
+      const print = await ref.current!.exportPrint();
+      const mock = await ref.current!.exportMockup();
+      const toUrl = (b: Blob) => new Promise<string>((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result)); fr.readAsDataURL(b); });
+      const body = {
+        title: title.trim(),
+        description: desc.trim(),
+        category: cat,
+        canonical_product_id: product.id,
+        product_name: product.name,
+        view: view.id,
+        print_spec: view.spec,
+        design: { app: 'pressbed-studio', version: 1, design_width: ds.w, design_height: ds.h, nodes },
+        print_file_data_url: await toUrl(print),
+        mockup_data_url: await toUrl(mock),
+      };
+      const res = await fetch('/api/studio/publish', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const text = await res.text();
+      let data: any = null;
+      try { data = JSON.parse(text); } catch { /* non-JSON */ }
+      if (!res.ok) throw new Error(data?.error || `${res.status} ${res.statusText}`);
+      setPublishLog({ ok: true, msg: data?.design_id ? `Published · design ${data.design_id.slice(0, 8)}` : 'Published' });
+    } catch (e) {
+      setPublishLog({ ok: false, msg: e instanceof Error ? e.message : 'Publish failed' });
+    }
+    setBusy('');
   };
 
   const inches = useMemo(() => {
@@ -108,13 +221,6 @@ export default function App() {
     const h = view.spec.heightPx / view.spec.dpi;
     return `${w.toFixed(1)} × ${h.toFixed(1)} in`;
   }, [view]);
-
-  const changeProduct = useCallback((i: number) => { setPi(i); setVi(0); setOffset({ x: 0, y: 0 }); }, []);
-  const [cat, setCat] = useState('all');
-  const [q, setQ] = useState('');
-  const CATS = useMemo(() => ['all', ...Array.from(new Set(PRODUCTS.map((p) => p.category)))], []);
-  const shown = PRODUCTS.map((p, i) => ({ p, i })).filter(({ p }) =>
-    (cat === 'all' || p.category === cat) && (!q.trim() || p.name.toLowerCase().includes(q.trim().toLowerCase())));
 
   return (
     <div className="app">
@@ -124,13 +230,15 @@ export default function App() {
             <h1>Unsaid Studio</h1>
             <div className="sub">Live supplier mockups · {PRODUCTS.length} products · {product.name}</div>
           </div>
-          <button className="ghost" onClick={copyJson}>Copy design JSON</button>
+          <div className="row" style={{ gap: 8 }}>
+            <button className="ghost" aria-pressed={guides} onClick={() => setGuides((g) => !g)}>{guides ? 'Hide guides' : 'Show guides'}</button>
+          </div>
         </div>
 
         <div className="filterbar">
           <div className="cats">
             {CATS.map((c) => (
-              <button key={c} aria-pressed={c === cat} onClick={() => setCat(c)}>{c === 'all' ? 'All' : c}</button>
+              <button key={c} aria-pressed={c === cat2} onClick={() => setCat2(c)}>{c === 'all' ? 'All' : c}</button>
             ))}
           </div>
           <input className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${PRODUCTS.length} products`} />
@@ -145,30 +253,25 @@ export default function App() {
 
         <div className="views">
           {product.views.map((v, i) => (
-            <button key={v.id + i} aria-pressed={i === vi} onClick={() => { setVi(i); setOffset({ x: 0, y: 0 }); }}>{v.label}</button>
+            <button key={v.id + i} aria-pressed={i === vi} onClick={() => setVi(i)}>{v.label}</button>
           ))}
         </div>
 
         <div className="viewer" ref={stageRef}>
-        <MockupViewer
-          ref={ref}
-          key={product.id}
-          views={product.views}
-          index={vi}
-          showTabs={false}
-          showCaption={false}
-          onViewChange={(v) => setVi(product.views.findIndex((x) => x.id === v.id))}
-          nodes={nodes}
-          width={stageW}
-          scale={scale}
-          offset={offset}
-          interactive
-          onOffsetChange={setOffset}
-          onScaleChange={setScale}
-        />
+          <DesignStage
+            ref={ref}
+            view={view}
+            nodes={nodes}
+            selectedId={sel}
+            onSelect={setSel}
+            onNodesChange={setNodes}
+            onDropFiles={handleFiles}
+            width={stageW}
+            showGuides={guides}
+          />
         </div>
-        <div className="caption">{view.spec.widthPx} × {view.spec.heightPx} px · {view.spec.dpi} DPI · {view.label}</div>
-        <div className="hint" style={{ marginTop: 8 }}>Drag on the garment to move the artwork · scroll to resize</div>
+        <div className="caption">{view.spec.widthPx} × {view.spec.heightPx} px · {view.spec.dpi} DPI · {inches}</div>
+        <div className="hint">Click an item to select · drag to move · drop an image straight onto the garment</div>
       </section>
 
       <aside className="card panel">
@@ -177,49 +280,120 @@ export default function App() {
           Prints at {inches} · {view.label}
         </div>
 
-        <div className="row">
-          <label style={{ flex: 1 }}>Text
-            <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Your words" />
-          </label>
-        </div>
-        <div className="row">
-          <label style={{ width: 84 }}>Size
-            <input type="number" value={size} min={10} max={200} onChange={(e) => setSize(Number(e.target.value))} />
-          </label>
-          <label style={{ flex: 1 }}>Colour
-            <input type="color" value={color} onChange={(e) => setColor(e.target.value)} style={{ height: 36, borderRadius: 10, border: '1px solid var(--line)', background: '#fff' }} />
-          </label>
-        </div>
-        <button className="primary" onClick={addText}>Add text</button>
-
-        <label style={{ border: '1px dashed var(--line)', borderRadius: 12, padding: 10, textAlign: 'center', cursor: 'pointer' }}>
-          <input type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && addImage(e.target.files[0])} />
-          <span style={{ fontSize: 12, color: 'var(--accent)', fontWeight: 600 }}>Upload artwork</span>
-        </label>
-
-        <label>Artwork scale {(scale * 100).toFixed(0)}%
-          <input type="range" min={20} max={100} value={Math.round(scale * 100)} onChange={(e) => setScale(Number(e.target.value) / 100)} />
-        </label>
-
-        {nodes.length > 0 && (
+        <div className="sect">
+          <div className="sect-title">Layers</div>
           <div className="layers">
+            {!nodes.length && <div className="hint">Nothing yet — add text, upload art or generate one.</div>}
             {nodes.map((n) => (
-              <div className="layer" key={n.id}>
-                <span>{n.kind} · {(n as any).text || n.name}</span>
-                <button onClick={() => setNodes((x) => x.filter((y) => y.id !== n.id))}>remove</button>
+              <div key={n.id} className="layer" aria-selected={n.id === sel}>
+                <button className="layer-name" onClick={() => setSel(n.id)}>
+                  <span className="kind">{n.kind}</span> {n.name || n.kind}
+                </button>
+                <button className="mini" onClick={() => remove(n.id)}>remove</button>
               </div>
             ))}
           </div>
+        </div>
+
+        {selected && (
+          <div className="sect inspector">
+            <div className="sect-title">Selected · {selected.kind}</div>
+            {selected.kind === 'text' && (
+              <>
+                <label>Text
+                  <textarea rows={2} value={selected.text ?? ''} onChange={(e) => {
+                    const t = e.target.value;
+                    update({ text: t, name: t.slice(0, 14) } as Partial<DesignNode>);
+                  }} />
+                </label>
+                <div className="row">
+                  <label style={{ width: 96 }}>Size
+                    <input type="number" min={8} max={400} value={Math.round(selected.fontSize)} onChange={(e) => update({ fontSize: Number(e.target.value) } as Partial<DesignNode>)} />
+                  </label>
+                  <label style={{ flex: 1 }}>Font
+                    <select value={selected.fontFamily} onChange={(e) => update({ fontFamily: e.target.value } as Partial<DesignNode>)}>
+                      {FONTS.map((f) => <option key={f}>{f}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <div className="row">
+                  <label style={{ flex: 1 }}>Colour
+                    <input type="color" value={selected.fill} onChange={(e) => update({ fill: e.target.value } as Partial<DesignNode>)} />
+                  </label>
+                  <label style={{ width: 88 }}>Width
+                    <input type="number" min={80} max={1400} value={Math.round(selected.width ?? 700)} onChange={(e) => update({ width: Number(e.target.value) } as Partial<DesignNode>)} />
+                  </label>
+                </div>
+              </>
+            )}
+            {selected.kind === 'image' && (
+              <div className="row">
+                <label style={{ flex: 1 }}>Opacity
+                  <input type="range" min={10} max={100} value={Math.round((selected.opacity ?? 1) * 100)} onChange={(e) => update({ opacity: Number(e.target.value) / 100 } as Partial<DesignNode>)} />
+                </label>
+                <label style={{ width: 96 }}>Scale
+                  <input type="number" step={0.05} min={0.1} max={3} value={Number((selected.scaleX ?? 1).toFixed(2))} onChange={(e) => update({ scaleX: Number(e.target.value), scaleY: Number(e.target.value) } as Partial<DesignNode>)} />
+                </label>
+              </div>
+            )}
+            <div className="row">
+              <label style={{ width: 96 }}>X
+                <input type="number" value={Math.round(selected.x)} onChange={(e) => update({ x: Number(e.target.value) } as Partial<DesignNode>)} />
+              </label>
+              <label style={{ width: 96 }}>Y
+                <input type="number" value={Math.round(selected.y)} onChange={(e) => update({ y: Number(e.target.value) } as Partial<DesignNode>)} />
+              </label>
+              <button className="ghost" style={{ marginTop: 18 }} onClick={() => {
+                const w = selected.width ?? 200;
+                update({ x: Math.round((DESIGN_W - w) / 2), y: Math.round(ds.h * 0.3) } as Partial<DesignNode>);
+              }}>Centre</button>
+            </div>
+          </div>
         )}
 
-        <button className="primary" onClick={exportPrint} disabled={busy !== ''}>
-          {busy === 'print' ? 'Rendering print file…' : `Download print file (${view.spec.widthPx}×${view.spec.heightPx})`}
-        </button>
-        <button className="ghost" onClick={exportMock} disabled={busy !== ''}>
-          {busy === 'mock' ? 'Rendering mockup…' : 'Download mockup'}
-        </button>
-        <div className="hint">
-          Print file is the artwork only, at the supplier grid. Mockup is the photo with the artwork composited.
+        <div className="sect">
+          <div className="sect-title">Add</div>
+          <div className="row">
+            <input value={''} style={{ display: 'none' }} readOnly />
+            <button className="primary" style={{ flex: 1 }} onClick={() => addText()}>Add text</button>
+            <label className="upload">
+              <input type="file" accept="image/*" hidden onChange={(e) => e.target.files && handleFiles([e.target.files[0]])} />
+              Upload
+            </label>
+          </div>
+          <div className="ai">
+            <input value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Describe artwork — polls Pollinations (flux)" />
+            <button className="primary" disabled={aiBusy} onClick={generate}>{aiBusy ? 'Generating…' : 'Generate'}</button>
+          </div>
+        </div>
+
+        <div className="sect">
+          <div className="sect-title">Export</div>
+          <button className="primary" onClick={exportPrint} disabled={busy === 'print'}>
+            Download print file ({view.spec.widthPx}×{view.spec.heightPx})
+          </button>
+          <button className="ghost wide" onClick={exportMock} disabled={busy === 'mock'}>Download mockup</button>
+          <div className="hint">Print file is artwork only, on the supplier grid. Mockup is the photo with art composited.</div>
+        </div>
+
+        <div className="sect">
+          <div className="sect-title">Publish</div>
+          <label>Title
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Kin Keeper Tee" />
+          </label>
+          <label>Description
+            <textarea rows={3} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="What it is, who it's for" />
+          </label>
+          <label>Category
+            <select value={cat} onChange={(e) => setCat(e.target.value)}>
+              {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </label>
+          <button className="primary" onClick={publish} disabled={busy === 'publish'}>
+            {busy === 'publish' ? 'Publishing…' : 'Publish design'}
+          </button>
+          {publishLog && <div className={publishLog.ok ? 'note ok' : 'note bad'}>{publishLog.msg}</div>}
+          <div className="hint">Posts the design, print file and mockup to /api/studio/publish on this domain.</div>
         </div>
       </aside>
 
